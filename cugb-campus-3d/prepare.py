@@ -17,7 +17,7 @@ BBOX=(116.3341,39.98536,116.34703,39.99199)
 SOURCE="https://api.openstreetmap.org/api/0.6/map?bbox="+",".join(map(str,BBOX))
 HERE=Path(__file__).resolve().parent
 SURFACES={"grass","meadow","flowerbed","basin","water","pond","wood","forest","park","garden",
-          "pitch","track","playground","sports_centre","parking","pedestrian","recreation_ground"}
+          "pitch","track","playground","sports_centre","parking","pedestrian","recreation_ground","construction"}
 WIDTHS={"motorway":13,"trunk":12,"primary":10,"secondary":8,"tertiary":6,
         "unclassified":5.5,"residential":5,"service":3.8,"living_street":4,
         "cycleway":2.5,"footway":1.8,"path":1.5,"pedestrian":3,"steps":1.8,

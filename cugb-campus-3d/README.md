@@ -2,6 +2,22 @@
 
 范围为北京市海淀区学院路 29 号主校区及近邻背景，不含雄安、海南校区或任何楼内空间。[校方校园资料](https://www.cugb.edu.cn/xyfg2/)用于核对地址、校门朝向和主要楼名；平面几何来自公开地图。[校园边界](https://www.openstreetmap.org/way/245164271)用于划分主校区。不是工程测绘，也不是按照片重建的实景扫描。
 
+## 打开与重建
+
+- **[可编辑 Blender 文件](model/cugb-xueyuan.blend)**：用 Blender 4.3 或更新版本打开。校区 114 个建筑、街区 10 个建筑分别保留单体网格，已实测读取和导出。选择建筑，在“对象属性 → 自定义属性”查看地图 ID、轮廓来源及高度来源；Outliner 可独立隐藏示意门窗、绿化、道路与近邻背景。
+- 场景单位为米，Blender 中 X 东、Y 北、Z 向上。地面是平面示意，不含地形实测高程；楼内、窗型、树位和施工方案未测绘。
+- [构建摘要](model/build-summary.json)记录对象及版本。模型不引用外置贴图、第三方 Blender 插件或云端脚本。
+
+对已附的固定底图重新建模，无需重新联网下载数据：
+
+```bash
+sh rebuild.sh
+# 如需同时渲染原始斜俯视图：
+sh rebuild.sh --preview --samples 48
+```
+
+Windows 在项目目录运行：`powershell -File .\rebuild.ps1 -Blender "C:\Program Files\Blender Foundation\Blender 4.3\blender.exe"`；如果 Blender 已在 PATH 可省略 `-Blender`。也可直接运行 `blender -b --python build_blender.py`。脚本复现建筑几何和来源字段，不承诺跨 Blender/操作系统二进制完全相同。
+
 ## 数据底图
 
 - 北京时间 2026-12-14 提取校园建筑轮廓、道路、场地与部分校门点。项目按 WGS84 / UTM 50N 投影，以 116.3406423°E、39.9886573°N 的投影位置为局部零点，X 东、Y 北，单位米。

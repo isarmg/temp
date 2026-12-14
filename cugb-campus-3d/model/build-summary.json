@@ -1,0 +1,13 @@
+{
+  "blender_version": "4.3.2",
+  "building_meshes": 124,
+  "campus_buildings": 114,
+  "trees_symbolic": 198,
+  "model_objects": 864,
+  "units": "meters",
+  "orientation": "Blender X east, Y north, Z up",
+  "model_files": [
+    "cugb-xueyuan.blend",
+    "cugb-xueyuan.glb"
+  ]
+}
