@@ -1,0 +1,30 @@
+{
+  "scope": {
+    "centre_id": "w299166909",
+    "centre_archive_code": "B023",
+    "boundary_x_at_y_zero_m": -105.427784,
+    "x_per_y_slope": -0.039920623,
+    "selection": "keep_whole_centre_plus_east_of_its_eastern_frontage_only",
+    "clipped_other_buildings": 4
+  },
+  "summary": {
+    "campus_building_objects": 55,
+    "context_building_objects": 6,
+    "campus_building_height_source": {
+      "未标注：按用途及占地估算": 39,
+      "按 OSM 层数换算": 12,
+      "按校方公布层数换算": 2,
+      "校方记录使用至12层｜高度估算": 1,
+      "校方公开建筑高度": 1
+    },
+    "campus_building_geo_source": {
+      "OpenStreetMap": 55
+    },
+    "named_campus_buildings": 35,
+    "road_areas": 79,
+    "surface_areas": 15,
+    "mapped_trees": 0,
+    "poi": 6,
+    "area_m2": 288326.1
+  }
+}

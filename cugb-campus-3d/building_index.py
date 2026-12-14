@@ -6,6 +6,11 @@ def sort_key(b):
             int(tail) if tail.isdigit() else tail,*b["location"])
 
 def building_codes(data):
+    preserved={i:b.get("archive_code") for i,b in enumerate(data["buildings"])}
+    if preserved and all(preserved.values()):
+        if len(set(preserved.values()))!=len(preserved):
+            raise ValueError("Duplicated preserved building code")
+        return preserved
     counts={True:0,False:0}; result={}
     for i in sorted(range(len(data["buildings"])),key=lambda n:sort_key(data["buildings"][n])):
         b=data["buildings"][i]; k=b["campus"]; counts[k]+=1
