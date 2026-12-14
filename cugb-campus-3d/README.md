@@ -59,3 +59,13 @@ python prepare.py
 [下载 114 个独立 GLB 的 ZIP](atlas/cugb-individual-buildings.zip)：每栋各一个文件，已校验建筑编号、地图对象号和模型高度。按需导入 Blender，不必加载整个校园。[地标近景](preview/cugb-landmarks.jpg)是从同一 Blender 场景逐栋渲染，不是实景照片。
 
 复现近景：`blender -b model/cugb-xueyuan.blend --python render_buildings.py`，再运行 `python make_building_sheet.py`。导出独立模型后，可用 `python verify_individual_pack.py` 验证公开 ZIP 与建筑索引一致。
+
+### 114 栋逐栋渲染
+
+[查看全部六页逐栋渲染图](preview/sheets)：[B001–B020](preview/sheets/cugb-buildings-01.jpg) · [B021–B040](preview/sheets/cugb-buildings-02.jpg) · [B041–B060](preview/sheets/cugb-buildings-03.jpg) · [B061–B080](preview/sheets/cugb-buildings-04.jpg) · [B081–B100](preview/sheets/cugb-buildings-05.jpg) · [B101–B114](preview/sheets/cugb-buildings-06.jpg)。每张小图均单独布置正交相机，用当前可编辑 Blender 模型逐栋渲染，不是从校园全景裁切。
+
+```bash
+blender -b model/cugb-xueyuan.blend --python render_buildings.py -- \
+  --all --samples 13 --out preview/all-buildings
+python make_all_building_sheets.py
+```
