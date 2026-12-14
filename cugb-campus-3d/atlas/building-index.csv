@@ -1,125 +1,125 @@
-﻿id,name,key,campus,kind,height,height_source,levels,source,area,size_x,size_y
-B001,,w122345922,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,430.55,13.1,33.9
-B002,,w122345923,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,896.38,70.2,14.6
-B003,北京市海淀区人民政府科学技术委员会,w122345931,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,442.21,29.8,29.6
-B004,北京市海淀科技中心（馆）,w122345932,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1354.15,41.4,50.9
-B005,地大体育馆,w171762248,True,yes,15,未标注：按用途及占地估算,,OpenStreetMap,7334.22,128.4,62.3
-B006,教五楼,w171762249,True,college,18.9,按 OSM 层数换算,5.0,OpenStreetMap,3061.19,34.7,96.6
-B007,教1楼,w171762553,True,house,13.25,按 OSM 层数换算,4.0,OpenStreetMap,2309.12,93.0,28.0
-B008,中国地质大学信息工程学院,w171762555,True,yes,15.25,按 OSM 层数换算,4.0,OpenStreetMap,1287.09,68.4,26.7
-B009,教2楼,w171762556,True,yes,15.25,按 OSM 层数换算,4.0,OpenStreetMap,2365.84,101.2,34.3
-B010,科研楼,w244249220,True,yes,51.75,按 OSM 层数换算,14.0,OpenStreetMap,2027.46,68.0,30.5
-B011,综合楼,w244249221,True,yes,33.5,按 OSM 层数换算,9.0,OpenStreetMap,1091.57,36.2,31.0
-B012,学19楼,w244249222,True,dormitory,44.75,按 OSM 层数换算,14.0,OpenStreetMap,2647.18,81.3,47.0
-B013,学18楼,w244249223,True,yes,44.75,按 OSM 层数换算,14.0,OpenStreetMap,882.35,44.5,28.2
-B014,学14楼,w244249225,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1379.18,32.4,60.4
-B015,学10楼,w244249226,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1920.56,127.5,26.8
-B016,中国地质图书馆,w244249227,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,3347.83,63.9,53.2
-B017,逸夫楼,w244249228,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1680.56,69.1,39.2
-B018,综合办公楼,w299166714,True,house,22.7,按 OSM 层数换算,7.0,OpenStreetMap,1554.3,33.4,62.7
-B019,地调楼,w299166720,True,house,22.7,按 OSM 层数换算,7.0,OpenStreetMap,1148.91,35.2,33.4
-B020,阶梯教室,w299166888,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,465.83,25.3,18.7
-B021,学17楼,w299166889,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,2914.94,59.2,53.5
-B022,教职工餐厅,w299166891,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,603.37,19.7,33.6
-B023,地大国际会议中心,w299166909,True,house,79.4,按 OSM 层数换算,25.0,OpenStreetMap,5060.45,59.2,95.7
-B024,学9楼,w312370921,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,931.03,61.1,17.1
-B025,教11楼,w338591561,True,house,19.55,按 OSM 层数换算,6.0,OpenStreetMap,1649.2,70.5,42.3
-B026,学15楼,w346765171,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1439.24,57.8,33.6
-B027,穆斯林餐厅,w361378572,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,728.0,45.6,17.4
-B028,学16楼,w361378723,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,1359.75,26.4,62.8
-B029,教4楼,w381398540,True,university,15.25,按 OSM 层数换算,4.0,OpenStreetMap,1117.42,63.7,26.0
-B030,中国地质大学校医院,w436059504,True,hospital,15.2,未标注：按用途及占地估算,,OpenStreetMap,732.07,21.1,35.1
-B031,中国地质大学校医院,w436059505,True,hospital,11.2,未标注：按用途及占地估算,,OpenStreetMap,585.49,45.1,15.1
-B032,海业商务发展中心,w436059507,True,commercial,15.2,未标注：按用途及占地估算,,OpenStreetMap,1840.14,69.8,35.0
-B033,教10楼,w437731456,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1321.31,53.3,37.0
-B034,地质出版社,w609321887,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1355.98,61.4,22.8
-B035,,w609321889,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,4840.19,117.8,64.6
-B036,餐饮中心,w627109330,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,2595.67,49.7,55.7
-B037,,w647597764,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,926.24,55.7,19.4
-B038,,w658096480,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1978.13,135.1,17.0
-B039,,w658096481,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1147.5,89.2,15.0
-B040,,w658096482,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1269.21,93.9,16.8
-B041,,w658096483,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1103.32,85.6,15.9
-B042,,w658100010,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1397.97,72.0,20.6
-B043,,w658100011,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1685.93,75.0,30.5
-B044,,w658100012,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,696.57,41.8,17.7
-B045,,w658100013,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1740.93,88.0,23.2
-B046,,w658100014,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,2053.73,105.3,23.6
-B047,,w658100015,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1466.36,73.7,22.0
-B048,,w658100019,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.38,66.1,17.3
-B049,大唐电信,w658100022,True,commercial,15.2,未标注：按用途及占地估算,,OpenStreetMap,3264.82,133.8,28.9
-B050,,w658100023,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1743.76,63.3,29.5
-B051,,w658100024,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1131.32,58.5,19.8
-B052,,w658100025,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1223.64,54.8,24.7
-B053,,w658100026,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,839.04,58.5,16.0
-B054,,w658100027,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1058.0,70.1,16.2
-B055,,w658100028,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1056.29,66.3,16.4
-B056,,w658100029,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,789.6,60.5,14.4
-B057,,w658100030,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1106.83,66.1,19.3
-B058,,w658100031,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,865.63,59.1,17.1
-B059,东2楼,w743552440,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,938.16,55.5,23.0
-B060,,w917242765,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,779.65,15.4,59.5
-B061,,w917242766,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,383.54,33.0,12.9
-B062,,w917242767,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,383.6,33.1,12.9
-B063,,w917242768,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,592.05,62.4,11.6
-B064,东1楼,w980542745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,890.16,55.0,24.1
-B065,中国地质大学校史馆,w980542746,True,yes,9,未标注：按用途及占地估算,,OpenStreetMap,749.41,21.6,36.9
-B066,锅炉房,w980542747,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1640.73,30.2,56.8
-B067,,w985786741,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,837.49,13.6,68.5
-B068,,w985786742,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1589.33,130.4,15.5
-B069,,w985786743,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,898.84,79.0,13.0
-B070,,w985786744,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,673.52,65.0,12.4
-B071,,w985786745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,699.57,59.4,13.4
-B072,,w1046046004,True,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1033.47,62.0,19.4
-B073,,w1046049737,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.43,66.1,17.3
-B074,,w1046049738,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,849.32,55.1,17.1
-B075,,w1046049739,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.32,66.0,17.3
-B076,,w1046049740,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,926.24,55.7,19.4
-B077,,w1046049741,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.6,115.3,16.7
-B078,,w1046049742,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.55,115.3,16.7
-B079,,w1046049743,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.66,115.3,16.7
-B080,,w1046049744,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1327.21,86.3,26.3
-B081,,w1046049745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,997.81,87.9,21.4
-B082,,w1046049746,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,804.6,53.7,17.7
-B083,,w1046049747,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,610.83,47.2,15.0
-B084,,w1046049748,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,560.69,45.9,15.6
-B085,,w1046049749,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,631.62,17.2,37.5
-B086,,w1046049750,True,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,119.99,7.6,15.9
-B087,,w1046049751,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1681.13,97.1,32.6
-B088,,w1046049752,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,521.49,39.2,14.6
-B089,,w1046049753,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,652.42,52.1,13.7
-B090,,w1046049754,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,348.27,11.1,33.1
-B091,,w1046049755,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1196.83,23.9,54.1
-B092,,w1046049756,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,503.59,39.9,14.4
-B093,,w1046049774,True,college,15.2,未标注：按用途及占地估算,,OpenStreetMap,1470.29,62.4,42.8
-B094,,w1046049775,True,college,15.2,未标注：按用途及占地估算,,OpenStreetMap,741.79,21.7,38.9
-B095,,w1046049776,True,grandstand,15.2,未标注：按用途及占地估算,,OpenStreetMap,2883.24,24.6,152.7
-B096,,w1046074492,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,82.16,8.1,10.4
-B097,,w1046074493,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,82.25,8.1,10.4
-B098,,w1046074494,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,91.88,7.1,13.8
-B099,,w1046074495,True,bungalow,11.2,未标注：按用途及占地估算,,OpenStreetMap,253.97,27.2,10.0
-B100,,w1046074496,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,224.16,34.6,7.6
-B101,,w1046074497,True,bungalow,11.2,未标注：按用途及占地估算,,OpenStreetMap,259.18,7.5,39.5
-B102,,w1046074498,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,71.85,8.4,9.1
-B103,,w1046074499,True,bungalow,15.2,未标注：按用途及占地估算,,OpenStreetMap,1478.2,88.5,18.9
-B104,,w1213749875,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1363.18,41.9,34.3
-B105,教14楼,w1213749876,True,yes,26.2,按 OSM 层数换算,7.0,OpenStreetMap,1287.52,23.4,60.5
-B106,46号楼,w1474758828,True,residential,66.8,按 OSM 层数换算,21.0,OpenStreetMap,1128.59,29.0,42.4
-B107,,w1474758829,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,989.25,23.3,46.4
-B108,47号楼,w1474758830,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1007.83,37.1,32.7
-B109,48号楼,w1474758833,True,residential,51.05,按 OSM 层数换算,16.0,OpenStreetMap,731.49,30.7,29.6
-B110,49号楼,w1474758834,True,residential,69.95,按 OSM 层数换算,22.0,OpenStreetMap,936.33,36.6,29.2
-B111,,w1474758835,True,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,135.48,40.4,4.3
-B112,,w1474762175,True,school,4.3,按 OSM 层数换算,1.0,OpenStreetMap,510.5,53.5,10.7
-B113,,w1478721477,True,yes,91.9,按 OSM 层数换算,25.0,OpenStreetMap,2618.69,57.4,49.1
-B114,,w1478721478,True,yes,7.95,按 OSM 层数换算,2.0,OpenStreetMap,2441.76,54.3,48.3
-X001,,r13981193,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,3317.48,135.9,48.4
-X002,,w122345935,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,950.91,51.4,20.2
-X003,,w1046049757,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1562.76,48.4,54.5
-X004,,w1046049758,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,887.61,47.9,26.5
-X005,,w1046049762,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1464.4,71.1,46.7
-X006,,w1046049765,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,742.84,50.5,16.3
-X007,,w1046073072,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,708.71,64.3,13.2
-X008,,w1046073074,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1187.67,63.0,30.6
-X009,,w1046073077,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1324.02,67.3,27.0
-X010,,w1046073097,False,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,227.76,10.1,24.5
+﻿id,name,key,campus,kind,height,height_source,levels,source,area,size_x,size_y,levels_label,reference,facade_note
+B001,,w122345922,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,430.55,13.1,33.9,,,
+B002,,w122345923,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,896.38,70.2,14.6,,,
+B003,北京市海淀区人民政府科学技术委员会,w122345931,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,442.21,29.8,29.6,,,
+B004,北京市海淀科技中心（馆）,w122345932,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1354.15,41.4,50.9,,,
+B005,地大体育馆,w171762248,True,yes,15,未标注：按用途及占地估算,,OpenStreetMap,7334.22,128.4,62.3,,https://www.cugb.edu.cn/xyfg2/39105.jhtml,银灰色长拱顶、深色玻璃带与淡灰竖肋；拱顶的曲率和高度按照片示意，非测量。
+B006,教五楼,w171762249,True,college,18.9,按 OSM 层数换算,5.0,OpenStreetMap,3061.19,34.7,96.6,,https://www.cugb.edu.cn/xyfg2/39102.jhtml,东立面朝东校门；采用红砖竖墩、浅色横梁、对称入口与台阶。地图5层与校方只列至4楼的用途记录无从直接等同。
+B007,教1楼,w171762553,True,house,13.25,按 OSM 层数换算,4.0,OpenStreetMap,2309.12,93.0,28.0,,https://www.cugb.edu.cn/xyfg2/39111.jhtml,红砖竖墩、浅色檐口和重复窗格。
+B008,中国地质大学信息工程学院,w171762555,True,yes,15.25,按 OSM 层数换算,4.0,OpenStreetMap,1287.09,68.4,26.7,,,
+B009,教2楼,w171762556,True,yes,15.25,按 OSM 层数换算,4.0,OpenStreetMap,2365.84,101.2,34.3,,https://www.cugb.edu.cn/xyfg2/39112.jhtml,砖暖竖墩、浅色墙面、规则窗列和浅色檐口。
+B010,科研楼,w244249220,True,yes,51.75,按 OSM 层数换算,14.0,OpenStreetMap,2027.46,68.0,30.5,,https://www.cugb.edu.cn/xyfg2/39108.jhtml,浅桃灰石材网格和一道窄蓝绿色竖向玻璃带。校方介绍涉及至11楼，地图层数14未经过复测。
+B011,综合楼,w244249221,True,yes,33.5,按校方公布层数换算,9.0,OpenStreetMap,1091.57,36.2,31.0,9 层（校方）,https://www.cugb.edu.cn/xyfg2/39114.jhtml,浅灰重复窗格、深色底座和入口雨棚。
+B012,学19楼,w244249222,True,dormitory,44.75,按 OSM 层数换算,14.0,OpenStreetMap,2647.18,81.3,47.0,,https://www.cugb.edu.cn/xyfg2/39118.jhtml,照片显示砖红墙面与开敞阳台竖带。校方称共13层并提到地下楼层；与 OSM 14层有差异，未擅自修正物理高度。
+B013,学18楼,w244249223,True,yes,44.75,按 OSM 层数换算,14.0,OpenStreetMap,882.35,44.5,28.2,,https://www.cugb.edu.cn/xyfg2/39117.jhtml,照片显示暖红砖、横向浅色带与纵向窗和阳台。校方称共16层，OSM 标14层；地上地下计数口径不清，未强改高度。
+B014,学14楼,w244249225,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1379.18,32.4,60.4,,,
+B015,学10楼,w244249226,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1920.56,127.5,26.8,,,
+B016,中国地质图书馆,w244249227,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,3347.83,63.9,53.2,,https://www.cugb.edu.cn/xyfg2/39110.jhtml,浅色翼墙、中央前凸的蓝绿色玻璃和宽入口台阶；正面朝操场的朝向为推断。
+B017,逸夫楼,w244249228,True,yes,44.45,校方记录使用至12层｜高度估算,,OpenStreetMap,1680.56,69.1,39.2,校方资料记载使用至 12 层，总层数未核实,https://www.cugb.edu.cn/xyfg2/39103.jhtml,以公开照片所示浅灰外墙、灰蓝上部窗带和分层基座作立面示意。
+B018,综合办公楼,w299166714,True,house,22.7,按 OSM 层数换算,7.0,OpenStreetMap,1554.3,33.4,62.7,,https://www.cugb.edu.cn/xyfg2/39109.jhtml,规则浅灰窗格、深色底座，中央入口后退；保留地图层数。
+B019,地调楼,w299166720,True,house,22.7,按 OSM 层数换算,7.0,OpenStreetMap,1148.91,35.2,33.4,,,
+B020,阶梯教室,w299166888,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,465.83,25.3,18.7,,,
+B021,学17楼,w299166889,True,house,49.95,校方公开建筑高度,,OpenStreetMap,2914.94,59.2,53.5,地上 13–15 层（校方）,https://www.cugb.edu.cn/xyfg2/39116.jhtml,校方描述两个主体围合下沉庭院。49.95 m 是公开楼高；保留 OSM 轮廓，未伪造下沉庭院或精确分段高度。
+B022,教职工餐厅,w299166891,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,603.37,19.7,33.6,,,
+B023,地大国际会议中心,w299166909,True,house,79.4,按 OSM 层数换算,25.0,OpenStreetMap,5060.45,59.2,95.7,,https://www.cugb.edu.cn/xyfg2/39107.jhtml,浅暖石材门框、暗玻璃嵌套立面及低入口雨棚；学校照片未证明地图推算的层数或高度。
+B024,学9楼,w312370921,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,931.03,61.1,17.1,,,
+B025,教11楼,w338591561,True,house,19.55,按 OSM 层数换算,6.0,OpenStreetMap,1649.2,70.5,42.3,,,
+B026,学15楼,w346765171,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1439.24,57.8,33.6,,,
+B027,穆斯林餐厅,w361378572,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,728.0,45.6,17.4,,,
+B028,学16楼,w361378723,True,house,7,未标注：按用途及占地估算,,OpenStreetMap,1359.75,26.4,62.8,,,
+B029,教4楼,w381398540,True,university,15.25,按 OSM 层数换算,4.0,OpenStreetMap,1117.42,63.7,26.0,,,
+B030,中国地质大学校医院,w436059504,True,hospital,15.2,未标注：按用途及占地估算,,OpenStreetMap,732.07,21.1,35.1,,,
+B031,中国地质大学校医院,w436059505,True,hospital,11.2,未标注：按用途及占地估算,,OpenStreetMap,585.49,45.1,15.1,,,
+B032,海业商务发展中心,w436059507,True,commercial,15.2,未标注：按用途及占地估算,,OpenStreetMap,1840.14,69.8,35.0,,,
+B033,教10楼,w437731456,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1321.31,53.3,37.0,,,
+B034,地质出版社,w609321887,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1355.98,61.4,22.8,,,
+B035,,w609321889,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,4840.19,117.8,64.6,,,
+B036,餐饮中心,w627109330,True,yes,15.6,按校方公布层数换算,,OpenStreetMap,2595.67,49.7,55.7,4 层（校方）,https://www.cugb.edu.cn/xyfg2/39115.jhtml,浅暖外墙、红砖侧段、竖向窗格；轮廓沿地图。
+B037,,w647597764,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,926.24,55.7,19.4,,,
+B038,,w658096480,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1978.13,135.1,17.0,,,
+B039,,w658096481,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1147.5,89.2,15.0,,,
+B040,,w658096482,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1269.21,93.9,16.8,,,
+B041,,w658096483,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1103.32,85.6,15.9,,,
+B042,,w658100010,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1397.97,72.0,20.6,,,
+B043,,w658100011,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1685.93,75.0,30.5,,,
+B044,,w658100012,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,696.57,41.8,17.7,,,
+B045,,w658100013,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1740.93,88.0,23.2,,,
+B046,,w658100014,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,2053.73,105.3,23.6,,,
+B047,,w658100015,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1466.36,73.7,22.0,,,
+B048,,w658100019,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.38,66.1,17.3,,,
+B049,大唐电信,w658100022,True,commercial,15.2,未标注：按用途及占地估算,,OpenStreetMap,3264.82,133.8,28.9,,,
+B050,,w658100023,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1743.76,63.3,29.5,,,
+B051,,w658100024,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1131.32,58.5,19.8,,,
+B052,,w658100025,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1223.64,54.8,24.7,,,
+B053,,w658100026,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,839.04,58.5,16.0,,,
+B054,,w658100027,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1058.0,70.1,16.2,,,
+B055,,w658100028,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1056.29,66.3,16.4,,,
+B056,,w658100029,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,789.6,60.5,14.4,,,
+B057,,w658100030,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1106.83,66.1,19.3,,,
+B058,,w658100031,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,865.63,59.1,17.1,,,
+B059,东2楼,w743552440,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,938.16,55.5,23.0,,,
+B060,,w917242765,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,779.65,15.4,59.5,,,
+B061,,w917242766,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,383.54,33.0,12.9,,,
+B062,,w917242767,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,383.6,33.1,12.9,,,
+B063,,w917242768,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,592.05,62.4,11.6,,,
+B064,东1楼,w980542745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,890.16,55.0,24.1,,,
+B065,中国地质大学校史馆,w980542746,True,yes,9,未标注：按用途及占地估算,,OpenStreetMap,749.41,21.6,36.9,,,
+B066,锅炉房,w980542747,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1640.73,30.2,56.8,,,
+B067,,w985786741,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,837.49,13.6,68.5,,,
+B068,,w985786742,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1589.33,130.4,15.5,,,
+B069,,w985786743,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,898.84,79.0,13.0,,,
+B070,,w985786744,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,673.52,65.0,12.4,,,
+B071,,w985786745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,699.57,59.4,13.4,,,
+B072,,w1046046004,True,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1033.47,62.0,19.4,,,
+B073,,w1046049737,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.43,66.1,17.3,,,
+B074,,w1046049738,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,849.32,55.1,17.1,,,
+B075,,w1046049739,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,812.32,66.0,17.3,,,
+B076,,w1046049740,True,apartments,30.0,OSM 标注高度,10.0,OpenStreetMap,926.24,55.7,19.4,,,
+B077,,w1046049741,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.6,115.3,16.7,,,
+B078,,w1046049742,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.55,115.3,16.7,,,
+B079,,w1046049743,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1541.66,115.3,16.7,,,
+B080,,w1046049744,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1327.21,86.3,26.3,,,
+B081,,w1046049745,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,997.81,87.9,21.4,,,
+B082,,w1046049746,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,804.6,53.7,17.7,,,
+B083,,w1046049747,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,610.83,47.2,15.0,,,
+B084,,w1046049748,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,560.69,45.9,15.6,,,
+B085,,w1046049749,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,631.62,17.2,37.5,,,
+B086,,w1046049750,True,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,119.99,7.6,15.9,,,
+B087,,w1046049751,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1681.13,97.1,32.6,,,
+B088,,w1046049752,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,521.49,39.2,14.6,,,
+B089,,w1046049753,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,652.42,52.1,13.7,,,
+B090,,w1046049754,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,348.27,11.1,33.1,,,
+B091,,w1046049755,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1196.83,23.9,54.1,,,
+B092,,w1046049756,True,yes,11.2,未标注：按用途及占地估算,,OpenStreetMap,503.59,39.9,14.4,,,
+B093,,w1046049774,True,college,15.2,未标注：按用途及占地估算,,OpenStreetMap,1470.29,62.4,42.8,,,
+B094,,w1046049775,True,college,15.2,未标注：按用途及占地估算,,OpenStreetMap,741.79,21.7,38.9,,,
+B095,,w1046049776,True,grandstand,15.2,未标注：按用途及占地估算,,OpenStreetMap,2883.24,24.6,152.7,,,
+B096,,w1046074492,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,82.16,8.1,10.4,,,
+B097,,w1046074493,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,82.25,8.1,10.4,,,
+B098,,w1046074494,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,91.88,7.1,13.8,,,
+B099,,w1046074495,True,bungalow,11.2,未标注：按用途及占地估算,,OpenStreetMap,253.97,27.2,10.0,,,
+B100,,w1046074496,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,224.16,34.6,7.6,,,
+B101,,w1046074497,True,bungalow,11.2,未标注：按用途及占地估算,,OpenStreetMap,259.18,7.5,39.5,,,
+B102,,w1046074498,True,bungalow,7.5,未标注：按用途及占地估算,,OpenStreetMap,71.85,8.4,9.1,,,
+B103,,w1046074499,True,bungalow,15.2,未标注：按用途及占地估算,,OpenStreetMap,1478.2,88.5,18.9,,,
+B104,,w1213749875,True,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1363.18,41.9,34.3,,,
+B105,教14楼,w1213749876,True,yes,26.2,按 OSM 层数换算,7.0,OpenStreetMap,1287.52,23.4,60.5,,,
+B106,46号楼,w1474758828,True,residential,66.8,按 OSM 层数换算,21.0,OpenStreetMap,1128.59,29.0,42.4,,,
+B107,,w1474758829,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,989.25,23.3,46.4,,,
+B108,47号楼,w1474758830,True,residential,15.2,未标注：按用途及占地估算,,OpenStreetMap,1007.83,37.1,32.7,,,
+B109,48号楼,w1474758833,True,residential,51.05,按 OSM 层数换算,16.0,OpenStreetMap,731.49,30.7,29.6,,,
+B110,49号楼,w1474758834,True,residential,69.95,按 OSM 层数换算,22.0,OpenStreetMap,936.33,36.6,29.2,,,
+B111,,w1474758835,True,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,135.48,40.4,4.3,,,
+B112,,w1474762175,True,school,4.3,按 OSM 层数换算,1.0,OpenStreetMap,510.5,53.5,10.7,,,
+B113,,w1478721477,True,yes,91.9,按 OSM 层数换算,25.0,OpenStreetMap,2618.69,57.4,49.1,,,
+B114,,w1478721478,True,yes,7.95,按 OSM 层数换算,2.0,OpenStreetMap,2441.76,54.3,48.3,,,
+X001,,r13981193,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,3317.48,135.9,48.4,,,
+X002,,w122345935,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,950.91,51.4,20.2,,,
+X003,,w1046049757,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1562.76,48.4,54.5,,,
+X004,,w1046049758,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,887.61,47.9,26.5,,,
+X005,,w1046049762,False,school,15.2,未标注：按用途及占地估算,,OpenStreetMap,1464.4,71.1,46.7,,,
+X006,,w1046049765,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,742.84,50.5,16.3,,,
+X007,,w1046073072,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,708.71,64.3,13.2,,,
+X008,,w1046073074,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1187.67,63.0,30.6,,,
+X009,,w1046073077,False,yes,15.2,未标注：按用途及占地估算,,OpenStreetMap,1324.02,67.3,27.0,,,
+X010,,w1046073097,False,yes,7.5,未标注：按用途及占地估算,,OpenStreetMap,227.76,10.1,24.5,,,

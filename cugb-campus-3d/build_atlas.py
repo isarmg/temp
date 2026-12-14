@@ -21,12 +21,15 @@ def main():
         b=data["buildings"][i]; x,y=zip(*b["polygon"][0])
         d={k:b.get(k) for k in ("name","key","campus","kind","height","height_source","levels",
                                    "source","area","polygon","location")}
+        d["levels_label"]=b.get("landmarks",{}).get("levels_label","")
+        d["reference"]=b.get("landmarks",{}).get("source","")
+        d["facade_note"]=b.get("landmarks",{}).get("note","")
         d.update(id=c,size_x=round(max(x)-min(x),1),size_y=round(max(y)-min(y),1))
         rows.append(d)
     assert len({b["id"] for b in rows})==len(rows)
     a.out.mkdir(parents=True,exist_ok=True)
     fields=("id","name","key","campus","kind","height","height_source","levels",
-            "source","area","size_x","size_y")
+            "source","area","size_x","size_y","levels_label","reference","facade_note")
     with (a.out/"building-index.csv").open("w",encoding="utf-8-sig",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore")
         w.writeheader(); w.writerows(rows)

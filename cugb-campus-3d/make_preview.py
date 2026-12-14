@@ -73,7 +73,7 @@ def topo():
         geom(out,r["polygon"],xy,"#b0b9b4" if r["width"]>=5 else "#d1d2c4")
     for r in data["buildings"]:
         h=r["height_source"]
-        col=("#476260" if h=="OSM 标注高度" else "#799b8c" if "层数" in h else "#c0a58e") if r["campus"] else "#aab3b0"
+        col=("#476260" if h in {"OSM 标注高度","校方公开建筑高度"} else "#799b8c" if "层数" in h else "#c0a58e") if r["campus"] else "#aab3b0"
         geom(out,r["polygon"],xy,col,"#838d83")
     d=ImageDraw.Draw(out)
     campus=[xy(x,y) for x,y in data["campus"][0]]
@@ -116,7 +116,7 @@ def topo():
                 text(d,(x0+7,y0+3),label,font(17,True),ink)
                 reserved.append(rect);break
     d.line((65,1027,1535,1027),fill=rule,width=2)
-    for k,(col,lab) in enumerate([("#476260","地图标注高度"),("#799b8c","按地图层数换算"),("#c0a58e","高度估算"),("#d6be87","地图标示施工区")]):
+    for k,(col,lab) in enumerate([("#476260","公开标注高度"),("#799b8c","按地图层数换算"),("#c0a58e","高度估算"),("#d6be87","地图标示施工区")]):
         x=65+k*240; d.rounded_rectangle((x,1048,x+22,1070),radius=3,fill=col)
         text(d,(x+34,1045),lab,font(17),ink)
     text(d,(1534,1051),"位置参考 · 不是校方工程测绘图",font(16),muted,anchor="ra")

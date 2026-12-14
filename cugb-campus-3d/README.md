@@ -55,3 +55,7 @@ python prepare.py
 - 在 Blender 的 Outliner 搜索 `B021` 可定位学17楼。校区编号 `B001–B114` 均为独立对象，近邻用 X 编号。俯视时可以打开「08 · 逐栋编号」集合；启动重建时加 `--show-ids` 可默认显示。
 - [重点建筑细化与资料说明](LANDMARKS.md)。官方资料未覆盖的楼宇仍标记估算高度或示意立面。
 - 按编号导出：`blender -b model/cugb-xueyuan.blend --python export_building.py -- B021`。使用 `--all` 导出校内 114 个独立 GLB，默认每栋归零放置；用 `--keep-position` 保持校园坐标。
+
+[下载 114 个独立 GLB 的 ZIP](atlas/cugb-individual-buildings.zip)：每栋各一个文件，已校验建筑编号、地图对象号和模型高度。按需导入 Blender，不必加载整个校园。[地标近景](preview/cugb-landmarks.jpg)是从同一 Blender 场景逐栋渲染，不是实景照片。
+
+复现近景：`blender -b model/cugb-xueyuan.blend --python render_buildings.py`，再运行 `python make_building_sheet.py`。导出独立模型后，可用 `python verify_individual_pack.py` 验证公开 ZIP 与建筑索引一致。

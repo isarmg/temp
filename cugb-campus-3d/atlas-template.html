@@ -32,7 +32,7 @@ const byId=new Map(all.map(o=>[o.id,o]));
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const readable=b=>b.name||"未标名建筑";
 const fmt=(v,u)=>Number(v).toLocaleString("zh-CN",{maximumFractionDigits:1})+u;
-const sourcecolor=b=>!b.campus?"#c0c7c4":b.height_source==="OSM 标注高度"?"#456964":b.height_source.includes("层数")?"#80a493":"#c3aa93";
+const sourcecolor=b=>!b.campus?"#c0c7c4":(b.height_source==="OSM 标注高度"||b.height_source==="校方公开建筑高度")?"#456964":b.height_source.includes("层数")?"#80a493":"#c3aa93";
 const xy=p=>p.map(v=>v.toFixed(2)).join(",");
 const outline=(rings,T)=>rings.map(r=>"M"+r.map(p=>xy(T(p))).join("L")+"Z").join("");
 const flat=o=>o.polygon.flat();
@@ -87,11 +87,11 @@ function show(id,jump=false) {
  const m=document.querySelector("#map-"+id);m?.setAttribute("stroke-width","2.5");m?.setAttribute("stroke","#0c4b3b");
  document.querySelector("#tile-"+id)?.setAttribute("aria-current","true");
  const known=b.name?"地图所载名称":"公开地图未给出名称";
- const level=b.levels?fmt(b.levels," 层"):"未标注";
+ const level=b.levels_label||(b.levels?fmt(b.levels," 层"):"未标注");
  const properties=[["模型高度",fmt(b.height," m")],["建筑占地",fmt(b.area," m²")],["东西 × 南北外包",fmt(b.size_x,"")+" × "+fmt(b.size_y," m")],["地图层数",level],["高度来源",b.height_source],["模型范围",b.campus?"校园边界内":"背景参考"]];
  document.querySelector("#detail").innerHTML='<div class="headrow"><h2>'+esc(readable(b))+'</h2><span class="badge">'+b.id+'</span></div><p class="property">'+known+" · "+esc(b.source)+" · "+esc(b.key)+'</p><div class="views">'+
  [[iso(b),"轴测 A"],[iso(b,true),"轴测 B"],[plan(b),"单体平面"]].map(([a,c])=>'<figure class="big">'+a+'<figcaption>'+c+'</figcaption></figure>').join("")+
- '</div><div class="pairs">'+properties.map(([a,c])=>'<div><span>'+a+'</span><strong>'+esc(c)+'</strong></div>').join("")+'</div>';
+ '</div><div class="pairs">'+properties.map(([a,c])=>'<div><span>'+a+'</span><strong>'+esc(c)+'</strong></div>').join("")+'</div>'+(b.reference?'<p class="property"><a href="'+esc(b.reference)+'">校方建筑资料</a> · '+esc(b.facade_note)+'</p>':'');
  if(jump)document.querySelector("#selected").scrollIntoView({behavior:"smooth",block:"nearest"})
 }
 map.addEventListener("click",e=>show(e.target.closest("[data-id]")?.dataset.id));
