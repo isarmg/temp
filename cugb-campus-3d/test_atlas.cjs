@@ -1,0 +1,25 @@
+/* Optional offline DOM smoke test; use npm install --prefix test-browser linkedom. */
+const fs=require("node:fs"), vm=require("node:vm"), {parseHTML}=require("./test-browser/node_modules/linkedom");
+const assert=require("node:assert/strict");
+const html=fs.readFileSync("atlas/cugb-building-atlas.html","utf8");
+const {window}=parseHTML(html);
+const {document,Event}=window;
+const node=[...document.querySelectorAll("script")].at(-1);
+vm.runInNewContext(node.textContent,{document});
+assert.equal(document.querySelectorAll("#cards button").length,114);
+assert.equal(document.querySelectorAll("#map [data-id]").length,124);
+assert.equal(document.querySelectorAll("#detail svg").length,3);
+const field=document.querySelector("#query");
+field.value="图书馆";
+field.dispatchEvent(new Event("input"));
+assert.equal(document.querySelectorAll("#cards button").length,1);
+const selected=document.querySelector("#detail h2");
+const hit=document.querySelector("#cards button");
+document.querySelector("#selected").scrollIntoView=()=>{};
+hit.dispatchEvent(new Event("click",{bubbles:true}));
+assert.notEqual(document.querySelector("#detail h2"),selected);
+assert.match(document.querySelector("#detail h2").textContent,/图书馆/);
+field.value="not a real campus map label";
+field.dispatchEvent(new Event("input"));
+assert.equal(document.querySelectorAll("#cards button").length,0);
+console.log("Atlas: 114 individual campus cards, all 124 map links, three views per selection, search and click passed.");

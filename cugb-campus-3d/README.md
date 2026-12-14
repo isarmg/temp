@@ -43,3 +43,9 @@ python prepare.py
 [查看有建筑标注及高度来源图例的总平面](preview/cugb-campus-plan.png)。
 
 预览由同一模型渲染与同一底图排版生成。用 `sh rebuild.sh --preview --samples 48` 渲染，再运行 `python make_preview.py`。生成中文排版需要 Noto Sans CJK 或通过 `CUGB_CJK_FONT` 指定自己的中文字体；如有需要可用 `CUGB_LATIN_FONT` 指定拉丁字体。
+
+## 逐栋建筑图册
+
+[下载离线图册 ZIP](atlas/cugb-building-atlas.zip)，解压后双击 HTML。图册覆盖 114 个校区建筑对象，另有 10 个近邻对象可切换；每个单体有两侧轴测、平面图、轮廓口径、地图名称（若有）、高度来源和唯一编号。可按编号或名字搜索，也可在校区缩略图点选建筑。[建筑 CSV 索引](atlas/building-index.csv)便于核对和补录。图册不加载在线地图、第三方脚本或图片；轴测图是几何示意，不是照片。
+
+运行 `python build_atlas.py` 可从同一份数据重建 HTML 和 CSV。验证选择与搜索：`npm install --prefix test-browser linkedom`，再运行 `node test_atlas.cjs`。Node 运行环境只用于验收，不是浏览图册的要求。
