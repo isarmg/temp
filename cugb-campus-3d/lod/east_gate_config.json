@@ -1,0 +1,22 @@
+{
+  "photo_author": "N509FZ",
+  "photo_url": "https://commons.wikimedia.org/wiki/File:East_gate_of_CUGB_(20250317113202).jpg",
+  "photo_license": "CC BY-SA 4.0; composition reference only, no bitmap used in the model",
+  "photo_date_local": "2025-03-17T11:32:02+08:00",
+  "photo_location_wgs84": [116.346931, 39.988789],
+  "camera_local_utm_m": [537.0036, 10.6657, 1.66],
+  "camera_height_is_estimated": true,
+  "camera_lens_mm": 24.0,
+  "camera_sensor_width_mm": 36.0,
+  "gate_centre_y_local_m": 11.87,
+  "gate_inner_x_local_m": 508.0,
+  "gate_outer_x_local_m": 514.25,
+  "inner_open_halfwidth_m": 4.35,
+  "outer_end_halfwidth_m": 16.5,
+  "wing_pillars_each": 7,
+  "wing_plaques_each": 6,
+  "central_overhead_beam": false,
+  "gate_geometric_dimensions": "Approximate, visually fitted to one calibrated photo; not measured",
+  "sun_altitude_degrees": 46.7,
+  "sun_true_azimuth_degrees": 161.0
+}
