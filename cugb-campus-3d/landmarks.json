@@ -1,0 +1,16 @@
+{
+  "w299166889": {"profile":"dorm_warm","height":49.95,"height_source":"校方公开建筑高度","visual_levels":14,"levels_label":"地上 13–15 层（校方）","source":"https://www.cugb.edu.cn/xyfg2/39116.jhtml","note":"校方描述两个主体围合下沉庭院。49.95 m 是公开楼高；保留 OSM 轮廓，未伪造下沉庭院或精确分段高度。"},
+  "w244249228": {"profile":"stepped_gray","height":44.45,"height_source":"校方记录使用至12层｜高度估算","visual_levels":12,"levels_label":"校方资料记载使用至 12 层，总层数未核实","source":"https://www.cugb.edu.cn/xyfg2/39103.jhtml","note":"以公开照片所示浅灰外墙、灰蓝上部窗带和分层基座作立面示意。"},
+  "w244249221": {"profile":"teaching_gray","height":33.5,"height_source":"按校方公布层数换算","visual_levels":9,"levels_label":"9 层（校方）","source":"https://www.cugb.edu.cn/xyfg2/39114.jhtml","note":"浅灰重复窗格、深色底座和入口雨棚。"},
+  "w627109330": {"profile":"dining","height":15.6,"height_source":"按校方公布层数换算","visual_levels":4,"levels_label":"4 层（校方）","source":"https://www.cugb.edu.cn/xyfg2/39115.jhtml","note":"浅暖外墙、红砖侧段、竖向窗格；轮廓沿地图。"},
+  "w171762248": {"profile":"gym_vault","source":"https://www.cugb.edu.cn/xyfg2/39105.jhtml","note":"银灰色长拱顶、深色玻璃带与淡灰竖肋；拱顶的曲率和高度按照片示意，非测量。"},
+  "w244249227": {"profile":"curtain_bow","source":"https://www.cugb.edu.cn/xyfg2/39110.jhtml","note":"浅色翼墙、中央前凸的蓝绿色玻璃和宽入口台阶；正面朝操场的朝向为推断。"},
+  "w244249220": {"profile":"research_pier","source":"https://www.cugb.edu.cn/xyfg2/39108.jhtml","note":"浅桃灰石材网格和一道窄蓝绿色竖向玻璃带。校方介绍涉及至11楼，地图层数14未经过复测。"},
+  "w171762249": {"profile":"teaching_east","source":"https://www.cugb.edu.cn/xyfg2/39102.jhtml","note":"东立面朝东校门；采用红砖竖墩、浅色横梁、对称入口与台阶。地图5层与校方只列至4楼的用途记录无从直接等同。"},
+  "w171762553": {"profile":"teaching_brick","source":"https://www.cugb.edu.cn/xyfg2/39111.jhtml","note":"红砖竖墩、浅色檐口和重复窗格。"},
+  "w171762556": {"profile":"teaching_brick","source":"https://www.cugb.edu.cn/xyfg2/39112.jhtml","note":"砖暖竖墩、浅色墙面、规则窗列和浅色檐口。"},
+  "w299166909": {"profile":"conference_portal","source":"https://www.cugb.edu.cn/xyfg2/39107.jhtml","note":"浅暖石材门框、暗玻璃嵌套立面及低入口雨棚；学校照片未证明地图推算的层数或高度。"},
+  "w299166714": {"profile":"admin_grid","source":"https://www.cugb.edu.cn/xyfg2/39109.jhtml","note":"规则浅灰窗格、深色底座，中央入口后退；保留地图层数。"},
+  "w244249223": {"profile":"dorm_warm","source":"https://www.cugb.edu.cn/xyfg2/39117.jhtml","note":"照片显示暖红砖、横向浅色带与纵向窗和阳台。校方称共16层，OSM 标14层；地上地下计数口径不清，未强改高度。"},
+  "w244249222": {"profile":"dorm_warm","source":"https://www.cugb.edu.cn/xyfg2/39118.jhtml","note":"照片显示砖红墙面与开敞阳台竖带。校方称共13层并提到地下楼层；与 OSM 14层有差异，未擅自修正物理高度。"}
+}

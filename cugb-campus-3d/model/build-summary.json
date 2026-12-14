@@ -3,7 +3,7 @@
   "building_meshes": 124,
   "campus_buildings": 114,
   "trees_symbolic": 198,
-  "model_objects": 864,
+  "model_objects": 1020,
   "units": "meters",
   "orientation": "Blender X east, Y north, Z up",
   "model_files": [

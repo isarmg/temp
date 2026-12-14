@@ -13,11 +13,15 @@ from mathutils import Vector
 from mathutils.geometry import tessellate_polygon
 
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+from building_index import building_codes
+from landmark_details import design as landmark_design, east_gate
 def parse():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--layers",type=Path,default=ROOT/"model/campus-layers.json.gz")
     a.add_argument("--out",type=Path,default=ROOT/"model")
     a.add_argument("--preview",action="store_true")
+    a.add_argument("--show-ids",action="store_true",help="Show building IDs in the editable scene viewport.")
     a.add_argument("--samples",type=int,default=20)
     return a.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
 
@@ -46,7 +50,7 @@ PALETTE={
  "sand":("宿舍与生活建筑","d4c0a9"),"cream":("浅色公共建筑","e9e0c6"),
  "research":("研究建筑","9eafb2"),"library":("图书馆暖砖","ad7764"),
  "glass":("概念玻璃立面","557988"),"glasslight":("玻璃屋顶","839fa5"),
- "roof":("灰色屋顶","c1c2b6"),"trim":("外墙构件","e9e5d8"),
+ "roof":("灰色屋顶","c1c2b6"),"gym_silver":("体育馆银灰拱顶","aebdbf"),"charcoal":("深色基座与栏杆","41545a"),"trim":("外墙构件","e9e5d8"),
  "tree1":("树冠深绿","547762"),"tree2":("树冠中绿","6a8d70"),"tree3":("树冠亮绿","86a176"),
  "trunk":("树干","776654"),"red":("标志红","ab655a"),"north":("北向标识","42616a"),
 }
@@ -141,9 +145,10 @@ def style(item):
     if not item["campus"]:return "context","contextroof"
     if "国际会议" in n:return "sand","roof"
     if "图书馆" in n:return "library","brickroof"
-    if "体育馆" in n:return "cream","glasslight"
-    if "科研楼" in n:return "research","glasslight"
-    if "逸夫" in n or "校史馆" in n or "教1楼" in n:return "brick","brickroof"
+    if "体育馆" in n:return "cream","gym_silver"
+    if "科研楼" in n:return "warm","roof"
+    if "逸夫" in n:return "chalk","roof"
+    if "校史馆" in n or "教1楼" in n:return "brick","brickroof"
     if "综合办公" in n or "地调楼" in n:return "cream","roof"
     if item["kind"] in ("dormitory","apartments","residential") or (n.startswith("学") and "楼" in n):
         return "sand","roof"
@@ -299,6 +304,7 @@ def run(args):
     landscape=collection("05 · 绿地与示意乔木",master)
     details=collection("06 · 示意立面，可整组隐藏",master)
     portals=collection("07 · 地图门点与围栏",master)
+    labels=collection("08 · 逐栋编号（可切换显示）",master)
     studio=collection("90 · 相机、灯光与渲染台")
     prism("校园与街区模型底板",data["context"],-10.5,10.4,slabs,mat["base"],mat["outside"])
     surface("OSM 校园地表",data["campus"],-.02,slabs,mat["campus"])
@@ -320,27 +326,52 @@ def run(args):
     boundary_lines=list(zip(data["campus"][0],data["campus"][0][1:]+data["campus"][0][:1]))
     flat_lines("校区参考边界",boundary_lines,.116,1.6,slabs,mat["north"])
     objects=[]
-    for r in data["buildings"]:
+    codes=building_codes(data)
+    for index,r in enumerate(data["buildings"]):
+        code=codes[index]
         key1,key2=style(r)
         group=(estimated if "估算" in r["height_source"] else sourced) if r["campus"] else context
-        name=(r["name"]+" · " if r["name"] else "建筑 · ")+r["key"]
-        obj=prism(name,r["polygon"],r["base"]+.04,r["height"]-r["base"],group,mat[key1],mat[key2])
+        name=code+" · "+(r["name"] or "未标名建筑")+" · "+r["key"]
+        profile=r.get("landmarks",{}).get("profile")
+        height=r["height"]-r["base"]
+        wall_height=height-min(.34*height,5.4) if profile=="gym_vault" else height
+        obj=prism(name,r["polygon"],r["base"]+.04,wall_height,group,mat[key1],mat[key2])
         if not obj:continue
         # Place each editable object origin at its own plan reference point.
         origin=Vector((*r["location"],r["base"]+.04))
         # Generate dependent detail while geometry is still in geographic local coordinates.
-        facets(obj,r,details,mat["glass"])
+        if profile not in {"gym_vault","curtain_bow"}:
+            facets(obj,r,details,mat["glass"])
+        if profile:
+            landmark_design(obj,r,clean(r["polygon"])[0],details,mat,mesh)
         for child in obj.children:
             child.location-=origin
         for v in obj.data.vertices:v.co-=origin
         obj.location=origin
+        obj["档案编号"]=code
         obj["地图名称"]=r["name"];obj["地图ID"]=r["key"]
         obj["高度 m"]=r["height"];obj["高度来源"]=r["height_source"];obj["轮廓来源"]=r["source"]
         obj["校区边界内"]=r["campus"];obj["占地 m²"]=r["area"]
         if r["levels"] is not None:obj["地图层数"]=r["levels"]
+        if profile:
+            obj["校方参考链接"]=r["landmarks"]["source"]
+            obj["立面与楼层说明"]=r["landmarks"]["note"]
+            if r["landmarks"].get("levels_label"):
+                obj["校方楼层口径"]=r["landmarks"]["levels_label"]
+        if r["campus"]:
+            label_data=bpy.data.curves.new(code,"FONT")
+            label_data.body=code
+            label_data.align_x="CENTER";label_data.align_y="CENTER"
+            label_data.size=max(2.1,min(8.0,math.sqrt(r["area"])*.16))
+            label_data.materials.append(mat["north"])
+            label=bpy.data.objects.new(code+" · 屋顶编号",label_data)
+            labels.objects.link(label);label.location=(*r["location"],r["height"]+1.0)
         objects.append(obj)
     for p in data["points"]:
         if not p["name"]:continue
+        if p["name"]=="中国地质大学东门":
+            east_gate(p,portals,mat,mesh)
+            continue
         o=cube(p["name"]+" · 地图标记",(p["x"],p["y"],1.55),(2.5,2.5,3.1),portals,mat["red"])
         o["source"]="OSM 点位及示意标柱"
     for f in data["fences"]:
@@ -348,6 +379,8 @@ def run(args):
         flat_lines("围界线 · "+f["kind"],list(zip(pts,pts[1:])),.20,.5,portals,mat["north"])
     count=trees(landscape,greens,data["buildings"],data["road_surfaces"],data,mat)
     scene["示意乔木对象数"]=count
+    labels.hide_render=True
+    labels.hide_viewport=not args.show_ids
     A,B,C,D=bounds(data["context"])
     cube("仅渲染用背景地面",((A+C)*.5,(B+D)*.5,-12.8),(15000,15000,2),studio,mat["board"])
     zmax=max(r["height"] for r in data["buildings"])

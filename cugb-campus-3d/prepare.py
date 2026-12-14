@@ -100,8 +100,10 @@ def main():
     ap.add_argument("--osm",type=Path,default=HERE/"sources/cugb.osm")
     ap.add_argument("--output",type=Path,default=HERE/"model/campus-layers.json")
     ap.add_argument("--overture",type=Path)
+    ap.add_argument("--landmarks",type=Path,default=HERE/"landmarks.json")
     args=ap.parse_args()
     root=ET.parse(args.osm).getroot()
+    landmarks=json.loads(args.landmarks.read_text()) if args.landmarks.is_file() else {}
     way_e={int(e.get("id")):e for e in root.findall("way")}
     node_e={int(e.get("id")):e for e in root.findall("node")}
     to_utm=Transformer.from_crs(4326,32650,always_xy=True)
@@ -134,7 +136,11 @@ def main():
             h,b,why,level=height(t,p.area)
             if source!="OpenStreetMap":
                 why="Overture 标注高度" if number(t.get("height")) else ("按 Overture 层数换算" if number(t.get("building:levels")) else why)
-            bld.append(dict(key=key,kind=typ,name=label(t),campus=campus,source=source, 
+            ref=landmarks.get(key,{})
+            if ref.get("height"):
+                h=float(ref["height"]);why=ref["height_source"]
+            bld.append(dict(key=key,kind=typ,name=label(t),campus=campus,source=source,
+                  landmarks=ref, 
                   height=round(h,2),base=round(b,2),height_source=why,levels=level,polygon=poly_json(p),area=round(p.area,2),
                   location=[round(p.representative_point().x,3),round(p.representative_point().y,3)],
                   roof=t.get("roof:shape",""),color=clean_color(t.get("building:colour"))))
