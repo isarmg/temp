@@ -1,0 +1,4 @@
+# Optional: normalize original OSM source and compose the previews.
+shapely==2.2.0
+pyproj==3.8.0
+Pillow==13.0.0

@@ -6,6 +6,7 @@
 
 - **[可编辑 Blender 文件](model/cugb-xueyuan.blend)**：用 Blender 4.3 或更新版本打开。校区 114 个建筑、街区 10 个建筑分别保留单体网格，已实测读取和导出。选择建筑，在“对象属性 → 自定义属性”查看地图 ID、轮廓来源及高度来源；Outliner 可独立隐藏示意门窗、绿化、道路与近邻背景。
 - 场景单位为米，Blender 中 X 东、Y 北、Z 向上。地面是平面示意，不含地形实测高程；楼内、窗型、树位和施工方案未测绘。
+- **[GLB 交换格式（ZIP）](model/cugb-xueyuan-glb.zip)**：解包后可在 Blender 或支持 glTF 2.0 的查看器中打开；已实际回导 Blender。
 - [构建摘要](model/build-summary.json)记录对象及版本。模型不引用外置贴图、第三方 Blender 插件或云端脚本。
 
 对已附的固定底图重新建模，无需重新联网下载数据：
@@ -16,7 +17,7 @@ sh rebuild.sh
 sh rebuild.sh --preview --samples 48
 ```
 
-Windows 在项目目录运行：`powershell -File .\rebuild.ps1 -Blender "C:\Program Files\Blender Foundation\Blender 4.3\blender.exe"`；如果 Blender 已在 PATH 可省略 `-Blender`。也可直接运行 `blender -b --python build_blender.py`。脚本复现建筑几何和来源字段，不承诺跨 Blender/操作系统二进制完全相同。
+Windows 在项目目录运行：`.\rebuild.ps1 -Blender "C:\Program Files\Blender Foundation\Blender 4.3\blender.exe"`；如果 Blender 已在 PATH 可省略 `-Blender`。也可直接运行 `blender -b --python build_blender.py`。脚本复现建筑几何和来源字段，不承诺跨 Blender/操作系统二进制完全相同。
 
 ## 数据底图
 
@@ -27,10 +28,18 @@ Windows 在项目目录运行：`powershell -File .\rebuild.ps1 -Blender "C:\Pro
 复算底图（Python 3.10+、Shapely、pyproj）：
 
 ```bash
-python -m pip install shapely pyproj
+python -m pip install -r requirements.txt
 mkdir -p sources
 gzip -dc sources/cugb.osm.gz > sources/cugb.osm
 python prepare.py
 ```
 
 地图数据 © [OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，下载数据与派生底图依 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 使用。原始出版链接见 `SOURCES.md`。
+
+## 预览
+
+![主校区斜俯视效果](preview/cugb-campus-overview.jpg)
+
+[查看有建筑标注及高度来源图例的总平面](preview/cugb-campus-plan.png)。
+
+预览由同一模型渲染与同一底图排版生成。用 `sh rebuild.sh --preview --samples 48` 渲染，再运行 `python make_preview.py`。生成中文排版需要 Noto Sans CJK 或通过 `CUGB_CJK_FONT` 指定自己的中文字体；如有需要可用 `CUGB_LATIN_FONT` 指定拉丁字体。
