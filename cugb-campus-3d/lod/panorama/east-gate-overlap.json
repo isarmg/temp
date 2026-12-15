@@ -1,0 +1,81 @@
+{
+  "stations": [
+    6664856,
+    6664857,
+    6664858,
+    6664885,
+    6664887
+  ],
+  "pycolmap": "4.2.1",
+  "sparse_registration": {
+    "min_model_images": 3,
+    "min_initial_inliers": 60,
+    "models": [
+      {
+        "registered_images": 3,
+        "points": 57
+      }
+    ]
+  },
+  "face_pairs_tested": 160,
+  "tested_faces_per_station": "front, right, back, left",
+  "edges_min_25_inliers": [
+    {
+      "views": [
+        "6664857-f.jpg",
+        "6664858-f.jpg"
+      ],
+      "inliers": 305,
+      "geometry": "PLANAR_OR_PANORAMIC"
+    },
+    {
+      "views": [
+        "6664857-l.jpg",
+        "6664858-l.jpg"
+      ],
+      "inliers": 108,
+      "geometry": "CALIBRATED"
+    },
+    {
+      "views": [
+        "6664856-f.jpg",
+        "6664857-f.jpg"
+      ],
+      "inliers": 107,
+      "geometry": "PLANAR_OR_PANORAMIC"
+    },
+    {
+      "views": [
+        "6664856-f.jpg",
+        "6664858-f.jpg"
+      ],
+      "inliers": 63,
+      "geometry": "PLANAR_OR_PANORAMIC"
+    },
+    {
+      "views": [
+        "6664858-f.jpg",
+        "6664887-b.jpg"
+      ],
+      "inliers": 35,
+      "geometry": "UNCALIBRATED"
+    },
+    {
+      "views": [
+        "6664857-b.jpg",
+        "6664858-b.jpg"
+      ],
+      "inliers": 32,
+      "geometry": "UNCALIBRATED"
+    },
+    {
+      "views": [
+        "6664857-f.jpg",
+        "6664887-b.jpg"
+      ],
+      "inliers": 27,
+      "geometry": "UNCALIBRATED"
+    }
+  ],
+  "warning": "Local sparse registration screen only; no control-point alignment or Gaussian training."
+}

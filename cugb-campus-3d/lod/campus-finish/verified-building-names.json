@@ -1,0 +1,106 @@
+{
+  "method": "Position/outline check; affine fit to 7 named anchors on the official schematic. Do not use as survey control.",
+  "official_tour": "https://www.cugb.edu.cn/pano/qjxy/b/",
+  "official_plan": "https://www.cugb.edu.cn/pano/qjxy/b/assets/60ajkOumea7/image/38117b200893ff3db6966390bc5f11cav5.jpg",
+  "plan_sha256": "72b96517ef969452a4857f20646cbcb19a0efdc06d1cba86bfd14ec1ad05e511",
+  "plan_native_px": [
+    19055,
+    12559
+  ],
+  "review_width_px": 1250,
+  "anchor_review_centres_px": {
+    "B007": [
+      1029.7,
+      314.5
+    ],
+    "B009": [
+      1029.7,
+      411.2
+    ],
+    "B012": [
+      815.4,
+      289.7
+    ],
+    "B016": [
+      879.0,
+      419.3
+    ],
+    "B017": [
+      1101.2,
+      507.1
+    ],
+    "B018": [
+      819.2,
+      418.0
+    ],
+    "B029": [
+      959.0,
+      454.2
+    ]
+  },
+  "local_to_review_px": [
+    [
+      1.01101623,
+      0.0599959976
+    ],
+    [
+      0.0221561872,
+      -1.00685338
+    ],
+    [
+      618.148628,
+      588.813641
+    ]
+  ],
+  "anchor_residual_px_approx": [
+    1.1,
+    2.3,
+    1.7,
+    6.1,
+    1.9,
+    4.4,
+    1.2
+  ],
+  "corrections": [
+    {
+      "id": "B019",
+      "osm": "w299166720",
+      "name": "探工楼（教12楼）",
+      "review_xy_px": [
+        885.4,
+        358.3
+      ],
+      "prior": "地调楼"
+    },
+    {
+      "id": "B105",
+      "osm": "w1213749876",
+      "name": "地调楼（教14楼）",
+      "review_xy_px": [
+        818.0,
+        364.9
+      ],
+      "prior": "教14楼"
+    },
+    {
+      "id": "B011",
+      "osm": "w244249221",
+      "name": "综合教学楼（教13楼）",
+      "review_xy_px": [
+        945.6,
+        363.2
+      ],
+      "prior": "综合楼"
+    },
+    {
+      "id": "B008",
+      "osm": "w171762555",
+      "name": "教3楼（数理学院、信息工程学院）",
+      "review_xy_px": [
+        1097.2,
+        458.2
+      ],
+      "prior": "中国地质大学信息工程学院"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+"""Audit the east scene's building identities and current visual evidence.
+
+Reports the existing release, not work in progress; never infers detail from
+polygon counts or assigns a real name to an unlabelled map footprint.
+"""
+import argparse
+import gzip
+import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+DETAIL = {
+    "B005": ("FACADES.md", "东、北外立面和入口；室内另有独立实景参考视点"),
+    "B006": ("TEACHING-5.md", "东门中轴、前伸两翼、四柱门廊和手绘院名，北面次门与园路据全景核对；西、南侧及屋面简化，按较新照片不加旧顶字"),
+    "B016": ("FACADES.md", "主入口、弓窗、两翼与彩绘台阶"),
+    "B017": ("YIFU.md", "两处南门、五字门楣、玻璃雨篷、长翼及西端和北墙局部据实景复核；短翼高墙新版盾徽按校方原图，东墙与屋面未测绘"),
+    "B018": ("ADMIN-B018.md", "综合办公楼即行政楼；东门、南翼、内院和西侧蓝玻璃转角，多向参照；北端和屋顶仍为示意"),
+    "B019": ("TEACHING.md / TEACH12-SIGN.md", "北入口、折角窗和外墙分带；西北进门所见蓝白楼牌经照片核实，其他入口牌为旧示意"),
+    "B023": ("CONFERENCE.md", "西门架、南柱廊、北门厅与东侧；高度和背面非实测"),
+    "B036": ("DINING-B036.md", "北门、四级踏步及六字格栅门头，临夏日广场的东立面与四排弧窗；替代字形，背面未测绘"),
+    "B105": ("TEACHING.md", "主入口、坡道与南端穿廊；牌字暂为示意"),
+}
+PARTIAL = {
+    "B066": ("B066-WEST.md", "西侧高低两段窗带及首层玻璃门、木格栅；保留档案名称，未认定现楼名"),
+    "B047": ("B047-NORTH.md", "学16楼南侧：北立面约30.5米可见区域的米黄横带、灰窗框和局部暖红窗裙；楼名、其他墙面和高度未核"),
+    "B038": ("B038-SOUTH.md", "夏日广场北侧长楼：南面八条可见窗带、灰白封阳台与暖橙砖分带；保留足迹和接地，估顶27.8m，其他面与楼名未核"),
+    "B095": ("GRANDSTAND-B095.md / WEST-TRACK.md", "校方实景核过西场看台波浪棚、分色座席与阶梯；原占地保留，未实测座位数/尺寸"),
+    "B025": ("TESTING-EAST-B025.md", "测试楼即教11楼；东侧低部窗、入口和看得见的蓝底牌已核，未猜牌字或其他立面"),
+    "B033": ("TEACH10-WEST.md", "西门红砖与玻璃、石脚、两块可读中文牌已核；不猜定其余立面或唯一主门"),
+    "B020": ("LECTURE-HALL-B020.md", "校方全景核过南面窗带与西面方砖及近角入口；北、东侧未复原"),
+    "B059": ("EAST-PAIR-2026.md", "2026校方改造后照片的南墙窗排、砖墙色与东端附翼；其他方向和入口未核"),
+    "B064": ("EAST-PAIR-2026.md", "2026校方改造后照片的北墙窗排、砖墙色与东端附翼；未把旧外观当作现状"),
+    "B024": ("DORM-WEST-9-15-16.md", "主路所见南长墙四排旧窗、红砖与灰梁柱；未把首层窗当作入口"),
+    "B026": ("DORM-WEST-9-15-16.md", "按全景核楼名和西面可辨窗格；不补树后入口和背面"),
+    "B028": ("DORM-WEST-9-15-16.md", "校方六层；西墙玫红砖和连排窗、北翼短回面与可见台阶门廊；其余面和高度非实测"),
+    "B012": ("DORM-17-19.md", "南凹庭、成组白框窗及两端开敞阳台据校方照片；未定楼层口径，其余面低细节"),
+    "B021": ("DORM-17-19.md", "全景094/095所见西南折角、层叠砖阳台、首层深柱和蓝白学17楼牌；其他面未核"),
+    "B022": ("CANTEENS.md", "全景097南面玻璃出口、双翼与短坡，094东长墙入口、草坪及步道；西、北面与屋面进深估设"),
+    "B027": ("CANTEENS.md", "校方清真餐厅；095东面灰百叶、偏门、小篷和相邻低砖附翼；背面与附翼深度未核"),
+    "B014": ("DORM-EAST.md", "夏日广场东侧凹庭的五层暖砖、翼端封窗和可见玻璃门；楼层有校方资料，背面与正门属性未核"),
+    "B015": ("DORM-EAST.md", "北面红砖灰框窗、深蓝灰基脚及可见北门；正门未认定，其他面保留粗体量"),
+    "B007": ("TEACHING-1.md / TEACHING-CORNERS.md", "已核南面及东端短墙，东面浅石窗套、竖格和成组外机；未确认东侧入口"),
+    "B008": ("TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md", "南立面及已核字牌；新增东北段侧门、小玻璃雨篷、石阶和读得出的楼号，其他面仍低细节"),
+    "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md", "南院宽檐与学院牌、东侧窗列；转角外开窗和落地步道已校对；不补东侧入口"),
+    "B010": ("RESEARCH.md / RESEARCH-GARDEN.md", "南面、东侧近处三组下部深窗及两侧种植分区已核；北墙、东侧远段和上部未核"),
+    "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
+    "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md", "临路门廊及中文牌、北侧可见窗列、东南近角窗与勒脚；东端被树遮住处保留素砖"),
+    "B065": ("HISTORY-MUSEUM.md", "西立面、双扇门、坡道和竖排「校史館」按近照及全景核过；其余各面仍低细节"),
+}
+ACTIVE = {}
+LABEL = {"A": "重点外部已精修", "B": "仅部分立面或来源示意", "C": "粗体量或通用外观"}
+
+
+def difference(layer_path, names_path):
+    with gzip.open(layer_path, "rt") as stream:
+        source = json.load(stream)
+    names = {r["id"]: r for r in json.loads(names_path.read_text(encoding="utf8"))["corrections"]}
+    omit=json.loads((HERE/"owner-scope-exclusions.json").read_text(encoding="utf8"))["building_ids"]
+    rows = []
+    for row in sorted(source["buildings"], key=lambda row: row["archive_code"]):
+        code = row["archive_code"]
+        if not row["campus"] and code != "B023":
+            continue
+        if code in omit:
+            assert omit[code]==row["key"]
+            continue
+        corrected = names.get(code)
+        if corrected and corrected["osm"] != row["key"]:
+            raise ValueError(f"Identity changed: {code}")
+        name = corrected["name"] if corrected else (row.get("name") or "未确认楼名")
+        if code=="B030":
+            rows.append((code,"未确认楼名（底图原标校医院）",row["key"],"C","HEALTH-CENTER.md",
+                         "保留原粗体量；公开全景所示社区卫生服务中心已确认是 B031，不把本站另认成第二院舍",""))
+            continue
+        if code=="B032":
+            rows.append((code,"海业楼（海业商务发展中心）",row["key"],"C","B032-RECHECK.md",
+                         "校方图和公开登记核实身份；历史门店已关闭，无可靠现状立面，不改体量",""))
+            continue
+        if code in DETAIL:
+            tier, (ref, note) = "A", DETAIL[code]
+        elif code in PARTIAL:
+            tier, (ref, note) = "B", PARTIAL[code]
+        elif row.get("landmarks", {}).get("profile"):
+            tier, ref, note = "B", row["landmarks"]["source"], "有公开参考和程序示意，未逐面校核"
+        else:
+            tier, ref, note = "C", "", "地图外轮廓、估高或通用窗格；不是实景外立面"
+        rows.append((code, name, row["key"], tier, ref, note, ACTIVE.get(code, "")))
+    if len(rows) != 44 or len({r[0] for r in rows}) != 44:
+        raise ValueError("Expected 44 default in-scope roots before two retained exceptions")
+    with gzip.open(HERE.parents[1]/"model/campus-layers.json.gz","rt") as stream:
+        full=json.load(stream)
+    b,=[b for b in full["buildings"] if b["key"]=="w244249223" and b["name"]=="学18楼"]
+    assert "B013" not in {row[0] for row in rows}
+    rows.append(("B013",b["name"],b["key"],"B","DORM-17-19.md","南东两向局部据公开全景；西界外单栋例外，其他西区不做",""))
+    health,=[b for b in full["buildings"] if b["key"]=="w436059505" and b["name"]=="中国地质大学校医院"]
+    assert "B031" not in {row[0] for row in rows}
+    rows.append(("B031","中国地质大学社区卫生服务中心",health["key"],"B","HEALTH-CENTER.md",
+                 "公开全景的青玻璃东端、南侧折返及红砖长翼；西界外单栋例外",""))
+    return sorted(rows)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--layers", type=Path, default=HERE.parent / "conference-east/scope-layers.json.gz")
+    p.add_argument("--names", type=Path, default=HERE / "verified-building-names.json")
+    a = p.parse_args()
+    records = difference(a.layers, a.names)
+    print("档案编号\t楼名\t底图编号\t质量档\t参考\t已核范围\t下一步（尚未合入）")
+    for record in records:
+        print("\t".join(record))

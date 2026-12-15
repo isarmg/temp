@@ -1,0 +1,56 @@
+"""Reopen checks for the scoped B095 replacement."""
+import argparse,gzip,json,sys
+from pathlib import Path
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refine_grandstand import CODE,KEY,GROUP,ROWS,RISE,ROW0,BASE,PLINTH,D0,TREAD
+
+
+def check_grandstand(scene,data):
+    b=next(x for x in data["buildings"] if x["key"]==KEY)
+    ids={o.get("档案编号") for o in scene.objects if o.get("档案编号") and (o.get("校区边界内") or o.get("档案编号")=="B023")}
+    assert len(ids)==57
+    assert len(bpy.data.scenes)==22 and scene.get("体育馆室内场景数")==21
+    root=next(o for o in scene.objects if o.get("档案编号")==CODE and o.get("地图ID")==KEY)
+    c=bpy.data.collections[GROUP]
+    assert all(o.type=="MESH" and o.parent==root and not o.hide_render for o in c.all_objects)
+    p=b["polygon"][0]
+    pts=[root.matrix_world@v.co for v in root.data.vertices]
+    bottom={(round(v.x,3),round(v.y,3)) for v in pts if abs(v.z-BASE)<.001}
+    top={(round(v.x,3),round(v.y,3)) for v in pts if abs(v.z-PLINTH)<.001}
+    assert bottom==top==set(map(tuple,p))
+    t=[o for o in c.all_objects if o.name.startswith("B095看台实心阶梯")]
+    assert len(t)==1
+    zs=[(t[0].matrix_world@v.co).z for v in t[0].data.vertices]
+    assert all(any(abs(z-(ROW0+i*RISE))<.002 for z in zs) for i in range(ROWS))
+    seats=next(x for x in c.children if x.name.startswith("02 ·"))
+    assert len(seats.all_objects)==3
+    assert {o.data.materials[0].name.split("独立座")[0][0] for o in seats.all_objects}=={"中","端"}
+    assert all("红" in o.data.materials[0].name or "黄" in o.data.materials[0].name or "蓝" in o.data.materials[0].name for o in seats.all_objects)
+    a=Vector((*p[-1],0))
+    end=Vector((*p[-2],0))
+    along=(end-a).normalized()
+    normal=along.cross(Vector((0,0,1)))
+    roofs=next(x for x in c.children if x.name.startswith("03 ·"))
+    assert len(roofs.all_objects)==2
+    max_d=max(((o.matrix_world@v.co)-a).dot(normal) for o in c.all_objects for v in o.data.vertices)
+    assert max_d<.005
+    assert root["原底图估高 m"]==15.2 and 11.1<root["高度 m"]<11.5
+    graph=bpy.context.evaluated_depsgraph_get()
+    count=0
+    for u in (3.0,18,38,65,90,112,140):
+        for d in (-1.21,-7.83,-13.90):
+            pt=a+along*u+normal*d+Vector((0,0,16.1))
+            hit,_,_,_,obj,_=scene.ray_cast(graph,pt,Vector((0,0,-1)),distance=9.0)
+            assert hit and obj in list(roofs.all_objects),(u,d,obj.name if obj else None)
+            count+=1
+    return {"root_footprint":len(bottom),"visible_step_levels":ROWS,"seat_color_groups":len(seats.all_objects),"roof_clearance_ray_count":count,"editable_mesh_objects":len(c.all_objects),"east_edge_excess_m":round(max_d,3)}
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("--layers",type=Path,required=True)
+    a=p.parse_args(sys.argv[sys.argv.index("--")+1:])
+    print(json.dumps(check_grandstand(bpy.context.scene,json.load(gzip.open(a.layers,"rt"))),ensure_ascii=False))

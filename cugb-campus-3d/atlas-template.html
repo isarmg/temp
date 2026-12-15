@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北地 · 逐栋建筑图册</title>
+<style>
+:root{--paper:#f4f3eb;--card:#fcfbf6;--ink:#243d36;--muted:#537166;--line:#bdcbbf;--deep:#29584a;--accent:#d5e1d5;font-family:system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box} body{margin:0} main{max-width:1540px;margin:auto;padding:36px clamp(16px,4vw,60px) 60px}
+header{border-bottom:1px solid var(--line);padding-bottom:21px;margin-bottom:22px}.kicker{letter-spacing:.13em;font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 9px}h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;margin:0}h2{margin:0}.lede{max-width:700px;margin:9px 0 0;color:var(--muted);line-height:1.5}
+.shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.10fr);gap:16px}.pane{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.locator svg,.big svg,.thumb svg{display:block;width:100%;height:auto}.locator svg{margin-top:8px}.locator path.building{cursor:pointer;outline:none}.locator path.building:hover,.locator path.building:focus{stroke:#076956;stroke-width:3}
+.property{margin:7px 0 0;color:var(--muted);font-size:.92rem;line-height:1.5}.headrow{display:flex;gap:8px;align-items:center;justify-content:space-between}.badge{background:var(--accent);padding:5px 9px;border-radius:8px;font-size:.9rem;font-weight:700;white-space:nowrap}
+.views{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:11px}.big{background:#edf0e7;border:1px solid #d3ddd2;border-radius:10px;overflow:hidden}.big figcaption{font-size:.76rem;text-align:center;padding:2px 4px 6px;color:var(--muted)}figure{margin:0}.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.pairs strong,.pairs span{display:block}.pairs span{color:var(--muted);font-size:.81rem}.pairs strong{font-weight:620}
+.browser{margin-top:22px}.searchline{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:11px 0 13px}.searchline input,.searchline select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--card);color:var(--ink);font:inherit}.searchline input{width:min(320px,100%)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}.tile{text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;overflow:hidden}.tile:hover,.tile:focus-visible,.tile[aria-current=true]{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep)}.tile .title{font-size:.9rem;overflow-wrap:anywhere}.small{font-size:.78rem;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:.83rem;line-height:1.5}
+@media(max-width:760px){main{padding-top:20px}.shell{grid-template-columns:1fr}.cards{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
+</style></head>
+<body><main>
+<header><p class="kicker">CAMPUS ATLAS / CUGB–01</p><h1>北地 · 逐栋建筑图册</h1><p class="lede">中国地质大学（北京）学院路主校区。点选任意建筑，可看双侧轴测与独立平面；编号与 Blender 对象对应。</p></header>
+<div class="shell">
+<section class="pane locator" aria-label="校区定位"><div class="headrow"><h2>校区定位</h2><span class="small">北向朝上</span></div><div id="map"></div><p class="property">深描边是当前单体，灰色是近邻背景。</p></section>
+<section class="pane" id="selected" aria-label="选中的单体建筑"><div id="detail"></div></section>
+</div>
+<section class="browser"><div class="headrow"><h2>建筑目录</h2><span id="counter" class="small"></span></div>
+<div class="searchline"><input id="query" type="search" placeholder="搜索楼名、B 编号或 OSM 对象号" aria-label="查找建筑"><select id="filter" aria-label="过滤范围"><option value="campus">校内建筑</option><option value="all">含近邻背景</option><option value="name">有地图名称</option><option value="unknown">无地图名称</option><option value="estimated">高度估算</option></select><a href="building-index.csv">建筑索引 CSV</a></div>
+<div class="cards" id="cards"></div></section>
+<footer>地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a>。图册表示建筑轮廓和体块，不是照片。未标名、未标高的对象不补写真实名字或实测高度；尺寸仅为投影外包范围，不能用于施工。</footer>
+</main>
+<script type="application/json" id="data">__ATLAS_DATA__</script>
+<script>
+"use strict";
+const D=JSON.parse(document.querySelector("#data").textContent), all=D.buildings;
+const byId=new Map(all.map(o=>[o.id,o]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const readable=b=>b.name||"未标名建筑";
+const fmt=(v,u)=>Number(v).toLocaleString("zh-CN",{maximumFractionDigits:1})+u;
+const sourcecolor=b=>!b.campus?"#c0c7c4":(b.height_source==="OSM 标注高度"||b.height_source==="校方公开建筑高度")?"#456964":b.height_source.includes("层数")?"#80a493":"#c3aa93";
+const xy=p=>p.map(v=>v.toFixed(2)).join(",");
+const outline=(rings,T)=>rings.map(r=>"M"+r.map(p=>xy(T(p))).join("L")+"Z").join("");
+const flat=o=>o.polygon.flat();
+function svgFit(points,w,h,margin){
+ const xs=points.map(q=>q[0]),ys=points.map(q=>q[1]);
+ const a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
+ const scale=Math.min((w-margin*2)/Math.max(b-a,1),(h-margin*2)/Math.max(d-c,1));
+ return ([x,y])=>[(x-(a+b)/2)*scale+w/2,(y-(c+d)/2)*scale+h/2]
+}
+function shade(hex,f) {
+ return "#"+hex.slice(1).match(/../g).map(x=>Math.max(0,Math.min(255,Math.round(parseInt(x,16)*f))).toString(16).padStart(2,"0")).join("")
+}
+function iso(b,other=false,w=202,h=151,small=false){
+ const a=other?2.62:.55,u=Math.cos(a),v=Math.sin(a);
+ const project=(x,y,z)=>[x*u+y*v,-.59*(-x*v+y*u)-z*.83];
+ const p=b.polygon,ht=b.height;
+ const fit=svgFit(flat(b).flatMap(([x,y])=>[project(x,y,0),project(x,y,ht)]),w,h,small?7:12);
+ const at=(x,y,z)=>fit(project(x,y,z));
+ const sides=[];
+ for(const ring of p){
+  for(let i=0;i<ring.length;i++){
+   const [x,y]=ring[i], [s,t]=ring[(i+1)%ring.length];
+   const color=shade(sourcecolor(b),.74+.15*Math.abs((t-y)/Math.max(Math.hypot(t-y,s-x),1e-5)));
+   const polygon=[at(x,y,0),at(s,t,0),at(s,t,ht),at(x,y,ht)].map(xy).join(" ");
+   sides.push([(-x*v+y*u-s*v+t*u)/2,'<polygon points="'+polygon+'" fill="'+color+'" stroke="#61766d" stroke-width=".35"/>'])
+  }
+ }
+ sides.sort((x,y)=>y[0]-x[0]);
+ const roof=outline(p,([x,y])=>at(x,y,ht));
+ return '<svg viewBox="0 0 '+w+" "+h+'" role="img" aria-label="'+esc(readable(b))+'轴测图">'+sides.map(x=>x[1]).join("")+'<path fill-rule="evenodd" d="'+roof+'" fill="'+shade(sourcecolor(b),1.12)+'" stroke="#61766d" stroke-width=".48"/></svg>'
+}
+function plan(b){
+ const T=svgFit(flat(b).map(([x,y])=>[x,-y]),202,151,17);
+ return '<svg viewBox="0 0 202 151" role="img" aria-label="建筑平面图"><path d="'+outline(b.polygon,([x,y])=>T([x,-y]))+'" fill="'+sourcecolor(b)+'" stroke="#45695b" stroke-width="1.1" fill-rule="evenodd"/><text x="182" y="19" fill="#45695b" font-size="13" font-weight="700">N</text></svg>'
+}
+const base=svgFit(D.context[0].map(([x,y])=>[x,-y]),600,407,13);
+const mapT=([x,y])=>base([x,-y]);
+const map=document.querySelector("#map");
+map.innerHTML='<svg viewBox="0 0 600 407" role="group" aria-label="可点选校园地图"><path d="'+outline(D.context,mapT)+'" fill="#d5dcd1"/><path d="'+outline(D.campus,mapT)+'" fill="#e9e3d1" stroke="#466a59" stroke-width="1.1"/>'+
+ D.area_surfaces.map(r=>'<path d="'+outline(r.polygon,mapT)+'" fill="'+(({park:"#c0cfae",pitch:"#96b49c",track:"#b98578",construction:"#dbca9d"})[r.kind]||"#dcd3be")+'"/>').join("")+
+ D.road_surfaces.map(r=>'<path d="'+outline(r.polygon,mapT)+'" fill="#bfc7bb"/>').join("")+
+ all.map(b=>'<path class="building" id="map-'+b.id+'" data-id="'+b.id+'" tabindex="0" role="button" aria-label="'+esc(b.id+" "+readable(b))+'" d="'+outline(b.polygon,mapT)+'" fill="'+sourcecolor(b)+'" fill-rule="evenodd" stroke="#6c7d71" stroke-width=".4"><title>'+esc(b.id+" "+readable(b))+'</title></path>').join("")+"</svg>";
+let current;
+function show(id,jump=false) {
+ const b=byId.get(id);if(!b)return;
+ if(current){
+  document.querySelector("#map-"+current)?.setAttribute("stroke-width",".4");
+  document.querySelector("#map-"+current)?.setAttribute("stroke","#6c7d71");
+  document.querySelector("#tile-"+current)?.removeAttribute("aria-current");
+ }
+ current=id;
+ const m=document.querySelector("#map-"+id);m?.setAttribute("stroke-width","2.5");m?.setAttribute("stroke","#0c4b3b");
+ document.querySelector("#tile-"+id)?.setAttribute("aria-current","true");
+ const known=b.name?"地图所载名称":"公开地图未给出名称";
+ const level=b.levels_label||(b.levels?fmt(b.levels," 层"):"未标注");
+ const properties=[["模型高度",fmt(b.height," m")],["建筑占地",fmt(b.area," m²")],["东西 × 南北外包",fmt(b.size_x,"")+" × "+fmt(b.size_y," m")],["地图层数",level],["高度来源",b.height_source],["模型范围",b.campus?"校园边界内":"背景参考"]];
+ document.querySelector("#detail").innerHTML='<div class="headrow"><h2>'+esc(readable(b))+'</h2><span class="badge">'+b.id+'</span></div><p class="property">'+known+" · "+esc(b.source)+" · "+esc(b.key)+'</p><div class="views">'+
+ [[iso(b),"轴测 A"],[iso(b,true),"轴测 B"],[plan(b),"单体平面"]].map(([a,c])=>'<figure class="big">'+a+'<figcaption>'+c+'</figcaption></figure>').join("")+
+ '</div><div class="pairs">'+properties.map(([a,c])=>'<div><span>'+a+'</span><strong>'+esc(c)+'</strong></div>').join("")+'</div>'+(b.reference?'<p class="property"><a href="'+esc(b.reference)+'">校方建筑资料</a> · '+esc(b.facade_note)+'</p>':'');
+ if(jump)document.querySelector("#selected").scrollIntoView({behavior:"smooth",block:"nearest"})
+}
+map.addEventListener("click",e=>show(e.target.closest("[data-id]")?.dataset.id));
+map.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(e.target.closest("[data-id]")?.dataset.id)}});
+const cards=document.querySelector("#cards"), input=document.querySelector("#query"), filter=document.querySelector("#filter");
+function list(){
+ const f=filter.value||"campus",q=input.value.trim().toLowerCase();
+ const rows=all.filter(b=>(f==="all"||b.campus&&(f==="campus"||f==="name"&&b.name||f==="unknown"&&!b.name||f==="estimated"&&b.height_source.includes("估算")))&&[b.id,b.name,b.key,b.kind].join(" ").toLowerCase().includes(q));
+ document.querySelector("#counter").textContent="显示 "+rows.length+" 栋";
+ cards.innerHTML=rows.map(b=>'<button type="button" class="tile" id="tile-'+b.id+'" data-id="'+b.id+'" '+(b.id===current?'aria-current="true"':"")+'><div class="thumb">'+iso(b,false,135,74,true)+'</div><span class="title"><strong>'+b.id+'</strong> '+esc(readable(b))+'</span><br><span class="small">'+fmt(b.height," m")+' · '+(b.height_source.includes("估算")?"高度估算":"有资料依据")+'</span></button>').join("");
+ if(!rows.length)cards.innerHTML="<p>没有符合条件的建筑。</p>"
+}
+cards.addEventListener("click",e=>show(e.target.closest("[data-id]")?.dataset.id,true));
+input.addEventListener("input",list);filter.addEventListener("change",list);
+show(all.find(b=>b.name==="教五楼")?.id||all[0].id);list();
+</script></body></html>

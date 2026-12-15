@@ -1,0 +1,800 @@
+[
+  {
+    "id": "B001",
+    "name": "未标名建筑",
+    "file": "B001.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B002",
+    "name": "未标名建筑",
+    "file": "B002.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B003",
+    "name": "北京市海淀区人民政府科学技术委员会",
+    "file": "B003.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B004",
+    "name": "北京市海淀科技中心（馆）",
+    "file": "B004.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B005",
+    "name": "地大体育馆",
+    "file": "B005.jpg",
+    "height": 15,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B006",
+    "name": "教五楼",
+    "file": "B006.jpg",
+    "height": 18.9,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B007",
+    "name": "教1楼",
+    "file": "B007.jpg",
+    "height": 13.25,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B008",
+    "name": "中国地质大学信息工程学院",
+    "file": "B008.jpg",
+    "height": 15.25,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B009",
+    "name": "教2楼",
+    "file": "B009.jpg",
+    "height": 15.25,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B010",
+    "name": "科研楼",
+    "file": "B010.jpg",
+    "height": 51.75,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B011",
+    "name": "综合楼",
+    "file": "B011.jpg",
+    "height": 33.5,
+    "source": "按校方公布层数换算"
+  },
+  {
+    "id": "B012",
+    "name": "学19楼",
+    "file": "B012.jpg",
+    "height": 44.75,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B013",
+    "name": "学18楼",
+    "file": "B013.jpg",
+    "height": 44.75,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B014",
+    "name": "学14楼",
+    "file": "B014.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B015",
+    "name": "学10楼",
+    "file": "B015.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B016",
+    "name": "中国地质图书馆",
+    "file": "B016.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B017",
+    "name": "逸夫楼",
+    "file": "B017.jpg",
+    "height": 44.45,
+    "source": "校方记录使用至12层｜高度估算"
+  },
+  {
+    "id": "B018",
+    "name": "综合办公楼",
+    "file": "B018.jpg",
+    "height": 22.7,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B019",
+    "name": "地调楼",
+    "file": "B019.jpg",
+    "height": 22.7,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B020",
+    "name": "阶梯教室",
+    "file": "B020.jpg",
+    "height": 7,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B021",
+    "name": "学17楼",
+    "file": "B021.jpg",
+    "height": 49.95,
+    "source": "校方公开建筑高度"
+  },
+  {
+    "id": "B022",
+    "name": "教职工餐厅",
+    "file": "B022.jpg",
+    "height": 7,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B023",
+    "name": "地大国际会议中心",
+    "file": "B023.jpg",
+    "height": 79.4,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B024",
+    "name": "学9楼",
+    "file": "B024.jpg",
+    "height": 7,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B025",
+    "name": "教11楼",
+    "file": "B025.jpg",
+    "height": 19.55,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B026",
+    "name": "学15楼",
+    "file": "B026.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B027",
+    "name": "穆斯林餐厅",
+    "file": "B027.jpg",
+    "height": 7,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B028",
+    "name": "学16楼",
+    "file": "B028.jpg",
+    "height": 7,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B029",
+    "name": "教4楼",
+    "file": "B029.jpg",
+    "height": 15.25,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B030",
+    "name": "中国地质大学校医院",
+    "file": "B030.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B031",
+    "name": "中国地质大学校医院",
+    "file": "B031.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B032",
+    "name": "海业商务发展中心",
+    "file": "B032.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B033",
+    "name": "教10楼",
+    "file": "B033.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B034",
+    "name": "地质出版社",
+    "file": "B034.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B035",
+    "name": "未标名建筑",
+    "file": "B035.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B036",
+    "name": "餐饮中心",
+    "file": "B036.jpg",
+    "height": 15.6,
+    "source": "按校方公布层数换算"
+  },
+  {
+    "id": "B037",
+    "name": "未标名建筑",
+    "file": "B037.jpg",
+    "height": 30.0,
+    "source": "OSM 标注高度"
+  },
+  {
+    "id": "B038",
+    "name": "未标名建筑",
+    "file": "B038.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B039",
+    "name": "未标名建筑",
+    "file": "B039.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B040",
+    "name": "未标名建筑",
+    "file": "B040.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B041",
+    "name": "未标名建筑",
+    "file": "B041.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B042",
+    "name": "未标名建筑",
+    "file": "B042.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B043",
+    "name": "未标名建筑",
+    "file": "B043.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B044",
+    "name": "未标名建筑",
+    "file": "B044.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B045",
+    "name": "未标名建筑",
+    "file": "B045.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B046",
+    "name": "未标名建筑",
+    "file": "B046.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B047",
+    "name": "未标名建筑",
+    "file": "B047.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B048",
+    "name": "未标名建筑",
+    "file": "B048.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B049",
+    "name": "大唐电信",
+    "file": "B049.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B050",
+    "name": "未标名建筑",
+    "file": "B050.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B051",
+    "name": "未标名建筑",
+    "file": "B051.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B052",
+    "name": "未标名建筑",
+    "file": "B052.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B053",
+    "name": "未标名建筑",
+    "file": "B053.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B054",
+    "name": "未标名建筑",
+    "file": "B054.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B055",
+    "name": "未标名建筑",
+    "file": "B055.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B056",
+    "name": "未标名建筑",
+    "file": "B056.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B057",
+    "name": "未标名建筑",
+    "file": "B057.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B058",
+    "name": "未标名建筑",
+    "file": "B058.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B059",
+    "name": "东2楼",
+    "file": "B059.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B060",
+    "name": "未标名建筑",
+    "file": "B060.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B061",
+    "name": "未标名建筑",
+    "file": "B061.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B062",
+    "name": "未标名建筑",
+    "file": "B062.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B063",
+    "name": "未标名建筑",
+    "file": "B063.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B064",
+    "name": "东1楼",
+    "file": "B064.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B065",
+    "name": "中国地质大学校史馆",
+    "file": "B065.jpg",
+    "height": 9,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B066",
+    "name": "锅炉房",
+    "file": "B066.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B067",
+    "name": "未标名建筑",
+    "file": "B067.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B068",
+    "name": "未标名建筑",
+    "file": "B068.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B069",
+    "name": "未标名建筑",
+    "file": "B069.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B070",
+    "name": "未标名建筑",
+    "file": "B070.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B071",
+    "name": "未标名建筑",
+    "file": "B071.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B072",
+    "name": "未标名建筑",
+    "file": "B072.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B073",
+    "name": "未标名建筑",
+    "file": "B073.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B074",
+    "name": "未标名建筑",
+    "file": "B074.jpg",
+    "height": 30.0,
+    "source": "OSM 标注高度"
+  },
+  {
+    "id": "B075",
+    "name": "未标名建筑",
+    "file": "B075.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B076",
+    "name": "未标名建筑",
+    "file": "B076.jpg",
+    "height": 30.0,
+    "source": "OSM 标注高度"
+  },
+  {
+    "id": "B077",
+    "name": "未标名建筑",
+    "file": "B077.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B078",
+    "name": "未标名建筑",
+    "file": "B078.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B079",
+    "name": "未标名建筑",
+    "file": "B079.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B080",
+    "name": "未标名建筑",
+    "file": "B080.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B081",
+    "name": "未标名建筑",
+    "file": "B081.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B082",
+    "name": "未标名建筑",
+    "file": "B082.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B083",
+    "name": "未标名建筑",
+    "file": "B083.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B084",
+    "name": "未标名建筑",
+    "file": "B084.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B085",
+    "name": "未标名建筑",
+    "file": "B085.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B086",
+    "name": "未标名建筑",
+    "file": "B086.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B087",
+    "name": "未标名建筑",
+    "file": "B087.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B088",
+    "name": "未标名建筑",
+    "file": "B088.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B089",
+    "name": "未标名建筑",
+    "file": "B089.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B090",
+    "name": "未标名建筑",
+    "file": "B090.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B091",
+    "name": "未标名建筑",
+    "file": "B091.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B092",
+    "name": "未标名建筑",
+    "file": "B092.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B093",
+    "name": "未标名建筑",
+    "file": "B093.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B094",
+    "name": "未标名建筑",
+    "file": "B094.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B095",
+    "name": "未标名建筑",
+    "file": "B095.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B096",
+    "name": "未标名建筑",
+    "file": "B096.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B097",
+    "name": "未标名建筑",
+    "file": "B097.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B098",
+    "name": "未标名建筑",
+    "file": "B098.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B099",
+    "name": "未标名建筑",
+    "file": "B099.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B100",
+    "name": "未标名建筑",
+    "file": "B100.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B101",
+    "name": "未标名建筑",
+    "file": "B101.jpg",
+    "height": 11.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B102",
+    "name": "未标名建筑",
+    "file": "B102.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B103",
+    "name": "未标名建筑",
+    "file": "B103.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B104",
+    "name": "未标名建筑",
+    "file": "B104.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B105",
+    "name": "教14楼",
+    "file": "B105.jpg",
+    "height": 26.2,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B106",
+    "name": "46号楼",
+    "file": "B106.jpg",
+    "height": 66.8,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B107",
+    "name": "未标名建筑",
+    "file": "B107.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B108",
+    "name": "47号楼",
+    "file": "B108.jpg",
+    "height": 15.2,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B109",
+    "name": "48号楼",
+    "file": "B109.jpg",
+    "height": 51.05,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B110",
+    "name": "49号楼",
+    "file": "B110.jpg",
+    "height": 69.95,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B111",
+    "name": "未标名建筑",
+    "file": "B111.jpg",
+    "height": 7.5,
+    "source": "未标注：按用途及占地估算"
+  },
+  {
+    "id": "B112",
+    "name": "未标名建筑",
+    "file": "B112.jpg",
+    "height": 4.3,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B113",
+    "name": "未标名建筑",
+    "file": "B113.jpg",
+    "height": 91.9,
+    "source": "按 OSM 层数换算"
+  },
+  {
+    "id": "B114",
+    "name": "未标名建筑",
+    "file": "B114.jpg",
+    "height": 7.95,
+    "source": "按 OSM 层数换算"
+  }
+]
