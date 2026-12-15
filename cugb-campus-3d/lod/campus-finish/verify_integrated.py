@@ -71,6 +71,8 @@ from refine_dorm19_street import check_dorm19_street
 from refine_dorm19_west import check_dorm19_west
 from check_dorm19_east import check_dorm19_east
 from check_dorm19_south_entry import check_dorm19_south_entry
+from check_dorm19_south_east_return import check_dorm19_south_east_return
+from check_dorm19_south_west_return import check_dorm19_south_west_return
 from check_dorm18_eave import check_dorm18_eave
 from refine_dorm18_eave import BANDS, HIDE, INFILL, SHAPE, SWITCH
 from check_health_north import check_health_north
@@ -258,6 +260,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
     readback["B012_north"]=check_dorm19_street(exterior,active_layers)
     readback["B012_south_entry"]=check_dorm19_south_entry(exterior,active_layers)
+    readback["B012_south_east_return"]=check_dorm19_south_east_return(exterior,active_layers)
+    readback["B012_south_west_return"]=check_dorm19_south_west_return(exterior,active_layers)
     readback["east_gate_letters"]=check_east_gate_letters(exterior)
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
@@ -374,7 +378,7 @@ with gzip.open(a.layers,"rt") as f:
     dorm19_arcades=check_dorm19_arcades(exterior,layers)
     dorm19_lintels=check_dorm19_lintels(exterior,layers)
     dorm19_street=check_dorm19_street(exterior,layers)
-    print("DORM19_SOUTH_ENTRY_QA",json.dumps(check_dorm19_south_entry(exterior,layers),ensure_ascii=False))
+    print("DORM19_SOUTH_QA",json.dumps({"entry":check_dorm19_south_entry(exterior,layers),"east_return":check_dorm19_south_east_return(exterior,layers),"west_return":check_dorm19_south_west_return(exterior,layers)},ensure_ascii=False))
     print("V38_QA",json.dumps({"B012_west":check_dorm19_west(exterior,layers),"B009_north":check_teach2_north(exterior,layers),"north_approach":check_zhongbei_approach_road(exterior,layers)},ensure_ascii=False))
     zhongbei_gate=check_zhongbei_gate(exterior)
     zhongbei_ginkgos=check_zhongbei_ginkgos(exterior,layers)
