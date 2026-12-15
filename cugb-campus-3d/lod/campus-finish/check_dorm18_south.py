@@ -63,7 +63,15 @@ def check_dorm18_south(scene,data):
         group=o.vertex_groups[VG]
         active={i.index for i in o.data.vertices if any(g.group==group.index for g in i.groups)}
         assert active==set(ids)
-        # Every native box owns six quad faces. No upper segments disappear.
+        # Upper and lower evidence cover disjoint parts of the same original meshes.
+        from refine_dorm18_upper import GROUP as UPPER_GROUP, MODIFIER as UPPER_MODIFIER
+        upper = o.modifiers.get(UPPER_MODIFIER)
+        if upper is not None and upper.show_viewport:
+            assert upper.type == "MASK" and upper.vertex_group == UPPER_GROUP and upper.invert_vertex_group
+            upper_group = o.vertex_groups[UPPER_GROUP]
+            above = {v.index for v in o.data.vertices if any(g.group == upper_group.index for g in v.groups)}
+            assert len(above) % 8 == 0 and not active.intersection(above)
+            active |= above
         assert len(o.evaluated_get(dp).data.polygons)==len(o.data.polygons)-6*(len(active)//8)
     for o in c.objects:
         assert o.parent==r and o[MARK] and o.type=="MESH"

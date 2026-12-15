@@ -102,6 +102,7 @@ from refine_b066_west import apply_b066_west
 from refine_health_center import apply_health_center, VIEW as HEALTH_VIEW
 from refine_dorm18 import apply_dorm18, VIEWS as DORM18_VIEWS
 from refine_dorm18_south import apply_dorm18_south
+from refine_dorm18_upper import apply_dorm18_upper
 from refine_dorm19 import apply_dorm19, VIEWS as DORM19_VIEWS
 from refine_dorm19_arcades import apply_dorm19_arcades, VIEWS as DORM19_ARCADE_VIEWS
 from refine_dorm19_lintels import apply_dorm19_lintels
@@ -476,6 +477,7 @@ def main(a):
     apply_dorm17_east(scene,parent,data)
     apply_dorm18(scene,parent,data,full)
     apply_dorm18_south(scene,parent,full)
+    apply_dorm18_upper(scene,parent,full)
     apply_health_center(scene,parent,data,full)
     apply_lecture_hall(scene,parent,data)
     apply_east_pair(scene,parent,data)
