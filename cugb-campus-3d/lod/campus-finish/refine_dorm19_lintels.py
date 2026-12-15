@@ -97,7 +97,7 @@ def _return_input(scene,root,side):
         details=(TAG+"窗口实际浅进深内侧",TAG+"浅雾灰窗台",TAG+"同一暖赭墙的浅覆层")
         pane_names=(TAG+"窗格明暗玻璃",TAG+"窗格明暗玻璃 · 淡帘")
         expected_depth=-.128
-        xoff=lambda width:.227
+        xoff=lambda width:-.019*width
     else:
         from refine_dorm19_south_west_return import (SCOPE,TARGET,TAG,CUT,MASK,BAYS,
                                                      ROWS,LINTEL_FACE,LINTEL_DEPTH,frame)
@@ -149,7 +149,7 @@ def _verify_front(scene,root,side,target,rules,shape):
         if n!=face.name:
             # Several verified air conditioners or exposed thin pipes may
             # optically cross the band. An opaque new solid wall may not.
-            assert any(t in n for t in ("实见旧室外机","实见的旧室外机","外机风口","风口浅灰稀栅","暗灰圆风口外圈","奶白细竖管","上接奶白","白色明管","支托")),(side,u,n)
+            assert any(t in n for t in ("有据的凸出空调外机","实见的旧室外机","旧外机细风网","撑回砖面的外机座","外机风口","风口浅灰稀栅","暗灰圆风口外圈","奶白细竖管","上接奶白","白色明管","支托")),(side,u,n)
             offsets=(-.39,-.27,-.14,.14,.27,.39)
             assert any(full(f.p(u+h,.638,z),f.p(u+h,.048,z))[0]==face.name for h in offsets),(side,u,n)
             known_overlap+=1
@@ -168,7 +168,7 @@ def _verify_replacement(scene,side,ob,ids,rules,world_box,seen):
     assert all(any(q.group==g.index and q.weight>.5 for q in ob.data.vertices[i].groups) for i in ids),(side,ob.name,ids)
     lo,hi=world_box
     matches=[(u,w) for u,w in opts if min(hi,u+w*.5)-max(lo,u-w*.5)>.27]
-    expected=1 if side=="东" else 2
+    expected=2
     assert len(matches)==expected,(side,ob.name,world_box,matches)
     for u,w in matches:
         assert u not in seen,(side,ob.name,u)

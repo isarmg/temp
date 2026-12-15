@@ -77,10 +77,26 @@ def check_dorm19_southwest_lowwall(scene,layers=None):
     vent=(VENT[0]+VENT[1])*.5
     vent_h=(VENT[2]+VENT[3])*.5
     hit,r=hull(f.p(vent,.467,vent_h),f.p(vent,.052,vent_h))
-    assert hit==old.name and abs(f.local(r)[1]-.087)<.00013,(hit,r)
-    vv=trace(scene,[A.objects[TAG+"墙跟照片单处小暗孔"]])
-    hit,r=vv(f.p(vent,.464,vent_h),f.p(vent,-.027,vent_h))
-    assert hit and abs(f.local(r)[1]-.093)<.00013
+    # The skin and original wall can both return the shared EXACT
+    # cut plane at d=.087; Blender may order coplanar faces differently
+    # after saving and reopening. Keep the same depth/solid-wall check.
+    assert hit in {old.name,p.name} and abs(f.local(r)[1]-.087)<.00013,(hit,r)
+    dark=A.objects[TAG+"墙跟照片单处小暗孔"]
+    vv=trace(scene,[dark])
+    assembled=trace(scene,[root,old,p,dark])
+    assert len(dark.data.materials)==1 and dark.data.materials[0].name.startswith(TAG)
+    va,vb,vh,vh1=VENT
+    for xx in (va+.031,vent,vb-.031):
+        for hh in (vh+.023,vent_h,vh1-.023):
+            n0,q0=hull(f.p(xx,.464,hh),f.p(xx,.052,hh))
+            n1,q1=vv(f.p(xx,.464,hh),f.p(xx,-.027,hh))
+            n2,q2=assembled(f.p(xx,.464,hh),f.p(xx,-.027,hh))
+            assert n0 in {old.name,p.name} and abs(f.local(q0)[1]-.087)<.00013
+            assert n1==dark.name and abs(f.local(q1)[1]-.093)<.00013
+            assert n2==dark.name and (q1-q2).length<.0001 and f.local(q2)[1]-f.local(q0)[1]>.0057
+    for xx in (va-.023,vb+.024):
+        nn,qq=assembled(f.p(xx,.386,vent_h),f.p(xx,-.044,vent_h))
+        assert nn==p.name and abs(f.local(qq)[1]-.222)<.00013
     shell=trace(scene,[p])
     solids=0
     for x in (.239,1.385,3.817,6.302,9.82,12.89,14.713,18.137,19.681,21.217):

@@ -1,9 +1,10 @@
-# 学19楼：南庭东侧内返（B012 / 原南庭 i6）
+# 学19楼南庭东内返：照片复核后的整段纠错
 
-本批仍在学19楼内部，不转新楼。此面沿东内凹角朝院口，区别于外东立面。南主门、东西架空、西内返和其他楼不动。
+此处是 B012 南庭东内返 i6。2023 年校方全景 [076/f](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820795/imgs/mobile_f.jpg) 和 [076/r](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820795/imgs/mobile_r.jpg) 是同一机位的相邻块；拼全后每排是**三对独立窄窗**。旧版只看前块，把部分相邻白框合成三扇大窗，出图下沿还留了一截旧宽玻璃。不同摄影位置的 [077/b](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820796/imgs/mobile_b.jpg) 看得到分墙和独立窗，佐证不是宽窗；[075/b](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820794/imgs/mobile_b.jpg) 从斜侧佐证柱、外端暖赭墙和架空，不用它推计内里房间。
 
-[校方 076/f](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820795/imgs/mobile_f.jpg) 右侧红赭折面可以顺着门右棚翼、视线穿过的旧东架空、红色竖柱等逐一对齐现有 i6；白框窗中间横档、部分冷灰玻璃、厚薄窗槛、外机及竖白管可辨。[076/l](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820795/imgs/mobile_l.jpg) 提供同庭院另一半的墙体与开口关系，不能用来把西侧镜像套到这里；[075/b](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820794/imgs/mobile_b.jpg) 只补定位。三轴、三低排按相邻实景形态落到已有墙体，保留被挡的薄窄转角、南端一小段和上部深色封阳台原件。
+- 三排各六个真正浅凹的独立窗，成对之间保留赭色砖柱，位置和窗体深度按实景估配。保留穿楼的旧架空、不扩大现成的柱间。各株外机、白管只做照片能辨的位置。上部未清楚验证的大样不算精修完毕。
+- 外端通地为赭色实墙；先前缩在最低一排下的窄蓝横条是裁过的旧模板残片，并非实景。旧末端灰座大三格亦非此处：真深灰墙和大窗在 i7 主入口雨棚下面，保留不动。外端细深竖带在落地前结束，只做与实体墙相连的窄色差，不当玻璃窗。
+- 保留旧源数据，仅切掉明确被赭墙替代的局部灰基座，目标旧窗整件停显，上部原件与其它墙不动；新旧过梁和显隐均可还原。屋檐、树、道路及场地色块不在本批范围。
+- 校方[学19楼整体照片入口](https://www.cugb.edu.cn/xyfg2/39118.jhtml)用于栋号和庭院轮廓交叉，不以天气色温换当前材料。带有地下其他入口的[校方防汛报道](https://www.cugb.edu.cn/xynews/51419.jhtml)不能用于辨这一面窗。
 
-- 保留旧地图足迹和砖材。三跨九处白框窗均为原生浅凹，窗槛、实际铝梃、分格玻璃、两根白落水管和三台近照有据外机可编辑。尺寸、对轴、AC位置都为估配，不声称测绘。
-- 开始标高4.852 m，所有新可见件高于原东架空4.80 m，旧柱与通廊不改。已被替换的完整旧装饰用可逆遮罩，跨过4.852m边界的旧窗只裁上段、保留下段。浅凹刀只进墙约0.31m、没有复原室内。南门八阶与右开门保留。
-- `apply_dorm19_south_east_return(scene,parent,layers=None)` 接在已验证南门后；`check_dorm19_south_east_return(scene,layers=None)` 是重新打开入口。旧槽口计数看旧架空集合，不将东返浅刀算架空。保留西内返下一轮单独依据 076/l 校对，不复制本模块的实例布局。
+运行 `apply_dorm19_south_east_return(scene,parent,layers=None)` 后用 `check_dorm19_south_east_return(scene,layers=None)` 重开；全场仍核原架空双向 80、浅檐线 42、主入口与西返。西返转角的深方格和班组尚未核完，不当连续窗。
