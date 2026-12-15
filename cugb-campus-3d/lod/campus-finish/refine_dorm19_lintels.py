@@ -218,7 +218,7 @@ def check_dorm19_lintels(scene,data=None):
             for ids,(x,y,z) in blocks(ob):
                 if 6.8<z[0]<7.4 and y[1]>y0 and y[0]<y1:
                     mid=Vector(tuple((lo+hi)/2 for lo,hi in (x,y,z)))
-                    if face_bvh.ray_cast(mid+Vector((sign*.8,0,0)),(-sign,0,0),.9)[0] is not None:
+                    if face_bvh is not None and face_bvh.ray_cast(mid+Vector((sign*.8,0,0)),(-sign,0,0),.9)[0] is not None:
                         full_windows+=1
                         continue
                     assert modern,(side,ob.name,tuple(mid))
