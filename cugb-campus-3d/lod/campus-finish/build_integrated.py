@@ -84,6 +84,7 @@ from refine_grandstand import apply_grandstand, VIEWS as STAND_VIEWS
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
 from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_U
 from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
+from refine_teach11_southeast import apply_teach11_southeast
 from refine_lecture_hall import apply_lecture_hall, VIEWS as LECTURE_VIEWS
 from refine_zhongbei_gate import apply_zhongbei_gate
 from refine_zhongbei_ginkgos import apply_zhongbei_ginkgos
@@ -499,6 +500,7 @@ def main(a):
     apply_research_east_sign(scene,data)
     apply_research_east_upper(scene,parent,data)
     apply_testing_east(scene,parent,data)
+    apply_teach11_southeast(scene,parent,full)
     apply_rough_grounding(scene)
     apply_b038_south(scene,parent,data)
     apply_b047_north(scene,parent,data)
@@ -574,7 +576,7 @@ def main(a):
                 "主路、广场与建筑轮廓来自开放底图；树木小品按理想化生成。\n"
                 "东门冬旭广场西侧：毛泽东像面东，依校方全景重建手臂姿势、衣摆、台基和四级前阶；非扫描肖像。像旁成对卷臂球灯按后勤近照和雪景原片复原。教2与教3之间按后勤报道补局部贴地灰石板，两端渐合原地面，无新增门或围挡。淼园按官方全景复原中西段一组黑钢暖木折廊、灰石和坐凳，其他未证平台不追加。\n"
                 "B059 东2楼与 B064 东1楼：以校方2026年9月照片为准，精修新通道对看的两面立面和通道；未外推未见各面。\n"
-                "B033 教10楼西门：教10楼与马克思主义学院两块活字。B025 测试楼（教11楼）：东门和低部窗，蓝牌文字不可辨未补。\n"
+                "B033 教10楼西门：教10楼与马克思主义学院两块活字。B025 测试楼（教11楼）：以两处学校全景校对东墙南段材院门及能源学院牌；东侧北部低窗保留。\n"
                 "B020 老阶梯教室：按全景建南面玻璃带和西面方砖、角门；未补不可辨的北东侧。\n"
                 "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038仅南面有实证；B047仅北面中段有实证，两栋楼名及其余立面未核。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066仅复原西立面，不改档案名称、屋顶或邻近连廊。\n"
                 "B095 西运动场看台：波浪棚、分色座席与原足球场方向一致；环道由模板重建，非测绘。\n"

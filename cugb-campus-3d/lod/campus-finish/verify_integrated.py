@@ -57,7 +57,7 @@ from refine_research_east_sign import check_research_east_sign
 from check_grandstand import check_grandstand
 from check_west_track import check_west_track
 from check_teach10 import check_teach10
-from check_testing_east import check_testing_east
+from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
 from check_lecture_hall import check_lecture_hall
 from check_dongxu_statue import check_dongxu_statue
@@ -252,6 +252,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B013_eave"]=check_dorm18_eave(exterior,full_layers)
     check_static_eave_controls(exterior)
     readback["B031_north"]=check_health_north(exterior,full_layers)
+    readback["B025_southeast"]=check_teach11_southeast(exterior,full_layers,active_layers)
     readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
     readback["B012_north"]=check_dorm19_street(exterior,active_layers)
@@ -393,7 +394,6 @@ with gzip.open(a.layers,"rt") as f:
     west_track=check_west_track(exterior,layers)
     lecture=check_lecture_hall(exterior,layers)
     east_pair=check_east_pair(exterior,layers)
-    testing_east=check_testing_east(exterior,layers)
     teach10=check_teach10(exterior,layers)
     assert exterior.objects[B033_VIEW].type=="CAMERA"
     dongxu=check_dongxu_statue(exterior)
@@ -416,6 +416,7 @@ with gzip.open(a.layers,"rt") as f:
     teaching13_west=check_teaching13_west(exterior,layers)
     with gzip.open(HERE.parents[1]/"model/campus-layers.json.gz","rt") as full_src:
         full_data=json.load(full_src)
+        testing_east=check_teach11_southeast(exterior,full_data,layers)
         priority_dorms=check_priority_dorms(exterior,layers,full_data)
         health=check_health_center(exterior,layers,full_data)
     hospital_alias,=[o for o in exterior.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
