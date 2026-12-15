@@ -85,6 +85,7 @@ from refine_senyuan_canopy import check_senyuan_canopy
 from check_east_gate_diagonal_road import check_east_gate_diagonal_road
 from check_yaolan_east_road import check_yaolan_east_road
 from check_teach2_north import check_teach2_north
+from check_teach2_west import check_teach2_west
 from check_teach4_west import check_teach4_west
 from check_teach3_west import check_teach3_west
 from refine_teach3_west import MARK as TEACH3_WEST_MARK
@@ -184,6 +185,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["north_gate_open"]=check_zhongbei_gate_hardware(exterior)
     readback["north_approach"]=check_zhongbei_approach_road(exterior,active_layers)
     readback["B009_north"]=check_teach2_north(exterior,active_layers)
+    readback["B009_west"]=check_teach2_west(exterior,active_layers)
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
     readback["B008_west"]=check_teach3_west(exterior,active_layers)
     readback["B007_west"]=check_teach1_west(exterior,active_layers)

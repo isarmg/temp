@@ -108,6 +108,7 @@ from refine_dorm19_street import apply_dorm19_street
 from refine_dorm19_west import apply_dorm19_west
 from refine_dorm19_east import apply_dorm19_east
 from refine_teach2_north import apply_teach2_north
+from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
 from refine_teaching13_west import apply_teaching13_west, VIEWS as TEACHING13_WEST_VIEWS
 from refine_canteens import apply_canteens, VIEWS as CANTEEN_VIEWS
@@ -515,6 +516,8 @@ def main(a):
     apply_teach12_sign(scene,parent,data)
     apply_teach2_corner(scene,parent,data)
     apply_teach2_north(scene,parent,data)
+    bpy.context.view_layer.update()
+    apply_teach2_west(scene,parent,data)
     apply_dorm16(scene,parent,data)
     apply_dorm9(scene,parent,data)
     apply_dorm15(scene,parent,data)

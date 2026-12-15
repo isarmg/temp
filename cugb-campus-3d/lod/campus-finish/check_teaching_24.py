@@ -2,6 +2,7 @@
 import bpy
 from mathutils import Vector
 from refine_teach2_north import MARK as NORTH_MARK
+from refine_teach2_west import MARK as WEST_MARK
 
 def check(scene):
     additive=bpy.data.collections.get("教学区 · 教2与教4 东短面")
@@ -30,7 +31,7 @@ def check(scene):
         y=sum(v.y for v in points)/len(points)
         assert (399<x<404 and 185<y<188) if code=="B009" else (324<x<327 and 140<y<143), (code,x,y)
         old=[o for o in owner.children if o not in objs and o not in extras and o.type=="MESH"
-             and not (code=="B009" and o.get(NORTH_MARK)) and not (code=="B029" and o.get("B029西脸全景实证"))]
+             and not (code=="B009" and (o.get(NORTH_MARK) or o.get(WEST_MARK))) and not (code=="B029" and o.get("B029西脸全景实证"))]
         assert all(o.hide_render and o.hide_viewport for o in old)
         assert len(old)==sub["旧罩面隐藏"]
         summary[code]={"map_id":mapid,"mesh":len(mesh),"editable_lettered_sign_faces":len(signage),"old_hidden":len(old)}
