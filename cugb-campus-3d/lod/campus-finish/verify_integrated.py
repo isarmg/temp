@@ -70,6 +70,7 @@ from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
 from refine_dorm19_west import check_dorm19_west
 from check_dorm19_east import check_dorm19_east
+from check_dorm18_south import check_dorm18_south
 from check_library_west import check_library_west
 from check_library_east import check_library_east
 from check_library_returns import check_library_returns
@@ -206,6 +207,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["north_gate_ginkgos"]=check_zhongbei_ginkgos(exterior,active_layers)
     readback["B012_west"]=check_dorm19_west(exterior,active_layers)
     readback["B012_east"]=check_dorm19_east(exterior,active_layers)
+    with gzip.open(HERE.parent.parent/"model"/"campus-layers.json.gz","rt") as f:
+        readback["B013_south"]=check_dorm18_south(exterior,json.load(f))
     readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
     readback["B012_north"]=check_dorm19_street(exterior,active_layers)
