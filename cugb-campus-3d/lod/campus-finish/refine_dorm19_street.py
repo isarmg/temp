@@ -134,8 +134,13 @@ def check_dorm19_street(scene,data):
     fs=frames(data)
     assert geometry_signature(r)==col["原体量签名"] and len(r.data.vertices)==24
     assert abs(r["高度 m"]-44.75)<1.e-5 and len(col.children)==3
+    from refine_dorm19_south_middle import SCOPE as LOWER_CENTRAL_ROOF
+    roof_lowered=bpy.data.collections.get(LOWER_CENTRAL_ROOF) is not None
     counts={}
+    street_probes=0
+    absent_above_low_middle=0
     def probe(group,f,u,z,expected):
+        nonlocal street_probes
         near,far=f.p(u,.77,z),f.p(u,0,z)
         ray=(far-near).normalized()
         hit=[]
@@ -143,7 +148,11 @@ def check_dorm19_street(scene,data):
             if mesh is None:continue
             q=mesh.ray_cast(near,ray,.79)
             if q[0] is not None:hit.append((q[3],name))
-        assert hit and min(hit)[1].startswith(expected),(u,z,expected,sorted(hit)[:3])
+        if expected is None:
+            assert not hit,(u,z,"北中低屋面上不应残留旧高窗",sorted(hit)[:3])
+        else:
+            assert hit and min(hit)[1].startswith(expected),(u,z,expected,sorted(hit)[:3])
+            street_probes+=1
     for i,name in FRONT_IDS.items():
         f=fs[i]
         batch=bpy.data.collections["B012 · 成府路 · "+name]
@@ -158,8 +167,16 @@ def check_dorm19_street(scene,data):
         else:
             for j in (0,1,5,6):
                 u=.82+(f.w-1.64)*(j+.47)/7
-                for z in (4.97,18.40,30.63,42.92):
+                for z in (4.97,18.40,30.63):
                     probe(group,f,u,z,"学19北中 · "+("低区白框多格窗" if z<10 else "上区青灰封窗"))
+                if roof_lowered:
+                    # Original north-center geometry no longer rises to the wings.
+                    for z in (34.27,36.92,40.84,42.92,44.744):
+                        probe(group,f,u,z,None)
+                        absent_above_low_middle+=1
+                else:
+                    probe(group,f,u,42.92,"学19北中 · 上区青灰封窗")
             for z in (4.81,8.06,11.23):
                 probe(group,f,f.w/2,z,"学19北中 ·")
-    return dict(mesh_groups=counts,street_glass_rays=48,louvre_probes=3,raw_footprint_points=12)
+    return dict(mesh_groups=counts,street_glass_rays=street_probes-3,louvre_probes=3,raw_footprint_points=12,
+                absent_above_low_middle=absent_above_low_middle)

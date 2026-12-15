@@ -121,6 +121,7 @@ from refine_dorm19_east_inner_upper import apply_dorm19_east_inner_upper
 from refine_dorm19_b1_side_stairs import apply_dorm19_b1_side_stairs
 from refine_dorm19_east_corner_cells import apply_dorm19_east_corner_cells
 from refine_dorm19_west_corner_cells import apply_dorm19_west_corner_cells
+from refine_dorm19_south_middle import apply_dorm19_south_middle
 from refine_teach2_north import apply_teach2_north
 from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
@@ -539,6 +540,7 @@ def main(a):
     apply_dorm19_b1_side_stairs(scene,parent,data)
     apply_dorm19_east_corner_cells(scene,parent,data)
     apply_dorm19_west_corner_cells(scene,parent,data)
+    apply_dorm19_south_middle(scene,parent,data)
     apply_teaching_corners(scene,parent,data)
     apply_teach1_west(scene,parent,data)
     apply_teaching24_ends(scene,parent,data)
