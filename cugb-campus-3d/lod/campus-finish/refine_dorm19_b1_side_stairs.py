@@ -39,6 +39,8 @@ class Plan:
     steps: tuple[int,int]
     width: float
     guard: tuple[float,float]
+    wall_approach: float
+    outer_approach: float
 
     @property
     def rise(self): return (GRADE-LOW)/sum(self.steps)
@@ -49,8 +51,8 @@ class Plan:
 # Direction order follows the user's site correction. The exact end points and
 # tread dimensions are still configurable visual estimates.
 PLANS=(
-    Plan("西",(-11.26,.889),(-11.26,2.64),(-16.13,2.64),(3,10),1.39,(7.87,16.53)),
-    Plan("东",(11.12,.860),(11.12,2.57),(16.06,2.57),(3,10),1.36,(7.92,16.42)),
+    Plan("西",(-11.26,1.289),(-11.26,2.64),(-16.13,2.64),(3,10),1.39,(7.87,16.53),1.032,-17.239),
+    Plan("东",(11.12,1.252),(11.12,2.57),(16.06,2.57),(3,10),1.36,(7.92,16.42),1.016,17.140),
 )
 
 def grade_surfaces(scene):
@@ -86,16 +88,26 @@ def route(p):
     r=p.width/2
     knee_in=translate(p.corner,d0,-r)
     knee_out=translate(p.corner,d1,r)
-    top_before=translate(a0,d0,-.164)
+    top_before=translate(a0,d0,-.603)
     low_start=translate(p.bottom,d1,-.380)
     low_end=translate(p.bottom,d1,.193)
     lower=rect(low_start,low_end,r)
     upper=rect(top_before,a0,r)
     turning=square(p.corner,r)
     spans=((a0,knee_in,d0,p.steps[0],GRADE),(knee_out,low_start,d1,p.steps[1],p.knee_z))
-    layers=[upper,turning,lower,*[rect(a,b,r) for a,b,*_ in spans]]
+    # The head landing is at grade. Do not excavate a hole under this
+    # part of the original court, or invent a curb across its approach.
+    layers=[turning,lower,*[rect(a,b,r) for a,b,*_ in spans]]
     assert min(x[2] for x in layers)>.18 and max(x[3] for x in layers)<3.54
     return upper,turning,lower,spans,layers
+
+def approach(p):
+    # Existing grade runs around the OUTSIDE end of the plaza guard on
+    # each side, then alongside (not through) the dark portal stone piers.
+    k=1 if p.start[0]>0 else -1
+    x=p.outer_approach;y=p.wall_approach
+    return ((x,5.46),(x,1.446),(x-k*.289,y),(p.start[0],y),
+            (p.start[0],p.start[1]-.065))
 
 def mesh_union(g,name,mat_key,rects,z0,z1):
     """Exact rectilinear union: shared edges, no internal/coplanar cutter faces."""
@@ -150,13 +162,23 @@ def guard(g,p):
     for j in range(48):
         x=k*(lo+(hi-lo)*j/47)
         g.rod(root+"广场防护栏立杆","rail",(x,y,.026),(x,y,.861),.013 if j%5 else .023,8)
+    # Short outer return protects the deep end of the horizontal flight.
+    # No cross bar is placed across the actual path beside/behind it.
+    end=p.corner[1]-p.width*.5-.021
+    for z in (.115,.737,.884):
+        g.rod(root+"外端落差护栏短返","rail",(k*hi,y,z),(k*hi,end,z),.019,8)
+    for j in range(10):
+        d=end+(y-end)*j/9
+        g.rod(root+"短返已落地立杆","rail",(k*hi,d,GRADE-.011),(k*hi,d,.864),.014 if j%3 else .023,8)
 
-def _rail(g,root,a,b,d,width,top,low,steps):
+def _rail(g,root,a,b,d,width,top,low,steps,head_clearance=0.):
     q=ortho(d);span=hypot(b[0]-a[0],b[1]-a[1])
     # Both flights have real slope, independent of exposed level guard.
     for n in (-1,1):
         e=translate(a,q,n*(width/2-.093));f=translate(b,q,n*(width/2-.093))
-        g.rod(root+"实坡扶手","slope",(*e,top+.897),(*f,low+.897),.025,10)
+        e_bar=translate(e,d,head_clearance)
+        begin=top+(low-top)*head_clearance/span
+        g.rod(root+"实坡扶手","slope",(*e_bar,begin+.897),(*f,low+.897),.025,10)
         for j in range(0,steps,2):
             t=(j+.5)/steps;xy=translate(e,d,t*span)
             h0=top+(low-top)*(j+1)/steps
@@ -166,10 +188,15 @@ def draw(g,p):
     up,knee,low,spans,cuts0=route(p);root=TAG+p.label+" · ";width=p.width
     # A small collision margin is inside the curbs, for clean face contacts.
     knife=[(a-.020,b+.020,c-.020,d+.020) for a,b,c,d in cuts0]
-    mesh_union(g,BLADE,None,knife,LOW-.397,.201)
+    # The ground floor is -0.020 m. Keep the cutter above it by only
+    # a few millimetres; a taller knife leaves a false side lip in the
+    # terrain foundation at the open stair well in the east model.
+    mesh_union(g,BLADE,None,knife,LOW-.397,GRADE+.011)
     mesh_union(g,root+"井下真实底板","core",cuts0,LOW-.276,LOW-.161)
     open_rims(g,root+"只沿L形开口的低井壁",cuts0)
-    box(g,root+"贴庭院起步板","walk",up,LOW-.161,GRADE)
+    # 4 mm above the native surface avoids a coplanar render, yet
+    # retains a traversable join and never covers a step.
+    box(g,root+"贴庭院起步板","walk",up,GRADE-.051,GRADE+.004)
     box(g,root+"可步行转向平台","walk",knee,LOW-.161,p.knee_z)
     box(g,root+"B层下平台","walk",low,LOW-.161,LOW)
     for k,(a,b,d,steps,z) in enumerate(spans):
@@ -182,7 +209,7 @@ def draw(g,p):
             box(g,part+"实心踏步体","core",rect(x,y,width/2),LOW-.163,h-.025)
             box(g,part+"防滑踏面","walk",rect(x,y,width/2),h-.026,h)
             box(g,part+"踏鼻","nose",rect(translate(y,d,-.032),translate(y,d,.005),width/2-.026),h-.022,h+.002)
-        _rail(g,part,a,b,d,width,z,z-steps*p.rise,steps)
+        _rail(g,part,a,b,d,width,z,z-steps*p.rise,steps,.072 if k==0 else 0.)
     # Two unblocked sides of the true landing are open to the running
     # surfaces. The other sides receive edging only where neither rail runs.
     open0=unit(p.corner,p.start);open1=unit(p.corner,p.bottom)
@@ -209,6 +236,7 @@ def apply_dorm19_b1_side_stairs(scene,parent,layers=None):
         cut.operation="DIFFERENCE";cut.solver="EXACT";cut.use_hole_tolerant=True;cut.object=blade
     c["依据"]="\n".join(EVIDENCE)
     c["实景识别"]="用户现场纠正，两边均为L型，按先竖再横。先自靠楼端降低，转角后沿墙分别向外端至B层。原正中主梯仍向上。"
-    c["当前设计说明"]="左右独立参数，灰石外梯，两段真跑、可迈步90°实体平台。无地下房间或门的推断，不动原南入口。"
+    c["当前设计说明"]="广场由两侧现有完整地面绕过护栏的端点，在贴楼平地进入加深起步坪，再先竖降再沿墙横降。首跑起点经石柱与扶手净空调整；下平台、横跑、正中八阶及门保持。"
+    c["非实测"]="局部卫护边与加深起步坪是满足判断可走通的模型估配，不冒称现状测绘。外栏不在落空前方开缺口；两端实际贴楼通行照片仅证大体方位。"
     c["落空切层"]=len(surfaces)
     v.update();return c

@@ -79,6 +79,7 @@ from check_dorm19_b1_side_stairs import check_dorm19_b1_side_stairs
 from check_dorm19_east_corner_cells import check_dorm19_east_corner_cells
 from check_dorm19_west_corner_cells import check_dorm19_west_corner_cells
 from check_dorm19_south_middle import check_dorm19_south_middle
+from check_dorm17_west import check_dorm17_west
 from check_dorm18_eave import check_dorm18_eave
 from refine_dorm18_eave import BANDS, HIDE, INFILL, SHAPE, SWITCH
 from check_health_north import check_health_north
@@ -276,6 +277,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_east_corner_cells"]=check_dorm19_east_corner_cells(exterior,active_layers)
     readback["B012_west_corner_cells"]=check_dorm19_west_corner_cells(exterior,active_layers)
     readback["B012_south_middle"]=check_dorm19_south_middle(exterior,active_layers)
+    readback["B021_west"]=check_dorm17_west(exterior,active_layers)
     readback["east_gate_letters"]=check_east_gate_letters(exterior)
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
@@ -395,6 +397,7 @@ with gzip.open(a.layers,"rt") as f:
     print("DORM19_EAST_CORNER_QA",json.dumps(check_dorm19_east_corner_cells(exterior,layers),ensure_ascii=False))
     print("DORM19_WEST_CORNER_QA",json.dumps(check_dorm19_west_corner_cells(exterior,layers),ensure_ascii=False))
     print("DORM19_SOUTH_MIDDLE_QA",json.dumps(check_dorm19_south_middle(exterior,layers),ensure_ascii=False))
+    print("DORM17_WEST_QA",json.dumps(check_dorm17_west(exterior,layers),ensure_ascii=False))
     print("DORM19_VEHICLE_QA",json.dumps(check_dorm19_vehicle_entry(exterior,layers),ensure_ascii=False))
     print("DORM19_B1_AND_UPPER_QA",json.dumps({"B012_b1_side_stairs":check_dorm19_b1_side_stairs(exterior,layers),"B012_east_inner_upper":check_dorm19_east_inner_upper(exterior,layers)},ensure_ascii=False))
     print("DORM19_SOUTH_QA",json.dumps({"entry":check_dorm19_south_entry(exterior,layers),"east_return":check_dorm19_south_east_return(exterior,layers),"west_return":check_dorm19_south_west_return(exterior,layers),"southwest":check_dorm19_southwest_lowwall(exterior,layers)},ensure_ascii=False))

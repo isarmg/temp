@@ -64,6 +64,7 @@ from refine_teaching_5 import apply_teaching_5, VIEWS as TEACHING_5_VIEWS
 from refine_priority_dorms import apply_priority_dorms, VIEWS as DORM17_VIEWS
 from refine_dorm17_north import apply_dorm17_north
 from refine_dorm17_east import apply_dorm17_east
+from refine_dorm17_west import apply_dorm17_west
 from refine_dorm16 import apply_dorm16, VIEWS as DORM16_VIEWS
 from refine_dorm9 import apply_dorm9, VIEWS as DORM9_VIEWS
 from refine_dorm15 import apply_dorm15, VIEWS as DORM15_VIEWS
@@ -490,6 +491,7 @@ def main(a):
     apply_priority_dorms(scene,parent,data)
     apply_dorm17_north(scene,parent,data)
     apply_dorm17_east(scene,parent,data)
+    apply_dorm17_west(scene,parent,data)
     apply_dorm18(scene,parent,data,full)
     apply_dorm18_south(scene,parent,full)
     apply_dorm18_upper(scene,parent,full)
