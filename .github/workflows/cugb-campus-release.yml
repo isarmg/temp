@@ -94,3 +94,45 @@ jobs:
             "$out/cugb-campus-integrated.blend" "$out/SHA256SUMS" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
             --title "北地校园 Blender · ${GITHUB_SHA:0:12}" --notes-file "$out/RELEASE-NOTES.md"
+
+      - name: Keep only the newest verified campus release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          tag="cugb-campus-${GITHUB_SHA:0:12}"
+          # An older re-run must never prune releases created by a newer commit.
+          if [[ "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]]; then
+            echo "Main was updated after this build; its successor will handle retention."
+            exit 0
+          fi
+          keep="$RUNNER_TEMP/cugb-retention-current.json"
+          gh api "$repo/releases/tags/$tag" > "$keep"
+          jq -e --arg sha "$GITHUB_SHA" '.target_commitish == $sha and .draft == false and (.published_at != null) and ([.assets[].name] | sort == ["SHA256SUMS","cugb-campus-integrated.blend"])' "$keep"
+          test "$(gh api "$repo/git/ref/tags/$tag" --jq .object.sha)" = "$GITHUB_SHA"
+          downloaded="$(mktemp -d)"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$downloaded" --pattern SHA256SUMS --pattern cugb-campus-integrated.blend
+          (cd "$downloaded" && sha256sum -c SHA256SUMS)
+          for name in SHA256SUMS cugb-campus-integrated.blend; do
+            digest="$(sha256sum "$downloaded/$name" | cut -d ' ' -f1)"
+            test "sha256:$digest" = "$(jq -r --arg name "$name" '.assets[] | select(.name == $name) | .digest' "$keep")"
+          done
+
+          old="$RUNNER_TEMP/cugb-retention-old.tsv"
+          gh api --paginate "$repo/releases?per_page=100" |
+            jq -r --slurpfile keep "$keep" '.[] | select(
+              .id != $keep[0].id and .draft == false and .published_at != null and
+              .published_at < $keep[0].published_at and
+              (.tag_name | test("^cugb-campus-([a-f0-9]{12}|v[0-9]+)$"))
+            ) | [.id, .tag_name] | @tsv' > "$old"
+          while IFS=$'\t' read -r id old_tag; do
+            [[ -n "$id" ]] || continue
+            if [[ "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]]; then
+              echo "Main has moved; leaving remaining releases for its successor."
+              exit 0
+            fi
+            echo "Removing superseded campus release $old_tag (tag unchanged)."
+            gh api --method DELETE "$repo/releases/$id"
+          done < "$old"

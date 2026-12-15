@@ -70,8 +70,8 @@ from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
 from refine_dorm19_west import check_dorm19_west
 from check_dorm19_east import check_dorm19_east
-from check_dorm18_south import check_dorm18_south
-from check_dorm18_upper import check_dorm18_upper
+from check_dorm18_eave import check_dorm18_eave
+from refine_dorm18_eave import BANDS, HIDE, INFILL, SHAPE, SWITCH
 from check_health_north import check_health_north
 from check_library_west import check_library_west
 from check_library_east import check_library_east
@@ -127,6 +127,38 @@ OFFICIAL_GYM={
     84372520,81848581,81848571,84372521,81848579,81848582,81848572,
     81848573,81848575,81848580,81848577,81848576,84372522,81848574,
 }
+
+def check_static_eave_controls(scene):
+    """Permit only local, frame-independent couplings to the B013 revision switch."""
+    (root,) = [o for o in scene.objects if o.get("档案编号") == "B013" and o.get("地图ID")]
+    modifier_paths = {f'modifiers["{HIDE}"].show_{view}' for view in ("viewport", "render")}
+
+    def expected(driver, expression):
+        assert driver.is_simple_expression and driver.expression == expression
+        (var,) = driver.variables
+        assert var.name == "enabled" and var.type == "SINGLE_PROP"
+        assert var.targets[0].id == root and var.targets[0].data_path == f'["{SWITCH}"]'
+
+    for obj in bpy.data.objects:
+        animation = obj.animation_data
+        if animation:
+            assert not animation.action and not animation.nla_tracks
+            if animation.drivers:
+                assert obj.name in {INFILL, BANDS} and obj.parent == root
+                assert {f.data_path for f in animation.drivers} == modifier_paths
+                for f in animation.drivers:
+                    expected(f.driver, "1-enabled")
+        keys = getattr(obj.data, "shape_keys", None)
+        if keys and keys.animation_data:
+            record = keys.animation_data
+            assert not record.action and not record.nla_tracks
+            if record.drivers:
+                assert obj == root or obj.parent == root
+                (f,) = record.drivers
+                assert f.data_path == f'key_blocks["{SHAPE}"].value'
+                expected(f.driver, "enabled")
+    assert not bpy.data.actions
+
 
 def child_collections(root):
     yield root
@@ -217,8 +249,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_east"]=check_dorm19_east(exterior,active_layers)
     with gzip.open(HERE.parent.parent/"model"/"campus-layers.json.gz","rt") as f:
         full_layers=json.load(f)
-    readback["B013_south"]=check_dorm18_south(exterior,full_layers)
-    readback["B013_upper"]=check_dorm18_upper(exterior,full_layers)
+    readback["B013_eave"]=check_dorm18_eave(exterior,full_layers)
+    check_static_eave_controls(exterior)
     readback["B031_north"]=check_health_north(exterior,full_layers)
     readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
@@ -235,9 +267,7 @@ extra=[o for o in exterior.objects if o.get("东区单栋例外")]
 assert len(extra)==2 and {o["档案编号"]:o["地图ID"] for o in extra}=={"B013":"w244249223","B031":"w436059505"}
 assert len([o for o in exterior.objects
             if o.get("档案编号") in ids and o.get("地图ID")])==57
-assert not any(o.animation_data and
-               (o.animation_data.action or o.animation_data.nla_tracks or o.animation_data.drivers)
-               for o in bpy.data.objects)
+check_static_eave_controls(exterior)
 assert len(bpy.data.actions)==0
 assert len(bpy.data.libraries)==0
 assert all(i.packed_file for i in bpy.data.images if i.source=="FILE")
