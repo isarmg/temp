@@ -80,13 +80,20 @@ from check_dorm19_east_corner_cells import check_dorm19_east_corner_cells
 from check_dorm19_west_corner_cells import check_dorm19_west_corner_cells
 from check_dorm19_south_middle import check_dorm19_south_middle
 from check_dorm19_west_inner_upper import check_dorm19_west_inner_upper
+from check_dorm19_east_inner_ledge_correction import check_dorm19_east_inner_ledge_correction
 from check_dorm17_west import check_dorm17_west
 from check_dorm17_northeast import check_dorm17_northeast
 from check_dorm17_south_upper import check_dorm17_south_upper
+from check_dorm17_southwest import check_dorm17_southwest
+from check_dorm17_south_lower import check_dorm17_south_lower
+from check_dorm17_north_door import check_dorm17_north_door
 from refine_dorm18_east_crown import SCOPE as B013_EAST_CROWN_SCOPE
 from check_dorm18_eave import check_dorm18_eave
 from check_dorm18_east_crown import check_dorm18_east_crown
 from check_dorm18_south_crown import check_dorm18_south_crown
+from check_dorm18_east_returns import check_dorm18_east_returns
+from check_dorm18_canopy_row import check_dorm18_canopy_row
+from refine_dorm18_east_returns import SCOPE as B013_EAST_RETURNS_SCOPE
 from refine_dorm18_south_crown import SCOPE as B013_SOUTH_CROWN_SCOPE
 from refine_dorm18_eave import BANDS, HIDE, INFILL, SHAPE, SWITCH
 from check_health_north import check_health_north
@@ -153,6 +160,7 @@ def check_static_eave_controls(scene):
     crown = bpy.data.collections[B013_EAST_CROWN_SCOPE]
     enabled_meshes = {bpy.data.objects[INFILL], bpy.data.objects[BANDS]} | set(crown.all_objects)
     enabled_meshes.update(bpy.data.collections[B013_SOUTH_CROWN_SCOPE].all_objects)
+    enabled_meshes.update(bpy.data.collections[B013_EAST_RETURNS_SCOPE].all_objects)
 
     def expected(driver, expression):
         assert driver.is_simple_expression and driver.expression == expression
@@ -274,6 +282,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B013_eave"]=check_dorm18_eave(exterior,full_layers)
     readback["B013_east_crown"]=check_dorm18_east_crown(exterior,full_layers)
     readback["B013_south_crown"]=check_dorm18_south_crown(exterior,full_layers)
+    readback["B013_east_returns"]=check_dorm18_east_returns(exterior,full_layers)
+    readback["B013_canopy_row"]=check_dorm18_canopy_row(exterior,full_layers)
     check_static_eave_controls(exterior)
     readback["B031_north"]=check_health_north(exterior,full_layers)
     readback["B025_southeast"]=check_teach11_southeast(exterior,full_layers,active_layers)
@@ -290,9 +300,13 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_west_corner_cells"]=check_dorm19_west_corner_cells(exterior,active_layers)
     readback["B012_south_middle"]=check_dorm19_south_middle(exterior,active_layers)
     readback["B012_west_inner_upper"]=check_dorm19_west_inner_upper(exterior,active_layers)
+    readback["B012_east_inner_ledge_correction"]=check_dorm19_east_inner_ledge_correction(exterior,active_layers)
     readback["B021_west"]=check_dorm17_west(exterior,active_layers)
     readback["B021_northeast"]=check_dorm17_northeast(exterior,active_layers)
     readback["B021_south_upper"]=check_dorm17_south_upper(exterior,active_layers)
+    readback["B021_southwest"]=check_dorm17_southwest(exterior,active_layers)
+    readback["B021_south_lower"]=check_dorm17_south_lower(exterior,active_layers)
+    readback["B021_north_door"]=check_dorm17_north_door(exterior,active_layers)
     readback["east_gate_letters"]=check_east_gate_letters(exterior)
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
@@ -413,9 +427,13 @@ with gzip.open(a.layers,"rt") as f:
     print("DORM19_WEST_CORNER_QA",json.dumps(check_dorm19_west_corner_cells(exterior,layers),ensure_ascii=False))
     print("DORM19_SOUTH_MIDDLE_QA",json.dumps(check_dorm19_south_middle(exterior,layers),ensure_ascii=False))
     print("DORM19_WEST_INNER_UPPER_QA",json.dumps(check_dorm19_west_inner_upper(exterior,layers),ensure_ascii=False))
+    print("DORM19_EAST_INNER_LEDGE_QA",json.dumps(check_dorm19_east_inner_ledge_correction(exterior,layers),ensure_ascii=False))
     print("DORM17_WEST_QA",json.dumps(check_dorm17_west(exterior,layers),ensure_ascii=False))
     print("DORM17_NORTHEAST_QA",json.dumps(check_dorm17_northeast(exterior,layers),ensure_ascii=False))
     print("DORM17_SOUTH_UPPER_QA",json.dumps(check_dorm17_south_upper(exterior,layers),ensure_ascii=False))
+    print("DORM17_SOUTHWEST_QA",json.dumps(check_dorm17_southwest(exterior,layers),ensure_ascii=False))
+    print("DORM17_SOUTH_LOWER_QA",json.dumps(check_dorm17_south_lower(exterior,layers),ensure_ascii=False))
+    print("DORM17_NORTH_DOOR_QA",json.dumps(check_dorm17_north_door(exterior,layers),ensure_ascii=False))
     print("DORM19_VEHICLE_QA",json.dumps(check_dorm19_vehicle_entry(exterior,layers),ensure_ascii=False))
     print("DORM19_B1_AND_UPPER_QA",json.dumps({"B012_b1_side_stairs":check_dorm19_b1_side_stairs(exterior,layers),"B012_east_inner_upper":check_dorm19_east_inner_upper(exterior,layers)},ensure_ascii=False))
     print("DORM19_SOUTH_QA",json.dumps({"entry":check_dorm19_south_entry(exterior,layers),"east_return":check_dorm19_south_east_return(exterior,layers),"west_return":check_dorm19_south_west_return(exterior,layers),"southwest":check_dorm19_southwest_lowwall(exterior,layers)},ensure_ascii=False))

@@ -1,11 +1,12 @@
 """Reopen QA for the B021 east façade. No saved changes to the supplied Blender file."""
 from collections import Counter
-from math import isclose
+from math import hypot, isclose
 from pathlib import Path
 import json
 import sys
 
 import bpy
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -62,6 +63,67 @@ def _group_counts(old):
     return {g.name:vs[g.index] for g in old.vertex_groups}
 
 
+def _placeholder_partition(o, fs):
+    """Classify untouched source quads by footprint edge; never infer from modifier count."""
+    pts = [o.matrix_world @ x.co for x in o.data.vertices]
+    bins = {i: {} for i in range(len(fs))}
+    owned = set()
+    for face in o.data.polygons:
+        v = tuple(face.vertices)
+        assert len(v) == 4 and not owned.intersection(v), ("bad source quad", face.index)
+        owned.update(v)
+        c = sum((pts[k] for k in v), Vector()) * .25
+
+        def distance(i):
+            f = fs[i]
+            u = min(f.w, max(0., (c-f.a).dot(f.v)))
+            p = f.p(u, 0., 0.)
+            return hypot(c.x-p.x, c.y-p.y)
+
+        bins[min(range(len(fs)), key=distance)][face.index] = v
+    return bins
+
+
+def _check_placeholder_masks(o, fs, east):
+    bins = _placeholder_partition(o, fs)
+    assert bins[4] == east, "east source-face classifier mismatch"
+    directions = {"西南旧版": {5, 6, 7, 8, 9, 10}, "北墙": {11}, "东墙": {4}}
+    ne = bpy.data.collections.get("21e · 学17楼 · 东北折面与格栅")
+    if ne is not None:
+        directions["东北"] = {0, 1, 2, 3}
+        assert ne["替换粗门窗面"] == 28 == sum(len(bins[i]) for i in directions["东北"])
+
+    want = {}
+    for label, sides in directions.items():
+        quads = {j: v for i in sides for j, v in bins[i].items()}
+        assert quads, label
+        want[label] = (quads, frozenset(k for v in quads.values() for k in v))
+
+    groups = _group_counts(o)
+    mod_targets = {}
+    # No stray, duplicated, overlapped, filtered-out, or partially shaped masks.
+    for mod in o.modifiers:
+        assert mod.type == "MASK" and mod.vertex_group not in mod_targets, mod.name
+        assert mod.show_viewport and mod.show_render and mod.invert_vertex_group and not mod.use_smooth, mod.name
+        assert mod.vertex_group in groups, mod.vertex_group
+        members = frozenset(groups[mod.vertex_group])
+        targets = [label for label, (_, verts) in want.items() if members == verts]
+        assert len(targets) == 1, (mod.name, mod.vertex_group, len(members))
+        label = targets[0]
+        assert label not in mod_targets.values(), label
+        assert (mod.name == MASK) == (mod.vertex_group == VG) == (label == "东墙"), mod.name
+        mod_targets[mod.vertex_group] = label
+    assert set(mod_targets.values()) == set(want), mod_targets
+    # Rebuild the exact masked/unmasked source-quad signatures from the allowed
+    # disjoint footprints, independent of modifier names or the order of assembly.
+    removed = set()
+    for quads, _ in want.values():
+        assert not removed.intersection(quads), "overlapping footprint masks"
+        removed.update(quads)
+    kept_sig = Counter(_quad_signature(o, p.index) for p in o.data.polygons if p.index not in removed)
+    return kept_sig, {label: len(quads) for label, (quads, _) in want.items()}
+
+
 def check_dorm17_east(scene,layers):
     f,fs=frame(layers)
     root=root_of(scene)
@@ -70,17 +132,13 @@ def check_dorm17_east(scene,layers):
     source_windows=placeholder(root)
     e_selected=east_placeholder_faces(source_windows,fs)
     assert len(e_selected)==140==c["东墙占位遮罩窗面"]
-    group_counts=_group_counts(source_windows)
-    assert group_counts[VG]=={i for q in e_selected.values() for i in q}
-    old_groups={m.vertex_group for m in source_windows.modifiers if m.type=="MASK" and m.name!=MASK}
-    assert len(old_groups)==2 and not any(group_counts[g]&group_counts[VG] for g in old_groups)
+    wanted_kept, mask_counts = _check_placeholder_masks(source_windows, fs, e_selected)
     mod=source_windows.modifiers[MASK]
-    assert mod.type=="MASK" and mod.vertex_group==VG and mod.invert_vertex_group and not mod.use_smooth
-    assert mod.show_viewport and mod.show_render
     v=scene.view_layers[0]
     v.update()
     dp=v.depsgraph
     new_faces=evaluated_faces(source_windows,dp)
+    assert new_faces == wanted_kept, "wrong whole-scene kept placeholder faces"
     try:
         mod.show_viewport=False
         v.update()
@@ -156,7 +214,7 @@ def check_dorm17_east(scene,layers):
     assert min(z for u,d,z in limits)<LOW+.001
     assert max(z for u,d,z in limits)<ROOF
     return {"east_wall_m":round(f.w,3),"editable_meshes":len(vols),"balcony_bays":len(BAYS),"balcony_rows":ROWS,
-            "east_only_old_quads":len(e_selected),"rays":dict(hits),"two_editable_sign_runs":True}
+            "east_only_old_quads":len(e_selected),"classified_placeholder_masks":mask_counts,"rays":dict(hits),"two_editable_sign_runs":True}
 
 
 def side_points(vols,fs):
