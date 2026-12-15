@@ -103,6 +103,7 @@ from refine_health_center import apply_health_center, VIEW as HEALTH_VIEW
 from refine_dorm18 import apply_dorm18, VIEWS as DORM18_VIEWS
 from refine_dorm18_south import apply_dorm18_south
 from refine_dorm18_upper import apply_dorm18_upper
+from refine_health_north import apply_health_north
 from refine_dorm19 import apply_dorm19, VIEWS as DORM19_VIEWS
 from refine_dorm19_arcades import apply_dorm19_arcades, VIEWS as DORM19_ARCADE_VIEWS
 from refine_dorm19_lintels import apply_dorm19_lintels
@@ -479,6 +480,7 @@ def main(a):
     apply_dorm18_south(scene,parent,full)
     apply_dorm18_upper(scene,parent,full)
     apply_health_center(scene,parent,data,full)
+    apply_health_north(scene,parent,full)
     apply_lecture_hall(scene,parent,data)
     apply_east_pair(scene,parent,data)
     apply_east1_rose(scene,parent,data)
@@ -597,7 +599,7 @@ def main(a):
                 "东门校名是校方中文标准字墨稿转制的独立封闭曲线，厚度和落位按实景估设；教3楼门牌字体替代和缺证处见资料集合。\n\n"
                 +"\n".join(f'{r["archive_code"]}  {r["name"] or "未标名"}  {r["key"]}'
                            for r in sorted(data["buildings"],key=lambda q:q["archive_code"]) if r["campus"])
-                +"\nB013  学18楼  w244249223 · 西界外指定单栋。\nB031  中国地质大学社区卫生服务中心  w436059505 · 西界外指定单栋，东玻璃门厅及南红砖翼。\n"
+                +"\nB013  学18楼  w244249223 · 西界外指定单栋。\nB031  中国地质大学社区卫生服务中心  w436059505 · 西界外指定单栋，东玻璃门厅、南红砖翼和已核北立面。\n"
                 +"\n体育馆室内：\n"+"\n".join(names)+"\n")
     a.out.mkdir(parents=True,exist_ok=True)
     bpy.context.window.scene=scene

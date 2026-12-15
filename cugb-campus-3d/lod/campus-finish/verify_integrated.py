@@ -72,6 +72,7 @@ from refine_dorm19_west import check_dorm19_west
 from check_dorm19_east import check_dorm19_east
 from check_dorm18_south import check_dorm18_south
 from check_dorm18_upper import check_dorm18_upper
+from check_health_north import check_health_north
 from check_library_west import check_library_west
 from check_library_east import check_library_east
 from check_library_returns import check_library_returns
@@ -216,6 +217,7 @@ if exterior.get(SCOPE_CUT_MARK):
         full_layers=json.load(f)
     readback["B013_south"]=check_dorm18_south(exterior,full_layers)
     readback["B013_upper"]=check_dorm18_upper(exterior,full_layers)
+    readback["B031_north"]=check_health_north(exterior,full_layers)
     readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
     readback["B012_north"]=check_dorm19_street(exterior,active_layers)
