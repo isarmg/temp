@@ -14,12 +14,125 @@ import bpy
 from mathutils import Vector
 
 LOD=Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(LOD),str(LOD.parent)]
+sys.path[:0]=[str(Path(__file__).resolve().parent),str(LOD),str(LOD.parent)]
 from build_blender import collection,in_ring,surface
 from build_east_gate import Batches,noise_mat,rgb,CFG
+from refine_east_gate import refinate_gate
+from refine_east_gate_fixed import apply_east_gate_fixed
+from refine_dongxu_lamps import add_lamps
+from refine_teaching_lane import apply_teaching_lane
+from refine_miaoyuan_pergola import apply_miaoyuan_pergola, VIEW as MIAOYUAN_VIEW
+from refine_zhongbei import refine_zhongbei
+from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
+from facade_landmarks import apply_facades
+from refine_library_east import apply_library_east
+from refine_library_west import apply_library_west
+from refine_library_returns import apply_library_returns
+from refine_library_terrace import apply_library_terrace
+from refine_library_north import apply_library_north
+from refine_library_ribs import apply_library_ribs
+from refine_teach2_parking import apply_teach2_parking
+from refine_diagonal_grove import apply_diagonal_grove
+from refine_jingyuan_sward import apply_jingyuan_sward
+from refine_senyuan_ginkgos import apply_senyuan_ginkgos
+from refine_senyuan_canopy import apply_senyuan_canopy
+from refine_east_gate_diagonal_road import apply_east_gate_diagonal_road
+from refine_yaolan_east_road import apply_yaolan_east_road
+from refine_conference import apply_conference
+from refine_summer_plaza import build as refine_summer_plaza
+from refine_teaching_east import apply_east_teaching
+from refine_teaching import apply_teaching
+from refine_east_signs import apply_east_signs
+from refine_east_gate_letters import apply_east_gate_letters
+from refine_history_museum import refine_history_museum, VIEW_NAMES as MUSEUM_VIEWS
+from refine_dining_b036 import apply_dining_b036, VIEWS as DINING_VIEWS
+from refine_teach2_corner import apply_teach2_corner, VIEW as TEACH2_CORNER_VIEW
+from refine_teaching24_ends import apply_teaching24_ends, VIEWS as TEACHING24_END_VIEWS
+from refine_teaching_corners import apply_teaching_corners, VIEWS as TEACHING_CORNER_VIEWS
+from refine_research_garden import apply_research_garden, VIEWS as RESEARCH_GARDEN_VIEWS
+from refine_research import apply_research, RESEARCH_VIEWS
+from refine_teaching_24 import apply_teaching_24, VIEWS as TEACHING_24_VIEWS
+from refine_teach4_west import apply_teach4_west
+from refine_teach3_west import apply_teach3_west
+from refine_teaching_1 import apply_teaching_1, VIEWS as TEACHING_1_VIEWS
+from refine_teach1_west import apply_teach1_west
+from refine_yifu import apply_yifu, YIFU_VIEWS
+from refine_yifu_crest_current import apply_yifu_current_crest
+from refine_teaching_5 import apply_teaching_5, VIEWS as TEACHING_5_VIEWS
+from refine_priority_dorms import apply_priority_dorms, VIEWS as DORM17_VIEWS
+from refine_dorm17_north import apply_dorm17_north
+from refine_dorm17_east import apply_dorm17_east
+from refine_dorm16 import apply_dorm16, VIEWS as DORM16_VIEWS
+from refine_dorm9 import apply_dorm9, VIEWS as DORM9_VIEWS
+from refine_dorm15 import apply_dorm15, VIEWS as DORM15_VIEWS
+from refine_east_pair import apply_east_pair, VIEWS as EAST_PAIR_VIEWS
+from refine_east1_rose import apply_east1_rose, VIEW as EAST1_ROSE_VIEW
+from refine_teach12_sign import apply_teach12_sign, VIEW as TEACH12_SIGN_VIEW
+from refine_gym_crest_2026 import apply_gym_crest
+from refine_teach13_north import apply_teach13_north
+from refine_teach13_entry_steps import apply_teach13_entry_steps
+from refine_teach13_north_glazing import apply_teach13_north_glazing
+from refine_teach13_east_galleries import apply_teach13_east_galleries
+from refine_teach13_south import apply_teach13_south
+from refine_teach13_west_upper import apply_teach13_west_upper
+from refine_teach13_sw_openings import apply_teach13_sw_openings
+from refine_research_east_sign import apply_research_east_sign
+from refine_research_east_upper import apply_research_east_upper
+from refine_grandstand import apply_grandstand, VIEWS as STAND_VIEWS
+from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
+from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_U
+from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
+from refine_lecture_hall import apply_lecture_hall, VIEWS as LECTURE_VIEWS
+from refine_zhongbei_gate import apply_zhongbei_gate
+from refine_zhongbei_ginkgos import apply_zhongbei_ginkgos
+from refine_zhongbei_gate_hardware import apply_zhongbei_gate_hardware
+from refine_east_tree_crowns import apply_east_tree_crowns
+from refine_b015_ginkgo import apply_b015_ginkgo
+from refine_museum_ginkgo_crowns import apply_museum_ginkgo_crowns
+from refine_ne_gate_low_rows import apply_ne_gate_low_rows
+from refine_ne_gate_parcel_strip import apply_ne_gate_parcel_strip
+from refine_scope_correction import remove_exterior
+from refine_dongxu_sward import apply_dongxu_sward
+from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
+from ground_rough_masses import apply_rough_grounding
+from refine_b038_south import apply_b038_south
+from refine_b047_north import apply_b047_north
+from refine_b066_west import apply_b066_west
+from refine_health_center import apply_health_center, VIEW as HEALTH_VIEW
+from refine_dorm18 import apply_dorm18, VIEWS as DORM18_VIEWS
+from refine_dorm19 import apply_dorm19, VIEWS as DORM19_VIEWS
+from refine_dorm19_arcades import apply_dorm19_arcades, VIEWS as DORM19_ARCADE_VIEWS
+from refine_dorm19_lintels import apply_dorm19_lintels
+from refine_dorm19_street import apply_dorm19_street
+from refine_dorm19_west import apply_dorm19_west
+from refine_dorm19_east import apply_dorm19_east
+from refine_teach2_north import apply_teach2_north
+from refine_zhongbei_approach_road import apply_zhongbei_approach_road
+from refine_teaching13_west import apply_teaching13_west, VIEWS as TEACHING13_WEST_VIEWS
+from refine_canteens import apply_canteens, VIEWS as CANTEEN_VIEWS
+from refine_dorm_east import apply_dorm_east, VIEWS as DORM_VIEWS
+from refine_yaolan_b029 import refine_yaolan_b029
+from refine_admin_building import refine_admin_building, VIEW_NAMES as ADMIN_VIEWS
 
 R=random.Random(20261214)
 SOURCE="https://www.cugb.edu.cn/pano/qjxy/b/"
+SIGN_VIEWS=("gate-signs","b008-signs","b008-info-signs")
+TEACH2_CORNER_VIEWS={"teaching2-corner":TEACH2_CORNER_VIEW}
+SOUTH_DORM_VIEWS=DORM16_VIEWS | DORM9_VIEWS | DORM15_VIEWS
+HEALTH_VIEWS={"health-center":HEALTH_VIEW}
+DONGXU_VIEWS={"dongxu-statue":DONGXU_VIEW}
+B025_VIEWS={"testing-east":TESTING_EAST_VIEW}
+WEST_TRACK_VIEWS={"west-field-track":WEST_TRACK_VIEW}
+MIAOYUAN_VIEWS={"miaoyuan-pergola":MIAOYUAN_VIEW}
+TEACH12_SIGN_VIEWS={"teach12-sign":TEACH12_SIGN_VIEW}
+EAST1_ROSE_VIEWS={"east1-rose":EAST1_ROSE_VIEW}
+B033_VIEW="教10楼 · 马克思主义学院西门"
+TEACHING_VIEWS={
+    "teaching-14-entrance":("教14楼 · 东门雨篷",(210,245.5,1.91),(202.9,244.45,3.19),15),
+    "teaching-14-passage":("教14楼 · 南端通道",(215.1,206.93,2.13),(204.4,210.4,3.03),20),
+    "teaching-12-north":("教12楼 · 北面入口",(241.3,270.8,2.26),(250.2,260.3,4.18),23),
+    "teaching-12-angle":("教12楼 · 东北转角",(294.8,272.6,3.45),(273,254,10.85),23),
+}
 
 def within(x,y,rings):
     return in_ring(x,y,rings[0]) and not any(in_ring(x,y,r) for r in rings[1:])
@@ -70,7 +183,7 @@ def landscape(parent,data):
         if spot.get("name")=="夏日广场":continue
         rings=spot["polygon"]; ring=rings[0]
         title=spot.get("name") or spot["key"]
-        surface(title+" · 原边界草皮",rings,.159,ground,m["ground"])
+        surface(title+" · 原边界草皮",rings,.024,ground,m["ground"])
         x0=min(p[0] for p in ring);x1=max(p[0] for p in ring)
         y0=min(p[1] for p in ring);y1=max(p[1] for p in ring)
         area=.5*abs(sum(ax*by-ay*bx for (ax,ay),(bx,by) in edges(ring,True)))
@@ -131,11 +244,91 @@ def landscape(parent,data):
     col["补充理想化树木数量"]=len(seen)
     return len(seen)
 
-def studio(scene,parent):
+def avenue(parent,data):
+    col=collection("07 · 摇篮路的杨树、林下草带与步道",parent)
+    col["设计说明"]="沿实际摇篮路轮廓两侧理想化生成；非逐树定位。保留车道与开放步道。"
+    b=Batches(col)
+    road=next(r["polygon"][0] for r in data["road_surfaces"] if r["name"]=="摇篮路")
+    campus=data["campus"]
+    obstacle=[v["polygon"] for v in data["buildings"]]+[
+        v["polygon"] for v in data["road_surfaces"] if v["name"]!="摇篮路"]
+    bark=noise_mat("杨树 · 老皮裂纹","493f34","8b7c62",.89,7,130,.018)
+    leaf=[noise_mat("杨树 · 碎叶"+str(i),a,c,.80,7,140,.001)
+          for i,(a,c) in enumerate([("3e5728","66894a"),("304b2d","577740"),
+                                    ("506535","91a65e"),("63723d","b4b77b")])]
+    grass=noise_mat("主路树带短草","455632","778769",.92,2,100,.011)
+    paver=noise_mat("林荫路暖灰人行道","8d8c7d","bab7a5",.87,1.8,106,.007)
+    root=noise_mat("树池透水铺地","676458","938b75",.84,11,130,.009)
+    def yedges(x):
+        ys=[b+(e-b)*(x-a)/(c-a) for (a,b),(c,e) in edges(road,True)
+            if (a<=x<c) or (c<=x<a)]
+        return (min(ys),max(ys)) if len(ys)>=2 else None
+    scope=data["scope"]
+    def valid(x,y):
+        return (x>=scope["boundary_x_at_y_zero_m"]+scope["x_per_y_slope"]*y+.09
+                and within(x,y,campus) and not any(within(x,y,p) for p in obstacle))
+    for ob in bpy.context.scene.objects:
+        if ob.name.startswith(("摇篮路高杨","高杨 ·")):
+            ob.hide_render=True;ob.hide_set(True)
+    for x in range(-90,501,4):
+        e,f=yedges(x),yedges(x+4)
+        if not e or not f: continue
+        for j,sign in enumerate((-1,1)):
+            for lo,hi,material,label in ((.33,1.72,paver,"连续浅暖人行道"),(1.78,3.37,grass,"路旁间断草带")):
+                pts=[(x,e[j]+sign*lo,.004),(x+4,f[j]+sign*lo,.004),
+                     (x+4,f[j]+sign*hi,.004),(x,e[j]+sign*hi,.004)]
+                if all(valid(px,py) for px,py,_ in pts):
+                    b.surf(label,material,pts,[(0,1,2,3)] if sign==1 else [(3,2,1,0)])
+    count=0
+    for nominal in range(-93,503,14):
+        for j,sign in enumerate((-1,1)):
+            x=nominal+R.uniform(-1.4,1.4)
+            e=yedges(x)
+            if not e:continue
+            y=e[j]+sign*R.uniform(2.38,2.78)
+            if not valid(x,y):continue
+            height=R.uniform(10.8,15.4);rad=R.uniform(1.63,2.69)
+            sway=R.uniform(-.42,.46)
+            b.tube("高大杨树 · 微弯树干",bark,(x,y,.005),(x+sway,y+.15,height*.91),.018*height,.004*height,10)
+            b.box("树池地块",root,x,y,.012,.91,.91,.027,.05)
+            for k in range(11):
+                t=math.tau*R.random()
+                fr=.40+.045*k; z=height*fr
+                rr=rad*(.69+.30*math.sin(math.pi*k/11))
+                a=(x+math.cos(t)*rr,y+math.sin(t)*rr,z+R.uniform(.82,2.7))
+                origin=(x+sway*fr,y,z-.52)
+                b.tube("杨树外伸分枝",bark,origin,a,.069*(1-.045*k),.015,7)
+                for n in range(23):
+                    mix=R.uniform(.51,1.22)
+                    u=origin[0]+(a[0]-origin[0])*mix+R.gauss(0,.40)
+                    v=origin[1]+(a[1]-origin[1])*mix+R.gauss(0,.38)
+                    w=origin[2]+(a[2]-origin[2])*mix+R.gauss(.16,.46)
+                    zrad=R.uniform(.145,.350)
+                    b.leaf("杨树微簇叶片",leaf[R.randrange(4)],u,v,w,zrad*R.uniform(.75,1.35),zrad,zrad*.48)
+            for _ in range(27):
+                u=x+sway+R.gauss(0,.48);v=y+R.gauss(0,.48)
+                w=height*.93+R.gauss(0,.39);r=R.uniform(.16,.32)
+                b.leaf("杨树顶冠新叶",leaf[R.randrange(4)],u,v,w,r,r*.80,r*.80)
+            count+=1
+    for o in b.flush():
+        if not o or o.type!="MESH":continue
+        for mod in o.modifiers:
+            if mod.type!="NODES":continue
+            g=mod.node_group
+            try:
+                smooth=g.nodes.new("GeometryNodeSetShadeSmooth")
+                mat=next(n for n in g.nodes if n.bl_idname=="GeometryNodeSetMaterial")
+                inst=next(n for n in g.nodes if n.bl_idname=="GeometryNodeInstanceOnPoints")
+                g.links.new(mat.outputs["Geometry"],smooth.inputs["Geometry"])
+                g.links.new(smooth.outputs["Geometry"],inst.inputs["Instance"])
+            except RuntimeError:pass
+    col["杨树模型数量"]=count
+
+def studio(scene,parent,data):
     # A coherent, softly directional afternoon rather than an unlit GIS browse.
     old=next((o for o in scene.objects if o.type=="LIGHT" and o.name.startswith("三月东门")),None)
     if old:
-        target=Vector((-.64,-.55,.53))
+        target=Vector((.51,-.57,.64))
         old.rotation_euler=(-target).to_track_quat("-Z","Y").to_euler()
         old.data.energy=2.52;old.data.angle=math.radians(1.12)
         old.data.color=(1,.88,.74)
@@ -151,10 +344,23 @@ def studio(scene,parent):
         o.location=eye;o.rotation_euler=(Vector(at)-o.location).to_track_quat("-Z","Y").to_euler()
         return o
     views={
-       "overview":still("东段俯瞰", (760,-410,620),(286,167,1),45,980),
+       "overview":still("东段俯瞰", (684,-472,620),(210,105,1),45,1030),
        "walk":still("摇篮路 · 人行视角",(405,128.65,1.74),(290,125.35,3.0),28),
-       "gate":still("东校门 · 入口广场",(526,6.2,1.78),(488,6.2,4.35),24)
+       "library":still("图书馆 · 南向阶梯",(263,131,4.05),(256,163,6.4),18),
+       "sports":still("体育馆 · 东北外立面",(41,113,2.75),(16,92,6.65),24),
+       "junction":still("中北路 · 静态过街",(136,166,1.73),(133,205,2.98),23),
+       "conference":still("国际会议中心 · 完整外形",(-212,114,1.65),(-140,179,30.8),33),
+       "conference-east":still("国际会议中心 · 东侧外立面",(-102.7,220,2),(-114.3,202,7.35),21),
+       "gate":still("东校门 · 入口广场",(528.8,11.65,1.71),(496.0,11.88,3.35),14.5),
+       "gate-signs":still("字牌 · 东门两翼校名",(535.0,10.65,1.85),(510,11.9,1.1),19),
+       "b008-signs":still("字牌 · 教3楼蓝白号牌",(444.2,141.4,7.4),(441.08,151,8.19),65),
+       "b008-info-signs":still("字牌 · 信息工程学院入口",(493.2,143.3,1.77),(496.2,151.13,2.14),65)
     }
+    for group in (TEACHING_VIEWS,DINING_VIEWS,RESEARCH_VIEWS,
+                  TEACHING_24_VIEWS,TEACHING_1_VIEWS,YIFU_VIEWS,TEACHING_5_VIEWS,DORM_VIEWS,CANTEEN_VIEWS,TEACHING13_WEST_VIEWS,DORM17_VIEWS,DORM18_VIEWS,DORM19_VIEWS,RESEARCH_GARDEN_VIEWS,TEACHING_CORNER_VIEWS,TEACHING24_END_VIEWS,TEACH2_CORNER_VIEWS,SOUTH_DORM_VIEWS,HEALTH_VIEWS,LECTURE_VIEWS,DONGXU_VIEWS,EAST_PAIR_VIEWS,B025_VIEWS,STAND_VIEWS,WEST_TRACK_VIEWS,TEACH12_SIGN_VIEWS,EAST1_ROSE_VIEWS,MIAOYUAN_VIEWS):
+        views.update({key:still(*pose) for key,pose in group.items()})
+    face10=teaching10_face(data)
+    views["teach10-west"]=still(B033_VIEW,face10.p(TEACH10_U+4.2,9.9,2.33),face10.p(TEACH10_U+1.70,.25,4.02),25)
     scene.camera=views["overview"]
     return views
 
@@ -180,20 +386,224 @@ def main(a):
     bpy.ops.wm.open_mainfile(filepath=str(a.base.resolve()))
     scene=bpy.context.scene;scene.name="主场景 · 国际会议中心及以东"
     parent=next(c for c in scene.collection.children if c.name.startswith("LOD ·"))
-    # Preserve the original split municipal labels, not two claims about one building.
+    # The first high-detail dining overlay was authored in site coordinates;
+    # cancel the B036 parent's transform so it is not translated a second time.
+    corrected=[]
+    for ob in scene.objects:
+        if ob.name.startswith("餐饮楼") and ob.parent and ob.parent.get("地图ID")=="w627109330":
+            ob.matrix_parent_inverse=ob.parent.matrix_world.inverted()
+            corrected.append(ob.name)
+    scene["餐饮楼立面校正"]="；".join(corrected)
+    confirmed_names=json.loads((Path(__file__).with_name("verified-building-names.json")).read_text(encoding="utf8"))
+    by_id={r["id"]:r for r in confirmed_names["corrections"]}
     for obj in scene.objects:
-        if obj.get("档案编号") in ("B019","B105"):
-            obj["名称说明"]="地调楼=教14楼，两个底图轮廓的归属仍待地图位置核对。"
+        row=by_id.get(obj.get("档案编号"))
+        if not row:continue
+        assert obj.get("地图ID")==row["osm"], f"Building identity changed: {row['id']}"
+        obj["校方平面图建筑名"]=row["name"]
+        obj["原底图标签"]=row["prior"]
+        obj["来源 · 原校方平面"]=confirmed_names["official_tour"]
+        obj.name=f"{row['id']} · {row['name']} · {row['osm']}"
+    for row in data["buildings"]:
+        if row["archive_code"] in by_id:
+            row["name"]=by_id[row["archive_code"]]["name"]
+    plaza=refine_summer_plaza(data,parent)
+    scene["夏日广场参考源"]=plaza["参考照片"]
     n=landscape(parent,data)
-    views=studio(scene,parent)
+    avenue(parent,data)
+    refinate_gate(scene,parent,data)
+    apply_east_gate_fixed(scene,parent)
+    refine_zhongbei(scene,parent,data)
+    street_views=refine_zhongbei_walk(scene,parent,data)
+    facades=apply_facades(scene,data)
+    bpy.context.view_layer.update()
+    apply_library_east(scene)
+    apply_library_west(scene)
+    apply_library_returns(scene)
+    apply_library_terrace(scene)
+    apply_library_north(scene)
+    apply_library_ribs(scene)
+    scene["全景立面更新"]= " / ".join(facades)
+    conference=apply_conference(scene,data)
+    scene["国际会议中心外立面网格"]=conference["objects"]
+    scene["国际会议中心旧件隐藏"]=conference["superseded"]
+    teaching=apply_east_teaching(parent,data)
+    bpy.context.view_layer.update()
+    apply_teach3_west(scene,parent,data)
+    studies=apply_teaching(scene,data)
+    scene["教3楼和综合教学楼立面索引"]="B008 / B011"
+    scene["教3楼和综合教学楼新增网格"]=len(teaching.all_objects)
+    scene["教12楼和教14楼新增网格"]=sum(r["objects"] for r in studies.values())
+    scene["教12楼与教14楼门牌"]="按全景判读楼号，用简化笔画表现；不代表实景字体。"
+    signs=apply_east_signs(parent,data)
+    apply_east_gate_letters(scene)
+    scene["字牌细化索引"]="东门校名两翼 / B008 教3楼入口"
+    scene["字牌细化对象数"]=len(signs.all_objects)
+    views=studio(scene,parent,data)
+    views.update(street_views)
+    museum_views=refine_history_museum(scene,parent,data)
+    views.update(museum_views)
+    # Add surface details to existing archive roots; do not count them twice.
+    apply_dining_b036(scene,parent,data)
+    apply_research(scene,data)
+    apply_research_garden(scene,parent,data)
+    bpy.context.view_layer.update()
+    apply_teaching_24(scene,parent,data)
+    apply_teach4_west(scene,parent,data)
+    views.update(refine_admin_building(scene,parent,data))
+    bpy.context.view_layer.update()
+    apply_teaching_1(scene,parent,data)
+    apply_yifu(scene,data)
+    apply_yifu_current_crest(scene,parent,data)
+    bpy.context.view_layer.update()
+    refine_yaolan_b029(scene,parent,data)
+    # The east doorway planting references Yifu’s existing folded leaves.
+    apply_teaching_5(scene,data)
+    dormitories=apply_dorm_east(scene,parent,data)
+    scene["宿舍新增外立面网格"]=len(dormitories.all_objects)
+    canteens=apply_canteens(scene,parent,data)
+    scene["双餐厅新增网格"]=sum(v["objects"] for v in canteens.values())
+    west=apply_teaching13_west(scene,parent,data)
+    scene["综合教学楼西面新增网格"]=len(west.objects)
+    with gzip.open(LOD.parent/"model/campus-layers.json.gz","rt") as f: full=json.load(f)
+    apply_priority_dorms(scene,parent,data)
+    apply_dorm17_north(scene,parent,data)
+    apply_dorm17_east(scene,parent,data)
+    apply_dorm18(scene,parent,data,full)
+    apply_health_center(scene,parent,data,full)
+    apply_lecture_hall(scene,parent,data)
+    apply_east_pair(scene,parent,data)
+    apply_east1_rose(scene,parent,data)
+    apply_teach10(scene,parent,data)
+    apply_teach13_north(scene,parent,data)
+    apply_teach13_entry_steps(scene,parent,data)
+    apply_teach13_north_glazing(scene,parent,data)
+    apply_teach13_east_galleries(scene,parent,data)
+    apply_teach13_south(scene,parent,data)
+    apply_teach13_west_upper(scene,parent,data)
+    apply_teach13_sw_openings(scene,parent,data)
+    apply_research_east_sign(scene,data)
+    apply_research_east_upper(scene,parent,data)
+    apply_testing_east(scene,parent,data)
+    apply_rough_grounding(scene)
+    apply_b038_south(scene,parent,data)
+    apply_b047_north(scene,parent,data)
+    apply_b066_west(scene,parent,data)
+    apply_grandstand(scene,parent,data)
+    apply_west_track(scene,parent,data)
+    uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
+    uncertain["原底图标签"]="中国地质大学校医院"
+    uncertain["地图名称"]="未确认楼名"
+    uncertain["校方平面图建筑名"]="未确认楼名"
+    uncertain["状态"]="保留底图粗体量，同名不能证实院舍；公开青玻璃门厅为 B031。"
+    uncertain.name="B030 · 未确认楼名 · w436059504"
+    # Keep the original source label in the archaeology above; reflect the
+    # verification result in the reader-facing scene index only.
+    next(q for q in data["buildings"] if q["archive_code"]=="B030")["name"]="未确认楼名（底图原标校医院）"
+    apply_dorm19(scene,parent,data)
+    apply_dorm19_arcades(scene,parent,data)
+    apply_dorm19_lintels(scene,parent,data)
+    apply_dorm19_street(scene,parent,data)
+    apply_dorm19_west(scene,parent,data)
+    apply_dorm19_east(scene,parent,data)
+    apply_teaching_corners(scene,parent,data)
+    apply_teach1_west(scene,parent,data)
+    apply_teaching24_ends(scene,parent,data)
+    bpy.context.view_layer.update()
+    apply_teach12_sign(scene,parent,data)
+    apply_teach2_corner(scene,parent,data)
+    apply_teach2_north(scene,parent,data)
+    apply_dorm16(scene,parent,data)
+    apply_dorm9(scene,parent,data)
+    apply_dorm15(scene,parent,data)
+    gate=bpy.data.collections["04 · 东门双弧石门、雕像、护栏"]
+    statue_parts=[o for o in gate.objects
+                  if o.name.startswith(("中轴雕像 · ","雕像剪影 · ")) or o.name=="雕像石台"]
+    assert len(statue_parts)==10
+    monument=collection("冬旭广场毛泽东像（剪影示意）",gate)
+    for part in statue_parts:
+        monument.objects.link(part)
+        gate.objects.unlink(part)
+    monument["校方地名来源"]="https://www.cugb.edu.cn/xynews/43236.jhtml"
+    monument["说明"]="位于冬旭广场西侧，面向东；保留原示意几何供复核，新外观与台基见子集合。"
+    apply_dongxu_statue(scene)
+    apply_zhongbei_gate(scene,parent,data)
+    apply_zhongbei_ginkgos(scene,parent,data)
+    apply_zhongbei_gate_hardware(scene,parent,data)
+    apply_zhongbei_approach_road(scene,parent,data)
+    apply_east_tree_crowns(scene,parent,data)
+    apply_b015_ginkgo(scene,parent,data)
+    apply_museum_ginkgo_crowns(scene,parent,data)
+    apply_ne_gate_low_rows(scene,parent,data)
+    apply_ne_gate_parcel_strip(scene,parent,data)
+    add_lamps(scene,parent)
+    apply_dongxu_sward(scene,parent)
+    apply_diagonal_grove(scene,parent,data)
+    apply_jingyuan_sward(scene,parent,data)
+    apply_senyuan_ginkgos(scene,parent,data)
+    apply_senyuan_canopy(scene,parent,data)
+    apply_teaching_lane(scene,parent,data)
+    apply_miaoyuan_pergola(scene,parent,data)
+    apply_east_gate_diagonal_road(scene,parent,data)
+    apply_yaolan_east_road(scene,parent,data)
+    apply_teach2_parking(scene,parent)
+    views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
+    apply_gym_crest()
     scene["成景说明"]="东段建筑、主路与广场按底图；景观小品、树木和铺装作理想化。"
     scene["拍摄配置"]="仅静态视角，无关键帧、无视频。"
+    index=bpy.data.texts.new("北地东段 · 场景和楼栋索引")
+    index.write("在 Blender 的场景列表切换室外主场景与体育馆室内。\n"
+                "室内保留房间局部坐标，不把推定方位当真实测绘。篮球馆 2026 版中场盾徽参照官方实照；旧全景圆徽不混入。\n"
+                "主路、广场与建筑轮廓来自开放底图；树木小品按理想化生成。\n"
+                "东门冬旭广场西侧：毛泽东像面东，依校方全景重建手臂姿势、衣摆、台基和四级前阶；非扫描肖像。像旁成对卷臂球灯按后勤近照和雪景原片复原。教2与教3之间按后勤报道补局部贴地灰石板，两端渐合原地面，无新增门或围挡。淼园按官方全景复原中西段一组黑钢暖木折廊、灰石和坐凳，其他未证平台不追加。\n"
+                "B059 东2楼与 B064 东1楼：以校方2026年9月照片为准，精修新通道对看的两面立面和通道；未外推未见各面。\n"
+                "B033 教10楼西门：教10楼与马克思主义学院两块活字。B025 测试楼（教11楼）：东门和低部窗，蓝牌文字不可辨未补。\n"
+                "B020 老阶梯教室：按全景建南面玻璃带和西面方砖、角门；未补不可辨的北东侧。\n"
+                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038仅南面有实证；B047仅北面中段有实证，两栋楼名及其余立面未核。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066仅复原西立面，不改档案名称、屋顶或邻近连廊。\n"
+                "B095 西运动场看台：波浪棚、分色座席与原足球场方向一致；环道由模板重建，非测绘。\n"
+                "教2楼朝淼园北凹段依据两站全景复原；两侧短翼未改。学19楼中北路侧外西墙中高段按全景复原，西北端车库未测。\n"
+                "东门斜路接冬旭广场内侧，不穿门柱；摇篮路东段沿原路轴拟合宽度并开放五个支口，非实测。\n"
+                "中北路：门内北段保留原路轴，按实景拟合慢行带与人行铺面，宽度非实测。过街路漆、馆前步道与树冠母版可分别编辑，静态观察点仅用于核验。\n"
+                "B065 校史馆：西立面、入口、坡道和逐字手绘的「校史館」在同一馆体下。其他面未核实。\n"
+                "B036 餐饮中心：北门四级台阶、六枚替代活字与夏日广场一侧东立面。背面未测绘。\n"
+                "B010 科研楼（综合科研楼）：南面折窗、三段雨篷、东侧近段三组低窗、高位五窄窗与立肋、东草地与北鸢尾；北墙和东侧北段仍为示意。窗排不是楼层数。\n"
+                "B006 教5楼：东侧四柱门廊与北面次门，门楣按全景手绘。屋面依较新实景只留立杆，西、南立面和屋顶均未测绘。\n"
+                "B016 图书馆：东南、西南两翼窗罩、侧门、南侧石基和平台东西两侧双跑楼梯均按校方全景复原。保留原南门与中央主阶。北面西段实景可见窗和西北转角五道石肋已补；其余北面与屋顶未核。\n"
+                "晶园：沿用现有树位，精修树冠、短草、竹篱和根部；森园银杏为既有两处代表性树位，不是实测树数。\n"
+                "B007 教1楼：南侧暖砖高框、圆角窗裙和首层菱格。院系经核，未知门牌不推断。\n"
+                "B017 逸夫楼：西端「逸夫实验楼」五字和东端玻璃雨篷是同一栋楼的两处南门。东短翼南面高墙按更新的现场状况使用新版盾徽；安装尺寸、东墙与屋面未测绘。\n"
+                "B018 综合办公楼（行政楼）：图书馆侧东门、南面、西翼与内院，蓝底楼牌按字分曲线。北端与屋顶简化。\n"
+                "B009 教2楼：南院宽檐与地球科学与资源学院门牌；B029 教4楼：临路窄窗、玻璃门罩与经济管理学院门牌。\n"
+                "教2楼东短面、东南转角开启窗扇及教4楼东南角有校方全景参考。教2步道落地、教13扶手落到对应踏面；未补不明的门。\n"
+                "教2楼、教4楼牌为替代活字。教4楼小门位置为视觉估设。\n"
+                "教4楼前摇篮路北侧四株杨树：枝梢、叶柄和折叶母版可编辑，形态为理想化示意。\n"
+                "B022 教工餐厅：南山墙出口、东面入口及夹道。B027 清真餐厅：东面偏门和低砖附翼。未复原内部、背面或小牌字。\n"
+                "B028 学16楼、B024 学9楼、B026 学15楼：按校方全景精修局部外立面，楼高和未见侧面未逐面测量。\n"
+                "B014 学14楼：夏日广场东侧五层凹庭；B015 学10楼：北面灰框红砖和已见外门。只补可核立面，未认定正门。\n"
+                "B008 教3楼：南面参照及西端六轴三排；B011 综合教学楼：北面、东面入口与西门、下三道和新增五道西侧悬挑廊；西侧尺寸估设。北主雨棚西端方柱按校方全景复原教13楼牌；北主门和东侧门按校方全景各恢复八级，平台、玻璃门槛和扶手同步校正。B010 科研楼南墙东牌原位精修，西牌及朝东返墙保持原状。\n"
+                "B019 探工楼（教12楼）：北门及转角窗。B105 地调楼（教14楼）：东门及南端穿行通道。\n"
+                "教12楼西北侧门牌按实景做活字；另一侧及教14楼门牌保留旧示意。各栋沿用原档案编号，新增立面网格不单独计作建筑。\n"
+                "东门校名是校方中文标准字墨稿转制的独立封闭曲线，厚度和落位按实景估设；教3楼门牌字体替代和缺证处见资料集合。\n\n"
+                +"\n".join(f'{r["archive_code"]}  {r["name"] or "未标名"}  {r["key"]}'
+                           for r in sorted(data["buildings"],key=lambda q:q["archive_code"]) if r["campus"])
+                +"\nB013  学18楼  w244249223 · 西界外指定单栋。\nB031  中国地质大学社区卫生服务中心  w436059505 · 西界外指定单栋，东玻璃门厅及南红砖翼。\n"
+                +"\n体育馆室内：\n"+"\n".join(names)+"\n")
     a.out.mkdir(parents=True,exist_ok=True)
     bpy.context.window.scene=scene
     bpy.context.preferences.filepaths.save_version=0
     scene.render.resolution_x=1440;scene.render.resolution_y=960
-    bpy.ops.wm.save_as_mainfile(filepath=str(a.out/"cugb-campus-integrated.blend"),compress=True)
+    # Keep the packed fonts portable and avoid disclosing host paths in stills.
+    for font in bpy.data.fonts:
+        if font.packed_file:
+            font.filepath="//"+Path(font.filepath).name
+    scene.render.use_stamp_filename=False
+    scene.render.use_stamp=False
+    scene.render.filepath="//"
+    if not a.keep_survey_context:
+        remove_exterior(scene)
+    bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
+                               compress=True,relative_remap=False)
     for k in a.views:
         scene.camera=views[k]
         # Neutral background for the cut-out overview only. Ground-level
@@ -211,6 +621,18 @@ def main(a):
             scene.node_tree.links.new(over.outputs["Image"],result.inputs["Image"])
         scene.render.resolution_x=a.width;scene.render.resolution_y=round(a.width/1.5)
         scene.cycles.samples=a.samples
+        if (k in street_views or k in museum_views or k in RESEARCH_VIEWS or k in DINING_VIEWS
+                or k in ADMIN_VIEWS or k in TEACHING_1_VIEWS or k in YIFU_VIEWS
+                or k in TEACHING_5_VIEWS or k in DORM_VIEWS or k in CANTEEN_VIEWS):
+            # Apply the preview filter only after saving the editable scene.
+            street_preview_filter(scene)
+            scene.render.image_settings.quality=96
+            scene.cycles.use_denoising=False
+        elif k in TEACHING13_WEST_VIEWS or k in DORM17_VIEWS or k in DORM18_VIEWS or k in DORM19_VIEWS or k in RESEARCH_GARDEN_VIEWS or k in TEACHING_CORNER_VIEWS or k in TEACHING24_END_VIEWS or k in TEACH2_CORNER_VIEWS or k in SOUTH_DORM_VIEWS or k in HEALTH_VIEWS or k in LECTURE_VIEWS or k in DONGXU_VIEWS or k in EAST_PAIR_VIEWS or k in B025_VIEWS or k=="teach10-west" or k in STAND_VIEWS or k in WEST_TRACK_VIEWS or k in TEACH12_SIGN_VIEWS or k in EAST1_ROSE_VIEWS or k in MIAOYUAN_VIEWS:
+            scene.cycles.use_denoising=False
+            scene.render.image_settings.quality=95
+        elif k in {"plaza","conference","conference-east"} or k in TEACHING_VIEWS or k in TEACHING_24_VIEWS or k in SIGN_VIEWS:
+            scene.cycles.use_denoising=False
         scene.render.filepath=str(a.out/(k+".jpg"))
         bpy.ops.render.render(write_still=True,scene=scene.name)
     print("Integrated:",n,"idealized trees",len(names),"editable interior scenes")
@@ -220,9 +642,11 @@ if __name__=="__main__":
     p.add_argument("--base",type=Path,default=LOD/"conference-east"/"cugb-conference-east.blend")
     p.add_argument("--layers",type=Path,default=LOD/"conference-east"/"scope-layers.json.gz")
     p.add_argument("--interior",type=Path,nargs="+",default=[
-        LOD/"panorama"/"gym"/"gym-basketball.blend", LOD/"panorama"/"gym"/"gym-other-rooms.blend"])
+        LOD/"panorama"/"gym"/"gym-basketball.blend", LOD/"panorama"/"gym"/"gym-other-rooms.blend",
+        *([LOD/"panorama"/"gym"/"gym-annex.blend"] if (LOD/"panorama"/"gym"/"gym-annex.blend").is_file() else [])])
     p.add_argument("--out",type=Path,default=LOD/"campus-finish")
-    p.add_argument("--views",nargs="*",choices=["overview","walk","gate"],default=[])
+    p.add_argument("--views",nargs="*",choices=["overview","walk","gate","junction","library","sports","plaza","conference","conference-east",*TEACHING_VIEWS,*SIGN_VIEWS,*MUSEUM_VIEWS,*DINING_VIEWS,*RESEARCH_VIEWS,*TEACHING_24_VIEWS,*TEACHING_1_VIEWS,*YIFU_VIEWS,*TEACHING_5_VIEWS,*DORM_VIEWS,*CANTEEN_VIEWS,*TEACHING13_WEST_VIEWS,*DORM17_VIEWS,*DORM18_VIEWS,*DORM19_VIEWS,*RESEARCH_GARDEN_VIEWS,*TEACHING_CORNER_VIEWS,*TEACHING24_END_VIEWS,*TEACH2_CORNER_VIEWS,*SOUTH_DORM_VIEWS,*HEALTH_VIEWS,*LECTURE_VIEWS,*DONGXU_VIEWS,*EAST_PAIR_VIEWS,*B025_VIEWS,"teach10-west",*STAND_VIEWS,*WEST_TRACK_VIEWS,*TEACH12_SIGN_VIEWS,*EAST1_ROSE_VIEWS,*MIAOYUAN_VIEWS,*ADMIN_VIEWS,"street","front","branch","marking"],default=[])
+    p.add_argument("--keep-survey-context",action="store_true",help="temporary input for full legacy verification, not the delivered campus scene")
     p.add_argument("--width",type=int,default=1140)
     p.add_argument("--samples",type=int,default=40)
     main(p.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []))

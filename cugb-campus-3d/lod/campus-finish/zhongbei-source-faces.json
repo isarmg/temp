@@ -1,0 +1,58 @@
+[
+  {
+    "view": "085",
+    "id": 6664833,
+    "material": 63820804,
+    "reference_faces_sha256": {
+      "f": "33e0d32e99359729ee405d077e1b579510813ce4dd6d34fb93c0cfbc300b14c2",
+      "r": "80cde5d59fb528de7a95d1f0288294a88dacea395daaef31bde0c1eff6d0169a",
+      "b": "5f1b95e986c1b5700671bae9a6617d3b5e0985d0f06bf505adab38da21336ce0",
+      "l": "7c66749dbbe2249050cabe2f15ce9f519edf520fda169c17eb95538d6cd000be"
+    }
+  },
+  {
+    "view": "084",
+    "id": 6664834,
+    "material": 63820803,
+    "reference_faces_sha256": {
+      "f": "4c18d034c1520f72fab31b4f80992343be7f86126a01c48e873cd40323888612",
+      "r": "1fc20be6d77717b2d47ebc51653921c21557472171e4eb0635f79901f024838a",
+      "b": "edb7f11830e84608c15f3dcc4d68a36e91d09e813b22640c1c97a7fcc2e78f7d",
+      "l": "0e4eaecfda0fecbb33a447f5e48a60019257bde2d4c9e01c076bf67f918b20ab"
+    }
+  },
+  {
+    "view": "083",
+    "id": 6664835,
+    "material": 63820802,
+    "reference_faces_sha256": {
+      "f": "b7faf566817d50d2cf6c82fb21dfa2e2d85e9bcef663bbba5279f9c6707d9d04",
+      "r": "c01a801bf2e5b2eb19e3c568aef14de797e508648827a3c1861520e552c79753",
+      "b": "a4ab290e945f2c4db979f0461f9cfa8e8223858ebb9215584194924a27974b46",
+      "l": "f9495057a0e0d3ef390a8fd1645169bdb87b163f6865b21c8add4629e43d9b90"
+    }
+  },
+  {
+    "view": "082",
+    "id": 6664836,
+    "material": 63820801,
+    "reference_faces_sha256": {
+      "f": "4491cc15cbe6f170c62401ec3e4f6ce4a35a8378e14361c0358bdb625c04b42d",
+      "r": "4b1a2bda326f305fbaeae9355b7cea37a8012556e7164b63558399720b8c00f8",
+      "b": "f5a8d62a71495dcabc682af8b87d05d07802e29d2196278abf03705a7ac6231e",
+      "l": "d651be09dca4ef64e415368ba3aa47bd308d6a0947e4b92a8347c901f312b5e0"
+    }
+  },
+  {
+    "view": "081",
+    "id": 6664837,
+    "material": 63820800,
+    "reference_faces_sha256": {
+      "f": "4f91d63ff47a11b6e026b0a494cb6ddf9f8f5ba6dbefaa3a870876672f2bde5a",
+      "r": "1e9af217d53d9f15467339055fce8dad4ea529ce1e8cac5f1dd1baf3c664e718",
+      "b": "3b08dd6b4aefcd79d9de20b1fdacc1a536506ecfe90fe9cd90133eadb284f4c3",
+      "l": "c5053dbd35e9792f19fed6a5a41a0e47582d4f40ca463fb8c16672e4ce60597b",
+      "d": "c167eed53ca64a2755bba6db970c002a3f014566200ca29c07e4171f2917906c"
+    }
+  }
+]

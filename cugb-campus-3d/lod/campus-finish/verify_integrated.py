@@ -1,0 +1,488 @@
+"""Open a built .blend before running this Blender QA script."""
+import argparse
+from collections import Counter
+import gzip
+import json
+from pathlib import Path
+import sys
+import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
+
+HERE=Path(__file__).resolve().parent
+sys.path[:0]=[str(HERE),str(HERE.parent),str(HERE.parent.parent)]
+from check_teaching import check as check_teaching
+from qc_street import check as check_street
+from qc_history_museum import check as check_museum
+from check_dining_b036 import check as check_dining
+from check_research import check_research
+from check_research_east_upper import check_research_east_upper
+from check_teaching_24 import check as check_teaching_24
+from refine_teaching_24 import VIEWS as TEACHING_24_VIEWS
+from check_teaching_1 import check as check_teaching_1
+from check_teach1_west import check_teach1_west
+from refine_teaching_1 import VIEWS as TEACHING_1_VIEWS
+from check_yifu import check_yifu
+from refine_dongxu_lamps import check_lamps
+from check_teaching_lane import check_teaching_lane
+from refine_miaoyuan_pergola import check_miaoyuan_pergola
+from refine_yifu_crest_current import check_yifu_current_crest
+from check_teaching_5 import check_teaching_5
+from refine_teaching_5 import VIEWS as TEACHING_5_VIEWS
+from qc_yaolan_b029 import check as check_yaolan_b029
+from check_teaching24_ends import check_teaching24_ends
+from refine_teaching24_ends import VIEWS as TEACHING24_END_VIEWS
+from check_teaching_corners import check_teaching_corners
+from refine_teaching_corners import VIEWS as TEACHING_CORNER_VIEWS
+from check_research_garden import check_research_garden
+from refine_research_garden import VIEWS as RESEARCH_GARDEN_VIEWS
+from check_priority_dorms import check_priority_dorms
+from check_east1_rose import check_east1_rose
+from check_teach12_sign import check_teach12_sign
+from check_school_crest import check_school_crest
+from refine_gym_crest_2026 import check_gym_crest
+from check_teach13_north import check_teach13_north
+from check_teach13_entry_steps import check_teach13_entry_steps
+from check_teach13_north_glazing import check_teach13_north_glazing
+from check_teach13_east_galleries import check_teach13_east_galleries
+from check_teach13_south import check_teach13_south
+from check_teach13_west_upper import check_teach13_west_upper
+from check_teach13_sw_openings import check_teach13_sw_openings
+from refine_teach13_south import MARK as SOUTH_TEACH13_MARK
+from refine_teach13_east_galleries import MARK as EAST_GALLERY_MARK
+from refine_dorm17_north import check_dorm17_north
+from check_dorm17_east import check_dorm17_east
+from refine_teach13_north import MARK as NORTH_SIGN_MARK
+from refine_research_east_sign import check_research_east_sign
+from check_grandstand import check_grandstand
+from check_west_track import check_west_track
+from check_teach10 import check_teach10
+from check_testing_east import check_testing_east
+from check_east_pair import check_east_pair
+from check_lecture_hall import check_lecture_hall
+from check_dongxu_statue import check_dongxu_statue
+from ground_rough_masses import check_rough_grounding
+from check_b038_south import check_b038_south
+from check_b047_north import check_b047_north
+from check_b066_west import check_b066_west
+from refine_dorm19_arcades import check_dorm19_arcades
+from refine_dorm19_lintels import check_dorm19_lintels
+from refine_dorm19_street import check_dorm19_street
+from refine_dorm19_west import check_dorm19_west
+from check_dorm19_east import check_dorm19_east
+from check_library_west import check_library_west
+from check_library_east import check_library_east
+from check_library_returns import check_library_returns
+from check_library_terrace import check_library_terrace
+from check_library_north import check_library_north
+from check_library_ribs import check_library_ribs
+from refine_teach2_parking import check_teach2_parking
+from check_diagonal_grove import check_diagonal_grove
+from check_jingyuan_sward import check_jingyuan_sward
+from refine_senyuan_ginkgos import check_senyuan_ginkgos
+from refine_senyuan_canopy import check_senyuan_canopy
+from check_east_gate_diagonal_road import check_east_gate_diagonal_road
+from check_yaolan_east_road import check_yaolan_east_road
+from check_teach2_north import check_teach2_north
+from check_teach4_west import check_teach4_west
+from check_teach3_west import check_teach3_west
+from refine_teach3_west import MARK as TEACH3_WEST_MARK
+from check_zhongbei_approach_road import check_zhongbei_approach_road
+from check_zhongbei_gate import check_zhongbei_gate
+from check_east_gate_fixed import check_east_gate_fixed
+from check_ne_gate_low_rows import check_rendered_ne_rows
+from check_ne_gate_parcel_strip import check_rendered_ne_parcel
+from refine_museum_ginkgo_crowns import check_museum_ginkgo_crowns
+from refine_scope_correction import verify_scope, MARK as SCOPE_CUT_MARK
+from check_east_gate_letters import check_east_gate_letters
+from check_zhongbei_ginkgos import check_zhongbei_ginkgos
+from check_zhongbei_gate_hardware import check_zhongbei_gate_hardware
+from refine_east_tree_crowns import check_east_tree_crowns
+from refine_b015_ginkgo import check_b015_ginkgo
+from check_dongxu_sward import check_dongxu_sward
+from check_health_center import check_health_center
+from check_dorm16_9 import check_dorm16_9
+from build_integrated import SOUTH_DORM_VIEWS, HEALTH_VIEWS, LECTURE_VIEWS, DONGXU_VIEWS, EAST_PAIR_VIEWS, B025_VIEWS, B033_VIEW, STAND_VIEWS, WEST_TRACK_VIEWS, TEACH12_SIGN_VIEWS, EAST1_ROSE_VIEWS
+from check_teach2_corner import study_teach2_corner
+from refine_teach2_corner import VIEW as TEACH2_CORNER_VIEW
+from check_teaching13_west import check_teaching13_west
+from refine_teaching13_west import SCOPE as B011_WEST_SCOPE, VIEWS as TEACHING13_WEST_VIEWS
+from check_canteens import check_canteens
+from refine_canteens import VIEWS as CANTEEN_VIEWS
+from check_dorm_east import check_dorm_east
+from refine_dorm_east import VIEWS as DORM_VIEWS
+from refine_yifu import YIFU_VIEWS
+from qc_admin_building import check_admin
+from refine_dining_b036 import VIEWS as DINING_VIEWS
+from refine_research import RESEARCH_VIEWS
+
+OFFICIAL_GYM={
+    81848566,81848569,84372517,81848567,84372518,81848568,84372519,
+    84372520,81848581,81848571,84372521,81848579,81848582,81848572,
+    81848573,81848575,81848580,81848577,81848576,84372522,81848574,
+}
+
+def child_collections(root):
+    yield root
+    for col in root.children: yield from child_collections(col)
+
+def is_replaced_b008_plate(o):
+    return (o.type=="MESH" and o.parent and o.parent.get("档案编号")=="B008" and
+            any(m and m.name.startswith("楼名磨砂灰牌") for m in o.data.materials))
+
+def check_dining_views(scene):
+    """Check actual north glyph faces and the four glazing bands facing the plaza."""
+    bpy.context.window.scene=scene
+    dg=bpy.context.evaluated_depsgraph_get()
+    north=scene.objects[DINING_VIEWS["dining-north"][0]]
+    plaza=scene.objects[DINING_VIEWS["dining-plaza"][0]]
+    def visible(o,cam,point):
+        projection=world_to_camera_view(scene,cam,point)
+        if not (0<projection.x<1 and 0<projection.y<1 and projection.z>0):
+            return False
+        start=cam.matrix_world.translation
+        ray=point-start
+        hit,_,_,_,found,_=scene.ray_cast(dg,start,ray.normalized(),distance=ray.length+.003)
+        return hit and found==o
+    group,=[c for c in scene.collection.children_recursive if c.name.startswith("11 · B036 餐饮中心")]
+    parts=list(group.all_objects)
+    assert all(not o.hide_viewport and not o.hide_render for o in parts)
+    for mesh in (o.data for o in parts if o.type=="MESH"):
+        assert mesh.polygons and not mesh.validate(verbose=False),mesh.name
+    signs=[o for o in parts if o.type=="FONT"]
+    assert len(signs)==6 and len({o.data.font for o in signs})==1
+    for o in signs:
+        assert o.matrix_world.to_3x3().determinant()>.99 and o.data.extrude>0
+        ev=o.evaluated_get(dg)
+        glyph=ev.to_mesh()
+        front=max((p for p in glyph.polygons if p.normal.z>.99),key=lambda p:p.area)
+        point=o.matrix_world@front.center
+        ev.to_mesh_clear()
+        assert visible(o,north,point),o.name
+    arc,=[o for o in parts if o.name.startswith("东弧段 · 可编辑玻璃窗分樘")]
+    panes=[p for p in arc.data.polygons if p.normal.x>.65]
+    assert len(panes)==4*15
+    rows={round(p.center.z,2) for p in panes}
+    assert len(rows)==4
+    for z in rows:
+        assert any(visible(arc,plaza,arc.matrix_world@p.center)
+                   for p in panes if round(p.center.z,2)==z),z
+    return {"north_visible_glyphs":len(signs),"arc_panes":len(panes),"plaza_visible_rows":len(rows)}
+
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument("--rooms",default=21,type=int)
+p.add_argument("--layers",type=Path,default=HERE.parent/"conference-east"/"scope-layers.json.gz")
+a=p.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
+exterior=next(s for s in bpy.data.scenes if s.name.startswith("主场景"))
+if exterior.get(SCOPE_CUT_MARK):
+    with gzip.open(a.layers,"rt") as f: active_layers=json.load(f)
+    readback=verify_scope(exterior)
+    readback["north_east_rows"]=check_rendered_ne_rows(exterior)
+    readback["parcel_station"]=check_rendered_ne_parcel(exterior,active_layers)
+    readback["north_gate"]=check_zhongbei_gate(exterior)
+    readback["north_gate_open"]=check_zhongbei_gate_hardware(exterior)
+    readback["north_approach"]=check_zhongbei_approach_road(exterior,active_layers)
+    readback["B009_north"]=check_teach2_north(exterior,active_layers)
+    readback["B029_west"]=check_teach4_west(exterior,active_layers)
+    readback["B008_west"]=check_teach3_west(exterior,active_layers)
+    readback["B007_west"]=check_teach1_west(exterior,active_layers)
+    readback["B010_east_upper"]=check_research_east_upper(exterior,active_layers)
+    readback["B021_east"]=check_dorm17_east(exterior,active_layers)
+    readback["B016_wings"]=check_library_west(exterior)
+    readback["B016_east"]=check_library_east(exterior)
+    readback["B016_returns"]=check_library_returns(exterior)
+    readback["B016_terrace"]=check_library_terrace(exterior)
+    readback["B016_north"]=check_library_north(exterior)
+    readback["B016_ribs"]=check_library_ribs(exterior)
+    readback["B011_west_upper"]=check_teach13_west_upper(exterior,active_layers)
+    readback["B011_sw_openings"]=check_teach13_sw_openings(exterior,active_layers)
+    readback["teach2_east_parking"]=check_teach2_parking(exterior)
+    readback["jingyuan_trees"]=check_diagonal_grove(exterior,active_layers)
+    readback["jingyuan_sward"]=check_jingyuan_sward(exterior,active_layers)
+    readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
+    readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)
+    readback["east_diagonal"]=check_east_gate_diagonal_road(exterior)
+    readback["yaolan_east"]=check_yaolan_east_road(exterior,active_layers)
+    readback["north_gate_ginkgos"]=check_zhongbei_ginkgos(exterior,active_layers)
+    readback["B012_west"]=check_dorm19_west(exterior,active_layers)
+    readback["B012_east"]=check_dorm19_east(exterior,active_layers)
+    readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
+    readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
+    readback["B012_north"]=check_dorm19_street(exterior,active_layers)
+    readback["east_gate_letters"]=check_east_gate_letters(exterior)
+    readback["east_gate_fence"]=check_east_gate_fixed(exterior)
+    readback["west_field_track"]=check_west_track(exterior,active_layers)
+    print(json.dumps(readback,ensure_ascii=False),flush=True)
+    raise SystemExit(0)
+ids={o.get("档案编号") for o in exterior.objects
+     if o.get("档案编号") and (o.get("校区边界内") or o.get("档案编号")=="B023")}
+assert len(ids)==57
+extra=[o for o in exterior.objects if o.get("东区单栋例外")]
+assert len(extra)==2 and {o["档案编号"]:o["地图ID"] for o in extra}=={"B013":"w244249223","B031":"w436059505"}
+assert len([o for o in exterior.objects
+            if o.get("档案编号") in ids and o.get("地图ID")])==57
+assert not any(o.animation_data and
+               (o.animation_data.action or o.animation_data.nla_tracks or o.animation_data.drivers)
+               for o in bpy.data.objects)
+assert len(bpy.data.actions)==0
+assert len(bpy.data.libraries)==0
+assert all(i.packed_file for i in bpy.data.images if i.source=="FILE")
+assert bpy.data.texts.get("北地东段 · 场景和楼栋索引")
+assert exterior["体育馆室内场景数"]==a.rooms
+indoor=[s for s in bpy.data.scenes if s!=exterior]
+assert len(indoor)==a.rooms
+source_ids=set()
+for room in indoor:
+    assert room.get("室外对应楼栋","").startswith("B005")
+    assert room.camera and sum(o.type=="MESH" for o in room.objects)>=5
+    candidates={int(x) for x in [room.get("官方场景 ID")]+[
+        col.get(k) for col in child_collections(room.collection)
+        for k in ["全景场景 ID","场景 ID"]
+    ] if x is not None}
+    assert len(candidates)==1,(room.name,candidates)
+    source_ids.update(candidates)
+assert len(source_ids)==a.rooms and source_ids<=OFFICIAL_GYM
+if a.rooms==21: assert source_ids==OFFICIAL_GYM
+# Test the current visible facade, not the older hidden mesh with a similar name.
+for name,eye,_,lens in [*DINING_VIEWS.values(),*RESEARCH_VIEWS.values(),*TEACHING_24_VIEWS.values(),
+                        *TEACHING_1_VIEWS.values(),*YIFU_VIEWS.values(),*TEACHING_5_VIEWS.values(),*DORM_VIEWS.values(),*CANTEEN_VIEWS.values()]:
+    cam=exterior.objects[name]
+    assert cam.type=="CAMERA" and (cam.matrix_world.translation-Vector(eye)).length<.0001
+    assert abs(cam.data.lens-lens)<.001
+for name,eye,aim,_ in TEACHING_5_VIEWS.values():
+    camera=exterior.objects[name]
+    forward=camera.matrix_world.to_quaternion()@Vector((0,0,-1))
+    assert forward.dot((Vector(aim)-Vector(eye)).normalized())>.99999,name
+assert not exterior.render.use_stamp_filename
+dining=check_dining(exterior)
+assert dining["new_meshes"]==69 and dining["hidden_legacy_meshes"]==10
+dining.update(check_dining_views(exterior))
+n={o.get("档案编号"):o for o in exterior.objects if o.get("校方平面图建筑名")}
+if exterior.get("东门外场版本"):
+    assert n["B019"]["校方平面图建筑名"]=="探工楼（教12楼）"
+    assert n["B105"]["校方平面图建筑名"]=="地调楼（教14楼）"
+    assert n["B019"]["地图ID"]!=n["B105"]["地图ID"]
+    assert not any(ob.name.startswith("学院路 · 干燥沥青") and not ob.hide_render for ob in exterior.objects)
+    m=[q for q in exterior.objects if q.name.startswith("中心圆形地嵌")]
+    assert m and all(not r.hide_render for r in m)
+if exterior.get("全景立面更新"):
+    assert {"B005","B016"}==set(exterior["全景立面更新"].split(" / "))
+    assert exterior.get("中北路参考源")
+    assert any(o.name.startswith("中北路斑马线") for o in exterior.objects)
+if exterior.get("夏日广场参考源"):
+    plazas=[c for c in child_collections(exterior.collection) if c.name=="夏日广场精化 · 铺装、廊架、植物"]
+    assert len(plazas)==1 and len(plazas[0].children)==4
+    assert sum(o.type=="MESH" for o in plazas[0].all_objects)==35
+    assert all(c.hide_render for c in child_collections(exterior.collection)
+               if c.name=="夏日广场 · 花岗岩板、树池和紫藤廊架")
+if exterior.get("国际会议中心外立面网格"):
+    assert exterior["国际会议中心外立面网格"]==193
+    assert exterior["国际会议中心旧件隐藏"]==34
+    assert len([o for o in exterior.objects if o.get("档案编号")=="B023"])==1
+teaching_ids={"B008":"w171762555","B011":"w244249221"}
+teaching_counts={"B008":42,"B011":54}
+assert exterior["教3楼和综合教学楼立面索引"]=="B008 / B011"
+assert exterior["教3楼和综合教学楼新增网格"]==sum(teaching_counts.values())
+groups=[c for c in child_collections(exterior.collection)
+        if c.name=="09 · 教3楼与综合教学楼 · 核对立面及入口"]
+assert len(groups)==1 and len(groups[0].children)==2
+parts=list(groups[0].all_objects)
+west_objs=set(bpy.data.collections[B011_WEST_SCOPE].objects)
+assert len(west_objs)==exterior["综合教学楼西面新增网格"]
+for code,map_id in teaching_ids.items():
+    roots=[o for o in exterior.objects if o.get("档案编号")==code]
+    assert len(roots)==1 and roots[0]["地图ID"]==map_id
+    root=roots[0]
+    detail=[o for o in parts if o.parent==root]
+    assert len(detail)==teaching_counts[code]
+    assert root.get("高等级视觉参照") and root.get("几何精度")
+    assert all(o.type=="MESH" and len(o.data.polygons)>0 and not o.get("档案编号")
+               and not o.get("地图ID") and o.hide_render==bool(is_replaced_b008_plate(o))
+               for o in detail)
+    assert all(o.hide_render and o.hide_viewport for o in root.children
+               if o.type=="MESH" and o not in detail and o not in west_objs
+               and not (code=="B008" and o.name in bpy.data.collections["B008 · 教3楼东翼与北端转角"].all_objects)
+               and not (code=="B008" and o.get(TEACH3_WEST_MARK))
+               and not (code=="B011" and (o.get(NORTH_SIGN_MARK) or o.get(EAST_GALLERY_MARK) or o.get(SOUTH_TEACH13_MARK))))
+assert len(parts)==sum(teaching_counts.values())
+with gzip.open(a.layers,"rt") as f:
+    layers=json.load(f)
+    studies=check_teaching(exterior,layers,expected_rooms=a.rooms)
+    museum=check_museum(exterior,layers,expected_rooms=a.rooms)
+    research=check_research(exterior,layers)
+    research_east_sign=check_research_east_sign(exterior,layers)
+    teach13_north=check_teach13_north(exterior,layers)
+    teach13_steps=check_teach13_entry_steps(exterior,layers)
+    teach13_glazing=check_teach13_north_glazing(exterior,layers)
+    teach13_east=check_teach13_east_galleries(exterior,layers)
+    teach13_south=check_teach13_south(exterior,layers)
+    dorm17_north=check_dorm17_north(exterior,layers)
+    research_garden=check_research_garden(exterior,layers)
+    teaching_corners=check_teaching_corners(exterior,layers)
+    teaching24_ends=check_teaching24_ends(exterior,layers)
+    grounded_rough=check_rough_grounding(exterior,layers)
+    b038_south=check_b038_south(exterior,layers)
+    b047_north=check_b047_north(exterior,layers)
+    b066_west=check_b066_west(exterior,layers)
+    dorm19_arcades=check_dorm19_arcades(exterior,layers)
+    dorm19_lintels=check_dorm19_lintels(exterior,layers)
+    dorm19_street=check_dorm19_street(exterior,layers)
+    print("V38_QA",json.dumps({"B012_west":check_dorm19_west(exterior,layers),"B009_north":check_teach2_north(exterior,layers),"north_approach":check_zhongbei_approach_road(exterior,layers)},ensure_ascii=False))
+    zhongbei_gate=check_zhongbei_gate(exterior)
+    zhongbei_ginkgos=check_zhongbei_ginkgos(exterior,layers)
+    zhongbei_hardware=check_zhongbei_gate_hardware(exterior)
+    east_tree_crowns=check_east_tree_crowns(exterior,layers)
+    b015_ginkgo=check_b015_ginkgo(exterior,layers)
+    museum_ginkgo=check_museum_ginkgo_crowns(exterior,layers)
+    ne_rows=check_rendered_ne_rows(exterior)
+    ne_parcel=check_rendered_ne_parcel(exterior,layers)
+    dongxu_sward=check_dongxu_sward(exterior)
+    east_gate_fixed=check_east_gate_fixed(exterior)
+    east_gate_letters=check_east_gate_letters(exterior)
+    lane=check_teaching_lane(exterior,layers)
+    miaoyuan=check_miaoyuan_pergola(exterior,layers)
+    dongxu_lamps=check_lamps(exterior)
+    east1_rose=check_east1_rose(exterior,layers)
+    teach12_sign=check_teach12_sign(exterior,layers)
+    exterior_crest=check_school_crest(exterior)
+    west_stand=check_grandstand(exterior,layers)
+    west_track=check_west_track(exterior,layers)
+    lecture=check_lecture_hall(exterior,layers)
+    east_pair=check_east_pair(exterior,layers)
+    testing_east=check_testing_east(exterior,layers)
+    teach10=check_teach10(exterior,layers)
+    assert exterior.objects[B033_VIEW].type=="CAMERA"
+    dongxu=check_dongxu_statue(exterior)
+    south_dorms=check_dorm16_9(exterior,layers)
+    assert set(south_dorms)=={"B028","B024","B026"}
+    for title,eye,*_ in (*SOUTH_DORM_VIEWS.values(),*HEALTH_VIEWS.values(),*LECTURE_VIEWS.values(),*DONGXU_VIEWS.values(),*EAST_PAIR_VIEWS.values(),*B025_VIEWS.values(),*STAND_VIEWS.values(),*WEST_TRACK_VIEWS.values(),*TEACH12_SIGN_VIEWS.values(),*EAST1_ROSE_VIEWS.values()):
+        camera=exterior.objects[title]
+        assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001
+    teach2_corner=study_teach2_corner(exterior,layers)
+    title,eye,*_=TEACH2_CORNER_VIEW
+    assert (exterior.objects[title].location-Vector(eye)).length<.001
+    monument=bpy.data.collections["冬旭广场毛泽东像（剪影示意）"]
+    assert len(monument.objects)==10 and monument["校方地名来源"]=="https://www.cugb.edu.cn/xynews/43236.jhtml"
+    for title,eye,*_ in (*RESEARCH_GARDEN_VIEWS.values(),*TEACHING_CORNER_VIEWS.values(),*TEACHING24_END_VIEWS.values()):
+        camera=exterior.objects[title]
+        assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001
+    admin=check_admin(exterior,layers,expected_rooms=a.rooms)
+    yifu=check_yifu(exterior,layers)
+    yifu_crest=check_yifu_current_crest(exterior,layers)
+    teaching13_west=check_teaching13_west(exterior,layers)
+    with gzip.open(HERE.parents[1]/"model/campus-layers.json.gz","rt") as full_src:
+        full_data=json.load(full_src)
+        priority_dorms=check_priority_dorms(exterior,layers,full_data)
+        health=check_health_center(exterior,layers,full_data)
+    hospital_alias,=[o for o in exterior.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
+    assert hospital_alias["地图名称"]=="未确认楼名" and hospital_alias["原底图标签"]=="中国地质大学校医院"
+    for title,eye,*_ in TEACHING13_WEST_VIEWS.values():
+        camera=exterior.objects[title]
+        assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001
+    fifth=check_teaching_5(exterior,layers)
+    poplars=check_yaolan_b029(exterior,layers,expected_rooms=a.rooms)
+assert poplars["target_trees"]==4 and poplars["unmodified_trees"]==77
+assert poplars["retained_old_instances"]==21560 and poplars["attached_sprays"]==1120
+assert poplars["lateral_leaders"]==186 and poplars["attached_blades"]==47040
+assert yifu["meshes"]==242 and yifu["silver_letters"]==5 and yifu["path_samples"]==4044
+assert fifth["meshes"]==392 and fifth["path_samples"]==3556
+assert fifth["visible_title_letters"]==11 and fifth["old_gate_letters"]==12
+teaching_counts["B006"]=fifth["meshes"]
+first=check_teaching_1(exterior)
+assert first["new_meshes"]==64 and first["hidden_legacy"]==4 and first["invented_signs"]==0
+teaching_counts["B007"]=first["new_meshes"]
+# Count real south-facing glazed units, not rows inferred from a metadata label.
+group=next(c for c in exterior.collection.children_recursive if c.name.startswith("13 · B007"))
+glazing=Counter()
+for ob in group.all_objects:
+    assert len(ob.data.polygons)>0 and len(ob.data.vertices)>0
+    if ob.name.startswith(("首层","楼上")) and "窗面玻璃" in ob.name:
+        glazing.update(round((ob.matrix_world@p.center).z,3) for p in ob.data.polygons if p.normal.z>.999)
+assert glazing=={3.09:24,5.775:24,8.865:24,11.915:24},glazing
+panels=[ob for ob in group.all_objects if ob.name.startswith("独立圆角浅色嵌板")]
+assert sum(len(ob.data.vertices) for ob in panels)==48*40
+first.update(south_glazing_units=sum(glazing.values()),rounded_panels=48)
+canteens=check_canteens(exterior,layers)
+assert sum(x["editable_meshes"] for x in canteens.values())==exterior["双餐厅新增网格"]
+dormitories=check_dorm_east(exterior)
+assert exterior["宿舍新增外立面网格"]==79
+assert sum(v["editable_meshes"] for v in dormitories.values())==79
+# The saved static cameras must actually see each real door, not a hidden coarse mesh.
+bpy.context.window.scene=exterior
+depsgraph=bpy.context.evaluated_depsgraph_get()
+for (name,eye,aim,_),code,portal in zip(DORM_VIEWS.values(),("B014","B015"),
+                     ("凹庭已见玻璃入口 · 玻璃","北面已见门口 · 暖金属多格门 · 玻璃")):
+    camera=exterior.objects[name]
+    forward=camera.matrix_world.to_quaternion()@Vector((0,0,-1))
+    assert forward.dot((Vector(aim)-Vector(eye)).normalized())>.999999
+    parts=bpy.data.collections[code+" · 宿舍公开外立面"].all_objects
+    glass=next(o for o in parts if o.name.startswith(portal))
+    point=glass.matrix_world@(sum((v.co for v in glass.data.vertices),Vector())/len(glass.data.vertices))
+    q=world_to_camera_view(exterior,camera,point)
+    assert .03<q.x<.97 and .03<q.y<.97 and q.z>0,(code,q)
+    # A midpoint may coincide with the mullion. Both belong to the genuine modelled door.
+    delta=point-camera.location
+    hit,_,_,_,obj,_=exterior.ray_cast(depsgraph,camera.location,delta.normalized(),
+                                       distance=delta.length+.02)
+    assert hit and obj in parts[:] and ("入口" in obj.name or "门口" in obj.name),(code,obj)
+    dormitories[code]["visible_entry_ray"]=True
+assert admin["visible_sign_glyphs"]==5 and admin["ramp_and_step_samples"]==928
+pair=check_teaching_24(exterior)
+for code,meshes,titles in (("B009",63,4),("B029",77,3)):
+    assert pair[code]["mesh"]==meshes and pair[code]["editable_lettered_sign_faces"]==titles
+    teaching_counts[code]=meshes
+assert research["meshes"]==139 and research["road_and_path_samples"]==1782
+assert set(exterior["教学楼外立面校对"].split(" / "))=={"B105","B019"}
+assert exterior["教12楼和教14楼新增网格"]==182+121
+for code,expected in (("B105",182),("B019",121)):
+    assert studies[code]["meshes"]==expected
+    teaching_counts[code]=expected
+for name in ("教14楼 · 东门雨篷","教14楼 · 南端通道","教12楼 · 北面入口","教12楼 · 东北转角"):
+    assert exterior.objects[name].type=="CAMERA"
+street=check_street(expected_rooms=a.rooms)
+assert street["ground_samples"]==1670
+assert all(exterior.objects["中北路 · "+label].type=="CAMERA"
+           for label in ("林荫步道","西侧树荫","支路转角","礼让行人"))
+sign_roots=[c for c in child_collections(exterior.collection)
+            if c.name=="10 · 东区校名与楼牌参考重构"]
+assert len(sign_roots)==1
+signs=list(sign_roots[0].all_objects)
+sign_counts=Counter(o.type for o in signs)
+assert sign_counts=={"CURVE":12,"FONT":5,"MESH":14}
+assert exterior["字牌细化对象数"]==len(signs) and len(signs)==31
+assert all(not o.hide_render and not o.get("档案编号") and not o.get("地图ID")
+           for o in signs)
+for side in ("南翼","北翼"):
+    glyphs=sorted((o for o in signs if o.type=="CURVE" and o.name.startswith(side+" · ")),
+                  key=lambda o:abs(o.matrix_world.translation.y-11.87), reverse=True)
+    assert "".join(o.name.split(" · ")[1] for o in glyphs)=="中国地质大学"
+    assert all(o.data.splines and o.matrix_world.to_3x3().determinant()>0 for o in glyphs)
+fonts=[o.data.font for o in signs if o.type=="FONT"]
+assert len(set(fonts))==2 and all(f.packed_file for f in fonts)
+assert all(f.packed_file for f in bpy.data.fonts if f.filepath!="<builtin>")
+packed_fonts=[f for f in bpy.data.fonts if f.packed_file]
+expected_fonts={"EastCampusPlacardsSans.otf","EastCampusPlacardsSerif.otf",
+                "B036DiningPlaqueSerif.otf","Teaching24SignSans.otf","Teaching24SignSerif.otf","HealthSignDisplay.otf","B033PortalSans.otf","B033PortalSerif.otf","Teach12PlacardSans.otf","B010ResearchPlacardSans.otf","ZhongbeiGoldSerif.otf"}
+assert len(packed_fonts)==len(expected_fonts)
+assert {f.filepath for f in packed_fonts}=={"//"+name for name in expected_fonts}
+assert all(f.packed_file.data==(HERE/Path(f.filepath).name).read_bytes() for f in packed_fonts)
+assert all(name in bpy.data.texts for name in ("标牌字体 · SIL OFL 1.1 与来源",
+           "B036 字牌替代字形 · SIL OFL","教2教4牌 · 替代字体及 SIL OFL"))
+assert {o.data.body for o in signs if o.type=="FONT"}=={
+    "教3楼","3","NO.3 TEACHING BUILDING","信息工程学院","School of Information Engineering",
+}
+superseded=[o for o in exterior.objects if o.name.startswith("石牌文字 · ") or
+            is_replaced_b008_plate(o)]
+assert len(superseded)==14 and all(o.hide_viewport and o.hide_render for o in superseded)
+assert all(exterior.objects["字牌 · "+name].type=="CAMERA"
+           for name in ("东门两翼校名","教3楼蓝白号牌","信息工程学院入口"))
+gym_crest=check_gym_crest()
+print(json.dumps({"gym_crest":gym_crest,"campus_buildings":len(ids),"gyms":len(indoor),
+  "gym_panorama_ids":sorted(source_ids),"animation_actions":0,"external_libraries":0,
+  "external_image_files":0,"teaching_detail_meshes":teaching_counts,
+  "B105_passage":studies["B105_passage"],"zhongbei":street,"B065":museum,
+  "B006":fifth,"B007":first,"B017":yifu,"B017_current_crest":yifu_crest,"yaolan_B029":poplars,
+  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"east_pair_2026":east_pair,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
+  "packed_fonts_total":len(packed_fonts),
+  "editable_signs":dict(sign_counts),"packed_sign_fonts":len(set(fonts))},
+  ensure_ascii=False))

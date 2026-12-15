@@ -1,0 +1,71 @@
+name: CUGB Campus Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cugb-campus-3d/**'
+      - '.github/workflows/cugb-campus-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cugb-campus-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Blender 4.3.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/blender-4.3.2-linux-x64.tar.xz"
+          curl -fLsS --retry 3 \
+            https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz \
+            -o "$archive"
+          printf '%s  %s\n' 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6 "$archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Build and reopen the complete Blender scene
+        working-directory: cugb-campus-3d/lod/campus-finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-release"
+          mkdir -p "$out"
+          blender -b -t 4 --python-exit-code 1 --python build_integrated.py -- --out "$out"
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python verify_integrated.py -- --rooms 21
+          cd "$out"
+          sha256sum cugb-campus-integrated.blend > SHA256SUMS
+
+      - name: Publish complete model as a GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="cugb-campus-${GITHUB_SHA:0:12}"
+          out="$RUNNER_TEMP/cugb-release"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/cugb-existing-release.json"; then
+            jq -e '[.assets[].name] | sort == ["SHA256SUMS","cugb-campus-integrated.blend"]' "$RUNNER_TEMP/cugb-existing-release.json"
+            exit 0
+          fi
+          {
+            echo '完整可编辑 Blender 校园场景。构建后已重新打开检查；请下载 .blend 附件，校验值见 SHA256SUMS。'
+            echo
+            printf '源码提交：`%s`\n' "$GITHUB_SHA"
+          } > "$out/RELEASE-NOTES.md"
+          gh release create "$tag" \
+            "$out/cugb-campus-integrated.blend" "$out/SHA256SUMS" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
+            --title "北地校园 Blender · ${GITHUB_SHA:0:12}" --notes-file "$out/RELEASE-NOTES.md"
