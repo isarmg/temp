@@ -178,7 +178,7 @@ def check_dorm19_arcades(scene,data=None):
         r,=[b for b in data["buildings"] if b["key"]==ROOT_OSM]
         vs={tuple(round(s,3) for s in (root.matrix_world@v.co)[:2]) for v in root.data.vertices}
         assert vs=={tuple(round(s,3) for s in q) for q in r["polygon"][0]}
-    assert len(col.objects)==4 and sum(m.type=="BOOLEAN" for m in root.modifiers)==2
+    assert len(col.objects)==4 and sum(m.type=="BOOLEAN" and m.object is not None and col.objects.get(m.object.name)==m.object for m in root.modifiers)==2
     index={}
     for o in [root,*root.children]:
         if o.hide_render or o.hide_viewport or o.type!="MESH":continue

@@ -113,6 +113,7 @@ from refine_dorm19_lintels import apply_dorm19_lintels
 from refine_dorm19_street import apply_dorm19_street
 from refine_dorm19_west import apply_dorm19_west
 from refine_dorm19_east import apply_dorm19_east
+from refine_dorm19_south_entry import apply_dorm19_south_entry
 from refine_teach2_north import apply_teach2_north
 from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
@@ -522,6 +523,7 @@ def main(a):
     apply_dorm19_street(scene,parent,data)
     apply_dorm19_west(scene,parent,data)
     apply_dorm19_east(scene,parent,data)
+    apply_dorm19_south_entry(scene,parent,data)
     apply_teaching_corners(scene,parent,data)
     apply_teach1_west(scene,parent,data)
     apply_teaching24_ends(scene,parent,data)
