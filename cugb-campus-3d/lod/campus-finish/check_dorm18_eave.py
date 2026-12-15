@@ -15,6 +15,8 @@ from refine_dorm18_south import (A, B, APRON_FRONT, HEIGHT_LIMIT, SCOPE as ENTRA
 from refine_dorm18_upper import (COLUMNS, LEVELS, SCOPE as GRILLES, TAG,
                                 bay, floor as old_floor, members, stems)
 from check_dorm18_south import check_dorm18_south
+from refine_dorm18_east_crown import SCOPE as CROWN_SCOPE
+from refine_dorm18_south_crown import SCOPE as SOUTH_CROWN_SCOPE
 from check_dorm18_upper import check_dorm18_upper, tracing
 from refine_dorm18_eave import (BANDS, EAVE_HEIGHT, FIRST_UPPER, GRADE_Z, HIDE,
                                INFILL, OLD_EAVE, PARTS, PITCH, ROOF_Z, SCOPE,
@@ -189,6 +191,11 @@ def check_dorm18_eave(scene, full):
     root = root_of(scene)
     f, fs = frame(full)
     ds = b013_objects(root)
+    crown = bpy.data.collections.get(CROWN_SCOPE)
+    # This test checks the legacy hull and its nominal bands independently.
+    # The observed top-tier additions have their own visual/mesh ray checks.
+    south_crown = bpy.data.collections.get(SOUTH_CROWN_SCOPE)
+    ds_eave = ds - {o for c in (crown,south_crown) if c for o in c.all_objects}
     col = bpy.data.collections[SCOPE]
     assert set(o.name for o in col.objects) == {BANDS, INFILL}
     assert all(o.parent == root and not o.library and not o.data.library for o in col.objects)
@@ -236,13 +243,14 @@ def check_dorm18_eave(scene, full):
                 assert n == root.name and abs(local(side,p)[1]) < .00007,(k,u,n,p)
                 closed+=1
     bands = tracing(scene, [bpy.data.objects[BANDS]])
+    trace_eave = tracing(scene, ds_eave)
     new_ledger = 0
     for side in (f,fs[2]):
         for u in (side.w*.26,side.w*.51,side.w*.77):
             for k in (14,15):
                 n, p = hit(new_floor(k), side, bands, u, .40, -.07)
                 assert n == BANDS and abs(local(side,p)[1]-.182)<.00008
-                n,p=hit(new_floor(k)+1.2,side,trace_new,u,1.27,-.07)
+                n,p=hit(new_floor(k)+1.2,side,trace_eave,u,1.27,-.07)
                 assert n and not any(g in n for g in ("玻璃","护栏","高竖栅")),(k,n)
                 new_ledger += 1
 

@@ -91,7 +91,7 @@ def check_dorm19_west_corner_cells(scene,layers=None):
             controls.append((f.p(u,d,48.1),f.p(u,d,44.708)))
     old=[whole(a,b) for a,b in controls]
     beside=[whole(a,b) for a,b in edge_controls]
-    preserved=0;template=0;grazing=0
+    preserved=0;template=0;grazing=0;new_i8_grazing=0
     try:
         for k in parts:k.hide_render=True
         for m in mods:m.show_viewport=False;m.show_render=False
@@ -103,7 +103,15 @@ def check_dorm19_west_corner_cells(scene,layers=None):
         for (a,b),p in zip(edge_controls,beside):
             n=previous(a,b)
             if eq(n,p):continue
-            assert n[0] in retiring and (p[0] in original_i8 or p[0].startswith(TAG)),(f.local(a),sf.local(a),p,n)
+            actual_i8_skin=False
+            if p[0]=="学19西内返高段 · 原主体上暖赭基皮":
+                # This adjacent return is newly verified, not an original
+                # i8 template. Only its near-corner wall surface (not its
+                # projecting windows or any i7 mouth) may win this ray.
+                u0,n0,z0=sf.local(p[1])
+                assert sf.w-.868<=u0<=sf.w and .13681<n0<.13719 and 12.204<z0<44.746,(u0,n0,z0)
+                actual_i8_skin=True;new_i8_grazing+=1
+            assert n[0] in retiring and (p[0] in original_i8 or p[0].startswith(TAG) or actual_i8_skin),(f.local(a),sf.local(a),p,n)
             grazing+=1
         for u in (-17.01,-16.419,-15.702):
             for h in (5.16,6.44,9.02,11.15,16.45,21.34,27.41,35.34,39.38,40.86):
@@ -121,4 +129,4 @@ def check_dorm19_west_corner_cells(scene,layers=None):
                 brace_and_base_attachment_probes=connected,unobserved_mouths_without_braces=empty,
                 native_editable_meshes=len(parts),old_front_returns_when_disabled=template,
                 preserved_i8_i7_roof_controls=preserved,only_old_i7_grazing_cleared=grazing,
-                original_i8_crossing_only_outer_pier_rays=near_i8,old_main_treads=old["true_eight_step_probes"],side_arcades_held=old["legacy_passages"]["bidirectional_clear_rays"])
+                original_i8_crossing_only_outer_pier_rays=near_i8,replacement_i8_skin_only_on_adjacent_old_grazing=new_i8_grazing,old_main_treads=old["true_eight_step_probes"],side_arcades_held=old["legacy_passages"]["bidirectional_clear_rays"])
