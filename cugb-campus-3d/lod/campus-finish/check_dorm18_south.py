@@ -72,6 +72,13 @@ def check_dorm18_south(scene,data):
             above = {v.index for v in o.data.vertices if any(g.group == upper_group.index for g in v.groups)}
             assert len(above) % 8 == 0 and not active.intersection(above)
             active |= above
+        from refine_dorm18_canopy_row import GROUP as ROW_GROUP, MODIFIER as ROW_MODIFIER, group_vertices
+        row = o.modifiers.get(ROW_MODIFIER)
+        if row is not None and row.show_viewport:
+            assert row.type == "MASK" and row.vertex_group == ROW_GROUP and row.invert_vertex_group
+            separate = group_vertices(o, ROW_GROUP)
+            assert len(separate) % 8 == 0 and not (active & separate)
+            active |= separate
         assert len(o.evaluated_get(dp).data.polygons)==len(o.data.polygons)-6*(len(active)//8)
     for o in c.objects:
         assert o.parent==r and o[MARK] and o.type=="MESH"

@@ -86,7 +86,14 @@ def check_dorm18_upper(scene, full):
         assert not below.intersection(actual)
         assert len(actual) == 8 * n * len(COLUMNS) * len(LEVELS) and actual == set(ids), kind
         obj_baked = obj.evaluated_get(scene.view_layers[0].depsgraph)
-        assert len(obj_baked.data.polygons) == len(obj.data.polygons) - 6 * (len(actual | below) // 8)
+        from refine_dorm18_canopy_row import GROUP as ROW_GROUP, MODIFIER as ROW_MODIFIER, group_vertices
+        row = obj.modifiers.get(ROW_MODIFIER)
+        extra = set()
+        if row is not None and row.show_viewport:
+            assert row.type == "MASK" and row.vertex_group == ROW_GROUP and row.invert_vertex_group
+            extra = group_vertices(obj, ROW_GROUP)
+            assert len(extra) % 8 == 0 and not (extra & (actual | below))
+        assert len(obj_baked.data.polygons) == len(obj.data.polygons) - 6 * (len(actual | below | extra) // 8)
     crosses = Counter()
     seat = 0
     # Verify each native component is where the generated definition places it
