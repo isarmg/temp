@@ -100,6 +100,7 @@ from check_teach4_north import check_teach4_north
 from check_teach3_west import check_teach3_west
 from refine_teach3_west import MARK as TEACH3_WEST_MARK
 from check_zhongbei_approach_road import check_zhongbei_approach_road
+from check_dorm19_vehicle_entry import check_dorm19_vehicle_entry
 from check_zhongbei_gate import check_zhongbei_gate
 from check_east_gate_fixed import check_east_gate_fixed
 from check_ne_gate_low_rows import check_rendered_ne_rows
@@ -226,6 +227,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["north_gate"]=check_zhongbei_gate(exterior)
     readback["north_gate_open"]=check_zhongbei_gate_hardware(exterior)
     readback["north_approach"]=check_zhongbei_approach_road(exterior,active_layers)
+    readback["B012_vehicle_entry"]=check_dorm19_vehicle_entry(exterior,active_layers)
     readback["B009_north"]=check_teach2_north(exterior,active_layers)
     readback["B009_west"]=check_teach2_west(exterior,active_layers)
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
@@ -384,6 +386,7 @@ with gzip.open(a.layers,"rt") as f:
     dorm19_arcades=check_dorm19_arcades(exterior,layers)
     dorm19_lintels=check_dorm19_lintels(exterior,layers)
     dorm19_street=check_dorm19_street(exterior,layers)
+    print("DORM19_VEHICLE_QA",json.dumps(check_dorm19_vehicle_entry(exterior,layers),ensure_ascii=False))
     print("DORM19_B1_AND_UPPER_QA",json.dumps({"B012_b1_side_stairs":check_dorm19_b1_side_stairs(exterior,layers),"B012_east_inner_upper":check_dorm19_east_inner_upper(exterior,layers)},ensure_ascii=False))
     print("DORM19_SOUTH_QA",json.dumps({"entry":check_dorm19_south_entry(exterior,layers),"east_return":check_dorm19_south_east_return(exterior,layers),"west_return":check_dorm19_south_west_return(exterior,layers),"southwest":check_dorm19_southwest_lowwall(exterior,layers)},ensure_ascii=False))
     print("V38_QA",json.dumps({"B012_west":check_dorm19_west(exterior,layers),"B009_north":check_teach2_north(exterior,layers),"north_approach":check_zhongbei_approach_road(exterior,layers)},ensure_ascii=False))

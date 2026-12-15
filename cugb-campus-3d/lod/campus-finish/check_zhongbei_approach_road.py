@@ -14,7 +14,10 @@ def check_zhongbei_approach_road(s,l):
     def ground(x,y,z=1.1):
      ok,p,n,i,o,m=s.ray_cast(d,Vector((x,y,z)),Vector((0,0,-1)),distance=3.)
      return (o.name,p.z) if ok else (None,None)
-    nroad=nbike=nwalk=0
+    from refine_dorm19_vehicle_entry import GROUND, SCOPE, U0, U1, frame, road_edge, road_fragments, root_of
+    garage = bpy.data.collections.get(SCOPE)
+    garage_frame = frame(root_of(s)) if garage else None
+    nroad=nbike=nwalk=ncross=0
     for i in range(57):
      y=FULL_START+.2+i*(FULL_END-FULL_START-.4)/56
      a,b=cuts(road,y);x=(a+b)/2
@@ -27,8 +30,19 @@ def check_zhongbei_approach_road(s,l):
        n,z=ground((a,b)[side>0]+side*extra,y)
        assert 0.054<z<.062,(y,side,extra,n,z)
        nbike+=1
-      n,z=ground((a,b)[side>0]+side*(SIDE_ADD[side]+WALK[side]-.39),y)
-      assert '人行' in n and .057<z<.132,(y,side,n,z)
+      wx=(a,b)[side>0]+side*(SIDE_ADD[side]+WALK[side]-.39)
+      n,z=ground(wx,y)
+      u,depth,_=garage_frame.local(Vector((wx,y,0.))) if garage_frame else (0.,0.,0.)
+      if garage_frame and side>0 and U0+.002<u<U1-.002 and 9.281<depth<16.418:
+       assert n==GROUND and .035<z<.063,(y,side,u,depth,n,z)
+       edge,z_model=road_edge(garage_frame,road,u)
+       asphalt=garage_frame.p(u,edge+.073,0.)
+       apron=garage_frame.p(u,edge-.069,0.)
+       an,az=ground(asphalt.x,asphalt.y);pn,pz=ground(apron.x,apron.y)
+       assert '中北路' in an and pn==GROUND and abs(az-z_model)<.004 and abs(pz-az)<.004,(u,pn,an,pz,az)
+       ncross+=1
+      else:
+       assert '人行' in n and .057<z<.132,(y,side,n,z)
       nwalk+=1
     join=[]
     for xrel in (-2.52,-1.41,0.,1.41,2.52):
@@ -64,7 +78,7 @@ def check_zhongbei_approach_road(s,l):
         nclear+=1
     cy=(CROSS_BEGIN+CROSS_END)/2;a,b=cuts(road,cy)
     assert all(bvh.ray_cast(Vector((a-1.49,cy,z)),Vector((1,0,0)),8.45)[0] is None for z in (.15,.32,.53,.93,1.6))
-    return {"carriageway":nroad,"slow_lanes":nbike,"sidewalk":nwalk,"join_samples":len(join),"clearance":nclear,"editable_parts":len(col.objects),"crosswalk_open":True}
+    return {"carriageway":nroad,"slow_lanes":nbike,"sidewalk":nwalk,"vehicle_apron_crossings":ncross,"traditional_sidewalk":nwalk-ncross,"join_samples":len(join),"clearance":nclear,"editable_parts":len(col.objects),"crosswalk_open":True}
 
 if __name__=="__main__":
     mode,save,src=sys.argv[sys.argv.index("--")+1:]

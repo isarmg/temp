@@ -122,6 +122,7 @@ from refine_dorm19_b1_side_stairs import apply_dorm19_b1_side_stairs
 from refine_teach2_north import apply_teach2_north
 from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
+from refine_dorm19_vehicle_entry import apply_dorm19_vehicle_entry
 from refine_teaching13_west import apply_teaching13_west, VIEWS as TEACHING13_WEST_VIEWS
 from refine_canteens import apply_canteens, VIEWS as CANTEEN_VIEWS
 from refine_dorm_east import apply_dorm_east, VIEWS as DORM_VIEWS
@@ -561,6 +562,7 @@ def main(a):
     apply_zhongbei_ginkgos(scene,parent,data)
     apply_zhongbei_gate_hardware(scene,parent,data)
     apply_zhongbei_approach_road(scene,parent,data)
+    apply_dorm19_vehicle_entry(scene,parent,data)
     apply_east_tree_crowns(scene,parent,data)
     apply_b015_ginkgo(scene,parent,data)
     apply_museum_ginkgo_crowns(scene,parent,data)

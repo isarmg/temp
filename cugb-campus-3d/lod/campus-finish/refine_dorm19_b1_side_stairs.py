@@ -1,134 +1,214 @@
-"""B012 exterior side steps down to B level beside the separate south main steps."""
+"""True two-flight, independently parameterized outdoor L stairs for B012.
+
+Scene default is a fit for review when only the L plan is confirmed. Fields
+for the hidden axis and knee are kept distinct for west/east evidence.
+"""
 from __future__ import annotations
+
+from dataclasses import dataclass
+from math import hypot
 import bpy
-from refine_dorm19_south_entry import Parts,mat,root_of,frame,PANO,HALF_WIDTH
+from refine_dorm19_south_entry import HALF_WIDTH,PANO,Parts,frame,mat,root_of
+
 SCOPE="23m · 学19楼 · 南门两侧下行 B 层的室外梯井"
 TAG="学19南门 B 层侧梯 · "
 GROUND="OSM 校园地表"
 MODEL_BASE="校园与街区模型底板"
 BLADE="B012 · 左右外露梯井地面差集刀"
 CUT="B012 · 南门两侧地平真实梯井"
-STAIR_X0,STAIR_X1=12.546,16.784
-OPEN_IN,OPEN_OUT=7.755,16.862
-YO,YI=.731,3.552
-CLEAR_Y0,CLEAR_Y1=.874,3.389
 GRADE=-.020
 LOW=-2.038
-COUNT=13
-RISE=(GRADE-LOW)/COUNT
-RUN=(STAIR_X1-STAIR_X0)/COUNT
-EVIDENCE=tuple(PANO+f"{n}/imgs/mobile_{f}.jpg" for n,f in ((63820795,"l"),(63820795,"f"),(63820794,"r")))+(
-    "https://www.cugb.edu.cn/xyfg2/39118.jhtml",
-    "https://www.cugb.edu.cn/xynews/48762.jhtml",
-    "https://www.cugb.edu.cn/xynews/51419.jhtml",
-)
+EVIDENCE=tuple(PANO+f"{n}/imgs/mobile_{f}.jpg" for n,f in (
+    (63820795,"l"),(63820795,"f"),(63820795,"r"),(63820794,"r"),(63820794,"b")
+)) + ("https://www.cugb.edu.cn/xynews/48762.jhtml","https://www.cugb.edu.cn/xynews/51419.jhtml")
 MATERIALS={
-    "core":("下台阶承托深灰石质","625f52",.85,0.,None),
-    "walk":("走踏面略暖浅石","8f8a75",.76,0.,None),
-    "nose":("踏步细磨白边","b0a892",.77,0.,None),
-    "band":("踏步内阴线","575649",.85,0.,None),
-    "base":("梯井青灰石基层","66665b",.87,0.,None),
-    "inner":("靠楼侧暗暖灰分缝","7e735e",.88,0.,None),
-    "rail":("照片外沿旧银栏","b1b5ac",.53,.47,None),
-    "slope":("靠内侧暖灰斜扶手","86867b",.61,.30,None),
+    "core":("贯实承台的暖烟灰石质","6b675b",.85,0.,"7f7a6e"),
+    "walk":("略暖的室外灰黄踏面","8e897c",.76,0.,"a29c8d"),
+    "nose":("磨白踏步鼻边","a9a293",.77,0.,None),
+    "inner":("楼侧旧暖灰水泥挡壁","7e7365",.88,0.,"8c8273"),
+    "rail":("原广场外沿银栏","b1b5ac",.53,.47,None),
+    "slope":("直跑转角扶手暖灰银","929189",.61,.27,None),
 }
-def sx(side,a,b):return (a,b) if side==1 else (-b,-a)
-def step_xyz(side,i,y=2.13):
-    """Local center of exterior lower tread. i=0 nearest outside plaza."""
-    return side*(STAIR_X1-(i+.5)*RUN), y, GRADE-(i+1)*RISE
-def _bed(g,side,label):
-    x0,x1=sx(side,OPEN_IN,OPEN_OUT)
-    g.box(BLADE,None,x0,x1,YO,YI,LOW-.43,.241)
-    g.box(TAG+label+"侧井下踏整体有底支承","core",x0,x1,YO,YI,LOW-.348,LOW-.120)
-    x0,x1=sx(side,OPEN_IN,STAIR_X0+.009)
-    g.box(TAG+label+"侧下行见到的低平台","walk",x0,x1,CLEAR_Y0,CLEAR_Y1,LOW-.120,LOW)
-    x0,x1=sx(side,STAIR_X1-.010,OPEN_OUT)
-    g.box(TAG+label+"侧贴广场起步板","walk",x0,x1,CLEAR_Y0,CLEAR_Y1,LOW-.124,GRADE)
-    for i in range(COUNT):
-        b=STAIR_X1-i*RUN;a=b-RUN
-        t=GRADE-(i+1)*RISE
-        x0,x1=sx(side,a-.007,b+.003)
-        g.box(TAG+label+"侧下行梯步承托","core",x0,x1,CLEAR_Y0,CLEAR_Y1,LOW-.125,t-.025)
-        g.box(TAG+label+"侧下行梯步踏面","walk",x0,x1,CLEAR_Y0+.009,CLEAR_Y1-.009,t-.026,t)
-        # Stair faces and nose point toward the B landing (the inside),
-        # opposite the main entrance's upward run.
-        x0,x1=sx(side,a-.016,a+.023)
-        g.box(TAG+label+"侧下梯浅色踏鼻","nose",x0,x1,CLEAR_Y0+.024,CLEAR_Y1-.024,t-.031,t+.001)
-        x0,x1=sx(side,a-.008,a+.011)
-        g.box(TAG+label+"侧鼻口阴缝","band",x0,x1,CLEAR_Y0+.024,CLEAR_Y1-.025,t-.075,t-.030)
-    x0,x1=sx(side,OPEN_IN,OPEN_OUT)
-    # The wells are open to the sky/glass canopy. No B-level inner room
-    # or unseen lower entrance door is generated.
-    g.box(TAG+label+"侧面向庭院的梯井挡墙","base",x0,x1,CLEAR_Y1,YI,LOW-.164,GRADE-.011)
-    g.box(TAG+label+"侧靠楼的阶下实墙","inner",x0,x1,YO,CLEAR_Y0,LOW-.167,GRADE-.011)
-    g.box(TAG+label+"侧庭院边石压条","walk",x0,x1,CLEAR_Y1-.023,YI,GRADE-.031,GRADE+.040)
-    g.box(TAG+label+"侧下部墙水平窄缝","core",x0,x1,CLEAR_Y1-.005,CLEAR_Y1+.007,LOW+.256,LOW+.273)
-    for u in (8.31,9.16,13.91,15.92,16.63):
-        a,b=sx(side,u-.005,u+.006)
-        g.box(TAG+label+"侧挡墙竖向薄分缝","band",a,b,CLEAR_Y1-.009,CLEAR_Y1+.010,LOW+.053,GRADE-.059)
-def _guards(g,side,label):
-    # Public silver guard runs along the lawn/plaza edge, as photographed.
-    # Keep an access gap on the OUTER end; rail must not cap the top step.
-    first,last=7.859,16.66
-    parts=9
-    y=3.466
-    top=GRADE+.906
-    for i in range(parts+1):
-        x=side*(first+(last-first)*i/parts)
-        g.rod(TAG+label+"侧下井沿水平银栏立柱","rail",(x,y,GRADE+.032),(x,y,top),.023,8)
-        a,b=sorted((x-.072,x+.072))
-        g.box(TAG+label+"侧下井沿栏杆底片","core",a,b,y-.051,y+.054,GRADE+.039,GRADE+.062)
-    for z in (top-.014,top-.139,GRADE+.131):
-        g.rod(TAG+label+"侧沿广场横护栏","rail",(side*first,y,z),(side*last,y,z),.019,8)
-    for i in range(parts*5):
-        x=side*(first+(last-first)*(i+.5)/(parts*5))
-        g.rod(TAG+label+"侧照片细银竖栏","rail",(x,y,GRADE+.135),(x,y,top-.138),.012,6)
-    # Distinct sloped inner handrail. Its elevation follows real editable
-    # treads and does not depend on the outdoor safety rail.
-    y=.937
-    for i in (0,3,6,9,12):
-        x,_,z=step_xyz(side,i,y=y)
-        g.rod(TAG+label+"侧坡栏下脚","slope",(x,y,z+.006),(x,y,z+.883),.023,8)
-    x,z0=side*(STAIR_X1+.016),GRADE
-    w,z1=side*(STAIR_X0-.070),LOW
-    g.rod(TAG+label+"侧贴楼下行斜扶手","slope",(x,y,z0+.920),(w,y,z1+.870),.032,10)
-    g.rod(TAG+label+"侧斜扶手低端短平收口","slope",(w,y,z1+.870),(side*(STAIR_X0-.602),y,z1+.870),.028,8)
-    g.rod(TAG+label+"侧平台扶手收脚","slope",(side*(STAIR_X0-.604),y,z1+.014),(side*(STAIR_X0-.604),y,z1+.865),.024,8)
+
+@dataclass(frozen=True)
+class Plan:
+    label: str
+    start: tuple[float,float]
+    corner: tuple[float,float]
+    bottom: tuple[float,float]
+    steps: tuple[int,int]
+    width: float
+    guard: tuple[float,float]
+
+    @property
+    def rise(self): return (GRADE-LOW)/sum(self.steps)
+    @property
+    def knee_z(self):return GRADE-self.steps[0]*self.rise
+
+# The two independently specified fits preserve the photographed guard positions.
+# Direction order follows the user's site correction. The exact end points and
+# tread dimensions are still configurable visual estimates.
+PLANS=(
+    Plan("西",(-11.26,.889),(-11.26,2.64),(-16.13,2.64),(3,10),1.39,(7.87,16.53)),
+    Plan("东",(11.12,.860),(11.12,2.57),(16.06,2.57),(3,10),1.36,(7.92,16.42)),
+)
 
 def grade_surfaces(scene):
-    top=scene.objects[GROUND]
-    foundation=scene.objects.get(MODEL_BASE)
+    top=scene.objects[GROUND];foundation=scene.objects.get(MODEL_BASE)
     assert top.type=="MESH"
-    depths=[(top.matrix_world@v.co).z for v in top.data.vertices]
-    assert max(depths)-min(depths)<.00010
-    if foundation:
-        assert foundation.type=="MESH"
-        # The found slab's top is 80 mm below the OSM surface in this
-        # courtyard. Cut it locally through the stair horizon; its deeper
-        # extent is irrelevant and remains as model support if present.
+    zz=[(top.matrix_world@v.co).z for v in top.data.vertices]
+    assert max(zz)-min(zz)<.00010
     return (top,foundation) if foundation else (top,)
 
+def unit(a,b):
+    x,y=b[0]-a[0],b[1]-a[1];n=hypot(x,y)
+    assert n>.001
+    return (x/n,y/n)
+
+def translate(a,d,t):return (a[0]+d[0]*t,a[1]+d[1]*t)
+
+def ortho(d):return (-d[1],d[0])
+
+def rect(a,b,w):
+    d=ortho(unit(a,b))
+    xy=[translate(q,d,w*s) for q in (a,b) for s in (-1,1)]
+    x,y=zip(*xy)
+    return (min(x),max(x),min(y),max(y))
+
+def square(p,w):return (p[0]-w,p[0]+w,p[1]-w,p[1]+w)
+
+def route(p):
+    a0,d0,d1=p.start,unit(p.start,p.corner),unit(p.corner,p.bottom)
+    assert abs(d0[0]*d1[0]+d0[1]*d1[1])<1.e-9
+    assert min(map(abs,(p.start[0],p.bottom[0],p.corner[0])))>HALF_WIDTH+.20
+    # Square platform keeps the inner 90-degree turn and never needs a
+    # triangular winder. The short run begins at the other platform edge.
+    r=p.width/2
+    knee_in=translate(p.corner,d0,-r)
+    knee_out=translate(p.corner,d1,r)
+    top_before=translate(a0,d0,-.164)
+    low_start=translate(p.bottom,d1,-.380)
+    low_end=translate(p.bottom,d1,.193)
+    lower=rect(low_start,low_end,r)
+    upper=rect(top_before,a0,r)
+    turning=square(p.corner,r)
+    spans=((a0,knee_in,d0,p.steps[0],GRADE),(knee_out,low_start,d1,p.steps[1],p.knee_z))
+    layers=[upper,turning,lower,*[rect(a,b,r) for a,b,*_ in spans]]
+    assert min(x[2] for x in layers)>.18 and max(x[3] for x in layers)<3.54
+    return upper,turning,lower,spans,layers
+
+def mesh_union(g,name,mat_key,rects,z0,z1):
+    """Exact rectilinear union: shared edges, no internal/coplanar cutter faces."""
+    xs=sorted(set(round(a,6) for r in rects for a in r[:2]))
+    ys=sorted(set(round(a,6) for r in rects for a in r[2:]))
+    cells=set()
+    for i,(a,b) in enumerate(zip(xs,xs[1:])):
+        for j,(c,d) in enumerate(zip(ys,ys[1:])):
+            x=(a+b)/2;y=(c+d)/2
+            if any(lo<x<hi and back<y<front for lo,hi,back,front in rects):cells.add((i,j))
+    verts=[];ids={};faces=[]
+    def v(i,j,k):
+        q=(i,j,k)
+        if q not in ids:ids[q]=len(verts);verts.append(g.f.p(xs[i],ys[j],(z0,z1)[k]))
+        return ids[q]
+    for i,j in sorted(cells):
+        loop=((i,j),(i,j+1),(i+1,j+1),(i+1,j))
+        faces.append(tuple(v(a,b,1) for a,b in loop));faces.append(tuple(v(a,b,0) for a,b in reversed(loop)))
+        for (a,b),(c,d),neighbor in zip(loop,loop[1:]+loop[:1],((i-1,j),(i,j+1),(i+1,j),(i,j-1))):
+            if neighbor not in cells:faces.append((v(a,b,0),v(c,d,0),v(c,d,1),v(a,b,1)))
+    assert verts and faces
+    g.mesh(name,mat_key,verts,faces)
+
+def open_rims(g,name,rects):
+    # Visible well edges need inner returns, not a black cut face into the
+    # all-campus foundation. This rim follows the L union but preserves
+    # the connection at grade on the start pad and the short run's end.
+    X=sorted(set(round(a,5) for r in rects for a in r[:2]))
+    Y=sorted(set(round(a,5) for r in rects for a in r[2:]))
+    for i,(a,b) in enumerate(zip(X,X[1:])):
+        for j,(c,d) in enumerate(zip(Y,Y[1:])):
+            mid=((a+b)/2,(c+d)/2)
+            if not any(x0<mid[0]<x1 and y0<mid[1]<y1 for x0,x1,y0,y1 in rects):continue
+            edges=((a,a,c,d,(-1,0)),(b,b,c,d,(1,0)),(a,b,c,c,(0,-1)),(a,b,d,d,(0,1)))
+            for x0,x1,y0,y1,(nx,ny) in edges:
+                x=(x0+x1)/2+.003*nx;y=(y0+y1)/2+.003*ny
+                if any(p0<x<p1 and q0<y<q1 for p0,p1,q0,q1 in rects):continue
+                # The y/x bound skirt is outside the path, even around the inside elbow.
+                bb=(min(x0-.001,x0+nx*.030),max(x1+.001,x1+nx*.030),
+                    min(y0-.001,y0+ny*.030),max(y1+.001,y1+ny*.030))
+                box(g,name,"inner",bb,LOW-.237,GRADE-.004)
+
+def box(g,name,m,b,z0,z1):
+    g.box(name,m,*b,z0,z1)
+
+def guard(g,p):
+    # Existing photographed front silver line is outside both side flights.
+    lo,hi=p.guard;y=3.469;k=-1 if p.start[0]<0 else 1
+    root=TAG+p.label+" · "
+    for z in (.115,.737,.884):
+        g.rod(root+"广场银色横护栏","rail",(k*lo,y,z),(k*hi,y,z),.019,8)
+    for j in range(48):
+        x=k*(lo+(hi-lo)*j/47)
+        g.rod(root+"广场防护栏立杆","rail",(x,y,.026),(x,y,.861),.013 if j%5 else .023,8)
+
+def _rail(g,root,a,b,d,width,top,low,steps):
+    q=ortho(d);span=hypot(b[0]-a[0],b[1]-a[1])
+    # Both flights have real slope, independent of exposed level guard.
+    for n in (-1,1):
+        e=translate(a,q,n*(width/2-.093));f=translate(b,q,n*(width/2-.093))
+        g.rod(root+"实坡扶手","slope",(*e,top+.897),(*f,low+.897),.025,10)
+        for j in range(0,steps,2):
+            t=(j+.5)/steps;xy=translate(e,d,t*span)
+            h0=top+(low-top)*(j+1)/steps
+            g.rod(root+"坡栏真实下脚","slope",(*xy,h0),(*xy,top+.892+(low-top)*t),.020,8)
+
+def draw(g,p):
+    up,knee,low,spans,cuts0=route(p);root=TAG+p.label+" · ";width=p.width
+    # A small collision margin is inside the curbs, for clean face contacts.
+    knife=[(a-.020,b+.020,c-.020,d+.020) for a,b,c,d in cuts0]
+    mesh_union(g,BLADE,None,knife,LOW-.397,.201)
+    mesh_union(g,root+"井下真实底板","core",cuts0,LOW-.276,LOW-.161)
+    open_rims(g,root+"只沿L形开口的低井壁",cuts0)
+    box(g,root+"贴庭院起步板","walk",up,LOW-.161,GRADE)
+    box(g,root+"可步行转向平台","walk",knee,LOW-.161,p.knee_z)
+    box(g,root+"B层下平台","walk",low,LOW-.161,LOW)
+    for k,(a,b,d,steps,z) in enumerate(spans):
+        part=root+("竖向首跑 · " if k==0 else "沿墙后跑 · ")
+        length=hypot(b[0]-a[0],b[1]-a[1]);go=length/steps
+        assert .18<go<.54,(p.label,k,go)
+        for i in range(steps):
+            x=translate(a,d,i*go);y=translate(a,d,(i+1)*go)
+            h=z-(i+1)*p.rise
+            box(g,part+"实心踏步体","core",rect(x,y,width/2),LOW-.163,h-.025)
+            box(g,part+"防滑踏面","walk",rect(x,y,width/2),h-.026,h)
+            box(g,part+"踏鼻","nose",rect(translate(y,d,-.032),translate(y,d,.005),width/2-.026),h-.022,h+.002)
+        _rail(g,part,a,b,d,width,z,z-steps*p.rise,steps)
+    # Two unblocked sides of the true landing are open to the running
+    # surfaces. The other sides receive edging only where neither rail runs.
+    open0=unit(p.corner,p.start);open1=unit(p.corner,p.bottom)
+    for d in ((-open0[0],-open0[1]),(-open1[0],-open1[1])):
+        e=translate(p.corner,d,width/2-.094);n=ortho(d)
+        a,b=(translate(e,n,width*s) for s in (-.453,.453))
+        g.rod(root+"转角平台外边连续平扶手","slope",(*a,p.knee_z+.896),(*b,p.knee_z+.896),.025,10)
+        for q in (a,b):g.rod(root+"转角栏脚","slope",(*q,p.knee_z),(*q,p.knee_z+.900),.018,8)
+    guard(g,p)
 
 def apply_dorm19_b1_side_stairs(scene,parent,layers=None):
-    assert bpy.data.collections.get(SCOPE) is None and HALF_WIDTH<OPEN_IN
+    assert not bpy.data.collections.get(SCOPE)
     r=root_of(scene);v=scene.view_layers[0];v.update();f=frame(r)
-    surfaces=grade_surfaces(scene)
-    ground=surfaces[0]
-    assert abs((ground.matrix_world@ground.data.vertices[0].co).z-GRADE)<.00011
-    c=bpy.data.collections.new(SCOPE);(parent or scene.collection).children.link(c)
+    surfaces=grade_surfaces(scene);c=bpy.data.collections.new(SCOPE)
+    (parent or scene.collection).children.link(c)
     materials={k:mat(*values) for k,values in MATERIALS.items()}
     for k,m in materials.items():m.name=TAG+MATERIALS[k][0]
-    b=Parts(f,c,r,materials)
-    for side,label in ((-1,"西"),(1,"东")):_bed(b,side,label);_guards(b,side,label)
-    pieces=b.flush()
-    knife=pieces[BLADE];knife.hide_render=True;knife.display_type="WIRE";knife.hide_set(True,view_layer=v)
-    for ground_host in surfaces:
-        cut=ground_host.modifiers.new(CUT,"BOOLEAN")
-        cut.operation="DIFFERENCE";cut.solver="EXACT";cut.use_hole_tolerant=True;cut.object=knife
+    g=Parts(f,c,r,materials)
+    for p in PLANS:draw(g,p)
+    objects=g.flush()
+    blade=objects[BLADE];blade.hide_render=True;blade.display_type="WIRE";blade.hide_set(True,view_layer=v)
+    for host in surfaces:
+        cut=host.modifiers.new(CUT,"BOOLEAN")
+        cut.operation="DIFFERENCE";cut.solver="EXACT";cut.use_hole_tolerant=True;cut.object=blade
     c["依据"]="\n".join(EVIDENCE)
-    c["实景识别"]="用户现场纠正：南门两侧是下到B层的楼梯；校方076两侧斜扶手分别向中下降，前面银色栏杆为开口护边，正中八阶仍上行。"
-    c["精度边界"]="13踏、约2.018m下落和各边界都是可复现视觉估配；看不见的B层门和室内不生成。模型不是施工图。"
+    c["实景识别"]="用户现场纠正，两边均为L型，按先竖再横。先自靠楼端降低，转角后沿墙分别向外端至B层。原正中主梯仍向上。"
+    c["当前设计说明"]="左右独立参数，灰石外梯，两段真跑、可迈步90°实体平台。无地下房间或门的推断，不动原南入口。"
     c["落空切层"]=len(surfaces)
-    c["不影响"]="地表和场景底板（存在时）仅开两小井；不挪正门八阶、正门相邻窗、柱或屋檐。禁用这一刀+隐藏本集合恢复原地坪。"
-    v.update()
-    return c
+    v.update();return c
