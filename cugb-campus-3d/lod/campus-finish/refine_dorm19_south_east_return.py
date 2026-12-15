@@ -17,6 +17,8 @@ CUT="B012 · 东返低三排浅凹"
 BLADE="B012 · 东返九窗局部刀"
 TRIM_BLADE="B012 · 东返旧越界窗上段裁刀"
 TRIM="B012 · 东返旧窗跨界仅裁上段"
+LINTEL_FACE=TAG+"原浅色檐线可编辑前接"
+LINTEL_DEPTH=.240
 PANO="https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/"
 PHOTOS=tuple(PANO+f"{n}/imgs/mobile_{f}.jpg" for n,f in ((63820795,"f"),(63820795,"l"),(63820794,"b")))
 # Photo anchor: southward from the east inside elbow, keeping the
@@ -87,6 +89,18 @@ def old_geometry(root,f):
     return wall,masks,slices
 
 
+def retain_lintel_face(g,side,name,depth):
+    """Bring the verified face profile through the new skin without moving its root."""
+    legacy=bpy.data.objects[f"B012 · 架空 {side} · 连续浅色檐线"]
+    assert legacy.parent==g.r and len(legacy.data.vertices)==8
+    us,ds,hs=zip(*(g.f.local(legacy.matrix_world@q.co) for q in legacy.data.vertices))
+    assert .109<max(ds)<.118 and min(ds)<.078 and .046<max(hs)-min(hs)<.050
+    g.m["lintel"]=legacy.data.materials[0]
+    # The back of this short editable return penetrates the original metal
+    # strip by 8mm; the trim behind it keeps every original vertex and ray.
+    g.box(name,"lintel",min(us)+.002,max(us)-.002,.105,depth,min(hs)+.003,max(hs)-.003)
+
+
 def glass_walls(g,brick_name):
     g.box(brick_name,"brick",X0,X1,-.040,.145,Z0,Z1)
     # Fine seams in the rendered orange wall, not white belt courses.
@@ -153,6 +167,7 @@ def apply_dorm19_south_east_return(scene,parent,layers=None):
     mates["brick"]=old.data.materials[0]
     g=Parts(f,c,r,mates)
     glass_walls(g,brick)
+    retain_lintel_face(g,"东",LINTEL_FACE,LINTEL_DEPTH)
     # Early blocks protrude through the photogrammetric lower boundary.
     # Keep their exact lower remnants; only their upper portions are obsolete.
     g.box(TRIM_BLADE,None,X0-.016,X1+.014,-.04,.758,Z0,6.447)

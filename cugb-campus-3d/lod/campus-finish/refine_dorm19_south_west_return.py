@@ -6,7 +6,7 @@ import bpy
 from mathutils import Vector
 
 from refine_dorm19_south_entry import Parts,mat,root_of
-from refine_dorm19_south_east_return import Return
+from refine_dorm19_south_east_return import Return,retain_lintel_face
 
 SCOPE="23i · 学19楼 · 南庭西返三组成对白窗"
 TARGET="B012 · 南庭外观板块 8"
@@ -16,6 +16,8 @@ CUT="B012 · 西返低窗浅凹"
 MASK="B012 · 西返原扁窗停显"
 TRIM_BLADE="B012 · 西返旧件上段裁刀"
 TRIM="B012 · 西返跨界旧窗裁上段"
+LINTEL_FACE=TAG+"原浅色檐线可编辑前接"
+LINTEL_DEPTH=.181
 # x runs from the south end toward the inside corner. These are six
 # separate openings, in three groups; they are not an east-side mirror.
 BAYS=((5.754,1.49),(7.635,1.55),(10.569,1.60),(12.533,1.56),(15.403,1.43),(17.266,1.36))
@@ -150,6 +152,7 @@ def apply_dorm19_south_west_return(scene,parent,layers=None):
     part=Parts(f,c,r,mates)
     panel=TAG+"保留赭色墙的局部实景覆层"
     _windows(part,panel);_pipes(part);_ac(part)
+    retain_lintel_face(part,"西",LINTEL_FACE,LINTEL_DEPTH)
     obs=part.flush()
     for name in (CAVITY,TRIM_BLADE):
         o=obs[name]
