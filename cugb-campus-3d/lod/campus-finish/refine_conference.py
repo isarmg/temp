@@ -6,7 +6,7 @@ nor fonts; the accompanying reference note separates evidence from inference.
 """
 import math
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from facade_landmarks import Block, Batches, collection, noise_mat, rgb, SOURCE
 
 STATIONS = ("6664808/f,l  6664809/f  6664810/b  6664811/r,b  6664816/r,u")
@@ -437,6 +437,43 @@ def entry(g):
                 g.tube("西门 · 地大国际会议中心","brass",a,z,.025,n=6)
 
 
+
+HIGH_SIGN_SOURCE = "https://bm.cugb.edu.cn/ddgjhyzx/upload/resources/image/2024/12/17/256313.jpg"
+HIGH_SIGN_EN = "Geosciences International Conference Centre"
+
+
+def west_high_sign(g):
+    """Independent red upper name on the southwest pier's WEST plane."""
+    red="8c2929"
+    g.mat["high_sign"]=noise_mat("B023 · 高位暗红题字",red,"a53f3a",.61,1,110,0,0)
+    for i,ch in enumerate("地大国际会议中心"):
+        for path in SIGN[ch].split(";"):
+            pts=[]
+            for pair in path.split():
+                u,v=map(float,pair.split(","))
+                pts.append((-27.19,3.86-(u-6)*.109,32.40-i*1.81-(v-6)*.119))
+            for a,b in zip(pts,pts[1:]):
+                g.tube("西南石墩 · 高位中文题字","high_sign",a,b,.044,n=8)
+    font=bpy.data.curves.new("B023 · 高位英文题字字形","FONT")
+    font.body=HIGH_SIGN_EN
+    font.align_x="CENTER"
+    font.align_y="CENTER"
+    font.size=.67
+    font.extrude=.015
+    font.materials.append(g.mat["high_sign"])
+    ob=bpy.data.objects.new("B023 · 西南石墩 · 高位英文题字",font)
+    g.col.objects.link(ob)
+    basis=Matrix((Vector((0,0,1)),g.v,-g.u)).transposed().to_4x4()
+    basis.translation=g.p(-27.192,5.41,26.06)
+    ob.matrix_world=basis
+    old=ob.matrix_world.copy()
+    ob.parent=g.root
+    ob.matrix_world=old
+    ob["立面归属"]=g.id
+    ob["照片"]=HIGH_SIGN_SOURCE
+    g.col["高位题字取证"]=HIGH_SIGN_SOURCE
+
+
 def south(g):
     # The low hall is cut back at the west so columns and glazing are not
     # buried in the shell. The east-facing ribbon appears at 6664811/r,b.
@@ -493,6 +530,7 @@ def apply_conference(scene,data):
     tower(g)
     podium(g)
     south(g)
+    west_high_sign(g)
     result=g.finish()
     for ob in g.old:
         ob.hide_render=ob.hide_viewport=True

@@ -3,6 +3,7 @@ import argparse
 from collections import Counter
 import gzip
 import json
+import runpy
 from pathlib import Path
 import sys
 import bpy
@@ -599,6 +600,8 @@ assert len(superseded)==14 and all(o.hide_viewport and o.hide_render for o in su
 assert all(exterior.objects["字牌 · "+name].type=="CAMERA"
            for name in ("东门两翼校名","教3楼蓝白号牌","信息工程学院入口"))
 gym_crest=check_gym_crest()
+bpy.context.window.scene=exterior
+runpy.run_path(str(HERE/"check_conference_west_high_sign.py"))
 print(json.dumps({"gym_crest":gym_crest,"campus_buildings":len(ids),"gyms":len(indoor),
   "gym_panorama_ids":sorted(source_ids),"animation_actions":0,"external_libraries":0,
   "external_image_files":0,"teaching_detail_meshes":teaching_counts,
