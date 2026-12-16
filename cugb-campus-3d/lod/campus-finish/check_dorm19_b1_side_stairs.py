@@ -5,7 +5,8 @@ import bpy,bmesh
 from math import cos,pi,sin,hypot,ceil
 from mathutils import Vector
 from refine_dorm19_b1_side_stairs import (
-    BLADE,CUT,GRADE,GROUND,LOW,PLANS,SCOPE,TAG,approach,guard_path,frame,grade_surfaces,ortho,root_of,route,translate,
+    BACKING,BLADE,CUT,GRADE,GROUND,LOW,ORIGINAL_BASE,PLANS,SCOPE,TAG,TARGET,
+    approach,guard_paths,frame,grade_surfaces,ortho,root_of,route,translate,
 )
 from check_dorm19_south_entry import check_dorm19_south_entry,eq,trace
 
@@ -110,17 +111,18 @@ def _walk(p,f,world):
                 actual_drops_xyz=[tuple(round(i,3) for i in xyz) for xyz in rises])
 
 def _guard_checks(p,f,world,ground):
-    path=guard_path(p)
+    paths=guard_paths(p)
     root=TAG+p.label+" · "
     supported=0
-    for i,(a,b) in enumerate(zip(path,path[1:])):
-        for t in (.012,.19,.50,.81,.988):
-            x=a[0]+t*(b[0]-a[0]);y=a[1]+t*(b[1]-a[1])
-            nm,pt=world(f.p(x,y,1.12),f.p(x,y,.781))
-            assert nm==root+("广场银色横护栏" if i==1 else "沿井折返护栏") and .88<pt.z<.907,(p.label,i,nm,pt)
-            nm,pt=ground(f.p(x,y,.1),f.p(x,y,GRADE-.113))
-            assert nm==GROUND and abs(pt.z-GRADE)<.00014,(p.label,i,nm,pt)
-            supported+=1
+    for path in paths:
+        for i,(a,b) in enumerate(zip(path,path[1:])):
+            for t in (.012,.19,.50,.81,.988):
+                x=a[0]+t*(b[0]-a[0]);y=a[1]+t*(b[1]-a[1])
+                nm,pt=world(f.p(x,y,1.12),f.p(x,y,.781))
+                assert nm==root+("广场银色横护栏" if i==1 else "沿井折返护栏") and .88<pt.z<.907,(p.label,i,nm,pt)
+                nm,pt=ground(f.p(x,y,.1),f.p(x,y,GRADE-.113))
+                assert nm==GROUND and abs(pt.z-GRADE)<.00014,(p.label,i,nm,pt)
+                supported+=1
     # Positive control: a direct walk from the plaza into the two mouths
     # fits. Negative control: walking sideways off grade into the deep run
     # instead must encounter a real guard at the top bar's level.
@@ -131,11 +133,60 @@ def _guard_checks(p,f,world,ground):
             nm,pt=world(f.p(x+dx,y+.53,h),f.p(x+dx,y-.21,h))
             assert not nm,(p.label,dx,h,nm,pt)
             clear+=1
-    a,b=path[1:3]
+    a,b=paths[0][1:3]
     x=(a[0]+b[0])/2
     nm,pt=world(f.p(x,a[1]+.47,.884),f.p(x,a[1]-.3,.884))
     assert nm==root+"广场银色横护栏",(p.label,nm,pt)
     return dict(open_mouth_probes=clear,supported_rail_probes=supported,front_fall_guard_kept=True)
+
+def _wall_contacts(scene,p,f,c,whole,ground,runs,knee,end):
+    # Read the existing structural plinth separately from its overlaid
+    # decoration, then use the whole evaluated scene (not plan settings)
+    # to prove a continuous join at the real wall and treads.
+    base,=[o for o in bpy.data.collections[TARGET].objects if o.name.split(".")[0]==ORIGINAL_BASE]
+    upward=trace(scene,[base])
+    root=TAG+p.label+" · "
+    rail_meshes=[o for o in c.objects if o.name.startswith(root)
+                 and any(k in o.name[len(root):] for k in ("栏","扶手"))]
+    railtrace=trace(scene,rail_meshes)
+    a,b,d,n,z=runs[-1]
+    groups=[(root+"沿墙后跑 · 防滑踏面",a[0]+(b[0]-a[0])*i/n,a[0]+(b[0]-a[0])*(i+1)/n,
+             z-(i+1)*p.rise) for i in range(n)]
+    groups.extend(((root+"可步行转向平台",*knee[:2],p.knee_z),(root+"B层下平台",*end[:2],LOW)))
+    samples=rails_clear=0;worst=0.
+    for surface,x0,x1,z in groups:
+        for t in (.20,.50,.80):
+            x=x0+(x1-x0)*t
+            nam,above=upward(f.p(x,.92,.018),f.p(x,-.07,.018))
+            assert nam==base.name,(p.label,x,nam)
+            y=f.local(above)[1]
+            # Reopened geometry must have wall at exactly the same face,
+            # the real step reached 4mm from it, and no bench/grade strip.
+            nam,wall=whole(f.p(x,y+.31,z+.042),f.p(x,y-.064,z+.042))
+            assert nam==root+BACKING,(p.label,x,nam,wall)
+            gap=abs(f.local(wall)[1]-y)
+            assert gap<.00020,(p.label,x,gap)
+            nam,pt=whole(f.p(x,y+.004,z+.021),f.p(x,y+.004,z-.032))
+            assert nam==surface and abs(pt.z-z)<.00013,(p.label,x,nam,pt,z)
+            nam,pt=ground(f.p(x,y+.004,GRADE+.041),f.p(x,y+.004,z+.004))
+            assert not nam,(p.label,x,nam,pt)
+            if surface.endswith("踏面"):
+                for h in (.26,.58,.97):
+                    # A ghost rail parallel to the wall would fail here.
+                    nam,pt=railtrace(f.p(x,y+.039,z+h),f.p(x,p.corner[1]-.112,z+h))
+                    assert not nam,(p.label,x,z+h,nam,pt)
+                    rails_clear+=1
+                for h in (.115,.737,.884):
+                    nam,pt=railtrace(f.p(x,y+.019,h),f.p(x,p.corner[1]-.08,h))
+                    assert not nam,(p.label,x,h,nam,pt)
+                    rails_clear+=1
+            worst=max(worst,gap)
+            samples+=1
+    backing=c.objects[root+BACKING]
+    assert backing.data.materials[0]==base.data.materials[0]
+    return dict(structural_wall_contact_samples=samples,wall_side_no_extra_rail_rays=rails_clear,
+                max_model_wall_plane_delta_mm=round(worst*1000,4),
+                wall_edge_tread_support_within_mm=4)
 
 def check_dorm19_b1_side_stairs(scene,layers=None):
     v=scene.view_layers[0];v.update()
@@ -181,7 +232,9 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
             x,y=_land_origin(r)
             hx,hy=(r[1]-r[0])*.32,(r[3]-r[2])*.32
             for a,b in ((0.,0.),(-hx,-hy),(-hx,hy),(hx,-hy),(hx,hy)):
-                top,down=f.p(x+a,y+b,.271),f.p(x+a,y+b,LOW-.201)
+                # The original stone plinth projects over the near-wall
+                # joint at grade. Inspect the floor beneath that lip.
+                top,down=f.p(x+a,y+b,.271 if k==0 else GRADE-.013),f.p(x+a,y+b,LOW-.201)
                 n,q=t(top,down);a0,b0=whole(top,down)
                 assert n==a0==rootname+name and eq((n,q),(a0,b0)) and abs(q.z-level)<.00012,(p.label,k,n,a0,q,b0)
                 if k>0:
@@ -207,6 +260,7 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
                     assert not ground(s0,f.p(x,y,zz+.002))[0]
                     steps+=1;void+=1
                 for sign in (-1,1):
+                    if nrm[1]*sign<0:continue
                     x,y=translate(pt,nrm,sign*(p.width/2-.093))
                     nm,pos=railface(f.p(x,y,zz+1.22),f.p(x,y,zz+.61))
                     assert nm==part+"实坡扶手" and .89<pos.z-zz<1.01,(p.label,k,i,sign,nm,pos)
@@ -220,7 +274,8 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
         for a,b in ((runs[0][1],p.corner),(p.corner,runs[1][0])):
             assert not whole(f.p(*a,z),f.p(*b,z))[0],(p.label,a,b)
             continuous+=1
-        approaches[p.label]={**_walk(p,f,whole),**_guard_checks(p,f,whole,ground)}
+        approaches[p.label]={**_walk(p,f,whole),**_guard_checks(p,f,whole,ground),
+                              **_wall_contacts(scene,p,f,c,whole,ground,runs,knee,end)}
         details[p.label]={"各几级":p.steps,"平台转角_deg":90,"第一跑方向":direct[0],"第二跑方向":direct[1],
                           "平台_z":round(p.knee_z,3),"B层估配_z":LOW}
         count+=1
