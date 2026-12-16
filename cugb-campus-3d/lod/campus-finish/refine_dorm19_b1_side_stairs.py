@@ -1,8 +1,9 @@
-"""True two-flight, independently parameterized outdoor L stairs for B012.
+"""B012 side stair wells: widened L routes and separately placed rail runs.
 
-Both upper mouths face the south court. Descend north, then turn inward
-along the south wall. The user confirmed the green route and wall contact,
-not surveyed dimensions. The above-grade plinths and arcades are unchanged.
+Both verified arrows are literal stairs. The first run touches the
+side of the well below the open arcade. The second is pressed to the
+original south stone wall's physical plane, including at the turn.
+No above-grade wall is added to the arcades.
 """
 from __future__ import annotations
 
@@ -34,41 +35,64 @@ MATERIALS={
 @dataclass(frozen=True)
 class Plan:
     label: str
-    start: tuple[float,float]
-    corner: tuple[float,float]
-    bottom: tuple[float,float]
-    steps: tuple[int,int]
-    width: float
-
+    wing_x: float
+    head_y: float
+    turn_north: float
+    last_x: float
+    old_treads: tuple[float,float]
 
     @property
-    def rise(self): return (GRADE-LOW)/sum(self.steps)
+    def side(self):return -1 if self.wing_x<0 else 1
+    @property
+    def widths(self):return tuple(1.5*v for v in self.old_treads)
+    @property
+    def open_x(self):return self.wing_x-self.side*self.widths[0]
+    @property
+    def back_y(self):return self.turn_north
+    @property
+    def front_y(self):return self.back_y+self.widths[1]
+    @property
+    def start(self):return ((self.wing_x+self.open_x)/2,self.head_y)
+    @property
+    def corner(self):return (self.start[0],(self.back_y+self.front_y)/2)
+    @property
+    def bottom(self):return (self.last_x,self.corner[1])
+    @property
+    def steps(self):return (5,8)
+    @property
+    def rise(self):return (GRADE-LOW)/sum(self.steps)
     @property
     def knee_z(self):return GRADE-self.steps[0]*self.rise
 
-# The local frame has +X east, +Y *south*. The arrow order is site-confirmed.
-# The old total drop and riser count are retained; the split and positions
-# fit the L under the facade and stay inside the arcade clearances.
+# X east, Y south. Old slab widths are read from 696becc's actual meshes,
+# excluding the 2 mm join hidden inside the old southern wall extension.
+# X is registered to the real short wing face at Y=1.24 at courtyard level;
+# it is not a claim that the overlying arcade has a wall along this line.
 PLANS=(
-    Plan("西",(-15.50,4.365),(-15.50,1.100),(-10.83,1.100),(5,8),1.39),
-    Plan("东",(15.84,4.322),(15.84,1.080),(10.97,1.080),(5,8),1.36),
+    Plan("西",-18.5455,5.25,.2015,-12.4855,(1.390,1.5935)),
+    Plan("东",18.5460,5.18,.2015,12.3160,(1.360,1.5585)),
 )
-# The bottom pad remains outside the facade. No guessed B1 door/interior.
 BOTTOM_FORWARD=.860
 GUARD_SETBACK=.072
-# Read from the original facade mesh at build time as well: the grey
-# structural strip's south face, not the projecting plinths above grade.
-WALL_FACE=.2015
-WALL_JOIN=.002
-BACKING="南墙同平面下接"
-ORIGINAL_BASE="底座深灰横段"
+WING_CHECK_Y=1.240
+RAIL_RADIUS=.022
+WALK_RIM="井边保留挡土面"
+SOUTH_BASE="底座深灰横段"
+SOUTH_BACKING="同原南墙面下接"
+EDGE_JOIN=.002
 
 def original_south_base(scene,f):
-    o,=[o for o in bpy.data.collections[TARGET].objects if o.name.split(".")[0]==ORIGINAL_BASE]
-    assert scene.objects.get(o.name)==o and len(o.data.materials)==1
-    bounds=list(zip(*(f.local(o.matrix_world @ v.co) for v in o.data.vertices)))
-    assert abs(max(bounds[1])-WALL_FACE)<.00011 and abs(min(bounds[2])+.010)<.00002
-    return o, min(bounds[2])
+    ob,=[o for o in bpy.data.collections[TARGET].objects if o.name.split(".")[0]==SOUTH_BASE]
+    assert scene.objects.get(ob.name)==ob and len(ob.data.materials)==1
+    xyz=tuple(zip(*(f.local(ob.matrix_world@v.co) for v in ob.data.vertices)))
+    assert all(abs(max(xyz[1])-p.back_y)<.00012 for p in PLANS)
+    assert abs(min(xyz[2])+.010)<.00002
+    return ob,min(xyz[2])
+LEVEL_RAIL="横向直段临庭院栏杆"
+LEVEL_POSTS="横栏直线立柱"
+SLOPE_RAIL="竖跑斜栏随踏面下降"
+SLOPE_POSTS="斜栏立柱"
+SLOPE_FIX="斜栏踏面锚脚"
 
 def grade_surfaces(scene):
     top=scene.objects[GROUND];foundation=scene.objects.get(MODEL_BASE)
@@ -92,53 +116,37 @@ def rect(a,b,w):
     x,y=zip(*xy)
     return (min(x),max(x),min(y),max(y))
 
-def square(p,w):return (p[0]-w,p[0]+w,p[1]-w,p[1]+w)
-
-def to_wall(b,depth=WALL_FACE):
-    assert depth<b[2]
-    return (b[0],b[1],depth,b[3])
-
 def route(p):
-    a0,d0,d1=p.start,unit(p.start,p.corner),unit(p.corner,p.bottom)
-    assert abs(d0[0]*d1[0]+d0[1]*d1[1])<1.e-9
-    assert min(map(abs,(p.start[0],p.bottom[0],p.corner[0])))>HALF_WIDTH+.20
-    # North followed by east on the west side, west on the east side.
-    assert d0==(0.,-1.) and d1[0]*p.start[0]<0 and d1[1]==0.
-    r=p.width/2
-    knee_in=translate(p.corner,d0,-r)
-    knee_out=translate(p.corner,d1,r)
+    a0=p.start
+    d0,d1=(0.,-1.),(-float(p.side),0.)
+    a1=translate(p.bottom,d1,-.380)
+    b1=translate(p.bottom,d1,BOTTOM_FORWARD)
+    k0=(p.start[0],p.front_y)
+    k1=(p.open_x,p.corner[1])
     top_before=translate(a0,d0,-.603)
-    low_start=translate(p.bottom,d1,-.380)
-    low_end=translate(p.bottom,d1,BOTTOM_FORWARD)
-    lower=to_wall(rect(low_start,low_end,r))
-    upper=rect(top_before,a0,r)
-    turning=to_wall(square(p.corner,r))
-    spans=((a0,knee_in,d0,p.steps[0],GRADE),(knee_out,low_start,d1,p.steps[1],p.knee_z))
-    # The head landing is at grade. Do not excavate a hole under this
-    # part of the original court, or invent a curb across its approach.
-    layers=[turning,lower,rect(a0,knee_in,r),to_wall(rect(knee_out,low_start,r))]
-    assert min(x[2] for x in layers)==WALL_FACE and max(x[3] for x in layers)<4.70
-    assert abs(p.bottom[0])-BOTTOM_FORWARD>HALF_WIDTH+GUARD_SETBACK
+    w0,w1=p.widths
+    upper=rect(top_before,a0,w0/2)
+    lower=rect(a1,b1,w1/2)
+    turning=(min(p.wing_x,p.open_x),max(p.wing_x,p.open_x),p.back_y,p.front_y)
+    spans=((a0,k0,d0,p.steps[0],GRADE,w0),(k1,a1,d1,p.steps[1],p.knee_z,w1))
+    layers=[turning,lower,*[rect(a,b,w/2) for a,b,_,_,_,w in spans]]
+    assert min(x[2] for x in layers)==p.back_y and max(x[3] for x in layers)<5.3
+    assert abs(p.bottom[0])-BOTTOM_FORWARD>HALF_WIDTH+1.0
     return upper,turning,lower,spans,layers
 
 def approach(p):
-    # A straight, unobstructed approach from the south court onto the pad.
     x,y=p.start
-    return ((x,5.64),(x,y+.32),(x,y+.075))
+    return ((x,y+.955),(x,y+.42),(x,y+.075))
 
-def guard_paths(p):
-    # Only exposed edges need guardrails. At the open front mouth, the
-    # two rails terminate separately; neither crosses the walking line.
-    k=-1 if p.start[0]<0 else 1
-    half=p.width/2+GUARD_SETBACK
-    outer=p.start[0]+k*half
-    inner=p.start[0]-k*half
-    end=p.bottom[0]-k*(BOTTOM_FORWARD+GUARD_SETBACK)
-    front=p.corner[1]+half
-    # Near the centre the existing stone plinth projects to .614 m;
-    # stop the outer return short of the existing low glazing too.
-    return (((inner,p.start[1]),(inner,front),(end,front),(end,.626)),
-            ((outer,p.start[1]),(outer,.356)))
+def straight_rails(p):
+    # Two straight independent runs, one level along the court edge and
+    # one sloping alongside the northbound flight. No corner bar joins them.
+    _,_,end,runs,_=route(p)
+    (a,b,_,_,_,w),_=runs
+    x=p.open_x-p.side*.035
+    level_y=p.front_y+GUARD_SETBACK
+    x_end=end[1] if p.side<0 else end[0]
+    return ((p.open_x-p.side*.055,level_y),(x_end,level_y)),((x,a[1]-.074),(x,b[1]+.042))
 
 def mesh_union(g,name,mat_key,rects,z0,z1):
     """Exact rectilinear union: shared edges, no internal/coplanar cutter faces."""
@@ -162,7 +170,7 @@ def mesh_union(g,name,mat_key,rects,z0,z1):
     assert verts and faces
     g.mesh(name,mat_key,verts,faces)
 
-def open_rims(g,name,rects):
+def open_rims(g,name,rects,facade_y):
     # Visible well edges need inner returns, not a black cut face into the
     # all-campus foundation. This rim follows the L union but preserves
     # the connection at grade on the start pad and the short run's end.
@@ -176,8 +184,9 @@ def open_rims(g,name,rects):
             for x0,x1,y0,y1,(nx,ny) in edges:
                 x=(x0+x1)/2+.003*nx;y=(y0+y1)/2+.003*ny
                 if any(p0<x<p1 and q0<y<q1 for p0,p1,q0,q1 in rects):continue
-                # The house wall itself bounds the north edge of this well.
-                if ny<0 and abs(y0-WALL_FACE)<.00001:continue
+                # At the north joint the original south facade is continued
+                # downwards. There is no second fake parallel well wall there.
+                if ny<0 and abs(y0-facade_y)<.000011:continue
                 # The y/x bound skirt is outside the path, even around the inside elbow.
                 bb=(min(x0-.001,x0+nx*.030),max(x1+.001,x1+nx*.030),
                     min(y0-.001,y0+ny*.030),max(y1+.001,y1+ny*.030))
@@ -187,59 +196,51 @@ def box(g,name,m,b,z0,z1):
     g.box(name,m,*b,z0,z1)
 
 def guard(g,p):
-    # Grade rails protect the exposed well; do not run one across the descent.
     root=TAG+p.label+" · "
-    for path in guard_paths(p):
-        for i,(a,b) in enumerate(zip(path,path[1:])):
-            bar="广场银色横护栏" if i==1 else "沿井折返护栏"
-            for z in (.115,.737,.884):
-                g.rod(root+bar,"rail",(*a,z),(*b,z),.019,8)
-            length=hypot(b[0]-a[0],b[1]-a[1])
-            count=max(1,round(length/.18));d=unit(a,b)
-            for j in range(count+(i==len(path)-2)):
-                xy=translate(a,d,length*j/count)
-                g.rod(root+"广场防护栏立杆","rail",(*xy,GRADE-.011),(*xy,.884),
-                      .023 if j%5==0 or j==count else .013,8)
-
-def _rail(g,root,a,b,d,width,top,low,steps,head_clearance=0.):
-    q=ortho(d);span=hypot(b[0]-a[0],b[1]-a[1])
-    # First flight has two open sides; the lower flight has only one.
-    for n in (-1,1):
-        if n*q[1]<0:continue
-        e=translate(a,q,n*(width/2-.093));f=translate(b,q,n*(width/2-.093))
-        e_bar=translate(e,d,head_clearance)
-        begin=top+(low-top)*head_clearance/span
-        g.rod(root+"实坡扶手","slope",(*e_bar,begin+.897),(*f,low+.897),.025,10)
-        for j in range(0,steps,2):
-            t=(j+.5)/steps;xy=translate(e,d,t*span)
-            h0=top+(low-top)*(j+1)/steps
-            g.rod(root+"坡栏真实下脚","slope",(*xy,h0),(*xy,top+.892+(low-top)*t),.020,8)
+    (a,b),(u,v)=straight_rails(p)
+    for z in (.115,.737,.884):
+        g.rod(root+LEVEL_RAIL,"rail",(*a,z),(*b,z),.019,8)
+    length=hypot(b[0]-a[0],b[1]-a[1])
+    n=max(2,round(length/.18));dd=unit(a,b)
+    for j in range(n+1):
+        xy=translate(a,dd,length*j/n)
+        g.rod(root+LEVEL_POSTS,"rail",(*xy,GRADE-.011),(*xy,.884),.023 if j%5==0 or j==n else .013,8)
+    # This rail follows the real pitch rather than staying at plaza level.
+    top,low=GRADE,p.knee_z
+    z=lambda y:top+(low-top)*(p.head_y-y)/(p.head_y-p.front_y)
+    for h,r in ((.906,RAIL_RADIUS),(.51,.016)):
+        g.rod(root+SLOPE_RAIL,"slope",(*u,z(u[1])+h),(*v,z(v[1])+h),r,8)
+    l=p.head_y-p.front_y;dx=-p.side
+    for i in range(p.steps[0]):
+        y=p.head_y-(i+.54)*l/p.steps[0]
+        tread=GRADE-(i+1)*p.rise
+        x=u[0]
+        g.rod(root+SLOPE_POSTS,"slope",(x,y,tread+.019),(x,y,z(y)+.904),.020,8)
+        # A short fitted side bracket reaches the actual step. It does not
+        # create another handrail on the wall or across the starting mouth.
+        g.rod(root+SLOPE_FIX,"slope",(x,y,tread+.021),(x-dx*.092,y,tread+.021),.020,8)
+        fx=x-dx*.080
+        g.box(root+SLOPE_FIX,"slope",fx-.029,fx+.029,y-.038,y+.038,tread-.006,tread+.024)
 
 def draw(g,p,facade_bottom):
-    up,knee,low,spans,cuts0=route(p);root=TAG+p.label+" · ";width=p.width
-    # A small collision margin is inside the curbs, for clean face contacts.
+    up,knee,low,spans,cuts0=route(p);root=TAG+p.label+" · "
     knife=[(a-.020,b+.020,c-.020,d+.020) for a,b,c,d in cuts0]
-    # The ground floor is -0.020 m. Keep the cutter above it by only
-    # a few millimetres; a taller knife leaves a false side lip in the
-    # terrain foundation at the open stair well in the east model.
     mesh_union(g,BLADE,None,knife,LOW-.397,GRADE+.011)
     mesh_union(g,root+"井下真实底板","core",cuts0,LOW-.276,LOW-.161)
-    open_rims(g,root+"只沿L形开口的低井壁",cuts0)
-    # Expose just the below-grade portion at this well, in the same
-    # material as the existing wall. Leave all above-grade facade pieces
-    # (including the projecting plinths and piers) intact.
-    along=[r for r in cuts0 if r[2]==WALL_FACE]
-    box(g,root+BACKING,"foundation",
-        (min(r[0] for r in along)-.020,max(r[1] for r in along)+.020,WALL_FACE-.188,WALL_FACE),
+    # Original side of the cut is retained below the arcade. At the
+    # north edge, use a continuation of the actual south stone facade
+    # rather than leaving a ground strip or creating a second wall.
+    open_rims(g,root+WALK_RIM,cuts0,p.back_y)
+    along=tuple(r for r in cuts0 if abs(r[2]-p.back_y)<.00001)
+    box(g,root+SOUTH_BACKING,"foundation",
+        (min(r[0] for r in along)-.020,max(r[1] for r in along)+.020,p.back_y-.185,p.back_y),
         LOW-.275,facade_bottom)
-    # 4 mm above the native surface avoids a coplanar render, yet
-    # retains a traversable join and never covers a step.
+    def join(bb):return (bb[0],bb[1],p.back_y-EDGE_JOIN,bb[3])
     box(g,root+"贴庭院起步板","walk",up,GRADE-.051,GRADE+.004)
-    def wall_join(bb):return (bb[0],bb[1],WALL_FACE-WALL_JOIN,bb[3])
-    box(g,root+"可步行转向平台","walk",wall_join(knee),LOW-.161,p.knee_z)
-    box(g,root+"B层下平台","walk",wall_join(low),LOW-.161,LOW)
-    for k,(a,b,d,steps,z) in enumerate(spans):
-        part=root+("竖向首跑 · " if k==0 else "沿墙后跑 · ")
+    box(g,root+"可步行转向平台","walk",join(knee),LOW-.161,p.knee_z)
+    box(g,root+"B层下平台","walk",join(low),LOW-.161,LOW)
+    for k,(a,b,d,steps,z,width) in enumerate(spans):
+        part=root+("竖向首跑 · " if k==0 else "贴墙横跑 · ")
         length=hypot(b[0]-a[0],b[1]-a[1]);go=length/steps
         assert .18<go<.54,(p.label,k,go)
         for i in range(steps):
@@ -247,18 +248,10 @@ def draw(g,p,facade_bottom):
             h=z-(i+1)*p.rise
             tread=rect(x,y,width/2)
             nose=rect(translate(y,d,-.032),translate(y,d,.005),width/2-.026)
-            if k==1:tread,nose=wall_join(tread),wall_join(nose)
+            if k:tread,nose=join(tread),join(nose)
             box(g,part+"实心踏步体","core",tread,LOW-.163,h-.025)
             box(g,part+"防滑踏面","walk",tread,h-.026,h)
             box(g,part+"踏鼻","nose",nose,h-.022,h+.002)
-        _rail(g,part,a,b,d,width,z,z-steps*p.rise,steps,.072 if k==0 else 0.)
-    # The north edge of the landing is the actual wall, not a freestanding
-    # guard/curb. Keep the outside return only; never block either flight.
-    d=unit(p.bottom,p.corner)
-    e=translate(p.corner,d,width/2-.094);n=ortho(d)
-    a,b=(translate(e,n,width*s) for s in (-.453,.453))
-    g.rod(root+"转角平台外边连续平扶手","slope",(*a,p.knee_z+.896),(*b,p.knee_z+.896),.025,10)
-    for q in (a,b):g.rod(root+"转角栏脚","slope",(*q,p.knee_z),(*q,p.knee_z+.900),.018,8)
     guard(g,p)
 
 def apply_dorm19_b1_side_stairs(scene,parent,layers=None):
@@ -278,9 +271,11 @@ def apply_dorm19_b1_side_stairs(scene,parent,layers=None):
         cut=host.modifiers.new(CUT,"BOOLEAN")
         cut.operation="DIFFERENCE";cut.solver="EXACT";cut.use_hole_tolerant=True;cut.object=blade
     c["依据"]="\n".join(EVIDENCE)
-    c["实景识别"]="按用户确认的绿箭头：从南庭两侧外端朝楼（北）下行，转九十度沿南墙往中央下行；西梯向东、东梯向西。"
-    c["贴墙"]="按用户现场补充，横跑、转台和底平台紧贴实体南墙；灰石墙脚仅在两个梯井范围向下接合。靠墙侧无独立隔栏，无夹道。"
-    c["当前设计说明"]="两个外侧上口开放，先朝楼下行再向中间。栏杆只沿临空边，不横挡上口。中央八阶向上，B2 西侧车口独立。"
-    c["非实测"]="梯井避让两侧架空；梯宽、分级、深度和护栏估配。保留原地上石窗台和明柱；不推断 B1 门、室内或通往 B2 的关系。"
+    c["实景识别"]="绿箭头：两外侧向楼下行，再转向中间下行；西梯向东、东梯向西。竖、横两跑均贴墙，转台是同一个内角。"
+    c["竖跑与墙"]="首跑贴楼梯井壁，外缘沿旧东西内返短墙投影，但两侧地上仍架空，不增建地上墙。"
+    c["横跑与墙"]="横跑、转台和下平台与既有南墙灰石基座同面；井内仅把该墙下接到梯底，不留墙边地坪条。"
+    c["估配梯宽"]="原 Blender 踏面宽度乘 1.5，竖跑朝开敞侧拓宽。位置、净宽均不是现场丈量。"
+    c["两直段栏杆"]="一段沿竖跑开敞边逐级下降，一段沿横跑广场前缘平直；无假横封和绕角。"
+    c["非实测"]="不假定 B1 门、室内或与 B2 连通。原墙、柱、主门八阶、西车道没改。"
     c["落空切层"]=len(surfaces)
     v.update();return c
