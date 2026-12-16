@@ -1,7 +1,8 @@
 """True two-flight, independently parameterized outdoor L stairs for B012.
 
-Scene default is a fit for review when only the L plan is confirmed. Fields
-for the hidden axis and knee are kept distinct for west/east evidence.
+Both upper mouths face the south court. Descend north, then turn inward
+toward the centre of the facade. The user confirmed the green route, not
+surveyed dimensions; fit each side separately without obstructing the arcades.
 """
 from __future__ import annotations
 
@@ -38,22 +39,23 @@ class Plan:
     bottom: tuple[float,float]
     steps: tuple[int,int]
     width: float
-    guard: tuple[float,float]
-    wall_approach: float
-    outer_approach: float
+
 
     @property
     def rise(self): return (GRADE-LOW)/sum(self.steps)
     @property
     def knee_z(self):return GRADE-self.steps[0]*self.rise
 
-# The two independently specified fits preserve the photographed guard positions.
-# Direction order follows the user's site correction. The exact end points and
-# tread dimensions are still configurable visual estimates.
+# The local frame has +X east, +Y *south*. The arrow order is site-confirmed.
+# The old total drop and riser count are retained; the split and positions
+# fit the L under the facade and stay inside the arcade clearances.
 PLANS=(
-    Plan("西",(-11.26,1.289),(-11.26,2.64),(-16.13,2.64),(3,10),1.39,(7.87,16.53),1.032,-17.239),
-    Plan("东",(11.12,1.252),(11.12,2.57),(16.06,2.57),(3,10),1.36,(7.92,16.42),1.016,17.140),
+    Plan("西",(-15.50,4.365),(-15.50,1.625),(-10.83,1.625),(5,8),1.39),
+    Plan("东",(15.84,4.322),(15.84,1.601),(10.97,1.601),(5,8),1.36),
 )
+# The bottom pad remains outside the facade. No guessed B1 door/interior.
+BOTTOM_FORWARD=.860
+GUARD_SETBACK=.072
 
 def grade_surfaces(scene):
     top=scene.objects[GROUND];foundation=scene.objects.get(MODEL_BASE)
@@ -83,14 +85,14 @@ def route(p):
     a0,d0,d1=p.start,unit(p.start,p.corner),unit(p.corner,p.bottom)
     assert abs(d0[0]*d1[0]+d0[1]*d1[1])<1.e-9
     assert min(map(abs,(p.start[0],p.bottom[0],p.corner[0])))>HALF_WIDTH+.20
-    # Square platform keeps the inner 90-degree turn and never needs a
-    # triangular winder. The short run begins at the other platform edge.
+    # North followed by east on the west side, west on the east side.
+    assert d0==(0.,-1.) and d1[0]*p.start[0]<0 and d1[1]==0.
     r=p.width/2
     knee_in=translate(p.corner,d0,-r)
     knee_out=translate(p.corner,d1,r)
     top_before=translate(a0,d0,-.603)
     low_start=translate(p.bottom,d1,-.380)
-    low_end=translate(p.bottom,d1,.193)
+    low_end=translate(p.bottom,d1,BOTTOM_FORWARD)
     lower=rect(low_start,low_end,r)
     upper=rect(top_before,a0,r)
     turning=square(p.corner,r)
@@ -98,16 +100,27 @@ def route(p):
     # The head landing is at grade. Do not excavate a hole under this
     # part of the original court, or invent a curb across its approach.
     layers=[turning,lower,*[rect(a,b,r) for a,b,*_ in spans]]
-    assert min(x[2] for x in layers)>.18 and max(x[3] for x in layers)<3.54
+    assert min(x[2] for x in layers)>.80 and max(x[3] for x in layers)<4.70
+    assert abs(p.bottom[0])-BOTTOM_FORWARD>HALF_WIDTH+GUARD_SETBACK
     return upper,turning,lower,spans,layers
 
 def approach(p):
-    # Existing grade runs around the OUTSIDE end of the plaza guard on
-    # each side, then alongside (not through) the dark portal stone piers.
-    k=1 if p.start[0]>0 else -1
-    x=p.outer_approach;y=p.wall_approach
-    return ((x,5.46),(x,1.446),(x-k*.289,y),(p.start[0],y),
-            (p.start[0],p.start[1]-.065))
+    # A straight, unobstructed approach from the south court onto the pad.
+    x,y=p.start
+    return ((x,5.64),(x,y+.32),(x,y+.075))
+
+def guard_path(p):
+    # A single continuous grade guard follows the outside of the L. Its
+    # ONLY open side lies between the two posts at the upper mouth.
+    k=-1 if p.start[0]<0 else 1
+    half=p.width/2+GUARD_SETBACK
+    outer=p.start[0]+k*half
+    inner=p.start[0]-k*half
+    end=p.bottom[0]-k*(BOTTOM_FORWARD+GUARD_SETBACK)
+    back=p.corner[1]-half
+    front=p.corner[1]+half
+    return ((inner,p.start[1]),(inner,front),(end,front),
+            (end,back),(outer,back),(outer,p.start[1]))
 
 def mesh_union(g,name,mat_key,rects,z0,z1):
     """Exact rectilinear union: shared edges, no internal/coplanar cutter faces."""
@@ -154,22 +167,19 @@ def box(g,name,m,b,z0,z1):
     g.box(name,m,*b,z0,z1)
 
 def guard(g,p):
-    # Existing photographed front silver line is outside both side flights.
-    lo,hi=p.guard;y=3.469;k=-1 if p.start[0]<0 else 1
+    # Grade rails protect the exposed well; do not run one across the descent.
     root=TAG+p.label+" · "
-    for z in (.115,.737,.884):
-        g.rod(root+"广场银色横护栏","rail",(k*lo,y,z),(k*hi,y,z),.019,8)
-    for j in range(48):
-        x=k*(lo+(hi-lo)*j/47)
-        g.rod(root+"广场防护栏立杆","rail",(x,y,.026),(x,y,.861),.013 if j%5 else .023,8)
-    # Short outer return protects the deep end of the horizontal flight.
-    # No cross bar is placed across the actual path beside/behind it.
-    end=p.corner[1]-p.width*.5-.021
-    for z in (.115,.737,.884):
-        g.rod(root+"外端落差护栏短返","rail",(k*hi,y,z),(k*hi,end,z),.019,8)
-    for j in range(10):
-        d=end+(y-end)*j/9
-        g.rod(root+"短返已落地立杆","rail",(k*hi,d,GRADE-.011),(k*hi,d,.864),.014 if j%3 else .023,8)
+    path=guard_path(p)
+    for i,(a,b) in enumerate(zip(path,path[1:])):
+        bar="广场银色横护栏" if i==1 else "沿井折返护栏"
+        for z in (.115,.737,.884):
+            g.rod(root+bar,"rail",(*a,z),(*b,z),.019,8)
+        length=hypot(b[0]-a[0],b[1]-a[1])
+        count=max(1,round(length/.18));d=unit(a,b)
+        for j in range(count+(i==len(path)-2)):
+            xy=translate(a,d,length*j/count)
+            g.rod(root+"广场防护栏立杆","rail",(*xy,GRADE-.011),(*xy,.884),
+                  .023 if j%5==0 or j==count else .013,8)
 
 def _rail(g,root,a,b,d,width,top,low,steps,head_clearance=0.):
     q=ortho(d);span=hypot(b[0]-a[0],b[1]-a[1])
@@ -235,8 +245,8 @@ def apply_dorm19_b1_side_stairs(scene,parent,layers=None):
         cut=host.modifiers.new(CUT,"BOOLEAN")
         cut.operation="DIFFERENCE";cut.solver="EXACT";cut.use_hole_tolerant=True;cut.object=blade
     c["依据"]="\n".join(EVIDENCE)
-    c["实景识别"]="用户现场纠正，两边均为L型，按先竖再横。先自靠楼端降低，转角后沿墙分别向外端至B层。原正中主梯仍向上。"
-    c["当前设计说明"]="广场由两侧现有完整地面绕过护栏的端点，在贴楼平地进入加深起步坪，再先竖降再沿墙横降。首跑起点经石柱与扶手净空调整；下平台、横跑、正中八阶及门保持。"
-    c["非实测"]="局部卫护边与加深起步坪是满足判断可走通的模型估配，不冒称现状测绘。外栏不在落空前方开缺口；两端实际贴楼通行照片仅证大体方位。"
+    c["实景识别"]="按用户确认的绿箭头：从南庭两侧外端朝楼（北）下行，转九十度沿南墙往中央下行；西梯向东、东梯向西。"
+    c["当前设计说明"]="两个外侧上口是开放的；首跑、转台、横跑及下平台均已实体下沉。银色护栏沿井口折返，不横挡上口。中央八阶向上，B2 西侧车口独立。"
+    c["非实测"]="位置避让两侧架空；梯宽、分级、深度、护栏与下平台是视觉估配。不推断 B1 门、室内或通往 B2 的关系。"
     c["落空切层"]=len(surfaces)
     v.update();return c

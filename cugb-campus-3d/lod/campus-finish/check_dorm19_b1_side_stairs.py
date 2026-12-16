@@ -5,7 +5,7 @@ import bpy,bmesh
 from math import cos,pi,sin,hypot,ceil
 from mathutils import Vector
 from refine_dorm19_b1_side_stairs import (
-    BLADE,CUT,GRADE,GROUND,LOW,PLANS,SCOPE,TAG,approach,frame,grade_surfaces,ortho,root_of,route,translate,
+    BLADE,CUT,GRADE,GROUND,LOW,PLANS,SCOPE,TAG,approach,guard_path,frame,grade_surfaces,ortho,root_of,route,translate,
 )
 from check_dorm19_south_entry import check_dorm19_south_entry,eq,trace
 
@@ -27,82 +27,115 @@ def _area(scene,f):
 
 # A model walking-envelope test, not a statement of regulatory clearance.
 # Shoulder diameter 0.54 m, head height 1.81 m; the foot and head have
-# smaller envelopes.  Nine points per ring and both vertical and moving
+# smaller envelopes.  Twelve points per ring and both vertical and moving
 # segments are checked, not only a line at the eye position.
 BODY=((.048,.065),(.172,.112),(.344,.146),(.564,.171),(.741,.224),
       (.884,.270),(1.034,.270),(1.246,.270),(1.469,.263),(1.646,.162),(1.812,.103))
 ANGLES=tuple((cos(2*pi*i/12),sin(2*pi*i/12)) for i in range(12))
 
-def _walk_to_first(p,f,world):
+def _walk(p,f,world):
+    """Trace both flights in travel order, not just the top step or a plan arrow."""
     way=approach(p)
-    root=TAG+p.label+" · ";first=root+"竖向首跑 · "
-    spans=route(p)[3]
-    a,b,d,steps,zz=spans[0]
-    y0=p.start[1];q=(p.start[0],y0+(b[1]-a[1])*.64/steps)
-    way=(*way,q)
-    body=0;ground=0;level_decisions=0;rise_steps=0;seen_head=False
-    last_pose=None;last_level=None;last_center=None
-    for u,w in zip(way,way[1:]):
-        N=max(1,ceil(hypot(w[0]-u[0],w[1]-u[1])/.070))
-        for j in range(0,N+1):
-            if last_center is not None and j==0:continue
-            t=j/N; x=u[0]+(w[0]-u[0])*t;y=u[1]+(w[1]-u[1])*t
-            label,contact=world(f.p(x,y,.110),f.p(x,y,-.444))
-            assert label and contact is not None,(p.label,x,y,"missing route support")
-            if y>=y0 and abs(x-p.start[0])<.079:
-                assert label==first+"防滑踏面" and abs(contact.z-(GRADE-p.rise))<.00012,(p.label,x,y,label,contact)
-                seen_head=True
+    root=TAG+p.label+" · "
+    _,_,end,spans,_=route(p)
+    first,last=spans
+    segments=[(a,b,GRADE,None) for a,b in zip(way,(*way[1:],p.start))]
+    for k,(a,b,d,n,z) in enumerate(spans):
+        part=root+("竖向首跑 · " if k==0 else "沿墙后跑 · ")
+        go=hypot(b[0]-a[0],b[1]-a[1])/n
+        for i in range(n):
+            segments.append((translate(a,d,i*go),translate(a,d,(i+1)*go),z-(i+1)*p.rise,part))
+        if k==0:
+            segments.extend(((b,p.corner,p.knee_z,None),(p.corner,last[0],p.knee_z,None)))
+        else:
+            segments.append((b,_land_origin(end),LOW,None))
+    body=ground=samples=0
+    rises=[];last_pose=None;last_level=None;previous=None
+    for u,w,level,part in segments:
+        if previous is not None:assert hypot(u[0]-previous[0],u[1]-previous[1])<.000001
+        previous=w
+        length=hypot(w[0]-u[0],w[1]-u[1])
+        n=max(1,ceil(length/.067))
+        for j in range(n):
+            t=(j+.5)/n;x=u[0]+(w[0]-u[0])*t;y=u[1]+(w[1]-u[1])*t
+            label,contact=world(f.p(x,y,.14),f.p(x,y,LOW-.19))
+            assert label and abs(contact.z-level)<.008,(p.label,x,y,"foot",label,contact,level)
+            if part:
+                assert label in (part+"防滑踏面",part+"踏鼻"),(p.label,x,y,label)
+            elif level==GRADE:
+                assert label in (GROUND,root+"贴庭院起步板"),(p.label,x,y,label)
             else:
-                assert label in (GROUND,root+"贴庭院起步板",root+"只沿L形开口的低井壁") and abs(contact.z-GRADE)<.008,(p.label,x,y,label,contact)
+                assert label==root+("B层下平台" if level==LOW else "可步行转向平台"),(p.label,x,y,label)
             if last_level is not None:
-                change=contact.z-last_level
-                if change<-.095:
-                    assert seen_head and -.165<change<-.145,(p.label,x,y,change,label);rise_steps+=1
-                else:assert abs(change)<.009,(p.label,x,y,change,label)
-            for a0,b0 in ((.061,0),(-.057,0),(0,.042),(0,-.039)):
-                xx,yy=x+a0,y+b0
-                label0,pt0=world(f.p(xx,yy,.099),f.p(xx,yy,-.411))
-                assert pt0 is not None and (abs(pt0.z-contact.z)<.009 or
-                    abs(yy-y0)<.075 and abs(abs(pt0.z-contact.z)-p.rise)<.010),(p.label,xx,yy,label0,pt0,label,contact)
+                dz=last_level-contact.z
+                if dz>.095:
+                    assert part and j==0 and abs(dz-p.rise)<.009,(p.label,x,y,label,dz)
+                    rises.append((x,y,contact.z))
+                else:assert abs(dz)<.009,(p.label,x,y,label,dz)
+            for dx,dy in ((.061,0),(-.057,0),(0,.042),(0,-.039)):
+                name,pt=world(f.p(x+dx,y+dy,.11),f.p(x+dx,y+dy,LOW-.19))
+                assert name and (abs(pt.z-level)<.009 or
+                    abs(abs(pt.z-level)-p.rise)<.009 and min(t,1-t)*length<.077),(
+                    p.label,x,y,dx,dy,name,pt,level)
                 ground+=1
-            # Step over the leading riser with the rear heel clear before
-            # lowering the standing envelope. The surveyed route still
-            # verifies the floor below, including the exact first riser.
-            # No collision check is disabled during this motion.
-            clearance=contact.z
-            if seen_head:
-                t=max(0.,min(1.,(y-y0-.099)/.035))
-                clearance=GRADE+.004+(contact.z-GRADE-.004)*t
-            poses=[]
-            for h,radius in BODY:
-                origin=f.p(x,y,clearance+h)
-                ring=[f.p(x+dx*radius,y+dy*radius,clearance+h) for dx,dy in ANGLES]
-                for k,dest in enumerate(ring):
-                    name,pt=world(origin,dest)
-                    assert not name,(p.label,x,y,h,"body ring",k,name,pt)
-                    body+=1
-                if last_pose:
-                    for k,(a1,b1) in enumerate(zip(last_pose[len(poses)],ring)):
-                        n,t0=world(a1,b1)
-                        assert not n,(p.label,x,y,h,"swept shell",k,n,t0)
+            # A small heel envelope transfers its weight only after clearing
+            # each riser. Keep all radial, vertical and sweep tests on.
+            z=level
+            if part:z+=(p.rise+.004)*min(1.,max(0.,(.166-t*length)/.061))
+            pose=[]
+            for h,r in BODY:
+                center=f.p(x,y,z+h)
+                ring=[f.p(x+dx*r,y+dy*r,z+h) for dx,dy in ANGLES]
+                checks=[("radius",[center]*len(ring))]
+                if last_pose:checks.append(("sweep",last_pose[len(pose)]))
+                if pose:checks.append(("vertical",pose[-1]))
+                for kind,origins in checks:
+                    for a,b in zip(origins,ring):
+                        nm,hit=world(a,b)
+                        assert not nm,(p.label,x,y,h,kind,nm,hit)
                         body+=1
-                if poses:
-                    for k,(a1,b1) in enumerate(zip(poses[-1],ring)):
-                        n,p0=world(a1,b1)
-                        assert not n,(p.label,x,y,h,"vertical outline",k,n,p0)
-                        body+=1
-                poses.append(ring)
-            last_pose=poses;last_level=contact.z;last_center=(x,y)
-            level_decisions+=1
-    assert seen_head and rise_steps==1 and hypot(last_center[0]-q[0],last_center[1]-q[1])<.000001,(p.label,last_center,seen_head,rise_steps)
-    # Try the wrong way straight across the real front edge at handrail
-    # height; it remains blocked by the intended fall guard, not walkable.
-    nm,pt=world(f.p(p.start[0],4.835,.884),f.p(p.start[0],3.254,.884))
-    assert nm==root+"广场银色横护栏",(p.label,nm,pt)
+                pose.append(ring)
+            last_pose=pose;last_level=contact.z;samples+=1
+    assert len(rises)==sum(p.steps) and abs(last_level-LOW)<.008,(p.label,rises,last_level)
+    # Independent direction checks on measured drops. +Y locally is SOUTH.
+    a,b=rises[:p.steps[0]],rises[p.steps[0]:]
+    side=-1 if p.label=="西" else 1
+    assert a[0][0]*side>0 and b[-1][0]*side>0
+    assert all(q[1]<r[1] and abs(q[0]-r[0])<.001 for r,q in zip(a,a[1:]))
+    assert all((q[0]-r[0])*side<0 and abs(q[1]-r[1])<.001 for r,q in zip(b,b[1:]))
+    assert a[-1][1]>b[0][1] and abs(a[-1][0])>abs(b[0][0])
     return dict(ground_foot_support_rays=ground,body_volume_clearance_rays=body,
-                march_samples=level_decisions,correct_first_riser=rise_steps,
-                route_xy=tuple((round(a,3),round(b,3)) for a,b in way),
-                front_fall_guard_kept=True)
+                march_samples=samples,measured_descending_risers=len(rises),
+                route_xy=tuple((round(x,3),round(y,3)) for x,y in (way[0],p.start,p.corner,p.bottom)),
+                actual_drops_xyz=[tuple(round(i,3) for i in xyz) for xyz in rises])
+
+def _guard_checks(p,f,world,ground):
+    path=guard_path(p)
+    root=TAG+p.label+" · "
+    supported=0
+    for i,(a,b) in enumerate(zip(path,path[1:])):
+        for t in (.012,.19,.50,.81,.988):
+            x=a[0]+t*(b[0]-a[0]);y=a[1]+t*(b[1]-a[1])
+            nm,pt=world(f.p(x,y,1.12),f.p(x,y,.781))
+            assert nm==root+("广场银色横护栏" if i==1 else "沿井折返护栏") and .88<pt.z<.907,(p.label,i,nm,pt)
+            nm,pt=ground(f.p(x,y,.1),f.p(x,y,GRADE-.113))
+            assert nm==GROUND and abs(pt.z-GRADE)<.00014,(p.label,i,nm,pt)
+            supported+=1
+    # Positive control: a direct walk from the plaza into the two mouths
+    # fits. Negative control: walking sideways off grade into the deep run
+    # instead must encounter a real guard at the top bar's level.
+    x,y=p.start
+    clear=0
+    for dx in (-.445,-.26,0.,.26,.445):
+        for h in (.115,.48,.737,.884,1.03,1.46,1.81):
+            nm,pt=world(f.p(x+dx,y+.53,h),f.p(x+dx,y-.21,h))
+            assert not nm,(p.label,dx,h,nm,pt)
+            clear+=1
+    a,b=path[1:3]
+    x=(a[0]+b[0])/2
+    nm,pt=world(f.p(x,a[1]+.47,.884),f.p(x,a[1]-.3,.884))
+    assert nm==root+"广场银色横护栏",(p.label,nm,pt)
+    return dict(open_mouth_probes=clear,supported_rail_probes=supported,front_fall_guard_kept=True)
 
 def check_dorm19_b1_side_stairs(scene,layers=None):
     v=scene.view_layers[0];v.update()
@@ -135,9 +168,10 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
     outside=[]
     count=steps=turning=continuous=void=handrails=0
     details={};approaches={}
-    positive=[]
+    positive=[];wells=[]
     for p in PLANS:
         start,knee,end,runs,rectangles=route(p)
+        wells.extend(rectangles)
         rootname=TAG+p.label+" · "
         vertex=(p.corner[0],p.corner[1],p.knee_z)
         direct=[d for _,_,d,_,_ in runs]
@@ -159,7 +193,7 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
                 turning+=1
             positive.append((x,y))
         for k,(a,b,d,n,z) in enumerate(runs):
-            assert (k==0 and d[1]>.9999) or (k==1 and d[0]*p.start[0]>0 and abs(d[0])>.9999)
+            assert (k==0 and d[1]<-.9999) or (k==1 and d[0]*p.start[0]<0 and abs(d[0])>.9999)
             ln=((b[0]-a[0])**2+(b[1]-a[1])**2)**.5;nrm=ortho(d)
             part=rootname+("竖向首跑 · " if k==0 else "沿墙后跑 · ")
             railface=trace(scene,[c.objects[part+"实坡扶手"]])
@@ -186,11 +220,7 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
         for a,b in ((runs[0][1],p.corner),(p.corner,runs[1][0])):
             assert not whole(f.p(*a,z),f.p(*b,z))[0],(p.label,a,b)
             continuous+=1
-        for u in (p.guard[0]+.15,sum(p.guard)/2,p.guard[1]-.15):
-            u*=(-1 if p.start[0]<0 else 1)
-            n,q=whole(f.p(u,3.469,1.12),f.p(u,3.469,.781))
-            assert n==rootname+"广场银色横护栏" and .880<q.z<.907,(p.label,u,n,q)
-        approaches[p.label]=_walk_to_first(p,f,whole)
+        approaches[p.label]={**_walk(p,f,whole),**_guard_checks(p,f,whole,ground)}
         details[p.label]={"各几级":p.steps,"平台转角_deg":90,"第一跑方向":direct[0],"第二跑方向":direct[1],
                           "平台_z":round(p.knee_z,3),"B层估配_z":LOW}
         count+=1
@@ -198,7 +228,17 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
     for xx in (-18.679,-17.685,-7.546,-6.462,-4.12,.0,4.33,6.42,7.548,17.743,18.46):
         for y in (.230,.621,1.125,1.913,2.478,3.11,3.401,3.625,3.909,4.062,5.30):
             outside.append((f.p(xx,y,.215),f.p(xx,y,-.186)))
+    # Recheck intact courtyard on both sides, including the non-overlapping
+    # parts of the two old excavations, against the original uncut surface.
+    for side in (-1,1):
+        for i in range(43):
+            x=side*(8.076+i*.229)
+            for j in range(26):
+                y=.25+j*.215
+                if any(a-.045<x<b+.045 and c-.045<y<d+.045 for a,b,c,d in wells):continue
+                outside.append((f.p(x,y,.215),f.p(x,y,-.186)))
     oldpoints=[ground(a,b) for a,b in outside]
+    assert all(nm==GROUND and abs(pt.z-GRADE)<.00014 for nm,pt in oldpoints)
     try:
         for cut in cuts:cut.show_viewport=False;cut.show_render=False
         v.update();prior=trace(scene,hosts)
