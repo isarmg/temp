@@ -9,7 +9,7 @@ from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_teaching_lane import core_signature
-from refine_dorm19_arcades import SIDES, TOP, _surface, check_dorm19_arcades, geometry_signature, root_of
+from refine_dorm19_arcades import SIDES, TOP, SITED_WEST_WALL, _surface, check_dorm19_arcades, geometry_signature, root_of
 from refine_dorm19_east import (
     MARK,MASK,PAIR_COUNT,PIERS,ROOF,ROWS,SCOPE,START,STEP,VG,Z_MIN,
     apply_dorm19_east,east_windows,frame,generic,panels,read_layers,
@@ -121,12 +121,26 @@ def check_dorm19_east(scene,layers):
     # The open-through volumes are checked as geometry, not from a render.
     vols=bvh_set([r,*r.children],dp)
     openings=0
+    known_west_corners=0
     contacts=0
     ground=scene.objects.get("OSM 校园地表")
     bground=_surface(ground,dp) if ground else None
     for name,(x0,x1,y0,y1,cy,cx) in SIDES.items():
         top=TOP[name]
-        for y in (y0+.42,y0+1.3,(y0+cy)*.5,(cy+y1)*.5,y1-.38):
+        ys=(y0+.42,y0+1.3,(y0+cy)*.5,(cy+y1)*.5,y1-.38)
+        if name=="西" and SITED_WEST_WALL in vols:
+            # The on-site west orange return closes the two legacy
+            # station lines nearest the court. Verify the closed wall
+            # physically and the retained passage at distinct points from
+            # the primary arcade test. East station lines stay unchanged.
+            wall={SITED_WEST_WALL:vols[SITED_WEST_WALL]}
+            for y in ys[-2:]:
+                for z in (.22,1.20,2.34,top-.19):
+                    a,b=(x0,y,z),(x1,y,z)
+                    assert cast(wall,a,b)[1]==cast(wall,b,a)[1]==SITED_WEST_WALL
+                    known_west_corners+=2
+            ys=(*ys[:3],cy-1.034,cy+.928)
+        for y in ys:
             for z in (.22,1.20,2.34,top-.19):
                 a,b=(x0,y,z),(x1,y,z)
                 assert not cast(vols,a,b)[1] and not cast(vols,b,a)[1],(name,y,z)
@@ -146,7 +160,7 @@ def check_dorm19_east(scene,layers):
                 individual_bay_columns=2*PAIR_COUNT+1,balcony_rows=ROWS,
                 bright_glass_probes=windows,transom_probes=transoms,pier_recess_probes=pair_depth*2,
                 open_through_bidirectional_rays=openings,retained_column_feet=contacts,
-                checked_real_campus_ground=bground is not None)
+                west_field_corner_closed_probes=known_west_corners,checked_real_campus_ground=bground is not None)
 
 
 def profile(vols,fs):

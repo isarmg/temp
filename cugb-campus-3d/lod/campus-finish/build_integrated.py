@@ -70,6 +70,7 @@ from refine_dorm17_south_upper import apply_dorm17_south_upper
 from refine_dorm17_southwest import apply_dorm17_southwest
 from refine_dorm17_south_lower import apply_dorm17_south_lower
 from refine_dorm17_north_door import apply_dorm17_north_door
+from refine_dorm17_ne_entry import apply_dorm17_ne_entry
 from refine_dorm16 import apply_dorm16, VIEWS as DORM16_VIEWS
 from refine_dorm9 import apply_dorm9, VIEWS as DORM9_VIEWS
 from refine_dorm15 import apply_dorm15, VIEWS as DORM15_VIEWS
@@ -116,6 +117,7 @@ from refine_dorm18_east_crown import apply_dorm18_east_crown
 from refine_dorm18_south_crown import apply_dorm18_south_crown
 from refine_dorm18_east_returns import apply_dorm18_east_returns
 from refine_dorm18_canopy_row import apply_dorm18_canopy_row
+from refine_dorm18_support import apply_dorm18_support
 from refine_health_north import apply_health_north
 from refine_dorm19 import apply_dorm19, VIEWS as DORM19_VIEWS
 from refine_dorm19_arcades import apply_dorm19_arcades, VIEWS as DORM19_ARCADE_VIEWS
@@ -508,6 +510,7 @@ def main(a):
     apply_dorm17_southwest(scene,parent,data)
     apply_dorm17_south_lower(scene,parent,data)
     apply_dorm17_north_door(scene,parent,data)
+    apply_dorm17_ne_entry(scene,parent,data)
     apply_dorm18(scene,parent,data,full)
     apply_dorm18_south(scene,parent,full)
     apply_dorm18_upper(scene,parent,full)
@@ -516,6 +519,7 @@ def main(a):
     apply_dorm18_south_crown(scene,parent,full)
     apply_dorm18_east_returns(scene,parent,full)
     apply_dorm18_canopy_row(scene,parent,full)
+    apply_dorm18_support(scene,parent,data,full)
     apply_health_center(scene,parent,data,full)
     apply_health_north(scene,parent,full)
     apply_lecture_hall(scene,parent,data)

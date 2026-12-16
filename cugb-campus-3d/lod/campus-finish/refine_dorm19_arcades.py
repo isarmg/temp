@@ -18,6 +18,7 @@ WEST=(145.65,171.30,287.15,298.20,293.22,(147.57,157.94,168.94))
 EAST=(204.70,229.00,288.70,298.94,294.24,(207.04,217.18,227.13))
 SIDES={"西":WEST,"东":EAST}
 TOP={"西":5.05,"东":4.80}
+SITED_WEST_WALL="学19南门 B 层侧梯 · 西 · 西井接翼橙墙"
 GROUND=-.027
 VIEWS={
     "dorm19-west-arcade":("学19楼 · 从南庭朝西侧柱间通透", (188.0,286.6,1.65),(167.0,293.1,2.9),29),
@@ -191,10 +192,23 @@ def check_dorm19_arcades(scene,data=None):
             if which and key not in which:continue
             if tree.ray_cast(a,ray.normalized(),ray.length)[0] is not None: return key
         return None
-    passages=[]; columns=[]
+    confirmed_field_wall=SITED_WEST_WALL if SITED_WEST_WALL in index else None
+    passages=[];columns=[];known_west_corner_probes=0
     for side,(x0,x1,y0,y1,cy,cx) in SIDES.items():
         top=TOP[side]
-        for y in (y0+.34,y0+1.12,(y0+cy)/2,(cy+y1)/2,y1-.34):
+        ys=(y0+.34,y0+1.12,(y0+cy)/2,(cy+y1)/2,y1-.34)
+        if side=="西" and confirmed_field_wall:
+            # Recent on-site photos prove a solid orange wall in the
+            # innermost strip formerly modeled and checked as open. Check
+            # that local closure explicitly, then measure both retained lanes.
+            for y in ys[-2:]:
+                for z in (.22,1.20,2.30,top-.18):
+                    a,b=(x0,y,z),(x1,y,z)
+                    assert cast(a,b,{confirmed_field_wall})==confirmed_field_wall
+                    assert cast(b,a,{confirmed_field_wall})==confirmed_field_wall
+                    known_west_corner_probes+=2
+            ys=(*ys[:3],cy-1.155,cy+.824)
+        for y in ys:
             for z in (.22,1.20,2.30,top-.18):
                 a,b=(x0,y,z),(x1,y,z)
                 assert not cast(a,b),(side,a,b,cast(a,b))
@@ -215,4 +229,5 @@ def check_dorm19_arcades(scene,data=None):
     assert cast((182.3,295,1.7),(182.3,311,1.7),{root.name})==root.name
     return dict(raw_footprint_vertices=len(root.data.vertices)//2, bidirectional_clear_rays=2*len(passages),
                 column_contacts=len(columns),closed_end_and_central_control_probes=7,
-                archived_windows_masked=col["仅遮罩柱间旧示意窗面数"],clearance_m=TOP)
+                archived_windows_masked=col["仅遮罩柱间旧示意窗面数"],clearance_m=TOP,
+                west_documented_closed_corner_probes=known_west_corner_probes)

@@ -86,7 +86,24 @@ def check_dorm19_south_entry(scene,layers=None):
         i=o.vertex_groups[MASK].index
         inds={v.index for v in o.data.vertices if any(g.group==i for g in v.groups)}
         assert inds==set(ids)
-        assert len(o.evaluated_get(view.depsgraph).data.polygons)==len(o.data.polygons)-6*(len(ids)//8)
+        # A later photo-verified cut removes only the false elements behind
+        # the west stair's orange return. Independently retain the original
+        # polygon-count test of this CENTRAL entrance mask on its own.
+        from refine_dorm19_b1_side_stairs import WEST_ORANGE_MASK,WEST_ORANGE_TRIM
+        west=o.modifiers.get(WEST_ORANGE_MASK)
+        if west:
+            assert west.show_render and west.show_viewport and west.type=="BOOLEAN"
+            assert west.object.name==WEST_ORANGE_TRIM and west.operation=="DIFFERENCE"
+            xyz=[f.local(west.object.matrix_world@v.co) for v in west.object.data.vertices]
+            assert -15.16<max(v[0] for v in xyz)<-15.14<-(HALF_WIDTH+3.0)<CAVITY[0]
+            west.show_viewport=False
+            view.update()
+        try:
+            assert len(o.evaluated_get(view.depsgraph).data.polygons)==len(o.data.polygons)-6*(len(ids)//8)
+        finally:
+            if west:
+                west.show_viewport=True
+                view.update()
         mods.append(mod)
         masked+=len(ids)//8
     assert all(m.show_viewport and m.show_render for m in mods)

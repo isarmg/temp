@@ -7,7 +7,11 @@ from mathutils import Vector
 from refine_dorm19_b1_side_stairs import (
     BLADE,CUT,GRADE,GROUND,LEVEL_POSTS,LEVEL_RAIL,LOW,PLANS,SCOPE,SLOPE_FIX,SLOPE_POSTS,SLOPE_RAIL,
     SOUTH_BACKING,SOUTH_BASE,TAG,WALK_RIM,WING_CHECK_Y,approach,frame,grade_surfaces,ortho,
-    root_of,route,straight_rails,translate,
+    root_of,route,straight_rails,translate,west_pavement_guard,west_grade_ramp,west_secondary_lip,
+    WEST_JOIN,WEST_WALL_RAIL,WEST_WALL_MOUNTS,WEST_CAP,WEST_COPING,WEST_WALL,WEST_BACK_ORANGE,
+    WEST_WINDOW_GLASS,WEST_WINDOW_SHADE,WEST_WINDOW_FRAME,WEST_WINDOW_SILL,WEST_GRILLE,
+    WEST_AC,WEST_AC_FANS,WEST_PIPES,WEST_TILES,WEST_TILE_BRIGHT,WEST_LOWER_RAIL,
+    WEST_ORANGE_TRIM,WEST_ORANGE_MASK,
 )
 from check_dorm19_south_entry import check_dorm19_south_entry,eq,trace
 from refine_dorm19_south_entry import TARGET
@@ -66,9 +70,9 @@ def _walk(p,f,world):
             if part:
                 assert label in (part+"防滑踏面",part+"踏鼻"),(p.label,x,y,label)
             elif level==GRADE:
-                assert label in (GROUND,root+"贴庭院起步板"),(p.label,x,y,label)
+                assert label in (GROUND,root+"贴庭院起步板",root+WEST_TILES,root+WEST_TILE_BRIGHT),(p.label,x,y,label)
             else:
-                assert label==root+("B层下平台" if level==LOW else "可步行转向平台"),(p.label,x,y,label)
+                assert label in (root+("B层下平台" if level==LOW else "可步行转向平台"),root+"转台分格细灰缝"),(p.label,x,y,label)
             if last_level is not None:
                 dz=last_level-contact.z
                 if dz>.095:
@@ -112,7 +116,140 @@ def _walk(p,f,world):
                 route_xy=tuple((round(x,3),round(y,3)) for x,y in (way[0],p.start,p.corner,p.bottom)),
                 actual_drops_xyz=[tuple(round(i,3) for i in xyz) for xyz in rises])
 
+
+def _west_field_guards(scene,p,f,c,whole,ground):
+    root=TAG+"西 · "
+    obs=lambda *keys:[c.objects[root+k] for k in keys]
+    joined,=obs(WEST_JOIN)
+    raw=bmesh.new()
+    try:
+        raw.from_mesh(joined.data)
+        assert all(e.is_manifold for e in raw.edges)
+        v=set(raw.verts);parts=[]
+        while v:
+            pile=[v.pop()];n=0
+            while pile:
+                q=pile.pop();n+=1
+                for e in q.link_edges:
+                    w=e.other_vert(q)
+                    if w in v:v.remove(w);pile.append(w)
+            parts.append(n)
+        # A continuous bend with no break in both the primary + middle bar.
+        assert len(parts)==2 and min(parts)>=80,parts
+    finally:raw.free()
+    upper=trace(scene,obs(WEST_JOIN))
+    wall=trace(scene,obs(WEST_WALL_RAIL,WEST_WALL_MOUNTS))
+    pad=trace(scene,obs(WEST_CAP,WEST_COPING))
+    (x,y),(xe,_)=west_pavement_guard(p)
+    measured=[]
+    opens=west_lip_clear=pads=0
+    for i in range(1,10):
+        sx=x+.152+(xe-x-.245)*i/10
+        n,top=upper(f.p(sx,y,1.14),f.p(sx,y,.69))
+        assert n==root+WEST_JOIN and abs(top.z-.94)<.031,(sx,n,top)
+        hit,feet=pad(f.p(sx,y,.195),f.p(sx,y,.080))
+        assert hit==root+WEST_CAP and abs(feet.z-.146)<.0002
+        name,pt=ground(f.p(sx,y+.066,.076),f.p(sx,y+.066,-.074))
+        assert name==GROUND and abs(pt.z-GRADE)<.00015
+        pads+=1
+    for t in (.18,.30,.43,.58,.71,.83):
+        yy=p.front_y+(p.head_y-p.front_y)*t
+        z=west_grade_ramp(p,yy)+.911
+        center=f.p(*((p.start[0],yy,z)))
+        a,b=wall(center,f.p(p.wing_x-.018,yy,z))
+        d,e=upper(center,f.p(p.open_x+.105,yy,z))
+        assert a==root+WEST_WALL_RAIL and d==root+WEST_JOIN,(yy,a,b,d,e)
+        width=f.local(e)[0]-f.local(b)[0]
+        assert p.widths[0]-.001<width<p.widths[0]+.004,(yy,width,p.widths[0])
+        measured.append(width)
+    # Visually legible corner tube: actual geometry spans both axes in the
+    # rounded corner, not two rods touching by chance.
+    for k in (0,.25,.50,.75,1):
+        a=(x,y-.145);b=(x,y);d=(x+.145,y)
+        xp,yp=[(1-k)**2*u+2*k*(1-k)*q+k*k*v for u,q,v in zip(a,b,d)]
+        n,q=upper(f.p(xp,yp,1.14),f.p(xp,yp,.69))
+        assert n==joined.name and .85<q.z<.983,(xp,yp,n,q)
+    for scale in (-.423,-.269,0.,.269,.423):
+        dx=scale*p.widths[0]
+        for h in (.117,.480,.737,.884,1.035,1.457,1.811):
+            name,pt=whole(f.p(p.start[0]+dx,p.head_y+.55,h),f.p(p.start[0]+dx,p.head_y-.21,h))
+            assert not name,(p.label,dx,h,name,pt)
+            opens+=1
+    a,b=west_secondary_lip(p)
+    low=trace(scene,obs(WEST_LOWER_RAIL))
+    heights=[]
+    for x in (a[0]+.12,(a[0]+b[0])*.50,b[0]-.12):
+        name,q=low(f.p(x,a[1],1.03),f.p(x,a[1],LOW))
+        assert name==root+WEST_LOWER_RAIL,(x,name,q)
+        heights.append(q.z)
+    assert all(a>b+.2 for a,b in zip(heights,heights[1:]))
+    for point in (p.corner,(p.open_x-.18,p.corner[1]+.31),(p.open_x+.275,p.corner[1]-.27)):
+        x,y=point
+        for hh in (.235,.535,.885,1.376):
+            assert not whole(f.p(x-.212,y,p.knee_z+hh),f.p(x+.212,y,p.knee_z+hh))[0],point
+            west_lip_clear+=1
+    return dict(open_mouth_probes=opens,supported_horizontal_guard=pads,linked_guard_bridge_probes=5,
+                west_wall_hand_clearance_min_m=round(min(measured),4),
+                plaza_rail_lowest_point_after_turn_z=round(west_grade_ramp(p,p.front_y)+.914,3),
+                west_landing_horizontal_headroom_controls=west_lip_clear,lower_guard_sampled=True)
+
+def _west_site_details(scene,p,f,c,whole):
+    root=TAG+"西 · "
+    require=(WEST_WALL,WEST_BACK_ORANGE,WEST_JOIN,WEST_WALL_RAIL,WEST_WALL_MOUNTS,WEST_GRILLE,
+             WEST_WINDOW_SILL,WEST_WINDOW_FRAME,WEST_AC,WEST_AC_FANS,WEST_PIPES,WEST_CAP,
+             WEST_TILES,WEST_TILE_BRIGHT)
+    subset=[c.objects[root+k] for k in require]
+    assert all(o.type=="MESH" and not(o.library or o.data.library) and len(o.data.vertices)>7 for o in subset)
+    w=trace(scene,[c.objects[root+WEST_WALL]])
+    pts=0
+    for y in (p.front_y+.17,p.front_y+.51,(p.front_y+p.head_y)*.5,p.head_y-.19):
+        for z in (-.173,.031,.593,1.299,2.701,4.862):
+            name,q=w(f.p(p.wing_x+.29,y,z),f.p(p.wing_x-.211,y,z))
+            assert name==root+WEST_WALL and abs(f.local(q)[0]-p.wing_x)<.00012,(y,z,name,q)
+            pts+=1
+   # Trace the actual line of glass behind the grille on the south wall;
+    # architecture remains solid when approaching the outer jamb.
+    grid=trace(scene,[c.objects[root+WEST_GRILLE]])
+    facade=trace(scene,[c.objects[root+k] for k in
+        (SOUTH_BACKING,WEST_WINDOW_FRAME,WEST_WINDOW_SILL,WEST_WINDOW_GLASS,WEST_WINDOW_SHADE)])
+    checked=0
+    for xx in (-14.799,-14.29,-13.541,-12.915,-12.279):
+        for z in (-1.26,-.878,-.369):
+            n,q=facade(f.p(xx,p.back_y+.13,z),f.p(xx,p.back_y-.205,z))
+            assert n in (root+WEST_WINDOW_GLASS,root+WEST_WINDOW_SHADE,root+WEST_WINDOW_FRAME),(xx,z,n,q)
+            assert .08<p.back_y-f.local(q)[1]<.190
+            a,b=whole(f.p(xx,p.back_y+.13,z),f.p(xx,p.back_y-.205,z))
+            assert a in (root+WEST_WINDOW_GLASS,root+WEST_WINDOW_SHADE,root+WEST_WINDOW_FRAME,root+WEST_GRILLE),(
+                "assembled scene visibility",xx,z,a,b)
+            checked+=1
+    for j in range(5):
+        a=-15.018+.034+j*(3.198-.068)/5
+        x=a+(3.198-.068)/25
+        n,q=grid(f.p(x,p.back_y+.13,-.814),f.p(x,p.back_y-.061,-.814))
+        assert n==root+WEST_GRILLE and .018<p.back_y-f.local(q)[1]<.05
+    assert not any(o.name.startswith(TAG+"东 · "+k) for o in c.objects for k in require)
+    trim=c.objects[WEST_ORANGE_TRIM]
+    assert trim.hide_render and trim.hide_get(view_layer=scene.view_layers[0])
+    old=[o for o in bpy.data.collections[TARGET].objects if o.modifiers.get(WEST_ORANGE_MASK)]
+    assert len(old)==4 and all(o.modifiers[WEST_ORANGE_MASK].object==trim for o in old)
+    rx=p.open_x
+    for x in (p.wing_x+.33,p.wing_x+.79,rx-.26,rx-.09):
+        for z in (.34,.774,1.03,1.224):
+            n,q=whole(f.p(x,.75,z),f.p(x,.13,z))
+            assert n==root+WEST_BACK_ORANGE or n.startswith(root+WEST_PIPES),("unmasked old return",x,z,n,q)
+    no_false_glazing=0
+    for x in (-16.10,-15.81,-15.58,-15.36):
+        for z in (1.099,1.639,2.299,2.831):
+            n,q=whole(f.p(x,.701,z),f.p(x,.156,z))
+            assert n==SOUTH_BASE and abs(f.local(q)[1]-p.back_y)<.00018,(x,z,n,q)
+            no_false_glazing+=1
+    return dict(actual_orange_wall_vertical_planes=pts,b1_recessed_glass_probes=checked,west_grille_probes=5,
+                removed_false_gray_band_glazing_controls=no_false_glazing,
+                photograph_specific_pieces_not_mirrored=len(require),west_service_fan_count=len(c.objects[root+WEST_AC_FANS].data.vertices)//48)
+
+
 def _guard_checks(scene,p,f,c,whole,ground,runs):
+    if p.side<0:return _west_field_guards(scene,p,f,c,whole,ground)
     (a,b),(u,v)=straight_rails(p)
     root=TAG+p.label+" · "
     railobs=[q for q in c.objects if q.name.startswith(root)
@@ -171,7 +308,8 @@ def _against_wall_bounds(scene,p,f,root,c,whole,ground,runs,knee,end):
         assert nm.startswith("底座深灰横段") and p0 is not None,(p.label,y,nm,p0)
         reference.append(f.local(p0)[0])
     assert max(abs(x-p.wing_x) for x in reference)<.00034,(p.label,reference)
-    wall=TAG+p.label+" · "+WALK_RIM
+    wall=TAG+p.label+" · "+(WEST_WALL if p.side<0 else WALK_RIM)
+    wall_ray=trace(scene,[c.objects[wall]]) if p.side<0 else whole
     first,second=runs
     a,b,d,n,z,w=first
     lo=.007;step_probes=0;near=0
@@ -182,8 +320,12 @@ def _against_wall_bounds(scene,p,f,root,c,whole,ground,runs,knee,end):
             zz=z-(i+1)*p.rise
             nm,q=whole(f.p(x,y,zz+.023),f.p(x,y,zz-.033))
             assert nm==TAG+p.label+" · 竖向首跑 · 防滑踏面" and abs(q.z-zz)<.00012,(p.label,i,nm,q)
-            nm,q=whole(f.p(x-p.side*.16,y,zz+.052),f.p(x+p.side*.047,y,zz+.052))
+            nm,q=wall_ray(f.p(x-p.side*.16,y,zz+.052),f.p(x+p.side*.047,y,zz+.052))
             assert nm==wall and abs(f.local(q)[0]-p.wing_x)<.0011,(p.label,i,nm,q)
+            if p.side<0:
+                h=2.23
+                nh,qh=wall_ray(f.p(x-p.side*.15,y,h),f.p(x+p.side*.035,y,h))
+                assert nh==wall and abs(f.local(qh)[0]-p.wing_x)<.00015,(p.label,i,nh,qh)
             step_probes+=1
             nm,q=old(f.p(x-p.side*.15,y,.022),f.p(x+p.side*.85,y,.022))
             near+=bool(nm and abs(f.local(q)[0]-p.wing_x)<.05)
@@ -208,12 +350,16 @@ def _against_wall_bounds(scene,p,f,root,c,whole,ground,runs,knee,end):
             assert nm==base.name,(p.label,surface,x,nm,q)
             y=f.local(q)[1]
             nm,q=whole(f.p(x,y+.23,zz+.043),f.p(x,y-.06,zz+.043))
-            assert nm==backing.name,(p.label,surface,x,nm,q)
+            expected=prefix+WEST_BACK_ORANGE if p.side<0 and x<p.open_x-.006 else backing.name
+            assert nm==expected,(p.label,surface,x,nm,q)
             off=abs(f.local(q)[1]-y)
             assert off<.00018,(p.label,surface,x,off)
             square_alignment.append(off)
             nm,q=whole(f.p(x,y+.004,zz+.019),f.p(x,y+.004,zz-.031))
-            assert nm==surface and abs(q.z-zz)<.00012,(p.label,surface,x,nm,q)
+            if p.side<0 and surface.endswith("可步行转向平台") and nm==prefix+"转台分格细灰缝":
+                assert abs(q.z-zz)<.001
+            else:
+                assert nm==surface and abs(q.z-zz)<.00012,(p.label,surface,x,nm,q)
             nm,q=ground(f.p(x,y+.004,GRADE+.045),f.p(x,y+.004,zz+.008))
             assert not nm,(p.label,surface,x,nm,q)
             probes+=1
@@ -280,7 +426,12 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
                 # joint at grade. Inspect the floor beneath that lip.
                 top,down=f.p(x+a,y+b,.271 if k==0 else GRADE-.013),f.p(x+a,y+b,LOW-.201)
                 n,q=t(top,down);a0,b0=whole(top,down)
-                assert n==a0==rootname+name and eq((n,q),(a0,b0)) and abs(q.z-level)<.00012,(p.label,k,n,a0,q,b0)
+                assert n==rootname+name and abs(q.z-level)<.00012,(p.label,k,n,q)
+                if p.side<0 and (k==0 and a0 in (rootname+WEST_TILES,rootname+WEST_TILE_BRIGHT)
+                                 or k==1 and a0==rootname+"转台分格细灰缝"):
+                    assert abs(b0.z-q.z)<.0015,(k,n,a0,q,b0)
+                else:
+                    assert n==a0 and eq((n,q),(a0,b0)),(p.label,k,n,a0,q,b0)
                 if k>0:
                     assert not ground(top,f.p(x+a,y+b,level+.002))[0],(p.label,k,a,b)
                     void+=1
@@ -298,7 +449,7 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
             q=list(zip(*vv))[k]
             inner=min(q) if k==0 else p.back_y
             if k:assert min(q)<inner and inner-min(q)<.003
-            assert abs(max(q)-inner-p.old_treads[k]*1.5)<.00009,(p.label,k,max(q)-inner,p.old_treads[k])
+            assert abs(max(q)-inner-p.slab_widths[k])<.00009,(p.label,k,max(q)-inner,p.slab_widths[k])
             for i in range(n):
                 t=(i+.5)/n;pt=translate(a,d,t*ln);zz=z-(i+1)*p.rise
                 for lateral in (-.421*w,0.,.421*w):
@@ -321,9 +472,10 @@ def check_dorm19_b1_side_stairs(scene,layers=None):
             continuous+=1
         approaches[p.label]={**_walk(p,f,whole),**_guard_checks(scene,p,f,c,whole,ground,runs),
                               **_against_wall_bounds(scene,p,f,root,c,whole,ground,runs,knee,end)}
+        if p.side<0:approaches[p.label].update(_west_site_details(scene,p,f,c,whole))
         details[p.label]={"各几级":p.steps,"平台转角_deg":90,"第一跑方向":direct[0],"第二跑方向":direct[1],
                           "平台_z":round(p.knee_z,3),"B层估配_z":LOW,
-                          "原踏面宽_m":p.old_treads,"加宽踏面宽_m":p.widths}
+                          "原踏面宽_m":p.old_treads,"加宽净宽_m":p.widths,"实际踏面宽_m":p.slab_widths}
         count+=1
     prev=[]
     for xx in (-18.679,-17.685,-7.546,-6.462,-4.12,.0,4.33,6.42,7.548,17.743,18.46):
