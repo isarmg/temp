@@ -82,6 +82,7 @@ from refine_teach13_north import apply_teach13_north
 from refine_teach13_entry_steps import apply_teach13_entry_steps
 from refine_teach13_north_glazing import apply_teach13_north_glazing
 from refine_teach13_east_galleries import apply_teach13_east_galleries
+from refine_teach13_east_soffit import apply_teach13_east_soffit
 from refine_teach13_south import apply_teach13_south
 from refine_teach13_west_upper import apply_teach13_west_upper
 from refine_teach13_sw_openings import apply_teach13_sw_openings
@@ -530,6 +531,7 @@ def main(a):
     apply_teach13_entry_steps(scene,parent,data)
     apply_teach13_north_glazing(scene,parent,data)
     apply_teach13_east_galleries(scene,parent,data)
+    apply_teach13_east_soffit(scene,parent,data)
     apply_teach13_south(scene,parent,data)
     apply_teach13_west_upper(scene,parent,data)
     apply_teach13_sw_openings(scene,parent,data)

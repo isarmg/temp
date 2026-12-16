@@ -45,6 +45,7 @@ from check_teach13_north import check_teach13_north
 from check_teach13_entry_steps import check_teach13_entry_steps
 from check_teach13_north_glazing import check_teach13_north_glazing
 from check_teach13_east_galleries import check_teach13_east_galleries
+from check_teach13_east_soffit import check_teach13_east_soffit
 from check_teach13_south import check_teach13_south
 from check_teach13_west_upper import check_teach13_west_upper
 from check_teach13_sw_openings import check_teach13_sw_openings
@@ -414,6 +415,7 @@ with gzip.open(a.layers,"rt") as f:
     teach13_steps=check_teach13_entry_steps(exterior,layers)
     teach13_glazing=check_teach13_north_glazing(exterior,layers)
     teach13_east=check_teach13_east_galleries(exterior,layers)
+    teach13_east['entry_soffit']=check_teach13_east_soffit(exterior,layers)
     teach13_south=check_teach13_south(exterior,layers)
     dorm17_north=check_dorm17_north(exterior,layers)
     research_garden=check_research_garden(exterior,layers)
