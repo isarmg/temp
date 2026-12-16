@@ -46,6 +46,8 @@ from refine_teaching import apply_teaching
 from refine_east_signs import apply_east_signs
 from refine_east_gate_letters import apply_east_gate_letters
 from refine_history_museum import refine_history_museum, VIEW_NAMES as MUSEUM_VIEWS
+from refine_history_museum_east import refine_history_museum_east, VIEW_NAMES as MUSEUM_EAST_VIEWS
+from refine_history_museum_north import refine_history_museum_north, VIEW_NAMES as MUSEUM_NORTH_VIEWS
 from refine_dining_b036 import apply_dining_b036, VIEWS as DINING_VIEWS
 from refine_teach2_corner import apply_teach2_corner, VIEW as TEACH2_CORNER_VIEW
 from refine_teaching24_ends import apply_teaching24_ends, VIEWS as TEACHING24_END_VIEWS
@@ -477,6 +479,8 @@ def main(a):
     views=studio(scene,parent,data)
     views.update(street_views)
     museum_views=refine_history_museum(scene,parent,data)
+    museum_views.update(refine_history_museum_east(scene,parent,data))
+    museum_views.update(refine_history_museum_north(scene,parent,data))
     views.update(museum_views)
     # Add surface details to existing archive roots; do not count them twice.
     apply_dining_b036(scene,parent,data)
@@ -713,7 +717,7 @@ if __name__=="__main__":
         LOD/"panorama"/"gym"/"gym-basketball.blend", LOD/"panorama"/"gym"/"gym-other-rooms.blend",
         *([LOD/"panorama"/"gym"/"gym-annex.blend"] if (LOD/"panorama"/"gym"/"gym-annex.blend").is_file() else [])])
     p.add_argument("--out",type=Path,default=LOD/"campus-finish")
-    p.add_argument("--views",nargs="*",choices=["overview","walk","gate","junction","library","sports","plaza","conference","conference-east",*TEACHING_VIEWS,*SIGN_VIEWS,*MUSEUM_VIEWS,*DINING_VIEWS,*RESEARCH_VIEWS,*TEACHING_24_VIEWS,*TEACHING_1_VIEWS,*YIFU_VIEWS,*TEACHING_5_VIEWS,*DORM_VIEWS,*CANTEEN_VIEWS,*TEACHING13_WEST_VIEWS,*DORM17_VIEWS,*DORM18_VIEWS,*DORM19_VIEWS,*RESEARCH_GARDEN_VIEWS,*TEACHING_CORNER_VIEWS,*TEACHING24_END_VIEWS,*TEACH2_CORNER_VIEWS,*SOUTH_DORM_VIEWS,*HEALTH_VIEWS,*LECTURE_VIEWS,*DONGXU_VIEWS,*EAST_PAIR_VIEWS,*B025_VIEWS,"teach10-west",*STAND_VIEWS,*WEST_TRACK_VIEWS,*TEACH12_SIGN_VIEWS,*EAST1_ROSE_VIEWS,*MIAOYUAN_VIEWS,*ADMIN_VIEWS,"street","front","branch","marking"],default=[])
+    p.add_argument("--views",nargs="*",choices=["overview","walk","gate","junction","library","sports","plaza","conference","conference-east",*TEACHING_VIEWS,*SIGN_VIEWS,*MUSEUM_VIEWS,*MUSEUM_EAST_VIEWS,*MUSEUM_NORTH_VIEWS,*DINING_VIEWS,*RESEARCH_VIEWS,*TEACHING_24_VIEWS,*TEACHING_1_VIEWS,*YIFU_VIEWS,*TEACHING_5_VIEWS,*DORM_VIEWS,*CANTEEN_VIEWS,*TEACHING13_WEST_VIEWS,*DORM17_VIEWS,*DORM18_VIEWS,*DORM19_VIEWS,*RESEARCH_GARDEN_VIEWS,*TEACHING_CORNER_VIEWS,*TEACHING24_END_VIEWS,*TEACH2_CORNER_VIEWS,*SOUTH_DORM_VIEWS,*HEALTH_VIEWS,*LECTURE_VIEWS,*DONGXU_VIEWS,*EAST_PAIR_VIEWS,*B025_VIEWS,"teach10-west",*STAND_VIEWS,*WEST_TRACK_VIEWS,*TEACH12_SIGN_VIEWS,*EAST1_ROSE_VIEWS,*MIAOYUAN_VIEWS,*ADMIN_VIEWS,"street","front","branch","marking"],default=[])
     p.add_argument("--keep-survey-context",action="store_true",help="temporary input for full legacy verification, not the delivered campus scene")
     p.add_argument("--width",type=int,default=1140)
     p.add_argument("--samples",type=int,default=40)

@@ -14,6 +14,8 @@ sys.path[:0]=[str(HERE),str(HERE.parent),str(HERE.parent.parent)]
 from check_teaching import check as check_teaching
 from qc_street import check as check_street
 from qc_history_museum import check as check_museum
+from qc_history_museum_east import check_museum_east
+from qc_history_museum_north import check_museum_north
 from check_dining_b036 import check as check_dining
 from check_research import check_research
 from check_research_east_upper import check_research_east_upper
@@ -409,6 +411,8 @@ with gzip.open(a.layers,"rt") as f:
     layers=json.load(f)
     studies=check_teaching(exterior,layers,expected_rooms=a.rooms)
     museum=check_museum(exterior,layers,expected_rooms=a.rooms)
+    museum["east_facade"]=check_museum_east(exterior)
+    museum["north_ribbon"]=check_museum_north(exterior)
     research=check_research(exterior,layers)
     research_east_sign=check_research_east_sign(exterior,layers)
     teach13_north=check_teach13_north(exterior,layers)
