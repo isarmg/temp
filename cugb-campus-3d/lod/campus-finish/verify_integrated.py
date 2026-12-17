@@ -117,6 +117,7 @@ from refine_senyuan_canopy import check_senyuan_canopy
 from check_east_gate_diagonal_road import check_east_gate_diagonal_road
 from check_yaolan_east_road import check_yaolan_east_road
 from check_teach2_north import check_teach2_north
+from refine_teach2_nw_wing import check_teach2_nw_wing
 from check_teach2_west import check_teach2_west
 from check_conference_north import check_conference_north
 from check_teach4_west import check_teach4_west
@@ -264,6 +265,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_vehicle_entry"]=check_dorm19_vehicle_entry(exterior,active_layers)
     readback["B009_north"]=check_teach2_north(exterior,active_layers)
     readback["B009_west"]=check_teach2_west(exterior,active_layers)
+    readback["B009_nw_wing"]=check_teach2_nw_wing(exterior,active_layers)
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
     readback["B029_north"]=check_teach4_north(exterior,active_layers)
     readback["B029_north_drain"]=check_teach4_north_drain(exterior,active_layers)

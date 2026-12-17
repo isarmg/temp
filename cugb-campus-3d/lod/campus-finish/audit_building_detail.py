@@ -40,7 +40,7 @@ PARTIAL = {
     "B015": ("DORM-EAST.md", "北面红砖灰框窗、深蓝灰基脚、可见北门；西短面三处浅色挑阳台；未核其他面及正门身份"),
     "B007": ("TEACHING-1.md / TEACHING-CORNERS.md / TEACH1-WEST.md", "南墙和东、西短面；西短面 i2 的主要窗列、浅窗裙与棚沿经双视角核对；北墙及被遮挡入口未核"),
     "B008": ("TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md", "南立面及已核字牌；新增东北段侧门、小玻璃雨篷、石阶和读得出的楼号，其他面仍低细节"),
-    "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md", "南院宽檐与学院牌、东侧窗列；转角外开窗和落地步道已校对；不补东侧入口"),
+    "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md", "南院宽檐与学院牌、东侧窗列；转角外开窗和步道、北面西短翼三组低窗；不补东侧入口"),
     "B010": ("RESEARCH.md / RESEARCH-GARDEN.md", "南面、东侧近处三组下部深窗及两侧种植分区已核；北墙、东侧远段和上部未核"),
     "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
     "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md", "南临路小门上双格窗，东南近角窗和勒脚，北凹坡道及落水管，西短面六窗轴和西翼入口；各面未逐跨验收"),
