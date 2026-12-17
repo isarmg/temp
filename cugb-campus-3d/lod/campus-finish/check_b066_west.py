@@ -3,6 +3,7 @@ import bpy
 from mathutils import Vector
 from ground_rough_masses import terrain_geometry,samples
 from refine_b066_west import CODE,KEY,SCOPE,MARK,ROWS,NORTH_BAYS,ENTRIES,basis,xyz
+from refine_b066_north_door import REMOVED as NORTH_DOOR_REPLACED
 
 
 def check_b066_west(scene,layers):
@@ -28,7 +29,7 @@ def check_b066_west(scene,layers):
             q=o.matrix_world@v.co-start
             assert .015<q.dot(t)<w-.015 and -.019<q.dot(n)<.77 and floor-.00004<q.z<roof+.00004,(o.name,tuple(q))
     old,=[o for o in r.children if "示意门窗" in o.name]
-    assert len(old.data.polygons)+col["被取代西面窗片"]+r.get("B066南转角被取代窗片",0)==col["原示意窗面"]
+    assert len(old.data.polygons)+col["被取代西面窗片"]+r.get("B066南转角被取代窗片",0)+r.get(NORTH_DOOR_REPLACED,0)==col["原示意窗面"]
     assert col["被取代西面窗片"]>0
     for poly in old.data.polygons:
         q=old.matrix_world@poly.center-start
