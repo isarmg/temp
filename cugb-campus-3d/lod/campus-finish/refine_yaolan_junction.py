@@ -175,13 +175,21 @@ def check_west_mask(s,c):
         if root not in sys.path:sys.path.insert(0,root)
         from refine_yaolan_west_square_link import checked_legacy_mask
         extra=checked_legacy_mask(s,o)
-    assert not removed.intersection(extra)
+    far=frozenset()
+    if (s.collection.children.get("摇篮路 · 体育馆北至学9西口") or
+            o.modifiers.get("摇篮路体育馆段 · 原三十二块道牙遮罩")):
+        root=str(Path(__file__).resolve().parent)
+        if root not in sys.path:sys.path.insert(0,root)
+        from refine_yaolan_gym_corridor import checked_legacy_mask as checked_gym_mask
+        far=checked_gym_mask(s,o)
+    assert not removed.intersection(extra|far) and not extra.intersection(far)
     live=evaluated_ground_mesh(o,bpy.context.evaluated_depsgraph_get())
-    if curb_signature(live)!=curb_signature(o.data,removed|extra):
+    if curb_signature(live)!=curb_signature(o.data,removed|extra|far):
         raise ValueError("Non-target west curb geometry changed after evaluation")
-    report=dict(legacy_curb_islands_preserved=46,legacy_curb_islands_visible=42-len(extra)//8,
+    report=dict(legacy_curb_islands_preserved=46,legacy_curb_islands_visible=42-(len(extra)+len(far))//8,
                 legacy_curbs_masked=4)
     if extra:report["bounded_dongri_curb_islands_masked"]=len(extra)//8
+    if far:report["bounded_gym_curb_islands_masked"]=len(far)//8
     return report
 
 def translate_section(o,line,kind):

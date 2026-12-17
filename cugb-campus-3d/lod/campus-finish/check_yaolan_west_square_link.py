@@ -44,6 +44,11 @@ def verify_yaolan_west_square_link(s,check_older=True):
     west_extra=p.checked_legacy_mask(s,current_old)
     assert len(west_extra)==80
     paved={p.ROAD,j.ROAD,*p.WINGS.values()}
+    if s.collection.children.get("摇篮路 · 体育馆北至学9西口"):
+        # Only geometrically proved marking surfaces and the preceding road
+        # edge are accepted at the old x54 seam; unknown raised objects fail.
+        from refine_yaolan_gym_corridor import proved_seam
+        paved.update(proved_seam(s))
     for name in (p.ROAD,*p.WINGS.values()):
         bm=bmesh.new()
         try:
