@@ -120,17 +120,33 @@ def check_zhongbei_middle_link(s):
             joined+=zvals
     branch=0
     guard=combined(s,(114.,257.9,-.13),(144.1,274.,1.64),1.64)
+    add_paving=add_stones=()
+    if s.collection.children.get("求真路西口 · 中北路至学19前"):
+        from refine_qiuzhen_west_mouth import proved_middle_interface
+        add_paving,add_stones=proved_middle_interface(s)
+    # The archival photograph proves four small stone spheres, not an
+    # unobstructed east motor throat. Verify their exact bounded meshes and
+    # keep the old approach-height and absence-of-other-obstacles checks.
+    # The new companion QA independently tests all three open foot gaps.
+    support_guard=(combined(s,(114.,257.9,-.13),(144.1,274.,1.64),1.64,exclude=set(add_stones))
+                   if add_stones else guard)
+    stone_rays=0
     for side,ys,nm in ((-1,(261.02,261.55,262.09,262.61,263.14), "residential · w868296017"),
                        ( 1,(267.94,268.51,269.09,269.6,270.16), "residential · w437731462")):
         for y in ys:
             x0=cx(y)
             for k in (.67,1.47,2.62,3.8,4.67,5.16,6.5,8.0):
                 g,_,name=ray(terrain,x0+side*k,y,.088)
-                assert g and .047<g.z<.072 and name in (p.ROAD,nm,p.BASE),(side,k,y,g,name)
+                allows=(p.ROAD,nm,p.BASE,*add_paving) if side>0 else (p.ROAD,nm,p.BASE)
+                assert g and .047<g.z<.072 and name in allows,(side,k,y,g,name)
                 branch+=1
             for h in (.09,.16,.29,.52,.81,1.16):
-                hit,*_=guard[0].ray_cast(Vector((x0+side*1.12,y,h)),Vector((side,0,0)),6.93)
-                assert hit is None,(side,h,y,hit)
+                origin=Vector((x0+side*1.12,y,h));direction=Vector((side,0,0))
+                hit,_,i,_=guard[0].ray_cast(origin,direction,6.93)
+                if hit is not None:
+                    assert side>0 and guard[1][i] in add_stones,(side,h,y,hit,guard[1][i])
+                    assert support_guard[0].ray_cast(origin,direction,6.93)[0] is None,(side,h,y,hit)
+                    stone_rays+=1
                 branch+=1
     local=combined(s,(123.,232.,.03),(137.,266.4,.60),.60,NAMES|set(p.MUTABLE))
     for side in (-1,1):
@@ -145,7 +161,7 @@ def check_zhongbei_middle_link(s):
         assert pt and .095<pt.z<.11 and nm in (p.BUMP,p.BUMPY),(i,pt,nm)
         bump_hits+=1
     print("ZHONGBEI MIDDLE REOPEN",dict(surface=len(s_ground),clearance=len(sample_zone),joins=len(joined),
-          side_openings=branch,bump_blocks=bump_hits,objects=len(c.objects),length_y=round(p.N1-p.S0,2)),flush=True)
+          side_openings=branch,confirmed_stone_rays=stone_rays,bump_blocks=bump_hits,objects=len(c.objects),length_y=round(p.N1-p.S0,2)),flush=True)
     return c
 
 def compare(before,after):
