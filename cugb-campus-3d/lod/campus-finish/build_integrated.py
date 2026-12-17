@@ -38,6 +38,7 @@ from refine_senyuan_ginkgos import apply_senyuan_ginkgos
 from refine_senyuan_canopy import apply_senyuan_canopy
 from refine_east_gate_diagonal_road import apply_east_gate_diagonal_road
 from refine_yaolan_east_road import apply_yaolan_east_road
+from refine_xueyuan_profile import apply_xueyuan_profile, verify_xueyuan_profile
 from refine_conference import apply_conference
 from refine_conference_north import apply_conference_north
 from refine_summer_plaza import build as refine_summer_plaza
@@ -626,6 +627,8 @@ def main(a):
     apply_miaoyuan_pergola(scene,parent,data)
     apply_east_gate_diagonal_road(scene,parent,data)
     apply_yaolan_east_road(scene,parent,data)
+    apply_xueyuan_profile(scene,parent)
+    verify_xueyuan_profile(scene)
     apply_teach2_parking(scene,parent)
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
