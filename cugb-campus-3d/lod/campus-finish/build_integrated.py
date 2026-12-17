@@ -32,6 +32,8 @@ from refine_library_terrace import apply_library_terrace
 from refine_library_north import apply_library_north
 from refine_library_ribs import apply_library_ribs
 from refine_teach2_parking import apply_teach2_parking
+from refine_generic_crowns import apply_generic_crowns, check_generic_crowns
+from refine_research_roof import apply_research_roof
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -630,6 +632,10 @@ def main(a):
     apply_xueyuan_profile(scene,parent)
     verify_xueyuan_profile(scene)
     apply_teach2_parking(scene,parent)
+    bpy.context.view_layer.update()
+    apply_research_roof(scene)
+    apply_generic_crowns(scene,parent)
+    print('CUGB crowns',check_generic_crowns(scene),flush=True)
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
     apply_gym_crest()

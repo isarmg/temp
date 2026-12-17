@@ -70,6 +70,8 @@ jobs:
           mkdir -p "$out"
           blender -b -t 4 --python-exit-code 1 --python build_integrated.py -- --out "$out"
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python verify_integrated.py -- --rooms 21
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_research_roof.py
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_generic_crowns.py -- verify
           cd "$out"
           sha256sum cugb-campus-integrated.blend > SHA256SUMS
 
