@@ -44,6 +44,8 @@ from refine_dorm16_north import apply_dorm16_north
 from refine_yaolan_junction import apply_yaolan_junction
 from refine_yaolan_four_crossings import apply_yaolan_four_crossings
 from refine_test11_east_upper import apply_test11_east
+from refine_dorm9_west import apply_dorm9_west
+from refine_xue19_south_road import apply_xue19_south
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -657,6 +659,9 @@ def main(a):
     apply_yaolan_four_crossings(scene)
     bpy.context.view_layer.update()
     apply_test11_east(scene)
+    bpy.context.view_layer.update()
+    apply_dorm9_west(scene)
+    apply_xue19_south(scene)
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
     apply_gym_crest()
