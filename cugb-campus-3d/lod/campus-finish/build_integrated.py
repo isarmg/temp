@@ -113,6 +113,7 @@ from refine_b038_south import apply_b038_south
 from refine_b047_north import apply_b047_north
 from refine_b066_west import apply_b066_west
 from refine_b066_south_return import apply_b066_south_return
+from refine_b066_north_door import apply_b066_north_door
 from refine_health_center import apply_health_center, VIEW as HEALTH_VIEW
 from refine_dorm18 import apply_dorm18, VIEWS as DORM18_VIEWS
 from refine_dorm18_south import apply_dorm18_south
@@ -552,6 +553,7 @@ def main(a):
     apply_b047_north(scene,parent,data)
     apply_b066_west(scene,parent,data)
     apply_b066_south_return(scene,parent)
+    apply_b066_north_door(scene,parent)
     apply_grandstand(scene,parent,data)
     apply_west_track(scene,parent,data)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
@@ -638,7 +640,7 @@ def main(a):
                 "B059 东2楼与 B064 东1楼：以校方2026年9月照片为准，精修新通道对看的两面立面和通道；未外推未见各面。\n"
                 "B033 教10楼西门：教10楼与马克思主义学院两块活字。B025 测试楼（教11楼）：以两处学校全景校对东墙南段材院门及能源学院牌；东侧北部低窗保留。\n"
                 "B020 老阶梯教室：按全景建南面玻璃带和西面方砖、角门；未补不可辨的北东侧。\n"
-                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038仅南面有实证，楼名及其他立面未核；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066仅复原西立面，不改档案名称、屋顶或邻近连廊。\n"
+                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038仅南面有实证，楼名及其他立面未核；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066复原西立面、南折角及北墙西端单门，不改档案名称、屋顶或邻近连廊。\n"
                 "B095 西运动场看台：波浪棚、分色座席与原足球场方向一致；环道由模板重建，非测绘。\n"
                 "教2楼朝淼园北凹段依据两站全景复原；两侧短翼未改。学19楼中北路侧外西墙中高段按全景复原，西北端车库未测。\n"
                 "东门斜路接冬旭广场内侧，不穿门柱；摇篮路东段沿原路轴拟合宽度并开放五个支口，非实测。\n"
