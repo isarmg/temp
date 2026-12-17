@@ -156,10 +156,37 @@ def section10(e,g,a,m,condenser,mode,roof,door=None):
         e.box(g,"北面已见门口 · 门槛",m["foot10"],x,.78,.06,pitch*.93,.71,.119)
 
 
+WEST10_PREFIX = "学10西短面挑阳台"
+WEST10_LEVELS = (5.15, 8.12, 11.09)
+WEST10_FACE = (10, 11)
+
+
+def west10_balconies(e, g, m):
+    """Only the three photographed balconies and visible recess shadows."""
+    assert e.n.x < -.99 and 15.4 < e.w < 15.7
+    u, w, d = e.w * .51, 2.72, .82
+
+    def box(part, mat, *dims):
+        e.box(g, WEST10_PREFIX + " · " + part, m[mat], *dims)
+
+    for z in WEST10_LEVELS:
+        box("开口阴影", "edge", u, .040, z+1.19, 1.72, .073, 2.29)
+        for flank in (-1, 1):
+            box("灰框立边", "grid10", u+flank*.895, .096, z+1.19, .16, .15, 2.41)
+        box("灰框顶楣", "grid10", u, .095, z+2.39, 1.95, .15, .17)
+        box("挑板", "grid10", u, .40, z-.097, w+.17, .86, .194)
+        box("前墙下部", "grid10", u, d-.058, z+.335, w, .116, .67)
+        box("上沿", "grid10", u, d-.058, z+.942, w+.025, .144, .092)
+        for dx in (-w/2+.095, 0., w/2-.095):
+            box("前窗眼分隔", "grid10", u+dx, d-.058, z+.786, .182, .117, .24)
+        for side in (-1, 1):
+            box("端返墙", "grid10", u+side*(w/2-.056), .383, z+.468, .112, .766, .936)
+
+
 def apply_dorm_east(scene,parent,data):
     collection,Batches,noise,Front,condenser=dependencies()
     root=collection("19 · 学14楼、学10楼 · 夏日广场周边可见立面",parent)
-    root["证据范围"]=PANO+"；B014 104/6664814凹庭，105/6664813/r与114/6664804/r南外墙；B015 105/6664813、106/6664812、113/6664805。"
+    root["证据范围"]=PANO+"；B014 104/6664814凹庭，105/6664813/r与114/6664804/r南外墙；B015 105/6664813、106/6664812、113/6664805；西短面107/6664811/f与108/6664810/l。"
     spec=(("B014","w244249225","学14楼"),("B015","w244249226","学10楼"))
     for code,key,name in spec:
         assert not bpy.data.collections.get(code+" · 宿舍公开外立面")
@@ -176,7 +203,7 @@ def apply_dorm_east(scene,parent,data):
             o["主立面证据"]="104凹庭向东与114北南侧对照：红砖、独立窗列及翼端封窗；仅一个可见入口，非主入口认定。南外墙东端首层护栏窗另核105/114反向视角。"
         else:
             o["层级证据"]="全景可见北面五排窗；待校方逐栋层数档案。"
-            o["主立面证据"]="105/106为朝广场南看北长建面，113为另一侧佐证；已见的深灰门为局部入口，不认定为正门。"
+            o["主立面证据"]="105/106为朝广场南看北长建面，113为另一侧佐证；已见的深灰门为局部入口，不认定为正门。西短面三层挑阳台经107/108两视角核对。"
         o["来源"]=root["证据范围"]
         o["存疑"]="孔位、局部标高、细部尺寸为估设；无标牌、室内、门禁、住户细节；未见的背面保持原楼体。"
         roof=r["height"]
@@ -200,6 +227,7 @@ def apply_dorm_east(scene,parent,data):
             section10(edge(3,4),g,a,m,condenser,"north",roof)
             section10(edge(11,0),low,a,m,condenser,"return",roof)
             section10(edge(4,5),low,a,m,condenser,"return",roof)
+            west10_balconies(edge(*WEST10_FACE), g, m)
         for batch in (g,a,low):
             for x in batch.flush():
                 world=x.matrix_world.copy();x.parent=o;x.matrix_parent_inverse=o.matrix_world.inverted();x.matrix_world=world

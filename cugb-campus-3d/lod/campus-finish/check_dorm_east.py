@@ -2,7 +2,7 @@
 from collections import Counter
 from mathutils.bvhtree import BVHTree
 
-from refine_dorm_east import SOUTH14_PREFIX
+from refine_dorm_east import SOUTH14_PREFIX, WEST10_PREFIX, WEST10_LEVELS
 import json
 
 import bpy
@@ -11,7 +11,7 @@ import bpy
 def check_dorm_east(scene):
     spec = {
         "B014":("w244249225",49,"庭内离散矩形墙窗","凹庭已见玻璃入口"),
-        "B015":("w244249226",37,"红砖框格内灰窗","北面已见门口 · 暖金属多格门"),
+        "B015":("w244249226",45,"红砖框格内灰窗","北面已见门口 · 暖金属多格门"),
     }
     result = {}
     for code, (osm, count, glazing, portal) in spec.items():
@@ -46,6 +46,28 @@ def check_dorm_east(scene):
                               (e.w-.12,1.91,None)]:
                 _,_,face,_ = bvh.ray_cast(e.p(u,1.0,z),-e.n,1.2)
                 assert (label is None and face is None) or (face is not None and label and label in names[face]), (u,z,label,face)
+        if code == "B015":
+            modules = [o for o in meshes if o.name.startswith(WEST10_PREFIX)]
+            assert len(modules) == 8
+            counts = {x.name.split(" · ")[1].split(".")[0]:len(x.data.polygons) for x in modules}
+            assert counts == {"挑板":18, "前墙下部":18, "上沿":18, "前窗眼分隔":54, "端返墙":36,
+                              "开口阴影":18, "灰框立边":36, "灰框顶楣":18}, counts
+            from refine_teaching_1 import Front
+            e = Front((-93.836,144.68),(-93.388,129.149))
+            verts, polys, labels = [], [], []
+            for obj in modules:
+                k=len(verts)
+                verts.extend(obj.matrix_world@v.co for v in obj.data.vertices)
+                for face in obj.data.polygons:
+                    polys.append(tuple(k+j for j in face.vertices))
+                    labels.append(obj.name)
+            bvh=BVHTree.FromPolygons(verts,polys)
+            for z in WEST10_LEVELS:
+                for dx, height, label in ((.36,.40,"前墙下部"),(.36,.942,"上沿"),(.36,.77,"开口阴影"),
+                                          (0.,.77,"前窗眼分隔"),(1.65,.40,None),(.36,-.098,"挑板"),
+                                          (.36,1.75,"开口阴影"),(.895,1.75,"灰框立边"),(.36,2.39,"灰框顶楣")):
+                    _,_,facenum,_ = bvh.ray_cast(e.p(e.w*.51+dx,1.6,z+height),-e.n,1.7)
+                    assert (facenum is None if label is None else facenum is not None and label in labels[facenum]), (z,dx,height,label,facenum)
         hidden=[o for o in parent.children_recursive if o not in meshes and o.type=="MESH"]
         assert hidden and all(o.hide_render and o.hide_viewport for o in hidden)
         rows=Counter(round((obj.matrix_world@p.center).z,3)
@@ -54,7 +76,7 @@ def check_dorm_east(scene):
         assert len(rows)==5 and min(rows.values())>=3, rows
         result[code]={"map_id":osm,"editable_meshes":len(meshes),"hidden_legacy":len(hidden),
                       "glazed_story_rows":len(rows),"glazed_units_by_row":dict(sorted(rows.items())),
-                      "externally_visible_doors_modeled":1,"untested_main_entrance_claims":0,
+                      "west_projecting_balconies":3 if code=="B015" else 0,"externally_visible_doors_modeled":1,"untested_main_entrance_claims":0,
                       "fonts_or_imagery_added":0}
     return result
 

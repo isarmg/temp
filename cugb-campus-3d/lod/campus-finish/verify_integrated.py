@@ -253,6 +253,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback=verify_scope(exterior)
     readback["B066_west"]=check_b066_west(exterior,active_layers)
     readback["B066_south_return"]=check_b066_south_return(exterior)
+    readback["B014_B015_dorms"]=check_dorm_east(exterior)
+    assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())
     readback["B105_north_plaque"]=check_teach14_north_plaque(exterior,active_layers)
     readback["north_east_rows"]=check_rendered_ne_rows(exterior)
     readback["parcel_station"]=check_rendered_ne_parcel(exterior,active_layers)
@@ -532,8 +534,8 @@ first.update(south_glazing_units=sum(glazing.values()),rounded_panels=48)
 canteens=check_canteens(exterior,layers)
 assert sum(x["editable_meshes"] for x in canteens.values())==exterior["双餐厅新增网格"]
 dormitories=check_dorm_east(exterior)
-assert exterior["宿舍新增外立面网格"]==79
-assert sum(v["editable_meshes"] for v in dormitories.values())==79
+assert exterior["宿舍新增外立面网格"]==94
+assert sum(v["editable_meshes"] for v in dormitories.values())==94
 # The saved static cameras must actually see each real door, not a hidden coarse mesh.
 bpy.context.window.scene=exterior
 depsgraph=bpy.context.evaluated_depsgraph_get()
