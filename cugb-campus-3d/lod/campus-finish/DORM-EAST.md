@@ -12,3 +12,7 @@
 ## 复现
 
 现有东区主场景载入后运行 `apply_dorm_east(scene,parent,data)`；底层依赖现有 `build_blender.py`、`build_east_gate.py` 和 `refine_teaching_1.py` 的共用立面辅助（后者需要在同一装配目录）。独立命令参数 `--layers …/scope-layers.json.gz --out …/dorm-east-assembly.blend --views dorm14-court dorm10-north`。交付图为 Blender 实渲静帧，并非校方原照；`check_dorm_east.py` 对重开文件校对对象归属、5 个玻璃标高层及可见入口。所有新增细节可编辑、按两栋分别归档。
+
+### 学14楼南外墙首层局部
+
+[校方全景](https://www.cugb.edu.cn/pano/qjxy/b/) 105/6664813/r 与 114/6664804/r 由通道两端反向核同一段：通过「学14楼」牌与对侧学10楼墙面辨认，首层是浅框玻璃与灰钢护栏。只补南外墙 1–2 边东端约 6 米；宽度、窗格及支座为视觉估计。未延伸到树遮墙段，未照照片猜门洞或外机。原楼体、凹庭、通道及学10楼保持原样。

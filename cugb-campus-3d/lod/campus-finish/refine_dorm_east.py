@@ -99,6 +99,32 @@ def section14(e,g,a,m,condenser,mode,roof,door=False):
             e.box(g,"凹庭入口 · 石门槛",m["foot14"],x,.517,.089,2.85,.94,.178)
 
 
+SOUTH14_PREFIX = "学14南外墙首层"
+SOUTH14_WALL = (1, 2)
+
+
+def south14_near_corner(e, g, m):
+    """Part visible in both 2023 panorama stations; dimensions estimated."""
+    assert e.n.y < -.99 and 31 < e.w < 32
+    start, end, z = e.w - 6.28, e.w - .28, 1.91
+    w, mid = end - start, (start + end) / 2
+    def box(label, material, *dims):
+        e.box(g, SOUTH14_PREFIX + " · " + label, m[material], *dims)
+    box("窗洞阴影底", "edge", mid, .018, z, w+.035, .106, 1.63)
+    box("玻璃", "glass", mid, .082, z, w, .035, 1.58)
+    for j in range(7):
+        box("乳白竖框", "frame", start+j*w/6, .110, z, .046, .045, 1.62)
+    for h in (-.79,.19,.79):
+        box("乳白横框", "frame", mid, .110, z+h, w+.046, .045, .048)
+    for j in range(41):
+        box("钢护栏竖条", "screen", start+j*w/40, .243, z, .014, .032, 1.57)
+    for h in (-.79,-.23,.33,.79):
+        box("钢护栏横档", "screen", mid, .243, z+h, w+.032, .034, .023)
+    for j in range(4):
+        for h in (-.79,.79):
+            box("护栏支座", "screen", start+j*w/3, .120, z+h, .042, .262, .033)
+
+
 def section10(e,g,a,m,condenser,mode,roof,door=None):
     L=e.w
     e.box(g,"北面暖砖墙薄壳",m["b10"],L/2,.051,roof/2,L,.102,roof)
@@ -133,7 +159,7 @@ def section10(e,g,a,m,condenser,mode,roof,door=None):
 def apply_dorm_east(scene,parent,data):
     collection,Batches,noise,Front,condenser=dependencies()
     root=collection("19 · 学14楼、学10楼 · 夏日广场周边可见立面",parent)
-    root["证据范围"]=PANO+"；B014 104/6664814及114/6664804两端；B015 105/6664813、106/6664812、113/6664805。"
+    root["证据范围"]=PANO+"；B014 104/6664814凹庭，105/6664813/r与114/6664804/r南外墙；B015 105/6664813、106/6664812、113/6664805。"
     spec=(("B014","w244249225","学14楼"),("B015","w244249226","学10楼"))
     for code,key,name in spec:
         assert not bpy.data.collections.get(code+" · 宿舍公开外立面")
@@ -147,7 +173,7 @@ def apply_dorm_east(scene,parent,data):
         o["现状身份"]=name+" · 学院路校区；不与教14/其他北京高校同名楼混用"
         if code=="B014":
             o["层级证据"]=WELCOME+" ；校方说明5层、临夏日广场"
-            o["主立面证据"]="104凹庭向东与114北南侧对照：红砖、独立窗列及翼端封窗；仅一个可见入口，非主入口认定。"
+            o["主立面证据"]="104凹庭向东与114北南侧对照：红砖、独立窗列及翼端封窗；仅一个可见入口，非主入口认定。南外墙东端首层护栏窗另核105/114反向视角。"
         else:
             o["层级证据"]="全景可见北面五排窗；待校方逐栋层数档案。"
             o["主立面证据"]="105/106为朝广场南看北长建面，113为另一侧佐证；已见的深灰门为局部入口，不认定为正门。"
@@ -167,6 +193,7 @@ def apply_dorm_east(scene,parent,data):
             section14(edge(5,6),g,a,m,condenser,"flat",roof)
             section14(edge(2,3),g,a,m,condenser,"close",roof)
             section14(edge(6,7),low,a,m,condenser,"close",roof)
+            south14_near_corner(edge(*SOUTH14_WALL), low, m)
         else:
             assert edge(1,2).n.y>.99 and edge(3,4).n.y>.99
             section10(edge(1,2),g,a,m,condenser,"north",roof,door=.24)
