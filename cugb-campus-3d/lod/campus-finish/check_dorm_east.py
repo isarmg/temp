@@ -68,7 +68,23 @@ def check_dorm_east(scene):
                                           (.36,1.75,"开口阴影"),(.895,1.75,"灰框立边"),(.36,2.39,"灰框顶楣")):
                     _,_,facenum,_ = bvh.ray_cast(e.p(e.w*.51+dx,1.6,z+height),-e.n,1.7)
                     assert (facenum is None if label is None else facenum is not None and label in labels[facenum]), (z,dx,height,label,facenum)
-        hidden=[o for o in parent.children_recursive if o not in meshes and o.type=="MESH"]
+        # North B014 is separately verified by check_dorm14_north.py. Keep
+        # the original east-dorm group, its mesh count and its row tests intact.
+        allowed = set(meshes)
+        if code == "B014":
+            from refine_dorm14_north import COL as NORTH14_COL, PREFIX as NORTH14_PREFIX
+            north = bpy.data.collections.get(NORTH14_COL)
+            if north is not None:
+                north_meshes = set(north.objects)
+                assert len(north_meshes) == 23 and north_meshes == set(north.all_objects)
+                assert allowed.isdisjoint(north_meshes)
+                assert all(o.name.startswith(NORTH14_PREFIX) and o.type == "MESH" and o.parent == parent
+                           and scene.objects.get(o.name) == o and o.data.vertices and o.data.polygons
+                           and not o.hide_render and not o.hide_viewport and o.visible_get()
+                           and not o.animation_data and not o.library and not o.data.library
+                           and not o.get("地图ID") and not o.get("档案编号") for o in north_meshes)
+                allowed.update(north_meshes)
+        hidden=[o for o in parent.children_recursive if o not in allowed and o.type=="MESH"]
         assert hidden and all(o.hide_render and o.hide_viewport for o in hidden)
         rows=Counter(round((obj.matrix_world@p.center).z,3)
                      for obj in meshes if obj.name.startswith(glazing+" · 玻璃")
