@@ -34,6 +34,36 @@ def check(scene):
              and not (code=="B009" and (o.get(NORTH_MARK) or o.get(WEST_MARK))) and not (code=="B029" and o.get("B029西脸全景实证"))]
         assert all(o.hide_render and o.hide_viewport for o in old)
         assert len(old)==sub["旧罩面隐藏"]
+        if code=="B029":
+            # Probe the two panes, their full-height divider and projecting sill
+            # using the same persistent owner and entry canopy datum.
+            tag="教4 · 临路小门上方双格气窗"
+            glass=next(o for o in mesh if o.name.startswith(tag+" · 青灰玻璃"))
+            horizontal=next(o for o in mesh if o.name.startswith(tag+" · 暗色横框"))
+            sill=next(o for o in mesh if o.name.startswith(tag+" · 浅色独立窗台"))
+            low=lambda o: min((o.matrix_world@Vector(v)).z for v in o.bound_box)
+            high=lambda o: max((o.matrix_world@Vector(v)).z for v in o.bound_box)
+            assert high(entrance)<low(sill)<high(sill)<low(glass)
+            assert high(glass)<high(horizontal)<3.57
+            # The window's short depth and long, nearly east-west span are explicit.
+            wm=[glass.matrix_world@v.co for v in glass.data.vertices]
+            assert 3.18<max(v.x for v in wm)-min(v.x for v in wm)<3.22
+            assert len(glass.data.vertices)==16
+            assert abs(sum(v.x for v in wm)/len(wm)-x)<.11
+            assert len([o for o in mesh if o.name.startswith(tag)])==5
+            # Model-coordinate check derived from B029's retained entrance plane.
+            normal=Vector((.0210,-.9998,0))
+            tangent=Vector((.9998,.0210,0))
+            center=sum(wm,Vector())/len(wm)
+            deps=bpy.context.evaluated_depsgraph_get()
+            for off,part in ((-.816,"青灰玻璃"),(0,"暗色竖框"),(.816,"青灰玻璃")):
+                hit,_,_,_,o,_=scene.ray_cast(deps,center+off*tangent+normal*2.,-normal,distance=2.5)
+                assert hit and o.name.startswith(tag+" · "+part), (off,part,o)
+            jamb=center-2.30*tangent+normal*2.
+            jamb.z=2.30
+            hit,_,_,_,o,_=scene.ray_cast(deps,jamb,-normal,distance=2.5)
+            assert hit and "玻璃门窗" not in o.name, o
+
         summary[code]={"map_id":mapid,"mesh":len(mesh),"editable_lettered_sign_faces":len(signage),"old_hidden":len(old)}
     assert bpy.data.texts.get("教2教4牌 · 替代字体及 SIL OFL")
     return summary

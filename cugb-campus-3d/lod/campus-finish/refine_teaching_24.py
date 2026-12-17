@@ -109,8 +109,13 @@ def side_panels(e,g,m,brick,k,width,entrance=None,scheme=2):
         else:
             e.box(g,k+" · 窄浅色窗竖带",m["cream_in"],u,.121,9.0,spacing*.59,.19,9.48)
         for j,z in enumerate((2.30,5.66,8.94,12.20)):
-            if j==0 and entrance and entrance[0]<u<entrance[1]:continue
             w=(spacing*.72 if scheme==2 else spacing*.51)
+            if j==0 and entrance:
+                # On B029 the neighboring template window intruded into the real
+                # door's brick jamb. Test the entire window and its projecting sill.
+                half=(w+.19)/2 if scheme==4 else 0.
+                if u+half>entrance[0] and u-half<entrance[1]:
+                    continue
             win(g,e,m,k,u,z,w,1.45 if j==0 else 1.62,d=.245,n=2)
             if 0<j<3:
                 wid=(spacing*.77 if scheme==2 else spacing*.56)
@@ -202,17 +207,28 @@ def teaching4(add,m,r,sign_col,fonts):
     # Red masonry leaves a compact, single bay door plus adjacent plaque.
     for a in (-2.05,2.08):
         S.box(g,"教4 · 紧邻小门的砖墙侧垛",m["brick4"],u+a,.130,1.60,.61,.270,3.12)
-    doors(S,g,m,u,3.48,1,2.74,.29,"教4 · 单组深框玻璃入口")
+    doors(S,g,m,u,3.48,1,2.36,.29,"教4 · 单组深框玻璃入口")
     grade(g,S,m,u,4.29,2,"教4临路小门",.89)
     # 2022 unveiling photograph: frameless transparent hood on angled brackets.
+    # Upper window is a separate two-light opening, not a door transom.
+    # Keep the existing horizontal stone band continuous above the window.
     w=4.78
-    p=[S.xyz(u-w/2,.13,3.38),S.xyz(u+w/2,.13,3.38),
-       S.xyz(u+w/2,1.65,3.24),S.xyz(u-w/2,1.65,3.24)]
+    p=[S.xyz(u-w/2,.13,2.95),S.xyz(u+w/2,.13,2.95),
+       S.xyz(u+w/2,1.65,2.81),S.xyz(u-w/2,1.65,2.81)]
     g.surf("教4 · 照片实证透明悬臂雨罩",m["clear"],p,[(0,1,2,3)])
     for a in (-1.76,-.59,.59,1.76):
-        S.tube(g,"教4 · 玻璃门罩斜撑与悬臂",m["dark"],(u+a,.26,3.33),(u+a,1.44,3.22),.048)
-        S.tube(g,"教4 · 玻璃门罩斜撑与悬臂",m["dark"],(u+a,.24,2.92),(u+a,1.47,3.23),.033)
-        S.tube(g,"教4 · 罩下锁紧夹头",m["mirror"],(u+a,1.48,3.15),(u+a,1.48,3.24),.055)
+        S.tube(g,"教4 · 玻璃门罩斜撑与悬臂",m["dark"],(u+a,.26,2.90),(u+a,1.44,2.79),.048)
+        S.tube(g,"教4 · 玻璃门罩斜撑与悬臂",m["dark"],(u+a,.24,2.70),(u+a,1.47,2.80),.033)
+        S.tube(g,"教4 · 罩下锁紧夹头",m["mirror"],(u+a,1.48,2.72),(u+a,1.48,2.81),.055)
+    k="教4 · 临路小门上方双格气窗"
+    S.box(g,k+" · 暗洞",m["occl"],u,.124,3.315,3.40,.072,.438)
+    for offset in (-.816,.816):
+        S.box(g,k+" · 青灰玻璃",m["glass"],u+offset,.168,3.315,1.568,.032,.329)
+    for offset in (-1.666,0,1.666):
+        S.box(g,k+" · 暗色竖框",m["dark"],u+offset,.202,3.315,.078,.090,.422)
+    for z in (3.134,3.496):
+        S.box(g,k+" · 暗色横框",m["dark"],u,.202,z,3.40,.090,.065)
+    S.box(g,k+" · 浅色独立窗台",m["cream"],u,.225,3.079,3.91,.273,.094)
     S.box(g,"教4 · 临路门前窄铺装",m["sill"],u,1.30,.091,4.44,1.1,.176)
     signage(sign_col,S,m,fonts,4,S.width-1.22,8.03,(u+2.24,2.23,"经济管理学院",.296))
     return g
@@ -233,7 +249,7 @@ def apply_teaching_24(scene,parent,data,asset_dir=None):
     bpy.data.texts.new("教2教4牌 · 替代字体及 SIL OFL").write((here/"OFL-Teaching24.txt").read_text(encoding="utf-8"))
     for code,fn,ename,views in [
         ("B009",teaching2,"教2楼 · 地球科学与资源学院","014/6664904（朝北观察南院）"),
-        ("B029",teaching4,"教4楼 · 经济管理学院","013/6664905、040/6664878、009/6664909、教4/10221975")]:
+        ("B029",teaching4,"教4楼 · 经济管理学院","013/6664905、040/6664878、009/6664909、教4/10221975（双格气窗 b）与校团委 214816.jpg")]:
         row=next(i for i in data["buildings"] if i["archive_code"]==code)
         assert row["key"]==EXPECTED[code]
         obj=next(o for o in scene.objects if o.get("档案编号")==code and o.get("地图ID")==row["key"])

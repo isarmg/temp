@@ -557,7 +557,7 @@ for (name,eye,aim,_),code,portal in zip(DORM_VIEWS.values(),("B014","B015"),
     dormitories[code]["visible_entry_ray"]=True
 assert admin["visible_sign_glyphs"]==5 and admin["ramp_and_step_samples"]==928
 pair=check_teaching_24(exterior)
-for code,meshes,titles in (("B009",63,4),("B029",77,3)):
+for code,meshes,titles in (("B009",63,4),("B029",82,3)):
     assert pair[code]["mesh"]==meshes and pair[code]["editable_lettered_sign_faces"]==titles
     teaching_counts[code]=meshes
 assert research["meshes"]==139 and research["road_and_path_samples"]==1782
