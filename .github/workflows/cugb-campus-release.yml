@@ -79,6 +79,9 @@ jobs:
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_jinshiping_screen.py -- verify
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_yaolan_poplar_leaves.py -- verify
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_dorm16_north.py -- verify
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_yaolan_junction.py -- verify
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_yaolan_four_crossings.py -- verify
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_test11_east_upper.py -- verify
           cd "$out"
           sha256sum cugb-campus-integrated.blend > SHA256SUMS
 
