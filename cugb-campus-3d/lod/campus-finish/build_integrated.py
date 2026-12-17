@@ -51,6 +51,9 @@ from refine_northeast_teach1_access import apply_northeast_teach1_access
 from refine_teach10_southwest import apply_teach10_southwest
 from refine_qiushi_forecourt import apply_qiushi_forecourt
 from refine_miaoyuan_north_walk import apply_miaoyuan_north_walk
+from refine_dorm10_west_entry import apply_dorm10_west_entry
+from refine_zhongbei_middle_link import apply_zhongbei_middle_link
+from refine_dongxu_understory import apply_dongxu_understory
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -672,6 +675,9 @@ def main(a):
     apply_teach10_southwest(scene)
     apply_qiushi_forecourt(scene, scene.collection)
     apply_miaoyuan_north_walk(scene)
+    apply_dorm10_west_entry(scene)
+    apply_zhongbei_middle_link(scene)
+    apply_dongxu_understory(scene, scene.collection)
     bpy.context.view_layer.update()
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
