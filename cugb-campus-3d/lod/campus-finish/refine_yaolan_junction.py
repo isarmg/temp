@@ -1,6 +1,8 @@
 """Rebuild the two measured Yaolan approaches to the Zhongbei junction."""
 import bpy
 import hashlib
+from pathlib import Path
+import sys
 import bmesh
 from math import ceil
 from bisect import bisect_right
@@ -163,11 +165,24 @@ def check_west_mask(s,c):
     assert marked==removed
     assert signature_hash(curb_signature(o.data))==c[WEST_ORIGINAL],"Legacy editable curb mesh changed"
     bpy.context.view_layer.update()
+    extra=frozenset()
+    # The independent Dongri link may mask ten more original closed curb
+    # islands, entirely west of this verified junction. Validate both exact
+    # masks and still compare the entire remaining live topology.
+    if (s.collection.children.get("摇篮路西段 · 冬日广场北缘接续") or
+            o.modifiers.get("摇篮路西段 · 冬日广场北沿旧道牙遮罩")):
+        root=str(Path(__file__).resolve().parent)
+        if root not in sys.path:sys.path.insert(0,root)
+        from refine_yaolan_west_square_link import checked_legacy_mask
+        extra=checked_legacy_mask(s,o)
+    assert not removed.intersection(extra)
     live=evaluated_ground_mesh(o,bpy.context.evaluated_depsgraph_get())
-    if curb_signature(live)!=curb_signature(o.data,removed):
+    if curb_signature(live)!=curb_signature(o.data,removed|extra):
         raise ValueError("Non-target west curb geometry changed after evaluation")
-    return dict(legacy_curb_islands_preserved=46,legacy_curb_islands_visible=42,
+    report=dict(legacy_curb_islands_preserved=46,legacy_curb_islands_visible=42-len(extra)//8,
                 legacy_curbs_masked=4)
+    if extra:report["bounded_dongri_curb_islands_masked"]=len(extra)//8
+    return report
 
 def translate_section(o,line,kind):
     v=world(o);a=o.data.copy()
@@ -328,7 +343,13 @@ def verify_yaolan_junction(s):
         assert sum(lo<x<hi for x in props)>1
         assert all(abs(val-w)<.0001 for x,val in props.items() if lo<x<hi)
     assert abs(props[max(props)]-7.18)<.0001
-    q=bvh(s,(BASE_MARK,)+tuple(o.name for o in s.objects if o.get('摇篮路口 · 航影标线')));n=0;bad=[]
+    additional_paint=()
+    if s.collection.children.get("摇篮路西段 · 冬日广场北缘接续"):
+        from refine_yaolan_west_square_link import proved_junction_paint
+        additional_paint=proved_junction_paint(s)
+    # A verified thin paint ribbon is not the road surface; all furniture,
+    # curbs and unknown objects still participate in this old ground test.
+    q=bvh(s,(BASE_MARK,)+tuple(o.name for o in s.objects if o.get('摇篮路口 · 航影标线'))+additional_paint);n=0;bad=[]
     line,z0=axis(s.objects[OLD])
     for x in samples([99.28,110.,117.,121.,124.,128.,131.,135.,139.,143.,147.,154.40],.37):
         lo,hi=band(line,x)

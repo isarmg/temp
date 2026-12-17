@@ -92,6 +92,8 @@ jobs:
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_dorm10_west_entry.py -- verify
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_zhongbei_middle_link.py
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_dongxu_understory.py
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_yaolan_west_square_link.py
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_jinshiping_exhibits.py
           cd "$out"
           sha256sum cugb-campus-integrated.blend > SHA256SUMS
 
