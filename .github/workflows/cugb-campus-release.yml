@@ -72,6 +72,7 @@ jobs:
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python verify_integrated.py -- --rooms 21
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_research_roof.py
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_generic_crowns.py -- verify
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_zhongbei_crossing.py -- verify
           cd "$out"
           sha256sum cugb-campus-integrated.blend > SHA256SUMS
 

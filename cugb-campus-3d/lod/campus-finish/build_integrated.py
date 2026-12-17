@@ -34,6 +34,7 @@ from refine_library_ribs import apply_library_ribs
 from refine_teach2_parking import apply_teach2_parking
 from refine_generic_crowns import apply_generic_crowns, check_generic_crowns
 from refine_research_roof import apply_research_roof
+from refine_zhongbei_crossing import apply_zhongbei_crossing
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -636,6 +637,7 @@ def main(a):
     apply_research_roof(scene)
     apply_generic_crowns(scene,parent)
     print('CUGB crowns',check_generic_crowns(scene),flush=True)
+    apply_zhongbei_crossing(scene)
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
     apply_gym_crest()
