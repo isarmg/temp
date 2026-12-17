@@ -54,6 +54,11 @@ def candidates(scene):
         m=PATTERN.fullmatch(o.name)
         if not m or o.type!="MESH" or len(o.data.vertices)!=42:
             continue
+        # A 42-vertex source mesh can already drive an authored canopy.
+        # Senyuan keeps the original object visible and switches its evaluated
+        # geometry through a modifier. Do not hide (or duplicate) those trees.
+        if o.get("source")!="概念绿化" or len(o.modifiers):
+            continue
         if o.hide_render or o.hide_viewport or o.hide_get():
             continue
         if not any(c.name==LEGACY and not c.hide_render and not c.hide_viewport for c in o.users_collection):
@@ -229,6 +234,7 @@ def check_generic_crowns(scene):
     for new in anchors:
         ref=scene.objects[new["原树冠"]]
         stem=scene.objects[new["原树干"]]
+        assert ref.get("source")=="概念绿化" and not len(ref.modifiers)
         assert ref.hide_render and ref.hide_get()
         assert not stem.hide_render and not stem.hide_get()
         assert len(new.children)==2
