@@ -14,7 +14,7 @@ BUILDINGS={
             "6664844/b,l  6664845/b,l  6664916/r",
             "北面教12楼门牌、两处门洞、方砖浅蓝分带、角部折窗及出挑、外机、明装落水管。"),
     "B105":("w1213749876","地调楼（教14楼）",21.5,60.0,
-            "6664917/r,b  6664916/f  6664915/l  6664859/f,r  6664860/f,l  6664843/f",
+            "6664917/r,b  6664916/f  6664915/l  6664859/f,r  6664860/f,l  6664843/f  6664842/r",
             "双侧玻璃雨篷；东面入口竖窗及横带；南端底层穿行；灰石基座、明色分板、机位花罩。"),
 }
 
@@ -185,6 +185,24 @@ def number(b,t,z,which):
     letters(b,label,"white","教"+which+"楼",t-b.right*.292,.265,z+.091,.207,.212)
     b(label+"装饰线","white",t-b.right*.287,.261,z-.091,.749,.016,.019)
     letters(b,label,"ink",which,t+b.right*.492,.228,z,.262,.215)
+
+# 6664843/f resolves the layered shape; 6664842/r confirms the same plaque
+# near the northeast corner of the north wall. Keep the existing anchor.
+B105_NORTH_PLAQUE=(8.15,6.24)
+
+
+def north_number_14(b):
+    t,z=B105_NORTH_PLAQUE
+    r=b.right  # viewer's right along the facade, not +X
+    label="立体门牌 · 教14楼"
+    # The cream plate projects farther right and below the navy plate.
+    # Nominal dimensions are scaled from the two photographs, not surveyed.
+    b(label+"衬板","edge",t+r*.11,.039,z-.060,1.235,.082,.475)
+    b(label+"底色","ink",t-r*.23,.083,z+.070,1.04,.072,.418)
+    letters(b,label,"white","教14楼",t-r*.294,.124,z+.107,.184,.183)
+    b(label+"装饰线","white",t-r*.296,.122,z-.053,.670,.013,.014)
+    letters(b,label,"ink","14",t+r*.482,.085,z-.006,.267,.179)
+
 
 def window(b,t,z,w=2.10,h=1.72,idx=0,tag="标准窗",bars=False):
     # Two separate sashes and transom, sill, returns and ground-floor guard.
@@ -379,7 +397,7 @@ def detail_14(g):
     portal(w,23.94,3.24,.643,"西侧次入口",steps=4)
     canopy(w,"西侧次入口 · 挑篷",23.94,4.36,4.39,1.79,4)
     for t in (-18.98,25.68):number(e,t,6.25,"14")
-    number(n,8.15,6.24,"14")
+    north_number_14(n)
     for z in (h+.22,h+1.851):
         e("东侧 · 顶部框梁","white",13.32,-.345,z,15.68,.695,.353)
     for t in (5.68,13.32,20.96):

@@ -46,7 +46,31 @@ def check(scene, data, expected_rooms=21):
     hit,_,_,_,obj,_=cast((205.1,209.98,1.65),(181.63,210.17,1.65))
     assert hit and obj.get("立面归属")=="B105", "The adjacent stone wall must remain solid"
     result["B105_passage"]="open in both directions; adjacent wall solid"
+    result["B105_north_plaque"]=check_north_plaque(scene,data)
     return result
+
+
+def check_north_plaque(scene,data):
+    bpy.context.window.scene=scene
+    deps=bpy.context.evaluated_depsgraph_get()
+    # Same source corners as the builder, independent plaque probes. Check
+    # photograph-relative exposure of the navy upper-left face and the
+    # cream plate jutting out on both the right and lower edges.
+    rec=next(x for x in data["buildings"] if x.get("archive_code")=="B105")
+    nw,ne=sorted(sorted(rec["polygon"][0],key=lambda p:p[1])[2:])
+    z=rec["base"]+.04+6.24
+    n=Vector((0,1,0))
+    label="B105 · 立体门牌 · 教14楼"
+    checks=((-.42,.230,"底色"),(.585,.146,"衬板"),(.15,-.235,"衬板"))
+    for right,up,part in checks:
+        t=8.15-right  # the north face is read right-to-left in local X
+        p=Vector((*nw,z+up)).lerp(Vector((*ne,z+up)),.5+t/21.5)
+        hit,pt,_,_,obj,_=scene.ray_cast(deps,p+n*.25,-n,distance=.27)
+        assert hit and obj.name.startswith(label+part), (right,up,part,obj)
+        depth=(pt-p).dot(n)
+        expected=.119 if part=="底色" else .080
+        assert abs(depth-expected)<.002, (part,depth)
+    return {"layer_face_rays":len(checks),"original_anchor":True}
 
 
 if __name__=="__main__":

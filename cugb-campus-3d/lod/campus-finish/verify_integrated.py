@@ -12,7 +12,7 @@ from mathutils import Vector
 
 HERE=Path(__file__).resolve().parent
 sys.path[:0]=[str(HERE),str(HERE.parent),str(HERE.parent.parent)]
-from check_teaching import check as check_teaching
+from check_teaching import check as check_teaching, check_north_plaque as check_teach14_north_plaque
 from qc_street import check as check_street
 from qc_history_museum import check as check_museum
 from qc_history_museum_east import check_museum_east
@@ -250,6 +250,7 @@ exterior=next(s for s in bpy.data.scenes if s.name.startswith("主场景"))
 if exterior.get(SCOPE_CUT_MARK):
     with gzip.open(a.layers,"rt") as f: active_layers=json.load(f)
     readback=verify_scope(exterior)
+    readback["B105_north_plaque"]=check_teach14_north_plaque(exterior,active_layers)
     readback["north_east_rows"]=check_rendered_ne_rows(exterior)
     readback["parcel_station"]=check_rendered_ne_parcel(exterior,active_layers)
     readback["north_gate"]=check_zhongbei_gate(exterior)
