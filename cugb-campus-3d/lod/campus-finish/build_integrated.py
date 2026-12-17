@@ -112,6 +112,7 @@ from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
 from refine_b047_north import apply_b047_north
 from refine_b066_west import apply_b066_west
+from refine_b066_south_return import apply_b066_south_return
 from refine_health_center import apply_health_center, VIEW as HEALTH_VIEW
 from refine_dorm18 import apply_dorm18, VIEWS as DORM18_VIEWS
 from refine_dorm18_south import apply_dorm18_south
@@ -549,6 +550,7 @@ def main(a):
     apply_b038_south(scene,parent,data)
     apply_b047_north(scene,parent,data)
     apply_b066_west(scene,parent,data)
+    apply_b066_south_return(scene,parent)
     apply_grandstand(scene,parent,data)
     apply_west_track(scene,parent,data)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]

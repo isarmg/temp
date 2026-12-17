@@ -69,6 +69,7 @@ from ground_rough_masses import check_rough_grounding
 from check_b038_south import check_b038_south
 from check_b047_north import check_b047_north
 from check_b066_west import check_b066_west
+from refine_b066_south_return import check_b066_south_return
 from refine_dorm19_arcades import check_dorm19_arcades
 from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
@@ -250,6 +251,8 @@ exterior=next(s for s in bpy.data.scenes if s.name.startswith("主场景"))
 if exterior.get(SCOPE_CUT_MARK):
     with gzip.open(a.layers,"rt") as f: active_layers=json.load(f)
     readback=verify_scope(exterior)
+    readback["B066_west"]=check_b066_west(exterior,active_layers)
+    readback["B066_south_return"]=check_b066_south_return(exterior)
     readback["B105_north_plaque"]=check_teach14_north_plaque(exterior,active_layers)
     readback["north_east_rows"]=check_rendered_ne_rows(exterior)
     readback["parcel_station"]=check_rendered_ne_parcel(exterior,active_layers)

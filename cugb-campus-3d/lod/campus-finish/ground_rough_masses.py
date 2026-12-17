@@ -9,10 +9,14 @@ ORIGINAL=.04
 INSERT=.007
 
 
-def geometry(scene):
+def terrain_geometry(scene):
     floor=scene.objects[TERRAIN]
-    terrain=BVHTree.FromPolygons([floor.matrix_world@v.co for v in floor.data.vertices],
+    return BVHTree.FromPolygons([floor.matrix_world@v.co for v in floor.data.vertices],
                                [tuple(p.vertices) for p in floor.data.polygons])
+
+
+def geometry(scene):
+    terrain=terrain_geometry(scene)
     by_id={o["档案编号"]:o for o in scene.objects if o.get("档案编号") in IDS}
     assert set(by_id)==IDS
     return terrain,by_id
