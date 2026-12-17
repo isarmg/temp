@@ -66,6 +66,47 @@ def signature(o):
 from check_testing_east import check_testing_east
 
 
+def check_generic_mask_layers(scene, view, building, generic, prior_ids):
+    """Keep the old 326-face snapshot, and independently prove the upper edit."""
+    from refine_test11_east_upper import COL as UPPER, MASK as TOP_MASK, frame as top_frame, legacy_scope
+    top=generic.modifiers.get(TOP_MASK)
+    upper=bpy.data.collections.get(UPPER)
+    assert len(generic.data.polygons)==338
+    if not top:
+        assert upper is None, "Upper B025 façade exists without its companion mask"
+        assert len(generic.evaluated_get(view.depsgraph).data.polygons)==326
+        return
+
+    assert upper is not None and upper.objects and all(o.parent==building for o in upper.objects)
+    target,selected=legacy_scope(top_frame(scene))
+    assert target==generic and not (selected & set(prior_ids))
+    assert (top.type=='MASK' and top.invert_vertex_group and top.show_viewport and top.show_render
+            and top.vertex_group==TOP_MASK and top.mode=='VERTEX_GROUP')
+    index=generic.vertex_groups[TOP_MASK].index
+    marked={p.index for p in generic.data.vertices
+            if any(g.group==index and abs(g.weight-1.0)<1.e-6 for g in p.groups)}
+    assert marked==selected
+
+    def faces(mesh,omit=frozenset()):
+        v=[tuple(round(k,6) for k in p.co) for p in mesh.vertices]
+        return Counter((tuple(sorted(v[i] for i in poly.vertices)),poly.material_index,poly.use_smooth)
+                       for poly in mesh.polygons if not omit.intersection(poly.vertices))
+
+    both=faces(generic.evaluated_get(view.depsgraph).data)
+    prior=set(prior_ids)
+    assert both==faces(generic.data,prior|selected), "A non-target B025 window face changed"
+    try:
+        top.show_viewport=False
+        view.update()
+        before=generic.evaluated_get(view.depsgraph).data
+        assert len(before.polygons)==326 and faces(before)==faces(generic.data,prior)
+        assert sum(both.values())==len(before.polygons)-4
+    finally:
+        top.show_viewport=True
+        view.update()
+    assert faces(generic.evaluated_get(view.depsgraph).data)==both
+
+
 def check_teach11_southeast(scene,layers,legacy_layers):
     r=root_of(scene)
     f,faces=frame(layers)
@@ -97,7 +138,8 @@ def check_teach11_southeast(scene,layers,legacy_layers):
     assert gmask.type=="MASK" and gmask.invert_vertex_group
     vg=generic.vertex_groups[gmask.vertex_group].index
     assert {x.index for x in generic.data.vertices if any(z.group==vg for z in x.groups)}==set(ids)
-    assert len(generic.data.polygons)==338 and len(generic.evaluated_get(dp).data.polygons)==326
+    check_generic_mask_layers(scene,v,r,generic,ids)
+    dp=v.depsgraph
     mods=[r.modifiers[CUT_STYLE],w.modifiers[CUT_STYLE],gmask,*[o.modifiers[OFF] for o in legacy]]
     assert all(m.show_viewport and m.show_render for m in mods)
     for o in (r,w):

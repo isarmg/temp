@@ -1,5 +1,6 @@
 """Rebuild the two measured Yaolan approaches to the Zhongbei junction."""
 import bpy
+import hashlib
 import bmesh
 from math import ceil
 from bisect import bisect_right
@@ -12,6 +13,9 @@ OLD="摇篮路"
 EAST="摇篮路东段 · 东段连续沥青双向轴"
 E_KERB="摇篮路东段 · 分段低缘石，入口平降"
 WEST_STONES="路沿石 · 与地图道路轮廓一致"
+WEST_MASK_GROUP="摇篮路西口 · 四段旧道牙置换"
+WEST_MASK="摇篮路西口 · 保留旧道牙网格的局部遮罩"
+WEST_ORIGINAL="摇篮路西口 · 原道牙网格哈希"
 ALREADY_SLOPED="摇篮路 · 降坡压边"
 BASE_MARK="中北路斑马线 · 1"
 FLAG="实景校准 · 摇篮路口"
@@ -91,19 +95,79 @@ def islands(o):
                 if j in pool:pool.remove(j);q.append(j)
         yield q,[row[i] for i in q]
 
-def inherited_west(o):
-    take=[]
+def targeted_west_curb(o):
+    target=[];original=0
     for ids,p in islands(o):
+        original+=1
         xs=[v.x for v in p];ys=[v.y for v in p]
         if min(xs)>=98.95 and max(xs)<=117.06 and 115.7<min(ys)<123.0:
-            take.extend(ids)
-    if len(take)!=32:raise ValueError(("Legacy west curb geometry changed",len(take)))
-    a=o.data.copy()
-    bm=bmesh.new();bm.from_mesh(a);bm.verts.ensure_lookup_table()
-    bmesh.ops.delete(bm,geom=[bm.verts[i] for i in take],context='VERTS')
-    bm.to_mesh(a);bm.free();a.update()
-    assert not a.validate(verbose=False)
-    return a
+            if len(ids)!=8:raise ValueError(("Expected an eight-point curb",len(ids)))
+            target.extend(ids)
+    if original!=46 or len(target)!=32:
+        raise ValueError(("Legacy west curb geometry changed",original,len(target)))
+    return frozenset(target)
+
+
+def curb_signature(mesh,excluded=frozenset()):
+    # Mask may renumber vertices; compare the full geometry with coordinates,
+    # edges, face winding, material indices and shading instead of array order.
+    co=[tuple(round(a,6) for a in v.co) for v in mesh.vertices]
+    def omit(ids):
+        n=sum(i in excluded for i in ids)
+        if n not in (0,len(ids)):raise ValueError(("Partial curb island masked",tuple(ids)))
+        return n!=0
+    edges=sorted(tuple(sorted(co[i] for i in e.vertices)) for e in mesh.edges if not omit(e.vertices))
+    faces=[]
+    for p in mesh.polygons:
+        if omit(p.vertices):continue
+        loop=tuple(co[i] for i in p.vertices)
+        faces.append((min(loop[i:]+loop[:i] for i in range(len(loop))),p.material_index,p.use_smooth))
+    return (sorted(v for i,v in enumerate(co) if i not in excluded),edges,sorted(faces))
+
+
+def signature_hash(signature):
+    return hashlib.sha256(repr(signature).encode("ascii")).hexdigest()
+
+
+def install_west_mask(o,target):
+    if o.vertex_groups.get(WEST_MASK_GROUP) or o.modifiers.get(WEST_MASK):
+        raise ValueError("Unexpected existing west curb mask on an unapplied junction")
+    g=o.vertex_groups.new(name=WEST_MASK_GROUP)
+    try:
+        g.add(sorted(target),1.,'REPLACE')
+        m=o.modifiers.new(WEST_MASK,"MASK")
+        m.mode='VERTEX_GROUP';m.vertex_group=g.name;m.invert_vertex_group=True;m.threshold=.5
+        return g,m
+    except Exception:
+        m=o.modifiers.get(WEST_MASK)
+        if m:o.modifiers.remove(m)
+        o.vertex_groups.remove(g)
+        raise
+
+
+def evaluated_ground_mesh(o,graph):
+    if o.name==WEST_STONES and o.modifiers.get(WEST_MASK) is not None:
+        return o.evaluated_get(graph).data
+    return o.data
+
+
+def check_west_mask(s,c):
+    o=s.objects[WEST_STONES]
+    removed=targeted_west_curb(o)
+    g=o.vertex_groups.get(WEST_MASK_GROUP)
+    m=o.modifiers.get(WEST_MASK)
+    if not (g and m and m.type=='MASK' and m.mode=='VERTEX_GROUP' and m.vertex_group==g.name
+            and m.show_render and m.show_viewport and m.invert_vertex_group and abs(m.threshold-.5)<1.e-6):
+        raise ValueError("West curb replacement mask missing or disabled")
+    marked={v.index for v in o.data.vertices if any(a.group==g.index and abs(a.weight-1.)<1.e-6 for a in v.groups)}
+    assert marked==removed
+    assert signature_hash(curb_signature(o.data))==c[WEST_ORIGINAL],"Legacy editable curb mesh changed"
+    bpy.context.view_layer.update()
+    live=evaluated_ground_mesh(o,bpy.context.evaluated_depsgraph_get())
+    if curb_signature(live)!=curb_signature(o.data,removed):
+        raise ValueError("Non-target west curb geometry changed after evaluation")
+    return dict(legacy_curb_islands_preserved=46,legacy_curb_islands_visible=42,
+                legacy_curbs_masked=4)
 
 def translate_section(o,line,kind):
     v=world(o);a=o.data.copy()
@@ -170,13 +234,14 @@ def approach_ramps(s,line):
     return edits
 
 def bvh(s,omit=()):
-    pts=[];fs=[];obj=[]
+    pts=[];fs=[];obj=[];graph=bpy.context.evaluated_depsgraph_get()
     for o in s.objects:
         if o.type!="MESH" or o.hide_render or not o.visible_get() or o.name in omit:continue
         bb=[o.matrix_world@Vector(t) for t in o.bound_box]
         if any(min(p[i] for p in bb)>b or max(p[i] for p in bb)<a for i,a,b in [(0,98.6,155.),(1,109.4,130.2),(2,-.10,.24)]):continue
-        v=world(o);q={}
-        for f in o.data.polygons:
+        data=evaluated_ground_mesh(o,graph)
+        v=[o.matrix_world@p.co for p in data.vertices];q={}
+        for f in data.polygons:
             pp=[v[i] for i in f.vertices]
             if any(min(p[i] for p in pp)>b or max(p[i] for p in pp)<a for i,a,b in [(0,98.6,155.),(1,109.4,130.2),(2,-.10,.24)]):continue
             row=[]
@@ -211,7 +276,8 @@ def apply_yaolan_junction(s):
     line,z0=axis(s.objects[OLD])
     repairs=[]
     ow=s.objects[WEST_STONES]
-    repairs.append((ow,ow.data,inherited_west(ow)))
+    target=targeted_west_curb(ow)
+    initial=signature_hash(curb_signature(ow.data))
     for name,kind in ((ALREADY_SLOPED,"join"),(E_KERB,"east")):
         o=s.objects[name]
         a,n=translate_section(o,line,kind)
@@ -219,10 +285,13 @@ def apply_yaolan_junction(s):
     repairs.extend(approach_ramps(s,line))
     c=bpy.data.collections.new(COL);s.collection.children.link(c)
     c[FLAG]=SOURCE
+    c[WEST_ORIGINAL]=initial
     c["邻接调整"]="只重切路幅相交处原人行铺面的低坡，保留原建筑网格、树木与远端双向道路。"
     c["宽度口径"]="西向常段铺装7.60m；东口平码8.40m后接原7.18m；站外既有道路不改。不是机动车道宽。"
     rows=samples([x for x,w,c0 in P])
+    west_mask=None
     try:
+        west_mask=install_west_mask(ow,target)
         for o,old,new in repairs:o.data=new
         street=sweep(c,ROAD,rows,lambda x:[(x,y,surf_z(x,z0)) for y in band(line,x)],m)
         street["姿态"]="原轴过渡；影像可见西口有减速与护栏、东口为短柱。位置误差不得当作实地尺寸。"
@@ -236,6 +305,10 @@ def apply_yaolan_junction(s):
         bpy.context.view_layer.update()
         return verify_yaolan_junction(s)
     except Exception:
+        if west_mask is not None:
+            g,m=west_mask
+            ow.modifiers.remove(m)
+            ow.vertex_groups.remove(g)
         for o,old,new in repairs:
             o.data=old
             if new.users==0:bpy.data.meshes.remove(new)
@@ -246,6 +319,7 @@ def apply_yaolan_junction(s):
 
 def verify_yaolan_junction(s):
     c=s.collection.children[COL]
+    retained=check_west_mask(s,c)
     o=c.objects[ROAD];v=world(o)
     pairs={}
     for p in v:pairs.setdefault(p.x,[]).append(p.y)
@@ -264,7 +338,7 @@ def verify_yaolan_junction(s):
                 bad.append((round(x,2),round(y,2),round(z,4) if z is not None else None,name))
             n+=1
     if bad:raise ValueError(("Asphalt surface interrupted",len(bad),bad[:24]))
-    return {"west_paving_m":7.6,"east_mouth_m":8.4,"existing_outbound_m":7.18,"asphalt_probes":n}
+    return {"west_paving_m":7.6,"east_mouth_m":8.4,"existing_outbound_m":7.18,"asphalt_probes":n,**retained}
 
 if __name__=="__main__":
     import sys

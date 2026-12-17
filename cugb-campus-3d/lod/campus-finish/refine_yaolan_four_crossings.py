@@ -2,8 +2,13 @@
 from math import ceil
 import bpy
 import bmesh
+from pathlib import Path
+import sys
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refine_yaolan_junction import evaluated_ground_mesh
 
 COL="摇篮路口 · 四向斑马线"
 FLAG="摇篮路口 · 航影标线"
@@ -230,15 +235,16 @@ def trim_rails(s,ny):
     return out
 
 def bvh(s):
-    ps=[];fs=[];obj=[]
+    ps=[];fs=[];obj=[];graph=bpy.context.evaluated_depsgraph_get()
     lim=[(0,116.8,145.9),(1,105.1,132.),(2,-.09,.24)]
     for o in s.objects:
         if o.type!="MESH" or o.name==BASE or not o.visible_get() or o.hide_render:continue
         if o.get(FLAG) and not o.name.startswith(DECK):continue
         bb=[o.matrix_world@Vector(t) for t in o.bound_box]
         if not overlap(bb,lim):continue
-        v=coords(o);mapping={}
-        for f in o.data.polygons:
+        data=evaluated_ground_mesh(o,graph)
+        v=[o.matrix_world@p.co for p in data.vertices];mapping={}
+        for f in data.polygons:
             rr=[v[i] for i in f.vertices]
             if not overlap(rr,lim):continue
             fl=[]
