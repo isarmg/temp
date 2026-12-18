@@ -1,0 +1,12 @@
+{
+  "scope": "probe",
+  "release_tag": "cugb-campus-2f864361cb84",
+  "blend_sha256": "f48f6b98e52cb9b306f0cae735dc9102a7b29c8d9c804ef5dd37d955f7088f66",
+  "samples": 16,
+  "frame": 646,
+  "render_dimensions": [
+    1920,
+    1080
+  ],
+  "run_intent": "verify a single native denoised frame and same-frame positive/negative controls; not the full flythrough"
+}

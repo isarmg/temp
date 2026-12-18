@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'tools/cugb-flythrough/requests/oidn-probe-b972.json'
+      - 'tools/cugb-flythrough/requests/oidn-probe-2f864361.json'
   workflow_dispatch:
     inputs:
       scope:
@@ -17,12 +17,12 @@ on:
         description: "Exact public campus release tag to pin and audit"
         required: true
         type: string
-        default: cugb-campus-b972032a8cab
+        default: cugb-campus-2f864361cb84
       blend_sha256:
         description: "Exact SHA-256 of the official cugb-campus-integrated.blend"
         required: true
         type: string
-        default: d606624410d55b3e3f974dcb72d79cc3ef4a1c94158514d63fdf12f38c8406a4
+        default: f48f6b98e52cb9b306f0cae735dc9102a7b29c8d9c804ef5dd37d955f7088f66
 
 permissions:
   contents: read
@@ -32,8 +32,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MODEL_TAG: ${{ inputs.release_tag || 'cugb-campus-b972032a8cab' }}
-  MODEL_SHA256: ${{ inputs.blend_sha256 || 'd606624410d55b3e3f974dcb72d79cc3ef4a1c94158514d63fdf12f38c8406a4' }}
+  MODEL_TAG: ${{ inputs.release_tag || 'cugb-campus-2f864361cb84' }}
+  MODEL_SHA256: ${{ inputs.blend_sha256 || 'f48f6b98e52cb9b306f0cae735dc9102a7b29c8d9c804ef5dd37d955f7088f66' }}
   RUN_SCOPE: ${{ inputs.scope || 'probe' }}
   CAMERA_SHA256: c5caa111da916fc6a404d6ebe5b710905e2a95b0da1ccbb233ba7086add53d18
   JOB_SHA256: b629c6af58036abcfe3f1693b55cb03b36091c49febe2bbf903fd6d228020306
@@ -55,17 +55,23 @@ jobs:
       last: ${{ steps.ranges.outputs.last }}
     steps:
       - name: Freeze the public input before any render is allocated
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(curl -fsSL --retry 2 --max-time 30 https://api.github.com/repos/isarmg/temp | jq -r .private)" = false
+          # Authenticate only these fixed same-repository API calls, never the public asset redirect.
+          api_get() {
+            curl -fsS --retry 2 --max-time 30 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$1"
+          }
+          test "$(api_get 'https://api.github.com/repos/isarmg/temp' | jq -r .private)" = false
           [[ "$MODEL_TAG" =~ ^cugb-campus-[0-9a-f]{12}$ ]]
           [[ "$MODEL_SHA256" =~ ^[0-9a-f]{64}$ ]]
           MODEL_URL="https://github.com/isarmg/temp/releases/download/$MODEL_TAG/cugb-campus-integrated.blend"
           mkdir -p "$RUNNER_TEMP/input"
           meta="$RUNNER_TEMP/release.json"
-          curl -fsSL --retry 2 --max-time 30 \
-            "https://api.github.com/repos/isarmg/temp/releases/tags/$MODEL_TAG" -o "$meta"
+          api_get "https://api.github.com/repos/isarmg/temp/releases/tags/$MODEL_TAG" > "$meta"
           jq -e --arg tag "$MODEL_TAG" --arg sha "sha256:$MODEL_SHA256" --arg url "$MODEL_URL" \
             '.tag_name == $tag and .draft == false and (.published_at != null) and
              ([.assets[] | select(.name == "cugb-campus-integrated.blend" and
