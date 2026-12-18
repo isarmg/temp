@@ -134,6 +134,7 @@ from check_conference_north import check_conference_north
 from check_teach4_west import check_teach4_west
 from check_teach4_north import check_teach4_north
 from check_teach4_north_drain import check_teach4_north_drain
+from refine_teach4_wing_entry import check as check_teach4_wing_entry
 from check_teach3_west import check_teach3_west
 from refine_teach3_west import MARK as TEACH3_WEST_MARK
 from check_zhongbei_approach_road import check_zhongbei_approach_road
@@ -290,6 +291,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
     readback["B029_north"]=check_teach4_north(exterior,active_layers)
     readback["B029_north_drain"]=check_teach4_north_drain(exterior,active_layers)
+    readback["B029_wing_entry"]=check_teach4_wing_entry(exterior,active_layers)
     readback["B023_north_stone"]=check_conference_north(exterior)
     readback["B008_west"]=check_teach3_west(exterior,active_layers)
     readback["B007_west"]=check_teach1_west(exterior,active_layers)

@@ -95,6 +95,7 @@ from refine_teaching_24 import apply_teaching_24, VIEWS as TEACHING_24_VIEWS
 from refine_teach4_west import apply_teach4_west
 from refine_teach4_north import apply_teach4_north
 from refine_teach4_north_drain import apply_teach4_north_drain
+from refine_teach4_wing_entry import apply as apply_teach4_wing_entry
 from refine_teach3_west import apply_teach3_west
 from refine_teaching_1 import apply_teaching_1, VIEWS as TEACHING_1_VIEWS
 from refine_teach1_west import apply_teach1_west
@@ -540,6 +541,7 @@ def main(a):
     refine_yaolan_b029(scene,parent,data)
     apply_teach4_north(scene,parent,data)
     apply_teach4_north_drain(scene,parent,data)
+    apply_teach4_wing_entry(scene,parent,data)
     # The east doorway planting references Yifu’s existing folded leaves.
     apply_teaching_5(scene,data)
     dormitories=apply_dorm_east(scene,parent,data)
