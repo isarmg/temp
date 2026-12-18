@@ -76,6 +76,7 @@ from check_b066_east_facade import check_b066_east_facade
 from check_b066_north_facade import check_b066_north_facade
 from check_b066_steel_truss import check_b066_steel_truss
 from check_qiuzhen_west_mouth import verify_qiuzhen_west_mouth
+from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from check_gym_northeast_stair import check_gym_northeast_stair
 from refine_dorm19_arcades import check_dorm19_arcades
@@ -268,6 +269,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B066_north_facade"]=check_b066_north_facade(exterior)
     readback["B066_steel_truss"]=check_b066_steel_truss(exterior)
     readback["qiuzhen_west_mouth"]=verify_qiuzhen_west_mouth(exterior)
+    readback["qiuzhen_b066_frontage"]=verify_qiuzhen_b066_frontage(exterior)
     readback["dining_north_access"]=verify_dining_north_access(exterior)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
@@ -462,6 +464,7 @@ with gzip.open(a.layers,"rt") as f:
     print("B066_NORTH_QA",json.dumps(check_b066_north_facade(exterior),ensure_ascii=False))
     print("B066_TRUSS_QA",json.dumps(check_b066_steel_truss(exterior),ensure_ascii=False))
     print("QIU ZHEN WEST QA",json.dumps(verify_qiuzhen_west_mouth(exterior),ensure_ascii=False))
+    print("QIU ZHEN B066 FRONTAGE QA",json.dumps(verify_qiuzhen_b066_frontage(exterior),ensure_ascii=False))
     print("DINING NORTH ACCESS QA",json.dumps(verify_dining_north_access(exterior),ensure_ascii=False))
     print("GYM NORTHEAST STAIR QA",json.dumps(check_gym_northeast_stair(exterior),ensure_ascii=False))
     dorm19_arcades=check_dorm19_arcades(exterior,layers)

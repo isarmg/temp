@@ -54,6 +54,7 @@ from refine_miaoyuan_north_walk import apply_miaoyuan_north_walk
 from refine_dorm10_west_entry import apply_dorm10_west_entry
 from refine_zhongbei_middle_link import apply_zhongbei_middle_link
 from refine_qiuzhen_west_mouth import apply_qiuzhen_west_mouth
+from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
 from refine_dining_north_access import apply_dining_north_access
 from refine_dongxu_understory import apply_dongxu_understory
 from refine_b066_south_facade import apply_b066_south_facade
@@ -695,6 +696,7 @@ def main(a):
     apply_b066_east_facade(scene, scene.collection)
     apply_b066_north_facade(scene, scene.collection)
     apply_b066_steel_truss(scene, scene.collection)
+    apply_qiuzhen_b066_frontage(scene)
     apply_yaolan_west_square_link(scene)
     apply_yaolan_gym_corridor(scene)
     apply_gym_northeast_stair(scene)
