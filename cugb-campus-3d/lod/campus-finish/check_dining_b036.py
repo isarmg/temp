@@ -31,9 +31,42 @@ def check(scene):
     levels=sorted({round(v.z,2) for v in coords(steps)})
     assert levels==[0,.14,.28,.42,.56]
     assert min(v.y for v in coords(steps))>221.75 and max(v.y for v in coords(steps))<224.1
+    # The three circular supports have hard contact with both the upper
+    # arcade edge and the top step, with open space between them.
+    columns,=[o for o in detail if o.name.startswith("东南弧廊 · 三根圆柱")]
+    stair,=[o for o in detail if o.name.startswith("东南弧廊 · 三道连续石阶")]
+    wall,=[o for o in detail if o.name.startswith("东南弧廊 · 后退暖石围护")]
+    cv=coords(columns)
+    assert len(cv)==3*56
+    assert {round(v.z,3) for v in cv}=={.345,3.528}
+    assert {round(v.z,3) for v in coords(stair)}=={0,.115,.23,.345}
+    assert {round(v.z,3) for v in coords(wall)}=={.25,3.51}
+    scene.view_layers[0].update()
+    dg=bpy.context.evaluated_depsgraph_get()
+    def cast(origin,direction,distance):
+        ok,pt,_,_,ob,_=scene.ray_cast(dg,origin,direction,distance=distance)
+        assert ok
+        return pt,ob
+    for i in range(3):
+        pts=cv[56*i:56*i+28]
+        center=sum(pts,Vector())/28
+        for q in pts[::4]+[center]:
+            # Just outside the column's lower cap, the projected footprint lands on the top tread.
+            hit,ob=cast(q-Vector((0,0,.003)),Vector((0,0,-1)),.130)
+            assert ob==stair and hit.z>.22,(i,q,hit,ob.name)
+        hit,ob=cast(Vector((center.x+.28,center.y,3.49)),Vector((0,0,1)),.12)
+        # Test contact against the fascia directly, from below but offset from the cap.
+        assert ob==curve and hit.z<3.60,(i,hit,ob.name)
+    for lo in (0,1):
+        a=sum(cv[56*lo:56*lo+28],Vector())/28
+        c=sum(cv[56*(lo+1):56*(lo+1)+28],Vector())/28
+        q=(a+c)/2
+        hit,ob=cast(Vector((q.x+3,q.y,1.55)),Vector((-1,0,0)),5)
+        assert ob==wall,(lo,ob.name)
     return {"retained_map_id":parent["地图ID"],"storeys":4,
             "new_meshes":sum(o.type=="MESH" for o in detail),"hidden_legacy_meshes":len(legacy),
             "readable_glyphs":len(new_signs),"north_steps":len(levels)-1,
+            "arc_columns":3,"arc_treads":3,"arc_open_intervals":2,
             "outside_plaza_tiles":True,"external_fonts":0}
 
 if __name__=="__main__":

@@ -135,10 +135,10 @@ blender -b lod/campus-finish/cugb-campus-integrated.blend --python-exit-code 7 \
 
 ### 餐饮中心与科研楼
 
-- **[B036 餐饮中心](DINING-B036.md)**：[北门](dining-north.jpg)有四级踏步、多联玻璃门和装在水平格栅上的「地大餐饮中心」六枚独立活字；[夏日广场一侧](dining-plaza.jpg)还原四排弧窗、红砖横窗段和灰百叶。门头采用随工程打包的开放替代字体，并非校方原字。背面未测绘，未推测被遮挡的门牌、店名或室内。
+- **[B036 餐饮中心](DINING-B036.md)**：[北门](dining-north.jpg)有四级踏步、多联玻璃门和装在水平格栅上的「地大餐饮中心」六枚独立活字；夏日广场一侧保留红砖横窗和灰百叶，东南圆弧改为三排上层弧窗、首层柱廊和石阶。门头采用随工程打包的开放替代字体，并非校方原字。背面未测绘，未推测被遮挡的门牌、店名或室内。
 - **[B010 科研楼](RESEARCH.md)**：校方平面图标作「综合科研楼」。[南立面](research-front.jpg)按实拍和全景做出双竖向玻璃带、三排基座开口及八排上窗；[主门](research-entry.jpg)经三阶踏步和接坡连到现有道路。[东南角](research-corner.jpg)展示立面过渡，其他侧面、背面和屋顶仍为低细节示意。窗排不作为总层数依据。
 
-两栋都保留原始地图编号，旧罩面可恢复。构建时可选 `--views dining-north dining-plaza research-front research-entry research-corner`。总验收用射线从北侧逐字检查六枚活字、从广场检查四排弧窗是否可见；另核对科研楼上部 112 扇窗，并在五条线上检查路缘接坡和台阶，共 1,782 处地面采样。
+两栋都保留原始地图编号，旧罩面可恢复。构建时可选 `--views dining-north dining-plaza dining-south research-front research-entry research-corner`。总验收用射线从北侧逐字检查六枚活字、从广场检查三排上层弧窗是否可见，并查首层柱脚、柱顶和柱间通廊；另核对科研楼上部 112 扇窗，并在五条线上检查路缘接坡和台阶，共 1,782 处地面采样。
 
 ### 教学楼
 

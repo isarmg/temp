@@ -1,12 +1,13 @@
 # B036 · 四层餐饮中心、北门及夏日广场西缘
 
-这是独立 Blender 模块。集成时复制本目录的 `refine_dining_b036.py`、`B036DiningPlaqueSerif.otf`、`OFL-B036-Dining.txt` 到 `lod/campus-finish/`，载入已有东区场景之后调用 `apply_dining_b036(scene, parent, data)`。保留 B036 / OSM w627109330 原壳、定位和统一档案，仅把已校正基底上的旧立面部件隐藏，并以两个原生可编辑部件集合替换；不另记新楼。两张图由 `--views dining-north dining-plaza` 静态渲染，不加视频或动画，没有照片纹理。
+这是独立 Blender 模块。集成时复制本目录的 `refine_dining_b036.py`、`B036DiningPlaqueSerif.otf`、`OFL-B036-Dining.txt` 到 `lod/campus-finish/`，载入已有东区场景之后调用 `apply_dining_b036(scene, parent, data)`。保留 B036 / OSM w627109330 原壳、定位和统一档案，仅把已校正基底上的旧立面部件隐藏，并以两个原生可编辑部件集合替换；不另记新楼。三处静态机位由 `--views dining-north dining-plaza dining-south` 渲染，不加视频或动画，没有照片纹理。
 
 | 信息 | 主要依据 | 表现边界 |
 | --- | --- | --- |
 | 餐饮中心共四层，夏日广场西边 | [学校建筑页](https://www.cugb.edu.cn/xyfg2/39115.jhtml)，[旧建筑照片](https://www.cugb.edu.cn/u/cms/www/202008/18092440vksa.png) | OSM 原始轮廓不偏移；照片作体量和材色参照而非测绘，仍以四层为主，红砖高出屋面为体量差，不是额外第五层。 |
 | 北门标牌与四级台阶 | [学校全景](https://www.cugb.edu.cn/pano/qjxy/b/) 100 / 6664818（全景 2023 登记，标签方位约188°）；101 / 6664817 从另一角度旁证 | 北门以连续浅灰石级和深边框多联玻璃、固定上亮窗、竖框分格和银白「地大餐饮中心」实字识别。读得出内容且可编辑；原字接近书写体，替代字形保留可读性不冒充原字。字装在水平百叶格栅、薄字有间隙；连接件尺寸为示意，不示为原厂尺寸。 |
 | 东面与夏日广场关系 | 学校全景 103 / 6664815，站在夏日广场反看西侧 | 南段弧墙、浅石包边、中段红色横窗与两侧灰百叶、北段竖直红砖体积。反看角度与旧照交叉检查但不能替代测量。建筑边接广场石铺，未改变已有广场网格及廊架。 |
+| 东南圆弧廊、浅石阶 | [106/l](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820825/imgs/mobile_l.jpg) 近照，[107/l](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820826/imgs/mobile_l.jpg) 反向核体量和上窗 | 改正以前把底层画成第四排同形弧窗：保留高处三排玻璃，底层内退，只做可辨三根圆柱、沿弧石阶及后退墙面的层次。阶梯和柱的尺寸为估配，原足迹与北门不动。107/l 底部被临时箱体遮盖，不重建箱体。[校方后勤 2020 年通知](https://hqjt.cugb.edu.cn/c/2020-05-14/667790.shtml)曾称东南门为出口，不能据此认定这处门的尺寸、用途或今天的动线。 |
 | 旧楼层说明与临时横幅 | 旧的校方网页及当时照片 | 不将历史/临时经营招牌、楼层标识、活动隔离带及横幅用作当前实物，不猜西南门位置，不做室内。 |
 
 尺寸均为估设：主模型原高 15.6 m；北门组宽约 11.7 m，四级踏步各约 0.14 m，门楣题字中心高约 5.14 m；这些是按照片拟合后便于编辑的模型参数，而非原建筑实测。拉手、字背示意安装件和窗挺分别可编辑。工程没有嵌入照片、校园全景、未授权字库或可识别路人影像。开放替代字体为 Noto Serif CJK SC 的六字子集，经重新命名，保留原版权与 SIL OFL 1.1 并打包在 .blend；见 `OFL-B036-Dining.txt`，通过 `prepare_b036_font.py` 复现。

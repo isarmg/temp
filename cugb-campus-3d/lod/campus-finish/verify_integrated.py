@@ -217,7 +217,7 @@ def is_replaced_b008_plate(o):
             any(m and m.name.startswith("楼名磨砂灰牌") for m in o.data.materials))
 
 def check_dining_views(scene):
-    """Check actual north glyph faces and the four glazing bands facing the plaza."""
+    """Check actual north glyph faces and the three upper glazing bands facing the plaza."""
     bpy.context.window.scene=scene
     dg=bpy.context.evaluated_depsgraph_get()
     north=scene.objects[DINING_VIEWS["dining-north"][0]]
@@ -247,9 +247,9 @@ def check_dining_views(scene):
         assert visible(o,north,point),o.name
     arc,=[o for o in parts if o.name.startswith("东弧段 · 可编辑玻璃窗分樘")]
     panes=[p for p in arc.data.polygons if p.normal.x>.65]
-    assert len(panes)==4*15
+    assert len(panes)==3*15
     rows={round(p.center.z,2) for p in panes}
-    assert len(rows)==4
+    assert len(rows)==3
     for z in rows:
         assert any(visible(arc,plaza,arc.matrix_world@p.center)
                    for p in panes if round(p.center.z,2)==z),z
@@ -390,7 +390,7 @@ for name,eye,aim,_ in TEACHING_5_VIEWS.values():
     assert forward.dot((Vector(aim)-Vector(eye)).normalized())>.99999,name
 assert not exterior.render.use_stamp_filename
 dining=check_dining(exterior)
-assert dining["new_meshes"]==69 and dining["hidden_legacy_meshes"]==10
+assert dining["new_meshes"]==70 and dining["hidden_legacy_meshes"]==10
 dining.update(check_dining_views(exterior))
 n={o.get("档案编号"):o for o in exterior.objects if o.get("校方平面图建筑名")}
 if exterior.get("东门外场版本"):

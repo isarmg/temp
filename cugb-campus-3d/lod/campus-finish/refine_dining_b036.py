@@ -15,6 +15,7 @@ CAMPUS="https://www.cugb.edu.cn/xyfg2/39115.jhtml"
 PANO="https://www.cugb.edu.cn/pano/qjxy/b/"
 VIEWS={
     "dining-north":("餐饮中心 · 北门及银白格栅题字",(-66.8,241.4,2.25),(-62.2,222.1,4.03),34),
+    "dining-south":("餐饮中心 · 东南弧廊及石阶",(-35.7,169.5,2.1),(-51.4,189.0,4.7),32),
     "dining-plaza":("餐饮中心 · 夏日广场朝西",(-12.4,187.8,4.7),(-51.6,201.8,7.6),26),
 }
 
@@ -53,6 +54,7 @@ def mats(noise):
       "mortar":("餐厅浅灰红砖缝","b3a092","c6b8a5",.84,14,125,.003),
       "cement":("餐厅暖灰浅石","9c9a84","d5d0b6",.75,7,140,.006),
       "stone":("入口台阶米灰磨砂石","7d7a70","aaa497",.87,11,120,.009),
+      "column":("东南弧廊圆柱暖色石材","9b7464","c5a391",.82,8,145,.004),
       "sill":("灰石踏沿","777367","96948c",.74,11,175,.003),
       "steel":("深灰幕墙金属","303637","535d5a",.53,8,150,.002,.22),
       "black":("门洞与内退暗影","181f20","313a3b",.79,14,220,.002),
@@ -167,20 +169,30 @@ def east_elevation(b,e,m):
         mid=(pa+pb)*.5;mid.z=(za+zc)*.5
         v=(pb-pa)
         b.box(name,mat,*mid,v.length+.030,depth,zc-za,math.atan2(v.y,v.x))
+    # 106/l shows three upper glazing rows over a recessed, accessible ground level.
+    # 107/l confirms the return and upper bowed stone strips, not the concealed opening details.
+    arcade_head=3.51
     for j in range(15):
         a=b0+j*span/15;c=a+span/15
-        panel("餐饮楼弧面玻璃 · 四层浅石红砖圆角实证",m["cement"],a,c,.67,15.15,-.384,.78)
-        for i,z in enumerate((2.35,5.87,9.32,12.88)):
+        panel("餐饮楼弧面玻璃 · 上部连续浅石弧面",m["cement"],a,c,arcade_head,15.15,-.384,.78)
+        # The shell is retained at the original plan line. Its external layer is
+        # a recessed masonry skin, so no surveyed interior or unverified doors.
+        panel("东南弧廊 · 后退暖石围护",m["cement"],a,c,.25,arcade_head,-1.09,.105)
+        for k in range(3):
+            z0=.115*k
+            panel("东南弧廊 · 三道连续石阶",m["stone"],a,c,z0,z0+.115,-.51-.10*k,1.65-.20*k)
+        for z in (5.87,9.32,12.88):
             panel("东弧段 · 深窗洞",m["black"],a+.02,c-.02,z-.76,z+.78,.058,.116)
             panel("东弧段 · 可编辑玻璃窗分樘",m["glass"],a+.04,c-.04,z-.700,z+.713,.124,.044)
             panel("东弧段 · 窗扇分户立框",m["window"],c-.055,c,z-.74,z+.76,.173,.059)
             panel("东弧段 · 浅窗条与提梁",m["window"],a,c,z-.76,z-.68,.17,.089)
             panel("东弧段 · 深灰反光带",m["steel"],a,c,z+.15,z+.19,.161,.056)
-        for z in (.46,4.26,7.76,11.23,14.98):
+        for z in (4.26,7.76,11.23,14.98):
             panel("东弧段 · 淡暖水平石带",m["cement"],a,c,z-.20,z+.20,.10,.26)
-        panel("东弧段 · 红砖高处女儿墙",m["brick_hi"],a,c,14.11,15.12,.033,.23)
-    for u in (1.5,4.98,8.39,11.90):
-        e.box(b,"东弧段 · 细红砖竖肋",m["brick_hi"],u,face(u)+.086,6.69,.40,.42,12.30)
+    for u in (2.42,6.38,10.50):
+        d=face(u)-.39
+        b.tube("东南弧廊 · 三根圆柱",m["column"],
+               e.point(u,d,.345),e.point(u,d,arcade_head+.018),.265,.265,28)
 
     # Local red horizontal-window box and gray louver ends validated by the plaza panorama.
     u0,u1=12.87,24.27;cen=(u0+u1)*.5
@@ -205,7 +217,8 @@ def east_elevation(b,e,m):
     for z in (4.05,7.76,11.48,14.83):
         e.box(b,"东侧北段 · 浅石层间带",m["cement"],L-4.48,.168,z,8.96,.34,.303)
     # Door(s) on east facade are not attested clearly; only connect the paved edge.
-    e.box(b,"东侧衔接 · 窄浅石沿",m["stone"],L/2,.78,.123,L,1.36,.22)
+    u_start=12.9
+    e.box(b,"东侧衔接 · 窄浅石沿",m["stone"],(L+u_start)/2,.78,.123,L-u_start,1.36,.22)
 
 
 def apply_dining_b036(scene,parent,data,asset_dir=None):
@@ -215,8 +228,8 @@ def apply_dining_b036(scene,parent,data,asset_dir=None):
     obj=next(o for o in scene.objects if o.get("档案编号")=="B036" and o.get("地图ID")==r["key"])
     root=collection("11 · B036 餐饮中心 · 校方全景东面及北入口",parent)
     root["官方四层及位置"]=CAMPUS
-    root["全景判读"]=PANO+" 100/6664818（北门朝南看） / 103/6664815（夏日广场朝西看）"
-    root["精度"]="楼层、朝向及门头文字已证；非测绘。未制作室内、店名、层号标识、临时横幅和看不清的东侧入口。"
+    root["全景判读"]=PANO+" 100/6664818（北门朝南看） / 103/6664815（夏日广场朝西看） / 106/6664812 l 和 107/6664811 l（东南弧段）"
+    root["精度"]="楼层、朝向及门头文字已证；非测绘。未制作室内、店名、层号标识、临时横幅和看不清的东南出入口归属及门窗线位。"
     m=mats(noise)
     legacy=[o for o in obj.children_recursive if o.type=="MESH"]
     for o in legacy:o.hide_render=True;o.hide_viewport=True
