@@ -99,6 +99,17 @@ jobs:
           cd "$out"
           sha256sum cugb-campus-integrated.blend > SHA256SUMS
 
+      - name: Preserve the verified model if release publishing is unavailable
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cugb-verified-model-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/cugb-release/cugb-campus-integrated.blend
+            ${{ runner.temp }}/cugb-release/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
       - name: Publish complete model as a GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
