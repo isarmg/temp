@@ -1,6 +1,8 @@
 """Run on the reopened Blender scene; optionally compare to the exact original release."""
 from pathlib import Path
 import sys
+from math import atan,degrees
+from bisect import bisect_right
 import bpy,bmesh
 from mathutils import Vector
 
@@ -8,10 +10,60 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_yaolan_west_square_link import combined,hit,digest
 import refine_qiuzhen_west_mouth as p
 
+def verify_continuous_alignment(s,old):
+    top=p.world(s.objects[p.PAVING])
+    n=len(top)//4
+    xs=[top[2*i].x for i in range(n)]
+    # Read actual mesh segment directions; do not validate only the source spline.
+    samples=[]
+    for side,begin,end,m in ((0,p.S_W,p.S_E,p.WALL_SLOPE),(1,p.N_W,p.N_E,p.N_SLOPE)):
+        face=[top[2*i+side] for i in range(n)]
+        def ordinate(x):
+            j=min(len(xs)-2,max(0,bisect_right(xs,x)-1))
+            return p.mix(face[j].y,face[j+1].y,(x-xs[j])/(xs[j+1]-xs[j]))
+        # Use equal physical chord lengths on the float32 saved vertices.
+        # A very short subdivision straddling an inserted station shouldn't
+        # amplify machine-coordinate quantization into a false turn.
+        probes=p.stations(p.A+.125,p.B-.125,.175)
+        headings=[degrees(atan((ordinate(x+.12)-ordinate(x-.12))/.24)) for x in probes]
+        straight=[a for a,x in zip(headings,probes) if begin+.16<x<end-.16]
+        assert len(straight)>62
+        assert max(abs(a-degrees(atan(m))) for a in straight)<.022,(side,min(straight),max(straight))
+        deltas=[abs(b-a) for a,b in zip(headings,headings[1:])]
+        assert max(deltas)<5.35,(side,max(deltas))
+        if side==0:
+            offsets=[q.y-p.wall_y(q.x) for q in face if begin+.04<q.x<end-.04]
+            assert all(abs(g-3.876)<.000075 for g in offsets)
+        samples.append((len(straight),round(min(straight),4),round(max(straight),4),
+                        round(max(deltas),4)))
+    endpoint=tuple((old(p.B+.09)[i]-old(p.B-.09)[i])/.18 for i in (0,1))
+    p0=min(.002,p.B-xs[-2])
+    q=tuple((b-a)/p0 for a,b in zip(p.bounds(p.B-p0,old),p.bounds(p.B,old)))
+    assert max(abs(a-b) for a,b in zip(endpoint,q))<.00025,(q,endpoint)
+    for i in range(151):
+        x=p.mix(134.26,p.B-.018,(i+.5)/151.)
+        lo,hi=p.bounds(x,old)
+        q0,q1=old(x)
+        assert lo<q0+.00002 and hi>q1-.004,(x,lo,hi,q0,q1)
+    for side,name,dx in ((0,p.CURB_S,.025),(1,p.CURB_N,.025)):
+        line=p.world(s.objects[name])
+        assert len(line)%3==0
+        for v in line[1::3]:
+            y=p.bounds(v.x,old)[side]+(-dx if side==0 else dx)
+            assert abs(v.y-y)<.00009,(name,v,y)
+    paint=p.world(s.objects[p.PAINT]);centre=[(a+b)*.5 for a,b in zip(paint[::2],paint[1::2])]
+    dh=[degrees(atan((b.y-a.y)/(b.x-a.x))) for a,b in zip(centre,centre[1:])]
+    assert max(abs(x-degrees(atan(p.WALL_SLOPE))) for x in dh)<.035
+    result=dict(south=samples[0],north=samples[1],old_cover=151,yellow_directions=len(dh))
+    print("QZ PLAN GEOMETRY",result,flush=True)
+    return result
+
+
 def verify_qiuzhen_west_mouth(s):
     c=s.collection.children.get(p.COL)
     assert c and {o.name for o in c.objects}==p.NAMES
     old,z=p.old_profile(s)
+    verify_continuous_alignment(s,old)
     q=combined(s,lo=(126.70,260.55,-.125),hi=(164.42,277.70,1.86))
     q0=combined(s,lo=(126.70,260.55,-.125),hi=(164.42,277.70,.146),exclude=set(p.BALLS))
     primary={p.PAVING,p.OLD,p.OLD_MAIN,p.PAINT,p.SOUTH,p.NORTH,p.OLD_WALK}

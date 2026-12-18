@@ -1,6 +1,7 @@
 """Calibrate the Qiuzhen opening east of Zhongbei without replacing older road meshes."""
 from bisect import bisect_right
-from math import ceil,pi,sin,cos
+from functools import lru_cache
+from math import ceil,pi,sin,cos,sqrt
 import bpy
 from mathutils import Vector
 
@@ -20,13 +21,20 @@ NAMES={PAVING,SOUTH,NORTH,CURB_N,CURB_S,PAINT,*BALLS}
 BALL_LAYOUT=((136.67,265.56,.278),(136.49,267.66,.291),(136.32,269.79,.282),(136.16,271.94,.295))
 SRC=("校方077/6664841(f,l,r)与078/6664840(f,r)及079/6664839；"
      "Google z19、Esri Wayback 34007 同范围原生片；工程拟合，不作为测绘。")
-# Pavement interval, not building-to-building opening width and not motor lane allocation.
-# Two outside strips represent the travelway-return and pedestrian paving rather than asphalt lanes.
-PROF=((A,266.28,272.96),(134.16,266.23,273.10),(135.27,265.39,273.70),
-      (137.50,264.46,273.47),(141.25,264.39,273.36),(146.75,264.50,273.25),
-      (150.75,264.87,273.37),(154.3,265.48,273.35),(157.88,266.21,272.86),
-      (160.65,266.86,272.42))
-CUBE=((3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))
+# 077/f,l show the curb and yellow edge on a straight datum parallel to
+# B066's north wall. The corner at the stone row is a separate movement.
+# Native aerial hard-edge anchors are used on the visible north side;
+# the shadowed end only returns to the extant service road, without tracing
+# a roof shadow. Offsets are approximate, not new surveyed curb coordinates.
+WALL_W=(141.953,260.583)
+WALL_E=(171.105,261.112)
+WALL_SLOPE=(WALL_E[1]-WALL_W[1])/(WALL_E[0]-WALL_W[0])
+S_W,S_E=137.8,153.3
+N_W,N_E=137.55,151.2
+N_SLOPE=-.008
+ALIGN_STATIONS=(S_W,N_W,N_E,S_E)
+CURVE_SURFACES=frozenset((PAVING,SOUTH,NORTH,CURB_N,CURB_S,PAINT))
+SRC+=" 校正：保留实景直边，平滑转口；不把东侧阴影当路缘。"
 
 def step(x):
     t=max(0.,min(1.,x))
@@ -57,11 +65,45 @@ def old_profile(scene):
     assert all(scene.objects.get(n) for n in (OLD_MAIN,OLD_WALK))
     return xy,vv[0].z
 
+def wall_y(x):
+    return WALL_W[1]+WALL_SLOPE*(x-WALL_W[0])
+
+
+def hermite(e0,e1,x):
+    a,y0,m0=e0; b,y1,m1=e1
+    h=b-a
+    t=max(0.,min(1.,(x-a)/h))
+    # m0 and m1 are world-space tangents, in metres / metre.
+    # A straight interval has its exact same derivative at both ends.
+    return mix(y0,y1,t*t*(3.-2.*t))+h*t*(1.-t)*((1.-t)*m0-t*m1)
+
+
+@lru_cache(maxsize=8)
+def _rows(old):
+    b=old(B)
+    l=old(B-.09);r=old(B+.09)
+    slopes=tuple((y1-y0)/.18 for y0,y1 in zip(l,r))
+    assert all(-.03<m<.07 for m in slopes),slopes
+    return (
+        ((A,266.28,0.),
+         (S_W,wall_y(S_W)+3.876,WALL_SLOPE),
+         (S_E,wall_y(S_E)+3.876,WALL_SLOPE),
+         (B,b[0],slopes[0])),
+        ((A,272.96,0.),
+         (N_W,273.455,N_SLOPE),
+         (N_E,273.455+N_SLOPE*(N_E-N_W),N_SLOPE),
+         (B,b[1],slopes[1])),
+    )
+
+
 def bounds(x,old):
-    y=(*PROF,(B,*old(B)))
-    i=max(0,min(len(y)-2,bisect_right([p[0]for p in y],x)-1))
-    a,b=y[i:i+2];t=step((x-a[0])/(b[0]-a[0]))
-    return mix(a[1],b[1],t),mix(a[2],b[2],t)
+    result=[]
+    for rows in _rows(old):
+        if x<=rows[1][0]:j=0
+        elif x<=rows[2][0]:j=1
+        else:j=2
+        result.append(hermite(rows[j],rows[j+1],x))
+    return tuple(result)
 
 def h(x,ref):
     # In the old north–south road extent this stays below its .056 m surface.
@@ -105,16 +147,26 @@ def strip(c,name,xs,section,mat,close=False):
 
 def shoulder(side,x,old):
     lo,hi=bounds(x,old)
-    if side<0:
-        ys=((135.36,265.67),(137.06,262.18),(140.25,261.54),(144.80,261.69),
-            (150.25,262.03),(154.55,262.38),(158.45,263.88),(161.90,266.54))
-    else:
-        ys=((133.08,274.10),(134.40,274.73),(137.55,275.11),(142.80,275.06),
-            (148.55,274.90),(153.55,274.76),(158.12,274.02),(161.83,272.64))
-    i=max(0,min(len(ys)-2,bisect_right([p[0]for p in ys],x)-1))
-    a,b=ys[i:i+2];outer=mix(a[1],b[1],step((x-a[0])/(b[0]-a[0])))
     edge=(lo,hi)[side>0]
-    gap=max(.040,(outer-edge)*side)
+    if side<0:
+        start=135.36; tangent=139.18; fade=152.9; end=161.90
+        line=wall_y(x)+.991
+        if x<tangent:
+            outer=hermite((start,265.67,-.43),(tangent,wall_y(tangent)+.991,WALL_SLOPE),x)
+        else:
+            outer=mix(line,edge-.041,step((x-fade)/(end-fade)))
+    else:
+        start=133.08; tangent=137.55; fade=152.4; end=161.83
+        ns=-.0165
+        line=275.064+ns*(x-tangent)
+        if x<tangent:
+            outer=hermite((start,274.10,.29),(tangent,275.064,ns),x)
+        else:
+            outer=mix(line,edge+.041,step((x-fade)/(end-fade)))
+    # A smoothly limited shoulder never folds through the paved edge.
+    minimum=.035
+    raw=(outer-edge)*side
+    gap=.5*(raw+minimum+sqrt((raw-minimum)**2+.006**2))
     return edge,edge+side*gap
 
 def stone(c,n,x,y,z,r,mat):
@@ -140,27 +192,26 @@ def stone(c,n,x,y,z,r,mat):
     for p in list(o.data.polygons)[:around*sections]:p.use_smooth=True
     return o
 
-def apply_qiuzhen_west_mouth(s):
-    if s.collection.children.get(COL):raise ValueError("Qiuzhen west already present")
-    old,z=old_profile(s)
-    assert abs(old(143.)[0]-266.47)<.16,(old(143.))
-    c=bpy.data.collections.new(COL);s.collection.children.link(c)
-    c["范围"]="仅加地面 x132.79～163.40、y261.54～275.11 与四石球；不移动 B066、学19 L 梯或现有道路。"
-    c["口径"]="原模板 5m；可证核心约8.5–9.0m，含转角两侧灰砖地坪最展开约13m。不是机动车专用道宽。"
+def _properties(c):
+    c["范围"]="校正原西口6块铺面、路缘与黄边；四个石球、中北路主线、B066、学19 L梯原位保留。"
+    c["口径"]="原模板 5m；有证据常段约8.7–9.1m，为铺装宽度、不是车道宽，东端向既有道路渐接。"
     c["参考"]=SRC
+
+
+def _surfaces(s,c,old,z):
     mat0=bpy.data.materials.get("求真西口 · 实景浅中灰地坪")
     if not mat0:
         mat0=bpy.data.materials.new("求真西口 · 实景浅中灰地坪");mat0.diffuse_color=(.385,.378,.348,1.)
         mat0.use_nodes=True;b=mat0.node_tree.nodes.get('Principled BSDF')
         b.inputs['Base Color'].default_value=mat0.diffuse_color;b.inputs['Roughness'].default_value=.85
-    xx=stations(A,B,.18,tuple(p[0]for p in PROF))
+    xx=stations(A,B,.18,ALIGN_STATIONS)
     strip(c,PAVING,xx,lambda x: ((bounds(x,old)[0],h(x,z)),(bounds(x,old)[1],h(x,z))),mat0,True)
     mats={-1:material(s,OLD_WALK),1:material(s,OLD_WALK)}
     edge_mat=material(s,"中北路北段 · 外缘低道牙 · 斑马线降口")
     for side,n,kn,aa,bb in ((-1,SOUTH,CURB_S,135.36,161.90),(1,NORTH,CURB_N,133.08,161.83)):
         def surface(x):
             ae,outer=shoulder(side,x,old)
-            u=step((x-aa)/1.7)*step((bb-x)/1.8)
+            u=step((x-aa)/1.7)*(1.-step((x-(152.60 if side<0 else 154.60))/1.70))
             lip=.058*u if side<0 else .048*u
             # A paved return without a wall crossing either the street mouth or recess.
             return tuple(sorted(((ae-side*.014,h(x,z)+.00011),(ae+side*min(.18,abs(outer-ae)*.32),
@@ -168,25 +219,55 @@ def apply_qiuzhen_west_mouth(s):
         strip(c,n,stations(aa,bb,.204),surface,mats[side])
         def kline(x):
             a,b=shoulder(side,x,old)
-            u=step((x-aa)/2.1)*step((bb-x)/2.8)
+            u=step((x-p)/.85)*step((q-x)/.95)
             # Keep the original B066 entrance step and its approach unobstructed.
             B066clear=(1.-step((x-144.80)/.53)*step((147.88-x)/.49)) if side<0 else 1.
             top=h(x,z)+((.074 if side<0 else .054)*u*B066clear)
             pts=((a-side*.012,h(x,z)-.003),(a+side*.025,top),(a+side*.176,top-.007))
             return pts if side>0 else pts[::-1]
         # The convergence nose at the existing Zhongbei sidewalk stays flat.
-        p,q=(137.15,158.30) if side<0 else (137.66,156.62)
+        p,q=(137.15,153.42) if side<0 else (137.66,155.42)
         strip(c,kn,stations(p,q,.16),kline,edge_mat)
-    for n,(x,y,r) in zip(BALLS,BALL_LAYOUT):
-        assert 264.85<y<272.85 and bounds(x,old)[0]+r<y<bounds(x,old)[1]-r
-        stone(c,n,x,y,h(x,z),r,edge_mat)
     def paint(x):
         y=bounds(x,old)[0]+.225
         return ((y-.039,h(x,z)+.0035),(y+.039,h(x,z)+.0035))
-    strip(c,PAINT,stations(141.48,157.93,.188),paint,material(s,"中北路北段 · 中轴双黄线"))
+    strip(c,PAINT,stations(141.48,S_E,.188),paint,material(s,"中北路北段 · 中轴双黄线"))
+    assert CURVE_SURFACES <= {o.name for o in c.objects}
+
+
+def apply_qiuzhen_west_mouth(s):
+    if s.collection.children.get(COL):raise ValueError("Qiuzhen west already present")
+    old,z=old_profile(s)
+    assert abs(old(143.)[0]-266.47)<.16,(old(143.))
+    c=bpy.data.collections.new(COL);s.collection.children.link(c)
+    _properties(c)
+    _surfaces(s,c,old,z)
+    edge_mat=material(s,"中北路北段 · 外缘低道牙 · 斑马线降口")
+    for n,(x,y,r) in zip(BALLS,BALL_LAYOUT):
+        assert 264.85<y<272.85 and bounds(x,old)[0]+r<y<bounds(x,old)[1]-r
+        stone(c,n,x,y,h(x,z),r,edge_mat)
     assert {o.name for o in c.objects}==NAMES
     bpy.context.view_layer.update()
     return c
+
+
+def realign_saved_qiuzhen_west_mouth(s):
+    """Upgrade the six scoped meshes in a copy of an already generated model."""
+    c=s.collection.children.get(COL)
+    assert c and {o.name for o in c.objects}==NAMES
+    old,z=old_profile(s)
+    for name in CURVE_SURFACES:
+        o=c.objects[name]
+        assert len(o.users_collection)==1 and o.type=="MESH" and o.data.users==1,name
+        m=o.data
+        bpy.data.objects.remove(o,do_unlink=True)
+        bpy.data.meshes.remove(m)
+    _properties(c)
+    _surfaces(s,c,old,z)
+    assert {o.name for o in c.objects}==NAMES
+    bpy.context.view_layer.update()
+    return c
+
 
 def proved_middle_interface(s):
     """Allow only the precisely reconstructed pavement and four evidenced stones at the older cross check."""
@@ -196,7 +277,7 @@ def proved_middle_interface(s):
     assert c and {o.name for o in c.objects}==NAMES
     assert all(c.objects.get(n)==s.objects.get(n) for n in (PAVING,*BALLS))
     old,z=old_profile(s)
-    o=s.objects[PAVING];v=world(o);xs=stations(A,B,.18,tuple(p[0]for p in PROF))
+    o=s.objects[PAVING];v=world(o);xs=stations(A,B,.18,ALIGN_STATIONS)
     assert len(v)==4*len(xs) and min(q.x for q in v)>A-.00004 and max(q.x for q in v)<B+.00004
     for j,x in enumerate(xs):
         for i,y in enumerate(bounds(x,old)):
