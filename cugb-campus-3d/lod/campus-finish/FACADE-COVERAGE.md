@@ -29,3 +29,5 @@
 本批：[教2北凹墙](TEACH2-NORTH.md)、[学19中北路外西墙与各面](DORM19-FACE-LEDGER.md)。
 
 已经进入整景的局部实证：[教1西短面](TEACH1-WEST.md)、[教4北凹落水管](TEACH4-NORTH-DRAIN.md)与[西翼入口](TEACH4-WEST.md)。校史馆 B065 的[东面](HISTORY-MUSEUM-EAST.md)和[北短面](HISTORY-MUSEUM-NORTH.md)、教11南端朝东门组 [实景](TEACH11-SOUTHEAST.md) 均只覆盖文中标定的位置。
+
+学9楼南侧草带与步道之间另有一道[独立低栅和窄石边](DORM9-SOUTH-LAWN-EDGE.md)。保留临道路的白蓝护栏；未据照片推断整段道路宽度。

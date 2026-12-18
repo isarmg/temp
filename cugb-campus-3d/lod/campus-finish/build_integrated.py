@@ -47,6 +47,7 @@ from refine_yaolan_four_crossings import apply_yaolan_four_crossings
 from refine_zhongbei_south_markings import apply_zhongbei_south_markings
 from refine_test11_east_upper import apply_test11_east
 from refine_dorm9_west import apply_dorm9_west
+from refine_dorm9_lawn_edge import apply_dorm9_lawn_edge
 from refine_xue19_south_road import apply_xue19_south
 from refine_dorm14_north import apply_dorm14_north
 from refine_northeast_teach1_access import apply_northeast_teach1_access
@@ -706,6 +707,7 @@ def main(a):
     apply_qiuzhen_b066_frontage(scene)
     apply_yaolan_west_square_link(scene)
     apply_yaolan_gym_corridor(scene)
+    apply_dorm9_lawn_edge(scene)
     apply_gym_northeast_stair(scene)
     apply_jinshiping_exhibits(scene, scene.collection)
     apply_jinshiping_sport_edge(scene, scene.collection)

@@ -79,6 +79,7 @@ from check_qiuzhen_west_mouth import verify_qiuzhen_west_mouth
 from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from check_gym_northeast_stair import check_gym_northeast_stair
+from refine_dorm9_lawn_edge import check_dorm9_lawn_edge
 from refine_dorm19_arcades import check_dorm19_arcades
 from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
@@ -276,6 +277,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["qiuzhen_b066_frontage"]=verify_qiuzhen_b066_frontage(exterior)
     readback["dining_north_access"]=verify_dining_north_access(exterior)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
+    readback["B024_south_lawn_edge"]=check_dorm9_lawn_edge(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
     assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())
     readback["B105_north_plaque"]=check_teach14_north_plaque(exterior,active_layers)
