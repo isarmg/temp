@@ -76,6 +76,8 @@ from check_b066_east_facade import check_b066_east_facade
 from check_b066_north_facade import check_b066_north_facade
 from check_b066_steel_truss import check_b066_steel_truss
 from check_qiuzhen_west_mouth import verify_qiuzhen_west_mouth
+from check_dining_north_access import verify_dining_north_access
+from check_gym_northeast_stair import check_gym_northeast_stair
 from refine_dorm19_arcades import check_dorm19_arcades
 from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
@@ -266,6 +268,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B066_north_facade"]=check_b066_north_facade(exterior)
     readback["B066_steel_truss"]=check_b066_steel_truss(exterior)
     readback["qiuzhen_west_mouth"]=verify_qiuzhen_west_mouth(exterior)
+    readback["dining_north_access"]=verify_dining_north_access(exterior)
+    readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
     assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())
     readback["B105_north_plaque"]=check_teach14_north_plaque(exterior,active_layers)
@@ -458,6 +462,8 @@ with gzip.open(a.layers,"rt") as f:
     print("B066_NORTH_QA",json.dumps(check_b066_north_facade(exterior),ensure_ascii=False))
     print("B066_TRUSS_QA",json.dumps(check_b066_steel_truss(exterior),ensure_ascii=False))
     print("QIU ZHEN WEST QA",json.dumps(verify_qiuzhen_west_mouth(exterior),ensure_ascii=False))
+    print("DINING NORTH ACCESS QA",json.dumps(verify_dining_north_access(exterior),ensure_ascii=False))
+    print("GYM NORTHEAST STAIR QA",json.dumps(check_gym_northeast_stair(exterior),ensure_ascii=False))
     dorm19_arcades=check_dorm19_arcades(exterior,layers)
     dorm19_lintels=check_dorm19_lintels(exterior,layers)
     dorm19_street=check_dorm19_street(exterior,layers)
