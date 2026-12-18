@@ -1,43 +1,50 @@
 # 北地学院路校区 · Blender 实模漫游
 
-这是一项手动运行、只读仓库的渲染任务，不上传 Blender 到 Git 仓库，不创建/恢复正式 Release，
-不使用私有素材或付费 runner。所有路径在 `tools/cugb-flythrough/`；
-工作流为另立的 `.github/workflows/cugb-flythrough.yml`，不触发既有正式模型发布流。
+工作流使用标准公共 GitHub runner，只读仓库，不改正式 Release，不把 Blender 或渲染缓存推到 Git。
+提交工作流代码本身不会启动渲染。可手工选 scope；专用请求文件
+`tools/cugb-flythrough/requests/oidn-probe-b972.json` 若另行审批提交，只启动 b972 的单帧探针。
 
-## GitHub 执行顺序
+## 先用单帧验证，不重跑此前 80 分钟的整片试段
 
-1. 先选 **pilot**。显式填仍在线的官方 `release_tag` 和 `blend_sha256`，
-   例如已做现场机位复核的 `cugb-campus-dc547e8daf4d` 与
-   `87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829`。
-2. 首个 prepare job 无授权头下载该公开 Release 文件，依据 asset digest **再实际校验文件**，
-   立刻保存为同一 run、1 天保留的短期输入 artifact。它在放行分片前打开这份原生模型、复核
-   900 位姿/子帧净空，并实际渲出 7 张校验关键帧。如果 Release 在下载前已清理，则明确报错；
-   下载并封存后正常清理，不影响同一 run 里的工作。
-3. 渲染只从同一 run 的源 artifact 取数据。固定官方 Blender 4.3.2 原始 tar.xz 的 SHA-256，
-   固定相机/封装源码字节，Ubuntu 24.04 标准 runner，Cycles CPU、4线程、1920×1080、16 spp、OIDN。
-   试片为第 591–650 帧的 60 张真实连续帧，并记录进程真实峰值内存、用时、逐帧时间与实际
-   Cycles 去噪阶段日志。OIDN 不可用会失败，不会用颗粒明显的 3 spp 静默降级。
-4. 目检试片及最新正式模型的关键帧（尤其有新踏步的餐饮中心终点）后再选 **full** 并填
-   审阅通过的标签及 SHA。1–900 按每组 60 帧，最多 5 组并发，单次 run 内绝不混底版。
-   分片校验 JPEG 解码和 SHA-256。封装验证无漏帧、无多帧、无重复帧号，读回 H.264、
-   1920×1080、30fps、yuv420p/BT.709、900 帧以及 30.000 秒，并实际解码整段。
-5. Source、分片、验收视频 artifact 各留 1 天。失败分片可在原 run、artifact 尚有效时重跑，
-   不要换模型续接图像。时限过后重新审阅仍在线的正式发布件和最后关键帧。工作流没有自动发布步骤。
-   标准 runner 的试片实际用时/内存出来以后，才可据 15 个分片、并发 5 估整片。
+- **probe**（默认）：先验整条路线和两个关键帧，单张真正的 1080p/16 spp/30 fps 范围内帧
+  （第 646 帧），并用同一正式模型、同一镜头、随机种子与采样做 640×360 的 OFF → ON → OFF。
+  检查已解码 RGB 像素、重复 OFF 控制和平坦区相对高频噪声，同时只在实际 ON 区段要求
+  `Denoising on: … CPU` 与 `Type: OpenImageDenoise`。缺官方 OIDN、无像素证据、重复控制
+  不稳定或诊断失败都不会放行。单帧 MP4 只是验证封装，不是一段成片。
+- **pilot**：旧片的 591–650 段，仅在确需连拍试段时选择；是真实连续 60 帧，不插帧。
+- **full**：只有探针通过且已目检最新正式底版（尤其餐厅终点）后，另行明确选择。
+  输入现存发布标签和该 `.blend` 的完整 SHA-256。prepare 首先冻结公开附件为同 run
+  短期 artifact，重新审验 900 位姿；后续分片只读这一个固定的源件。不用 old pilot、
+  不使用已被清理的发布件、不混仓库或画质参数。
 
-## 本机断点恢复
+## 缓存、恢复与时间预算
 
-Linux 下 Blender + Python 3.11+ 与 Pillow + FFmpeg/ffprobe。
-默认不覆盖已经通过解码、配置一致的已完成帧。作业 SHA、原模型 SHA、Blender 构建、渲染参数
-在清单中锁定，改任一项则换缓存目录。关机或执行环境断连后，同条命令可继续：
+每组最多 60 个真实帧，一个 Blender 持久缓存批次，最多 5 组并发。渲染有 135 分钟软超时，
+作业上限 165 分钟，预留取证、校验和上传时间。超时或失败时，已完成的图像逐张原生解码并
+带 SHA-256 保存到独立 recovery artifact；下次同 run 重试再次核验镜头、模型、样本和每张
+图像再续。无效/截断帧不保存，恢复帧不直接视作发布成片。工作流另外保留有上限的日志摘录、
+A/B 原图和最多 3 张源帧，正常制品、恢复制品和诊断制品均留 1 天。硬取消或 runner 消失不能
+保证上传，过期重跑需要新的锁定范围。合片必须无漏帧、无重号，逐张核 SHA 和正确的 OIDN
+证明，读回真正 H.264、1920×1080、30 fps、BT.709，完整 900 张才标为 30 秒视频。
+
+此前同版本官方 Blender 公共 runner 16 spp 试段，三个 20 帧批次实际
+1,479 / 1,630 / 1,604 秒，60 帧约 78.6 分钟。整片视地段复杂度估约 4.7 万–7.2 万
+CPU 墙钟秒串行，五组并行仍是数小时，不是几十分钟。4 线程、低分辨率 64 帧持久缓存试跑
+证明峰值约 4.03 GiB 且维持稳定；不能用低分辨率试验外推 1080p 速度。probe 记录新版
+一帧的实际内存/用时及原生证据，不宣称以一帧测出了全片吞吐。
+
+## 本机复跑
+
+Linux 下 Blender、Python 3.11+ 与 Pillow、FFmpeg/ffprobe。用工作流固定的官方
+Blender 4.3.2 归档 SHA；不使用缺 OIDN 的 Blender 构建。先运行本机 A/B 探针：
 
 ```bash
-python3 render_cugb_jobs.py render --work pinned-full --blend /path/to/model.blend \
-    --baseline-sha256 '<该正式校验值>' --start 1 --end 900 --samples 16 \
-    --threads 4 --native-denoise --batch 12 --max-batches 1
-python3 render_cugb_jobs.py status --work pinned-full
-python3 render_cugb_jobs.py encode --work pinned-full --output cugb-campus-flythrough-30s.mp4
+blender -b /path/to/model.blend -t 4 --debug-cycles --python-exit-code 1 \
+  --python cugb_oidn_probe.py -- render --camera render_cugb_flythrough.py \
+  --blend-sha '<正式校验值>' --out probe --samples 16 --threads 4 >probe.log 2>&1
+python3 cugb_oidn_probe.py compare --out probe --native-log probe.log
 ```
 
-本机 907 版本 591–650 试片仅做连续性、断点恢复及严格封装验证。它确实读回 60 帧/2.000 秒，
-不能拼入任何新版本成片；本机 Blender 构建未提供 OIDN。
+正式选择另一个 Release 后必须重新运行路线审计及最新餐厅门前代表帧。任何底版 SHA、
+摄像机 SHA、采样、引擎或 Blender 构建变化均建不同缓存。907 与 dc547 试段只作证据，
+不会合入 b972 或它的更新版。

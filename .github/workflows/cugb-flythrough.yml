@@ -4,25 +4,25 @@ on:
   push:
     branches: [main]
     paths:
-      - 'tools/cugb-flythrough/requests/pilot-dc547.json'
+      - 'tools/cugb-flythrough/requests/oidn-probe-b972.json'
   workflow_dispatch:
     inputs:
       scope:
-        description: "pilot: 60 verified frames; full: 900 frames after pilot review"
+        description: "probe: 1 native 1080p frame; pilot: 60 frames; full: 900 after review"
         required: true
         type: choice
-        default: pilot
-        options: [pilot, full]
+        default: probe
+        options: [probe, pilot, full]
       release_tag:
         description: "Exact public campus release tag to pin and audit"
         required: true
         type: string
-        default: cugb-campus-dc547e8daf4d
+        default: cugb-campus-b972032a8cab
       blend_sha256:
         description: "Exact SHA-256 of the official cugb-campus-integrated.blend"
         required: true
         type: string
-        default: 87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829
+        default: d606624410d55b3e3f974dcb72d79cc3ef4a1c94158514d63fdf12f38c8406a4
 
 permissions:
   contents: read
@@ -32,12 +32,13 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MODEL_TAG: ${{ inputs.release_tag || 'cugb-campus-dc547e8daf4d' }}
-  MODEL_SHA256: ${{ inputs.blend_sha256 || '87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829' }}
-  RUN_SCOPE: ${{ inputs.scope || 'pilot' }}
+  MODEL_TAG: ${{ inputs.release_tag || 'cugb-campus-b972032a8cab' }}
+  MODEL_SHA256: ${{ inputs.blend_sha256 || 'd606624410d55b3e3f974dcb72d79cc3ef4a1c94158514d63fdf12f38c8406a4' }}
+  RUN_SCOPE: ${{ inputs.scope || 'probe' }}
   CAMERA_SHA256: c5caa111da916fc6a404d6ebe5b710905e2a95b0da1ccbb233ba7086add53d18
   JOB_SHA256: b629c6af58036abcfe3f1693b55cb03b36091c49febe2bbf903fd6d228020306
-  ARTIFACT_SHA256: 28381117d843dca98319feeb39cb97e6b23683daa559780bf2bf5e115f0af335
+  ARTIFACT_SHA256: 18c9d02bb8afe3857cefbc14c73d80789d245e00cb6331a20c8d72578fb6e0a2
+  OIDN_PROBE_SHA256: db31bdd8ec9f906ba8103657592657fb7d2a79948d92a9ec5f768d5028c583c4
   INSTALL_SHA256: 40a1f46ab0c9691add9b63883d3085b0e5d8391d1207632635201b64256ac5ad
   BLENDER_ARCHIVE_SHA256: 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
   SAMPLES: "16"
@@ -98,16 +99,19 @@ jobs:
           check "$JOB_SHA256" "$KIT/render_cugb_jobs.py"
           check "$ARTIFACT_SHA256" "$KIT/cugb_ci_frames.py"
           check "$INSTALL_SHA256" "$KIT/install_render_blender.sh"
+          check "$OIDN_PROBE_SHA256" "$KIT/cugb_oidn_probe.py"
           bash "$KIT/install_render_blender.sh"
       - name: Check the pinned full native model before allocating shards
         shell: bash
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/route-qa"
+          keyframes=(1 265 443 484 599 646 900)
+          if [[ "$RUN_SCOPE" == probe ]]; then keyframes=(646 900); fi
           blender -b "$RUNNER_TEMP/input/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 \
             --python "$KIT/render_cugb_flythrough.py" -- --baseline-sha256 "$MODEL_SHA256" \
             --audit "$RUNNER_TEMP/route-qa/route-verified.json" --stills "$RUNNER_TEMP/route-qa/stills" \
-            --keyframes 1 265 443 484 599 646 900 \
+            --keyframes "${keyframes[@]}" \
             --width 768 --height 432 --samples "$SAMPLES" --threads 4 --native-denoise
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
@@ -117,7 +121,7 @@ jobs:
           compression-level: 0
           retention-days: 1
           overwrite: true
-      - name: Define exactly one 60-frame pilot or fifteen 60-frame shards
+      - name: Define one native probe frame, one 60-frame pilot, or fifteen shards
         id: ranges
         shell: bash
         run: |
@@ -125,8 +129,7 @@ jobs:
           /usr/bin/python3 - <<'PY'
           import json, os
           scope=os.environ["RUN_SCOPE"]
-          assert scope in {"pilot","full"}
-          first,last = (591,650) if scope=="pilot" else (1,900)
+          first,last = {"probe":(646,646),"pilot":(591,650),"full":(1,900)}[scope]
           shards=[dict(first=i,last=min(i+59,last),key=f"{i:04d}")
                   for i in range(first,last+1,60)]
           with open(os.environ["GITHUB_OUTPUT"],"a") as f:
@@ -137,7 +140,7 @@ jobs:
   render:
     needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 165
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -166,12 +169,51 @@ jobs:
           check "$JOB_SHA256" "$KIT/render_cugb_jobs.py"
           check "$ARTIFACT_SHA256" "$KIT/cugb_ci_frames.py"
           check "$INSTALL_SHA256" "$KIT/install_render_blender.sh"
+          check "$OIDN_PROBE_SHA256" "$KIT/cugb_oidn_probe.py"
           bash "$KIT/install_render_blender.sh"
           if ! /usr/bin/python3 -c 'from PIL import Image' || [[ ! -x /usr/bin/time ]]; then
             sudo apt-get -qq update
             sudo apt-get install -y --no-install-recommends python3-pil time
           fi
-      - name: Render actual 1080p frames on CPU
+      - name: Verify native OIDN switch on this runner before the long render
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe="$RUNNER_TEMP/oidn-probe"
+          rc=0
+          timeout --signal=TERM --kill-after=20s 8m \
+            blender -b "$RUNNER_TEMP/input/cugb-campus-integrated.blend" -t 4 --debug-cycles \
+              --python-exit-code 1 --python "$KIT/cugb_oidn_probe.py" -- render \
+              --camera "$KIT/render_cugb_flythrough.py" --blend-sha "$MODEL_SHA256" \
+              --width 640 --height 360 --frame 646 --samples "$SAMPLES" --threads 4 --out "$probe" \
+              > "$RUNNER_TEMP/oidn-probe.log" 2>&1 || rc=$?
+          mkdir -p "$probe"
+          mv "$RUNNER_TEMP/oidn-probe.log" "$probe/blender.log"
+          if ((rc)); then
+            tail -n 14 "$probe/blender.log"
+            exit "$rc"
+          fi
+          /usr/bin/python3 "$KIT/cugb_oidn_probe.py" compare --out "$probe"
+      - name: Find recoverable frames from an earlier attempt of this same run
+        if: github.run_attempt > 1
+        id: prior
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: cugb-recover-shard-${{ matrix.key }}
+          path: ${{ runner.temp }}/recovery-in
+      - name: Restore only same-model camera and profile frames
+        if: steps.prior.outcome == 'success'
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$KIT/cugb_ci_frames.py" restore --work "$RUNNER_TEMP/recovery-in" \
+            --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/work" \
+            --blend-sha "$MODEL_SHA256" --camera-sha "$CAMERA_SHA256" --samples "$SAMPLES"
+      - name: Render actual 1080p frames with one persistent Cycles cache per shard
         env:
           FIRST: ${{ matrix.first }}
           LAST: ${{ matrix.last }}
@@ -180,25 +222,83 @@ jobs:
           set -euo pipefail
           blend="$RUNNER_TEMP/input/cugb-campus-integrated.blend"
           /usr/bin/time -f 'peak_rss_kib %M\nwall_seconds %e' -o "$RUNNER_TEMP/host-metrics.txt" \
+            timeout --signal=TERM --kill-after=40s 135m \
             /usr/bin/python3 "$KIT/render_cugb_jobs.py" render --work "$RUNNER_TEMP/work" \
             --blend "$blend" --script "$KIT/render_cugb_flythrough.py" --baseline-sha256 "$MODEL_SHA256" \
             --start "$FIRST" --end "$LAST" --width 1920 --height 1080 \
-            --samples "$SAMPLES" --threads 4 --batch 20 --native-denoise
-          grep -Eqi '\| Denoising([[:space:]|]|$)' "$RUNNER_TEMP"/work/logs/*.log || {
-            echo "::error::Blender did not log a native Cycles denoising pass."
-            exit 1
-          }
-          /usr/bin/python3 "$KIT/cugb_ci_frames.py" seal --work "$RUNNER_TEMP/work" \
-            --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/sealed"
-          cp "$RUNNER_TEMP/host-metrics.txt" "$RUNNER_TEMP/sealed/"
-          grep -Ei '\| Denoising([[:space:]|]|$)' "$RUNNER_TEMP"/work/logs/*.log \
-            | tail -n 16 > "$RUNNER_TEMP/sealed/native-denoise.log"
+            --samples "$SAMPLES" --threads 4 --batch 64 --native-denoise
           cat "$RUNNER_TEMP/host-metrics.txt"
+      - name: Seal the decoded frame hashes and matching OIDN pixel proof
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$KIT/cugb_ci_frames.py" seal --work "$RUNNER_TEMP/work" \
+            --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/sealed" \
+            --blend-sha "$MODEL_SHA256" --camera-sha "$CAMERA_SHA256" --samples "$SAMPLES" \
+            --proof "$RUNNER_TEMP/oidn-probe/oidn-proof.json"
+          cp "$RUNNER_TEMP/host-metrics.txt" "$RUNNER_TEMP/sealed/"
+          if [[ -f "$RUNNER_TEMP/work/restored-frame-timing.json" ]]; then
+            cp "$RUNNER_TEMP/work/restored-frame-timing.json" "$RUNNER_TEMP/sealed/"
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: cugb-native-shard-${{ matrix.key }}
           path: ${{ runner.temp }}/sealed
           if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Preserve complete native frames even if validation or the render failed
+        if: ${{ failure() && !cancelled() }}
+        id: preserve
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -s "$RUNNER_TEMP/work/render-manifest.json" ]]; then
+            /usr/bin/python3 "$KIT/cugb_ci_frames.py" recover --work "$RUNNER_TEMP/work" \
+              --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/recovery" \
+              --blend-sha "$MODEL_SHA256" --camera-sha "$CAMERA_SHA256" --samples "$SAMPLES"
+          fi
+          if [[ -s "$RUNNER_TEMP/recovery/checkpoint.json" ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() && !cancelled() && steps.preserve.outputs.available == 'true' }}
+        with:
+          name: cugb-recover-shard-${{ matrix.key }}
+          path: ${{ runner.temp }}/recovery
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Save bounded image samples, native evidence and log excerpts
+        if: ${{ always() && !cancelled() }}
+        continue-on-error: true
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 "$KIT/cugb_ci_frames.py" diagnostics --work "$RUNNER_TEMP/work" \
+             --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/diagnostics" \
+             --probe-dir "$RUNNER_TEMP/oidn-probe"
+          if [[ -f "$RUNNER_TEMP/host-metrics.txt" ]]; then
+            cp "$RUNNER_TEMP/host-metrics.txt" "$RUNNER_TEMP/diagnostics/"
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ always() && !cancelled() }}
+        continue-on-error: true
+        with:
+          name: cugb-diagnostics-${{ matrix.key }}
+          path: ${{ runner.temp }}/diagnostics
+          if-no-files-found: warn
           compression-level: 0
           retention-days: 1
           overwrite: true
@@ -240,7 +340,12 @@ jobs:
           out="$RUNNER_TEMP/delivery"
           mkdir "$out"
           name=cugb-campus-flythrough-30s.mp4
-          [[ "$FIRST" == 1 ]] || name=cugb-campus-pilot-2s.mp4
+          case "$RUN_SCOPE" in
+            probe) name=cugb-native-probe-1frame.mp4 ;;
+            pilot) name=cugb-campus-pilot-2s.mp4 ;;
+            full) ;;
+            *) exit 2 ;;
+          esac
           /usr/bin/python3 "$KIT/render_cugb_jobs.py" encode --work "$RUNNER_TEMP/assembled" \
              --start "$FIRST" --end "$LAST" --output "$out/$name" > "$out/ffprobe.json"
           cp "$RUNNER_TEMP/assembled/coverage.json" "$RUNNER_TEMP/assembled/FRAME-SHA256SUMS" "$out/"
@@ -248,7 +353,7 @@ jobs:
           for shard in "$RUNNER_TEMP"/parts/cugb-native-shard-*; do
             key="$(basename "$shard")"
             cp "$shard/host-metrics.txt" "$out/runner-metrics/$key-host.txt"
-            cp "$shard/native-denoise.log" "$out/runner-metrics/$key-denoise.log"
+            cp "$shard/oidn-proof.json" "$out/runner-metrics/$key-oidn-proof.json"
             cp "$shard/frame-timing.json" "$out/runner-metrics/$key-frame-timing.json"
           done
           cp "$RUNNER_TEMP/route-qa/route-verified.json" "$out/route-verified.json"
