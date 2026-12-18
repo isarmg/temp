@@ -132,6 +132,7 @@ from refine_research_east_sign import apply_research_east_sign
 from refine_research_east_upper import apply_research_east_upper
 from refine_grandstand import apply_grandstand, VIEWS as STAND_VIEWS
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
+from refine_east_courts import apply_east_courts
 from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_U
 from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
 from refine_teach11_southeast import apply_teach11_southeast
@@ -597,6 +598,7 @@ def main(a):
     apply_b066_north_door(scene,parent)
     apply_grandstand(scene,parent,data)
     apply_west_track(scene,parent,data)
+    apply_east_courts(scene)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     uncertain["原底图标签"]="中国地质大学校医院"
     uncertain["地图名称"]="未确认楼名"

@@ -59,7 +59,7 @@ blender -b lod/campus-finish/cugb-campus-integrated.blend --python-exit-code 7 \
 
 ### 第24版：西运动场
 
-[看台与跑道鸟瞰](west-field-track.jpg) · [看台](GRANDSTAND-B095.md) · [跑道](WEST-TRACK.md)。新看台保留原占地；波浪棚和分色座席取自校方照片。环形红跑道和足球场标线沿原球场中轴拟合，不是实测或比赛认证，东运动场不动。
+[看台与跑道鸟瞰](west-field-track.jpg) · [看台](GRANDSTAND-B095.md) · [跑道](WEST-TRACK.md)。新看台保留原占地；波浪棚和分色座席取自校方照片。环形红跑道和足球场标线沿原球场中轴拟合，不是实测或比赛认证，东侧主足球场未改；其西邻红底四块绿地见[东操场西侧场地](EAST-FIELD-COURTS.md)。
 
 ### 第23版：教10楼西门与测试楼东门
 
