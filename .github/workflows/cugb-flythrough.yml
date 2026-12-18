@@ -1,0 +1,263 @@
+name: CUGB native flythrough
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/cugb-flythrough/requests/pilot-dc547.json'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "pilot: 60 verified frames; full: 900 frames after pilot review"
+        required: true
+        type: choice
+        default: pilot
+        options: [pilot, full]
+      release_tag:
+        description: "Exact public campus release tag to pin and audit"
+        required: true
+        type: string
+        default: cugb-campus-dc547e8daf4d
+      blend_sha256:
+        description: "Exact SHA-256 of the official cugb-campus-integrated.blend"
+        required: true
+        type: string
+        default: 87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cugb-native-flythrough
+  cancel-in-progress: false
+
+env:
+  MODEL_TAG: ${{ inputs.release_tag || 'cugb-campus-dc547e8daf4d' }}
+  MODEL_SHA256: ${{ inputs.blend_sha256 || '87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829' }}
+  RUN_SCOPE: ${{ inputs.scope || 'pilot' }}
+  CAMERA_SHA256: c5caa111da916fc6a404d6ebe5b710905e2a95b0da1ccbb233ba7086add53d18
+  JOB_SHA256: b629c6af58036abcfe3f1693b55cb03b36091c49febe2bbf903fd6d228020306
+  ARTIFACT_SHA256: 28381117d843dca98319feeb39cb97e6b23683daa559780bf2bf5e115f0af335
+  INSTALL_SHA256: 40a1f46ab0c9691add9b63883d3085b0e5d8391d1207632635201b64256ac5ad
+  BLENDER_ARCHIVE_SHA256: 4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+  SAMPLES: "16"
+  KIT: tools/cugb-flythrough
+
+jobs:
+  prepare:
+    if: github.repository == 'isarmg/temp'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      shards: ${{ steps.ranges.outputs.shards }}
+      first: ${{ steps.ranges.outputs.first }}
+      last: ${{ steps.ranges.outputs.last }}
+    steps:
+      - name: Freeze the public input before any render is allocated
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(curl -fsSL --retry 2 --max-time 30 https://api.github.com/repos/isarmg/temp | jq -r .private)" = false
+          [[ "$MODEL_TAG" =~ ^cugb-campus-[0-9a-f]{12}$ ]]
+          [[ "$MODEL_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          MODEL_URL="https://github.com/isarmg/temp/releases/download/$MODEL_TAG/cugb-campus-integrated.blend"
+          mkdir -p "$RUNNER_TEMP/input"
+          meta="$RUNNER_TEMP/release.json"
+          curl -fsSL --retry 2 --max-time 30 \
+            "https://api.github.com/repos/isarmg/temp/releases/tags/$MODEL_TAG" -o "$meta"
+          jq -e --arg tag "$MODEL_TAG" --arg sha "sha256:$MODEL_SHA256" --arg url "$MODEL_URL" \
+            '.tag_name == $tag and .draft == false and (.published_at != null) and
+             ([.assets[] | select(.name == "cugb-campus-integrated.blend" and
+               .digest == $sha and .browser_download_url == $url)] | length == 1)' "$meta"
+          curl -fsSL --retry 3 --connect-timeout 10 --max-time 180 "$MODEL_URL" \
+            -o "$RUNNER_TEMP/input/cugb-campus-integrated.blend"
+          printf '%s  %s\n' "$MODEL_SHA256" "$RUNNER_TEMP/input/cugb-campus-integrated.blend" | sha256sum -c -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cugb-pinned-input
+          path: ${{ runner.temp }}/input/cugb-campus-integrated.blend
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, same pinned checkout as campus CI
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-4.3.2-linux-x64-4da1c956673c0485
+      - name: Verify pinned camera code and install the pinned Blender archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() { printf '%s  %s\n' "$1" "$2" | sha256sum -c -; }
+          check "$MODEL_SHA256" "$RUNNER_TEMP/input/cugb-campus-integrated.blend"
+          check "$CAMERA_SHA256" "$KIT/render_cugb_flythrough.py"
+          check "$JOB_SHA256" "$KIT/render_cugb_jobs.py"
+          check "$ARTIFACT_SHA256" "$KIT/cugb_ci_frames.py"
+          check "$INSTALL_SHA256" "$KIT/install_render_blender.sh"
+          bash "$KIT/install_render_blender.sh"
+      - name: Check the pinned full native model before allocating shards
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/route-qa"
+          blender -b "$RUNNER_TEMP/input/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 \
+            --python "$KIT/render_cugb_flythrough.py" -- --baseline-sha256 "$MODEL_SHA256" \
+            --audit "$RUNNER_TEMP/route-qa/route-verified.json" --stills "$RUNNER_TEMP/route-qa/stills" \
+            --keyframes 1 265 443 484 599 646 900 \
+            --width 768 --height 432 --samples "$SAMPLES" --threads 4 --native-denoise
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cugb-route-qa
+          path: ${{ runner.temp }}/route-qa
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+      - name: Define exactly one 60-frame pilot or fifteen 60-frame shards
+        id: ranges
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 - <<'PY'
+          import json, os
+          scope=os.environ["RUN_SCOPE"]
+          assert scope in {"pilot","full"}
+          first,last = (591,650) if scope=="pilot" else (1,900)
+          shards=[dict(first=i,last=min(i+59,last),key=f"{i:04d}")
+                  for i in range(first,last+1,60)]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write(f"first={first}\nlast={last}\n")
+              f.write("shards="+json.dumps(shards,separators=(",",":"))+"\n")
+          PY
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include: ${{ fromJSON(needs.prepare.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, same pinned checkout as campus CI
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: cugb-pinned-input
+          path: ${{ runner.temp }}/input
+      - uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3, shared with campus CI
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-4.3.2-linux-x64-4da1c956673c0485
+      - name: Verify pinned code, Blender archive and model
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() { printf '%s  %s\n' "$1" "$2" | sha256sum -c -; }
+          check "$MODEL_SHA256" "$RUNNER_TEMP/input/cugb-campus-integrated.blend"
+          check "$CAMERA_SHA256" "$KIT/render_cugb_flythrough.py"
+          check "$JOB_SHA256" "$KIT/render_cugb_jobs.py"
+          check "$ARTIFACT_SHA256" "$KIT/cugb_ci_frames.py"
+          check "$INSTALL_SHA256" "$KIT/install_render_blender.sh"
+          bash "$KIT/install_render_blender.sh"
+          if ! /usr/bin/python3 -c 'from PIL import Image' || [[ ! -x /usr/bin/time ]]; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends python3-pil time
+          fi
+      - name: Render actual 1080p frames on CPU
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          blend="$RUNNER_TEMP/input/cugb-campus-integrated.blend"
+          /usr/bin/time -f 'peak_rss_kib %M\nwall_seconds %e' -o "$RUNNER_TEMP/host-metrics.txt" \
+            /usr/bin/python3 "$KIT/render_cugb_jobs.py" render --work "$RUNNER_TEMP/work" \
+            --blend "$blend" --script "$KIT/render_cugb_flythrough.py" --baseline-sha256 "$MODEL_SHA256" \
+            --start "$FIRST" --end "$LAST" --width 1920 --height 1080 \
+            --samples "$SAMPLES" --threads 4 --batch 20 --native-denoise
+          grep -Eqi '\| Denoising([[:space:]|]|$)' "$RUNNER_TEMP"/work/logs/*.log || {
+            echo "::error::Blender did not log a native Cycles denoising pass."
+            exit 1
+          }
+          /usr/bin/python3 "$KIT/cugb_ci_frames.py" seal --work "$RUNNER_TEMP/work" \
+            --first "$FIRST" --last "$LAST" --out "$RUNNER_TEMP/sealed"
+          cp "$RUNNER_TEMP/host-metrics.txt" "$RUNNER_TEMP/sealed/"
+          grep -Ei '\| Denoising([[:space:]|]|$)' "$RUNNER_TEMP"/work/logs/*.log \
+            | tail -n 16 > "$RUNNER_TEMP/sealed/native-denoise.log"
+          cat "$RUNNER_TEMP/host-metrics.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cugb-native-shard-${{ matrix.key }}
+          path: ${{ runner.temp }}/sealed
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true
+
+  package:
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, same pinned checkout as campus CI
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: cugb-native-shard-*
+          path: ${{ runner.temp }}/parts
+          merge-multiple: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: cugb-route-qa
+          path: ${{ runner.temp }}/route-qa
+      - name: Verify coverage and decode the final H.264 stream
+        env:
+          FIRST: ${{ needs.prepare.outputs.first }}
+          LAST: ${{ needs.prepare.outputs.last }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! /usr/bin/python3 -c 'from PIL import Image'; then
+            sudo apt-get -qq update
+            sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+          fi
+          printf '%s  %s\n' "$CAMERA_SHA256" "$KIT/render_cugb_flythrough.py" \
+            "$JOB_SHA256" "$KIT/render_cugb_jobs.py" "$ARTIFACT_SHA256" "$KIT/cugb_ci_frames.py" | sha256sum -c -
+          /usr/bin/python3 "$KIT/cugb_ci_frames.py" assemble --work "$RUNNER_TEMP/parts" \
+             --out "$RUNNER_TEMP/assembled" --first "$FIRST" --last "$LAST" \
+             --blend-sha "$MODEL_SHA256" --camera-sha "$CAMERA_SHA256" --samples "$SAMPLES"
+          out="$RUNNER_TEMP/delivery"
+          mkdir "$out"
+          name=cugb-campus-flythrough-30s.mp4
+          [[ "$FIRST" == 1 ]] || name=cugb-campus-pilot-2s.mp4
+          /usr/bin/python3 "$KIT/render_cugb_jobs.py" encode --work "$RUNNER_TEMP/assembled" \
+             --start "$FIRST" --end "$LAST" --output "$out/$name" > "$out/ffprobe.json"
+          cp "$RUNNER_TEMP/assembled/coverage.json" "$RUNNER_TEMP/assembled/FRAME-SHA256SUMS" "$out/"
+          mkdir "$out/runner-metrics"
+          for shard in "$RUNNER_TEMP"/parts/cugb-native-shard-*; do
+            key="$(basename "$shard")"
+            cp "$shard/host-metrics.txt" "$out/runner-metrics/$key-host.txt"
+            cp "$shard/native-denoise.log" "$out/runner-metrics/$key-denoise.log"
+            cp "$shard/frame-timing.json" "$out/runner-metrics/$key-frame-timing.json"
+          done
+          cp "$RUNNER_TEMP/route-qa/route-verified.json" "$out/route-verified.json"
+          (cd "$out" && sha256sum "$name" > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cugb-native-flythrough-${{ env.RUN_SCOPE }}
+          path: ${{ runner.temp }}/delivery
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+          overwrite: true

@@ -1,0 +1,9 @@
+{
+  "scope": "pilot",
+  "release_tag": "cugb-campus-dc547e8daf4d",
+  "blend_sha256": "87f7fcaea00ebe0186455c62e81704081765b726c150ecd7e439e7c60addd829",
+  "frames": [
+    591,
+    650
+  ]
+}
