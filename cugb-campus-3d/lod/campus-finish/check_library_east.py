@@ -9,6 +9,7 @@ import bpy
 import bmesh
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refine_library_east_entry import MASK as ENTRY_MASK, entry_removes
 from refine_library_east import COL, MASK, OLD, PREFIX, APERTURES, ROWS, DOOR, JOINT, frame
 
 
@@ -56,10 +57,12 @@ def check_library_east(scene):
             counts[side]+=1
         totals.append(counts)
         ev=old.evaluated_get(dg)
+        hidden=sum(entry_removes(sum((old.matrix_local @ p.co for p in old.data.vertices[k:k+8]),Vector())/8,u,v,x)
+                   for k in range(0,len(old.data.vertices),8)) if old.modifiers.get(ENTRY_MASK) else 0
         assert not any(p.co.dot(u)>0 and p.co.dot(v)<0 for p in ev.data.vertices),label
         if label!="侧墙窗台":
             retained=2*counts[1] if west is not None else sum(counts[:2])
-            assert len(ev.data.vertices)==8*retained,(label,counts)
+            assert len(ev.data.vertices)==8*(retained-hidden),(label,counts)
     assert totals[0]==totals[4]==totals[5]==[56,28,28]
     assert [sum(c[j] for c in totals[1:4]) for j in range(3)]==totals[0]
     for name in ("馆名字墙","弓窗","中厅镀膜分片","图书馆金属字","门厅扇","大阶翼墙","背侧示意暗框"):

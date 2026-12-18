@@ -26,6 +26,7 @@ from refine_zhongbei import refine_zhongbei
 from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
 from facade_landmarks import apply_facades
 from refine_library_east import apply_library_east
+from refine_library_east_entry import apply_library_east_entry
 from refine_library_west import apply_library_west
 from refine_library_returns import apply_library_returns
 from refine_library_terrace import apply_library_terrace
@@ -493,6 +494,7 @@ def main(a):
     bpy.context.view_layer.update()
     apply_library_east(scene)
     apply_library_west(scene)
+    apply_library_east_entry(scene)
     apply_library_returns(scene)
     apply_library_terrace(scene)
     apply_library_north(scene)

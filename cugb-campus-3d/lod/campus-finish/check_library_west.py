@@ -9,6 +9,7 @@ import bmesh
 from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refine_library_east_entry import MASK as ENTRY_MASK, entry_removes
 from refine_library_west import COL, PREFIX, SCREEN, MASK, EAST_MASK, OLD, frame
 from refine_library_east import APERTURES, ROWS, DOOR, JOINT
 
@@ -54,9 +55,11 @@ def check_library_west(scene):
                 assert kept==(side!=0)
         totals.append(counts)
         ev=ob.evaluated_get(dg)
+        hidden=sum(entry_removes(sum((ob.matrix_local @ p.co for p in ob.data.vertices[k:k+8]),Vector())/8,u,v,x)
+                   for k in range(0,len(ob.data.vertices),8)) if ob.modifiers.get(ENTRY_MASK) else 0
         assert all(q.co.dot(v)>0 for q in ev.data.vertices),label
         if label!='侧墙窗台':
-            assert len(ev.data.vertices)==8*(counts[1]+counts[3])
+            assert len(ev.data.vertices)==8*(counts[1]+counts[3]-hidden)
     assert totals[0]==totals[4]==totals[5]==[28]*4
     assert [sum(t[j] for t in totals[1:4]) for j in range(4)]==[28]*4
     def world(d,a,h):

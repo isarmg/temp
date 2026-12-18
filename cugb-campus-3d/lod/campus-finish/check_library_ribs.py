@@ -6,6 +6,7 @@ from mathutils import Vector
 import bpy
 import bmesh
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refine_library_east_entry import MASK as ENTRY_MASK, entry_removes
 from refine_library_ribs import (COL, PREFIX, FRONT, WALL, RISE, STARTS, WIDTH, END, BASE,
                                  TOP, OUTER, SLOTS, COUNTS, NORTH, frame, OLD)
 from refine_library_west import EAST_MASK, MASK as WEST_MASK
@@ -99,7 +100,13 @@ def check_library_ribs(scene):
     # windows sit behind the backing, and 16 original west windows stay exposed.
     for key in OLD:
         ob = scene.objects["B016 · "+key]
-        assert [m.name for m in ob.modifiers if m.type=="MASK"]==[EAST_MASK,WEST_MASK]
+        expected=[EAST_MASK,WEST_MASK]
+        if bpy.data.collections.get("B016 · 图书馆 | 东侧玻璃雨棚与凹入口") and any(
+            entry_removes(sum((ob.matrix_local@p.co for p in ob.data.vertices[k:k+8]),Vector())/8,u,v,x)
+            for k in range(0,len(ob.data.vertices),8)
+        ):
+            expected.append(ENTRY_MASK)
+        assert [m.name for m in ob.modifiers if m.type=="MASK"]==expected
         assert ob.parent==root and ob.visible_get() and not ob.hide_render
         pts = [ob.matrix_local @ p.co for p in ob.evaluated_get(dg).data.vertices]
         assert max(-q.dot(u)-x for q in pts)<.446

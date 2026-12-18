@@ -114,6 +114,7 @@ from refine_dorm18_eave import BANDS, HIDE, INFILL, SHAPE, SWITCH
 from check_health_north import check_health_north
 from check_library_west import check_library_west
 from check_library_east import check_library_east
+from check_library_east_entry import check_library_east_entry
 from check_library_returns import check_library_returns
 from check_library_terrace import check_library_terrace
 from check_library_north import check_library_north
@@ -294,6 +295,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B021_east"]=check_dorm17_east(exterior,active_layers)
     readback["B016_wings"]=check_library_west(exterior)
     readback["B016_east"]=check_library_east(exterior)
+    readback["B016_east_entry"]=check_library_east_entry(exterior)
     readback["B016_returns"]=check_library_returns(exterior)
     readback["B016_terrace"]=check_library_terrace(exterior)
     readback["B016_north"]=check_library_north(exterior)
