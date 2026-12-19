@@ -43,7 +43,7 @@ PARTIAL = {
     "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md", "南院宽檐与学院牌、东侧窗列；转角外开窗和步道、北面西短翼三组低窗；不补东侧入口"),
     "B010": ("RESEARCH.md / RESEARCH-GARDEN.md", "南面、东侧近处三组下部深窗及两侧种植分区已核；北墙、东侧远段和上部未核"),
     "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
-    "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md / TEACH4-WING-ENTRY.md", "南临路小门上双格窗，东南近角窗和勒脚，北凹坡道及落水管，西短面六窗轴，西翼朝东侧门有双玻璃扇、雨棚及顺墙石阶；各面未逐跨验收"),
+    "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md / TEACH4-WING-ENTRY.md / TEACH4-SOUTH-NARROW.md", "南临路小门上双格窗及同轴三扇浅龛窄窗，东南近角窗和勒脚，北凹坡道及落水管，西短面六窗轴，西翼朝东侧门有双玻璃扇、雨棚及顺墙石阶；各面未逐跨验收"),
     "B065": ("HISTORY-MUSEUM.md / HISTORY-MUSEUM-EAST.md / HISTORY-MUSEUM-NORTH.md", "西面门牌与坡道；东面五组窗及玻璃雨篷，北短面局部横窗；南墙、屋面未核"),
 }
 ACTIVE = {}
