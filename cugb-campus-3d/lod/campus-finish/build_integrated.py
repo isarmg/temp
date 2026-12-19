@@ -99,6 +99,7 @@ from refine_teach4_north_drain import apply_teach4_north_drain
 from refine_teach4_wing_entry import apply as apply_teach4_wing_entry
 from refine_teach4_south_narrow import apply_teach4_south_narrow
 from refine_teach3_west import apply_teach3_west
+from refine_teach3_math_canopy import apply_teach3_math_canopy
 from refine_teaching_1 import apply_teaching_1, VIEWS as TEACHING_1_VIEWS
 from refine_teach1_west import apply_teach1_west
 from refine_yifu import apply_yifu, YIFU_VIEWS
@@ -526,6 +527,7 @@ def main(a):
     scene["教12楼和教14楼新增网格"]=sum(r["objects"] for r in studies.values())
     scene["教12楼与教14楼门牌"]="按全景判读楼号，用简化笔画表现；不代表实景字体。"
     signs=apply_east_signs(parent,data)
+    apply_teach3_math_canopy(scene,parent,data)
     apply_east_gate_letters(scene)
     scene["字牌细化索引"]="东门校名两翼 / B008 教3楼入口"
     scene["字牌细化对象数"]=len(signs.all_objects)

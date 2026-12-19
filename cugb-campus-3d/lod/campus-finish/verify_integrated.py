@@ -148,6 +148,7 @@ from refine_teach4_wing_entry import check as check_teach4_wing_entry
 from refine_teach4_south_narrow import check_teach4_south_narrow
 from check_teach3_west import check_teach3_west
 from refine_teach3_west import MARK as TEACH3_WEST_MARK
+from refine_teach3_math_canopy import check_teach3_math_canopy, MARK as TEACH3_MATH_CANOPY_MARK
 from check_zhongbei_approach_road import check_zhongbei_approach_road
 from check_dorm19_vehicle_entry import check_dorm19_vehicle_entry
 from check_zhongbei_gate import check_zhongbei_gate
@@ -311,6 +312,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B029_south_narrow"]=check_teach4_south_narrow(exterior,active_layers)
     readback["B023_north_stone"]=check_conference_north(exterior)
     readback["B008_west"]=check_teach3_west(exterior,active_layers)
+    readback["B008_math_canopy"]=check_teach3_math_canopy(exterior,active_layers)
     readback["B007_west"]=check_teach1_west(exterior,active_layers)
     readback["B010_east_upper"]=check_research_east_upper(exterior,active_layers)
     readback["B021_east"]=check_dorm17_east(exterior,active_layers)
@@ -465,7 +467,7 @@ for code,map_id in teaching_ids.items():
     assert all(o.hide_render and o.hide_viewport for o in root.children
                if o.type=="MESH" and o not in detail and o not in west_objs
                and not (code=="B008" and o.name in bpy.data.collections["B008 · 教3楼东翼与北端转角"].all_objects)
-               and not (code=="B008" and o.get(TEACH3_WEST_MARK))
+               and not (code=="B008" and (o.get(TEACH3_WEST_MARK) or o.get(TEACH3_MATH_CANOPY_MARK)))
                and not (code=="B011" and (o.get(NORTH_SIGN_MARK) or o.get(EAST_GALLERY_MARK) or o.get(SOUTH_TEACH13_MARK))))
 assert len(parts)==sum(teaching_counts.values())
 with gzip.open(a.layers,"rt") as f:
