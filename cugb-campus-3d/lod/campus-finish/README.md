@@ -30,6 +30,8 @@
 
 第 37 版按实地说明细分[东北门两排平房与中间通道](NE-GATE-LOW-ROWS.md)，在[北排以北原小路](NE-GATE-PARCEL-STRIP.md)补了部分快递棚与取件架，未猜画尽头三间未定位建筑。更新[校史馆前和学10的银杏](GINKGO-PLACEMENT-REFINEMENT.md)。
 
+[成府路东口西侧两幅道路校准](CHENGFU-APPROACH.md)：只更新影像边线清楚的取样段和相邻回接，分开保留南、北两幅车行铺面及中央间隔。
+
 ## 可复现构建
 
 在 `cugb-campus-3d` 下运行。默认只输出可编辑 Blender 文件，不渲染静态图：
@@ -68,7 +70,7 @@ blender -b lod/campus-finish/cugb-campus-integrated.blend --python-exit-code 7 \
 
 ### 第22版：阶梯教室、东1/东2通道和冬旭广场
 
-- [老阶梯教室](LECTURE-HALL-B020.md)：重建[南面窗带](lecture-south.jpg)和[西面角门](lecture-west.jpg)。北东侧留低细节。
+- [老阶梯教室](LECTURE-HALL-B020.md)：重建[南面窗带](lecture-south.jpg)和[西面角门](lecture-west.jpg)。北侧后续以[两向实景补核六组窗](LECTURE-HALL-NORTH.md)；东侧未核。
 - [东1与东2](EAST-PAIR-2026.md)：以校方2026年9月改造后资料做新通道和相对外立面，见[实渲](east-passage-2026.jpg)。另按同批实照精修[东2北长墙](B059-NORTH-2026.md)，不改通道和屋顶。
 - [毛泽东像和石台](DONGXU-STATUE.md)依正、斜两面公开全景重做衣摆、台座和前阶，并保留旧稿作为对照，见[广场实渲](dongxu-statue.jpg)。另修正[25栋粗模接地](ROUGH-EVIDENCE.md)，原屋顶、占地和已有建筑名称不变。
 

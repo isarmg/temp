@@ -140,6 +140,7 @@ from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_
 from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
 from refine_teach11_southeast import apply_teach11_southeast
 from refine_lecture_hall import apply_lecture_hall, VIEWS as LECTURE_VIEWS
+from refine_lecture_north import apply_lecture_north, VIEWS as LECTURE_NORTH_VIEWS
 from refine_zhongbei_gate import apply_zhongbei_gate
 from refine_zhongbei_ginkgos import apply_zhongbei_ginkgos
 from refine_zhongbei_gate_hardware import apply_zhongbei_gate_hardware
@@ -149,6 +150,7 @@ from refine_museum_ginkgo_crowns import apply_museum_ginkgo_crowns
 from refine_ne_gate_low_rows import apply_ne_gate_low_rows
 from refine_ne_gate_parcel_strip import apply_ne_gate_parcel_strip
 from refine_scope_correction import remove_exterior
+from refine_chengfu_north_approach import apply_chengfu_north_approach
 from refine_dongxu_sward import apply_dongxu_sward
 from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
@@ -439,7 +441,7 @@ def studio(scene,parent,data):
        "b008-info-signs":still("字牌 · 信息工程学院入口",(493.2,143.3,1.77),(496.2,151.13,2.14),65)
     }
     for group in (TEACHING_VIEWS,DINING_VIEWS,RESEARCH_VIEWS,
-                  TEACHING_24_VIEWS,TEACHING_1_VIEWS,YIFU_VIEWS,TEACHING_5_VIEWS,DORM_VIEWS,CANTEEN_VIEWS,TEACHING13_WEST_VIEWS,DORM17_VIEWS,DORM18_VIEWS,DORM19_VIEWS,RESEARCH_GARDEN_VIEWS,TEACHING_CORNER_VIEWS,TEACHING24_END_VIEWS,TEACH2_CORNER_VIEWS,SOUTH_DORM_VIEWS,HEALTH_VIEWS,LECTURE_VIEWS,DONGXU_VIEWS,EAST_PAIR_VIEWS,EAST1_CORNER_VIEWS,B025_VIEWS,STAND_VIEWS,WEST_TRACK_VIEWS,TEACH12_SIGN_VIEWS,EAST1_ROSE_VIEWS,MIAOYUAN_VIEWS):
+                  TEACHING_24_VIEWS,TEACHING_1_VIEWS,YIFU_VIEWS,TEACHING_5_VIEWS,DORM_VIEWS,CANTEEN_VIEWS,TEACHING13_WEST_VIEWS,DORM17_VIEWS,DORM18_VIEWS,DORM19_VIEWS,RESEARCH_GARDEN_VIEWS,TEACHING_CORNER_VIEWS,TEACHING24_END_VIEWS,TEACH2_CORNER_VIEWS,SOUTH_DORM_VIEWS,HEALTH_VIEWS,LECTURE_VIEWS,LECTURE_NORTH_VIEWS,DONGXU_VIEWS,EAST_PAIR_VIEWS,EAST1_CORNER_VIEWS,B025_VIEWS,STAND_VIEWS,WEST_TRACK_VIEWS,TEACH12_SIGN_VIEWS,EAST1_ROSE_VIEWS,MIAOYUAN_VIEWS):
         views.update({key:still(*pose) for key,pose in group.items()})
     face10=teaching10_face(data)
     views["teach10-west"]=still(B033_VIEW,face10.p(TEACH10_U+4.2,9.9,2.33),face10.p(TEACH10_U+1.70,.25,4.02),25)
@@ -578,6 +580,7 @@ def main(a):
     apply_health_center(scene,parent,data,full)
     apply_health_north(scene,parent,full)
     apply_lecture_hall(scene,parent,data)
+    apply_lecture_north(scene,parent,data)
     apply_east_pair(scene,parent,data)
     apply_b059_north(scene,parent,data)
     apply_b064_corner(scene,parent,data)
@@ -775,6 +778,7 @@ def main(a):
     scene.render.filepath="//"
     if not a.keep_survey_context:
         remove_exterior(scene)
+    apply_chengfu_north_approach(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
@@ -801,7 +805,7 @@ def main(a):
             street_preview_filter(scene)
             scene.render.image_settings.quality=96
             scene.cycles.use_denoising=False
-        elif k in TEACHING13_WEST_VIEWS or k in DORM17_VIEWS or k in DORM18_VIEWS or k in DORM19_VIEWS or k in RESEARCH_GARDEN_VIEWS or k in TEACHING_CORNER_VIEWS or k in TEACHING24_END_VIEWS or k in TEACH2_CORNER_VIEWS or k in SOUTH_DORM_VIEWS or k in HEALTH_VIEWS or k in LECTURE_VIEWS or k in DONGXU_VIEWS or k in EAST_PAIR_VIEWS or k in EAST1_CORNER_VIEWS or k in B025_VIEWS or k=="teach10-west" or k in STAND_VIEWS or k in WEST_TRACK_VIEWS or k in TEACH12_SIGN_VIEWS or k in EAST1_ROSE_VIEWS or k in MIAOYUAN_VIEWS:
+        elif k in TEACHING13_WEST_VIEWS or k in DORM17_VIEWS or k in DORM18_VIEWS or k in DORM19_VIEWS or k in RESEARCH_GARDEN_VIEWS or k in TEACHING_CORNER_VIEWS or k in TEACHING24_END_VIEWS or k in TEACH2_CORNER_VIEWS or k in SOUTH_DORM_VIEWS or k in HEALTH_VIEWS or k in LECTURE_VIEWS or k in LECTURE_NORTH_VIEWS or k in DONGXU_VIEWS or k in EAST_PAIR_VIEWS or k in EAST1_CORNER_VIEWS or k in B025_VIEWS or k=="teach10-west" or k in STAND_VIEWS or k in WEST_TRACK_VIEWS or k in TEACH12_SIGN_VIEWS or k in EAST1_ROSE_VIEWS or k in MIAOYUAN_VIEWS:
             scene.cycles.use_denoising=False
             scene.render.image_settings.quality=95
         elif k in {"plaza","conference","conference-east"} or k in TEACHING_VIEWS or k in TEACHING_24_VIEWS or k in SIGN_VIEWS:
@@ -818,7 +822,7 @@ if __name__=="__main__":
         LOD/"panorama"/"gym"/"gym-basketball.blend", LOD/"panorama"/"gym"/"gym-other-rooms.blend",
         *([LOD/"panorama"/"gym"/"gym-annex.blend"] if (LOD/"panorama"/"gym"/"gym-annex.blend").is_file() else [])])
     p.add_argument("--out",type=Path,default=LOD/"campus-finish")
-    p.add_argument("--views",nargs="*",choices=["overview","walk","gate","junction","library","sports","plaza","conference","conference-east",*TEACHING_VIEWS,*SIGN_VIEWS,*MUSEUM_VIEWS,*MUSEUM_EAST_VIEWS,*MUSEUM_NORTH_VIEWS,*DINING_VIEWS,*RESEARCH_VIEWS,*TEACHING_24_VIEWS,*TEACHING_1_VIEWS,*YIFU_VIEWS,*TEACHING_5_VIEWS,*DORM_VIEWS,*CANTEEN_VIEWS,*TEACHING13_WEST_VIEWS,*DORM17_VIEWS,*DORM18_VIEWS,*DORM19_VIEWS,*RESEARCH_GARDEN_VIEWS,*TEACHING_CORNER_VIEWS,*TEACHING24_END_VIEWS,*TEACH2_CORNER_VIEWS,*SOUTH_DORM_VIEWS,*HEALTH_VIEWS,*LECTURE_VIEWS,*DONGXU_VIEWS,*EAST_PAIR_VIEWS,*EAST1_CORNER_VIEWS,*B025_VIEWS,"teach10-west",*STAND_VIEWS,*WEST_TRACK_VIEWS,*TEACH12_SIGN_VIEWS,*EAST1_ROSE_VIEWS,*MIAOYUAN_VIEWS,*ADMIN_VIEWS,"street","front","branch","marking"],default=[])
+    p.add_argument("--views",nargs="*",choices=["overview","walk","gate","junction","library","sports","plaza","conference","conference-east",*TEACHING_VIEWS,*SIGN_VIEWS,*MUSEUM_VIEWS,*MUSEUM_EAST_VIEWS,*MUSEUM_NORTH_VIEWS,*DINING_VIEWS,*RESEARCH_VIEWS,*TEACHING_24_VIEWS,*TEACHING_1_VIEWS,*YIFU_VIEWS,*TEACHING_5_VIEWS,*DORM_VIEWS,*CANTEEN_VIEWS,*TEACHING13_WEST_VIEWS,*DORM17_VIEWS,*DORM18_VIEWS,*DORM19_VIEWS,*RESEARCH_GARDEN_VIEWS,*TEACHING_CORNER_VIEWS,*TEACHING24_END_VIEWS,*TEACH2_CORNER_VIEWS,*SOUTH_DORM_VIEWS,*HEALTH_VIEWS,*LECTURE_VIEWS,*LECTURE_NORTH_VIEWS,*DONGXU_VIEWS,*EAST_PAIR_VIEWS,*EAST1_CORNER_VIEWS,*B025_VIEWS,"teach10-west",*STAND_VIEWS,*WEST_TRACK_VIEWS,*TEACH12_SIGN_VIEWS,*EAST1_ROSE_VIEWS,*MIAOYUAN_VIEWS,*ADMIN_VIEWS,"street","front","branch","marking"],default=[])
     p.add_argument("--keep-survey-context",action="store_true",help="temporary input for full legacy verification, not the delivered campus scene")
     p.add_argument("--width",type=int,default=1140)
     p.add_argument("--samples",type=int,default=40)
