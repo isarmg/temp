@@ -71,3 +71,39 @@ def check(scene):
 
 if __name__=="__main__":
     print("B036 fixed alignment:",check(bpy.context.scene))
+
+
+def check_north_west_ribs(scene,layers):
+    from refine_dining_b036 import Facade, NORTH_WEST_RIBS as ribs, NORTH_WEST_SPLIT as split, NORTH_WEST_HEAD as cap, NORTH_WEST_GROUP as mark
+    from check_teach2_north import bvh
+    row=next(r for r in layers["buildings"] if r["archive_code"]=="B036")
+    assert row["key"]=="w627109330"
+    ring=row["polygon"][0]; e=Facade(ring[0],ring[7])
+    assert 49.2<e.length<49.3 and e.n.y>.999
+    owner,=(o for o in scene.objects if o.get("档案编号")=="B036")
+    obs=[o for o in owner.children_recursive if o.name.startswith(mark)]
+    assert len(obs)==5,[(o.name,len(o.data.vertices)) for o in obs]
+    assert not any(o.name.startswith("北面侧段 · 淡石竖向隔垛") for o in owner.children_recursive)
+    assert all(o.type=="MESH" and not o.hide_render and not o.get("档案编号") for o in obs)
+    cast=bvh(obs)
+    gets=lambda u,z: cast(e.point(u,1.2,z),-e.n,1.4)
+    def surf(u,z,fragment,expected=None):
+        hit,o=gets(u,z)
+        assert o and fragment in o.name,(u,z,hit,o.name if o else None)
+        if expected is not None: assert abs((hit-e.point(u,0,z)).dot(e.n)-expected)<7e-5
+    for j,u in enumerate(ribs):
+        assert gets(u,9.15)==(None,None)
+        for z in (.15,1.7,4.8,7.8):
+            if j in split and z>.536:
+                surf(u,z,"凹缝暗底",.282)
+                surf(u-.14,z,"双面浅石竖肋",.351)
+                surf(u+.14,z,"双面浅石竖肋",.351)
+            elif j in split:surf(u,z,"浅石肋基脚",.351)
+            else:surf(u,z,"浅石竖肋",.351)
+        surf(u,cap+.1,"滴水挑檐",.652)
+    assert gets(18.0,cap+.1)==(None,None)
+    assert gets(e.length+.25,cap+.1)==(None,None)
+    return {"editable_meshes":len(obs),"low_ribs":len(ribs),"recessed_panel_seams":len(split),
+            "section_rays":56,"seam_recess_m_model_only":.069,
+            "old_north_glazing_groups_retained":sum(o.name.startswith("北面侧段 · 青灰组合窗") for o in owner.children_recursive),
+            "separate_northwest_rib_eave":True}

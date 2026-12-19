@@ -17,7 +17,7 @@ from qc_street import check as check_street
 from qc_history_museum import check as check_museum
 from qc_history_museum_east import check_museum_east
 from qc_history_museum_north import check_museum_north
-from check_dining_b036 import check as check_dining
+from check_dining_b036 import check as check_dining, check_north_west_ribs
 from check_research import check_research
 from check_research_east_upper import check_research_east_upper
 from check_teaching_24 import check as check_teaching_24
@@ -285,6 +285,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["qiuzhen_west_mouth"]=verify_qiuzhen_west_mouth(exterior)
     readback["qiuzhen_b066_frontage"]=verify_qiuzhen_b066_frontage(exterior)
     readback["dining_north_access"]=verify_dining_north_access(exterior)
+    readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B024_south_lawn_edge"]=check_dorm9_lawn_edge(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
@@ -465,6 +466,7 @@ for code,map_id in teaching_ids.items():
 assert len(parts)==sum(teaching_counts.values())
 with gzip.open(a.layers,"rt") as f:
     layers=json.load(f)
+    dining["north_west_ribs"]=check_north_west_ribs(exterior,layers)
     studies=check_teaching(exterior,layers,expected_rooms=a.rooms)
     museum=check_museum(exterior,layers,expected_rooms=a.rooms)
     museum["east_facade"]=check_museum_east(exterior)

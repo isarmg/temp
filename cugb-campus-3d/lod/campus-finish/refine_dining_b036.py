@@ -151,10 +151,57 @@ def north_portal(b,e,g,m,font):
     for u in (20.0,25.34,30.67,36.01,41.34,46.65):
         for z in (2.5,6.2,9.9,13.6):
             window(e,b,m,u,z,3.56,1.82,"北面侧段 · 青灰组合窗",3,d=.177)
-        e.box(b,"北面侧段 · 淡石竖向隔垛",m["cement"],u+2.2,.130,7.15,.86,.28,14.34)
+    north_west_ribs(b,e,m)
     for z in (4.04,7.70,11.40,15.32):
         e.box(b,"北面 · 装修外包连贯楼带",m["cement"],(L+18)*.5,.116,z,L-18,.241,.25)
 
+
+# North wall i7 runs rightwards (west) from the signed north entry.
+# 101/b resolves the low ribs; 100/f binds the same line to the brick core.
+NORTH_WEST_RIBS=(22.20,27.54,32.87,38.21,43.54,48.85)
+NORTH_WEST_SPLIT=(0,2,3)
+NORTH_WEST_HEAD=8.18
+NORTH_WEST_GROUP="北墙西段 · "
+
+def north_west_ribs(b,e,m):
+    for j,u in enumerate(NORTH_WEST_RIBS):
+        def add(label,mat,x,z,w,h,d0,d1):
+            e.box(b,NORTH_WEST_GROUP+label,m[mat],x,(d0+d1)*.5,z,w,d1-d0,h)
+        if j in NORTH_WEST_SPLIT:
+            # Back face and flanks are separate meshes with real depth difference.
+            add("浅石肋基脚","cement",u,.288,.86,.496,.035,.351)
+            add("凹缝暗底","louver",u,(.536+NORTH_WEST_HEAD)*.5,.052,
+                NORTH_WEST_HEAD-.536,.178,.282)
+            for k in (-1,1):
+                add("双面浅石竖肋","cement",u+k*.228,(.536+NORTH_WEST_HEAD)*.5,
+                    .404,NORTH_WEST_HEAD-.536,.035,.351)
+        else:
+            add("浅石竖肋","cement",u,(.04+NORTH_WEST_HEAD)*.5,.86,
+                NORTH_WEST_HEAD-.04,.035,.351)
+    xa,xb=19.96,e.length-.045
+    e.box(b,NORTH_WEST_GROUP+"贯通深灰滴水挑檐",m["louver"],(xa+xb)*.5,.324,
+          NORTH_WEST_HEAD+.086,xb-xa,.656,.203)
+
+def extend_north_west_ribs(scene,layers):
+    """Apply the identical newly built subassembly to a previously verified blend."""
+    _,Batches,_=deps()
+    row=next(r for r in layers["buildings"] if r["archive_code"]=="B036")
+    e=Facade(row["polygon"][0][0],row["polygon"][0][7])
+    owner,=(ob for ob in scene.objects if ob.get("档案编号")=="B036")
+    old,=(o for o in owner.children_recursive if o.name.startswith("北面侧段 · 淡石竖向隔垛"))
+    group,=old.users_collection
+    cement,=old.data.materials
+    louver=next(o for o in group.objects if o.name.startswith("北门顶上 · 深灰连续滴水挑沿")).data.materials[0]
+    bpy.data.objects.remove(old,do_unlink=True)
+    b=Batches(group)
+    north_west_ribs(b,e,{"cement":cement,"louver":louver})
+    new=b.flush()
+    for ob in new:
+        world=ob.matrix_world.copy()
+        ob.parent=owner
+        ob.matrix_parent_inverse=owner.matrix_world.inverted()
+        ob.matrix_world=world
+    return new
 
 def east_elevation(b,e,m):
     L=e.length
