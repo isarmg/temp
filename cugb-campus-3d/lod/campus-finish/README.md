@@ -69,7 +69,7 @@ blender -b lod/campus-finish/cugb-campus-integrated.blend --python-exit-code 7 \
 ### 第22版：阶梯教室、东1/东2通道和冬旭广场
 
 - [老阶梯教室](LECTURE-HALL-B020.md)：重建[南面窗带](lecture-south.jpg)和[西面角门](lecture-west.jpg)。北东侧留低细节。
-- [东1与东2](EAST-PAIR-2026.md)：以校方2026年9月改造后资料做新通道和相对外立面，见[实渲](east-passage-2026.jpg)。不猜删附近旧房足迹。
+- [东1与东2](EAST-PAIR-2026.md)：以校方2026年9月改造后资料做新通道和相对外立面，见[实渲](east-passage-2026.jpg)。另按同批实照精修[东2北长墙](B059-NORTH-2026.md)，不改通道和屋顶。
 - [毛泽东像和石台](DONGXU-STATUE.md)依正、斜两面公开全景重做衣摆、台座和前阶，并保留旧稿作为对照，见[广场实渲](dongxu-statue.jpg)。另修正[25栋粗模接地](ROUGH-EVIDENCE.md)，原屋顶、占地和已有建筑名称不变。
 
 ### 第21版：社区卫生服务中心
