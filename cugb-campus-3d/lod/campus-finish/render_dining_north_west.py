@@ -18,6 +18,17 @@ def render(dest):
     print("B036",json.dumps(check_north_west_ribs(scene,layers)),flush=True)
     a=next(x for x in layers["buildings"] if x["archive_code"]=="B036")["polygon"][0]
     e=Facade(a[0],a[7])
+    # Keep unrelated buildings and old lights from occluding this vignette.
+    root, = (ob for ob in scene.objects if ob.get("档案编号")=="B036")
+    include={root,*root.children_recursive}
+    for obj in scene.objects:
+        if obj not in include:
+            obj.hide_render=True
+    bpy.ops.mesh.primitive_plane_add(size=90,location=e.point(28.7,5.5,.084))
+    ground=bpy.context.object
+    material=bpy.data.materials.new("仅渲染：B036中性地面")
+    material.diffuse_color=(.43,.41,.36,1)
+    ground.data.materials.append(material)
     sun=bpy.data.lights.new("B036 局部暖光","SUN");sun.angle=radians(7);sun.energy=2.1
     lamp=bpy.data.objects.new("B036 局部暖光",sun);scene.collection.objects.link(lamp)
     lamp.rotation_euler=Vector((.58,-.63,-.54)).to_track_quat('-Z','Y').to_euler()
@@ -32,7 +43,7 @@ def render(dest):
     cam.data.clip_end=300
     cam.data.lens=27.5
     scene.render.engine="CYCLES";scene.cycles.samples=56;scene.cycles.use_denoising=False
-    scene.render.resolution_percentage=100
+    scene.render.resolution_percentage=100;scene.render.use_border=False
     scene.render.resolution_x,scene.render.resolution_y=1140,750
     scene.render.image_settings.file_format="PNG"
     scene.render.filepath=str(Path(dest).resolve())

@@ -166,6 +166,7 @@ from check_dorm16_9 import check_dorm16_9
 from build_integrated import SOUTH_DORM_VIEWS, HEALTH_VIEWS, LECTURE_VIEWS, DONGXU_VIEWS, EAST_PAIR_VIEWS, B025_VIEWS, B033_VIEW, STAND_VIEWS, WEST_TRACK_VIEWS, TEACH12_SIGN_VIEWS, EAST1_ROSE_VIEWS
 from check_teach2_corner import study_teach2_corner
 from refine_teach2_corner import VIEW as TEACH2_CORNER_VIEW
+from refine_teach2_sw_stair import check_teach2_sw_stair
 from check_teaching13_west import check_teaching13_west
 from refine_teaching13_west import SCOPE as B011_WEST_SCOPE, VIEWS as TEACHING13_WEST_VIEWS
 from check_canteens import check_canteens
@@ -301,6 +302,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B009_west"]=check_teach2_west(exterior,active_layers)
     readback["B009_nw_wing"]=check_teach2_nw_wing(exterior,active_layers)
     readback["B009_ne_wing"]=check_teach2_ne_wing(exterior,active_layers)
+    readback["B009_sw_stair"]=check_teach2_sw_stair(exterior,active_layers)
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
     readback["B029_north"]=check_teach4_north(exterior,active_layers)
     readback["B029_north_drain"]=check_teach4_north_drain(exterior,active_layers)

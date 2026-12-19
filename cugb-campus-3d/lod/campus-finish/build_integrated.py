@@ -190,6 +190,7 @@ from refine_dorm19_east_inner_ledge_correction import apply_dorm19_east_inner_le
 from refine_teach2_north import apply_teach2_north
 from refine_teach2_nw_wing import apply_teach2_nw_wing
 from refine_teach2_ne_wing import apply_teach2_ne_wing
+from refine_teach2_sw_stair import apply_teach2_sw_stair
 from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
 from refine_dorm19_vehicle_entry import apply_dorm19_vehicle_entry
@@ -646,6 +647,7 @@ def main(a):
     apply_teach2_west(scene,parent,data)
     apply_teach2_nw_wing(scene,parent,data)
     apply_teach2_ne_wing(scene,parent,data)
+    apply_teach2_sw_stair(scene,parent,data)
     apply_dorm16(scene,parent,data)
     apply_dorm9(scene,parent,data)
     apply_dorm15(scene,parent,data)
