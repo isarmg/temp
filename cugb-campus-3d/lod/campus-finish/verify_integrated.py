@@ -66,6 +66,8 @@ from check_teach10 import check_teach10
 from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
 from check_b059_north import check_b059_north
+from check_b064_corner import check_b064_corner
+from refine_b064_corner import VIEWS as EAST1_CORNER_VIEWS
 from check_lecture_hall import check_lecture_hall
 from check_dongxu_statue import check_dongxu_statue
 from ground_rough_masses import check_rough_grounding
@@ -358,6 +360,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["west_field_track"]=check_west_track(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)
+    readback["B059_north"]=check_b059_north(exterior)
+    readback["B064_corner"]=check_b064_corner(exterior)
+    for title,eye,*_ in EAST1_CORNER_VIEWS.values():
+        camera=exterior.objects[title]
+        assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001
     print(json.dumps(readback,ensure_ascii=False),flush=True)
     raise SystemExit(0)
 ids={o.get("档案编号") for o in exterior.objects
@@ -523,12 +530,13 @@ with gzip.open(a.layers,"rt") as f:
     lecture=check_lecture_hall(exterior,layers)
     east_pair=check_east_pair(exterior,layers)
     b059_north=check_b059_north(exterior)
+    b064_corner=check_b064_corner(exterior)
     teach10=check_teach10(exterior,layers)
     assert exterior.objects[B033_VIEW].type=="CAMERA"
     dongxu=check_dongxu_statue(exterior)
     south_dorms=check_dorm16_9(exterior,layers)
     assert set(south_dorms)=={"B028","B024","B026"}
-    for title,eye,*_ in (*SOUTH_DORM_VIEWS.values(),*HEALTH_VIEWS.values(),*LECTURE_VIEWS.values(),*DONGXU_VIEWS.values(),*EAST_PAIR_VIEWS.values(),*B025_VIEWS.values(),*STAND_VIEWS.values(),*WEST_TRACK_VIEWS.values(),*TEACH12_SIGN_VIEWS.values(),*EAST1_ROSE_VIEWS.values()):
+    for title,eye,*_ in (*SOUTH_DORM_VIEWS.values(),*HEALTH_VIEWS.values(),*LECTURE_VIEWS.values(),*DONGXU_VIEWS.values(),*EAST_PAIR_VIEWS.values(),*EAST1_CORNER_VIEWS.values(),*B025_VIEWS.values(),*STAND_VIEWS.values(),*WEST_TRACK_VIEWS.values(),*TEACH12_SIGN_VIEWS.values(),*EAST1_ROSE_VIEWS.values()):
         camera=exterior.objects[title]
         assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001
     teach2_corner=study_teach2_corner(exterior,layers)
@@ -658,7 +666,7 @@ print(json.dumps({"gym_crest":gym_crest,"campus_buildings":len(ids),"gyms":len(i
   "external_image_files":0,"teaching_detail_meshes":teaching_counts,
   "B105_passage":studies["B105_passage"],"zhongbei":street,"B065":museum,
   "B006":fifth,"B007":first,"B017":yifu,"B017_current_crest":yifu_crest,"yaolan_B029":poplars,
-  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"east_pair_2026":east_pair,"B059_north":b059_north,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
+  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"east_pair_2026":east_pair,"B059_north":b059_north,"B064_corner":b064_corner,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
   "packed_fonts_total":len(packed_fonts),
   "editable_signs":dict(sign_counts),"packed_sign_fonts":len(set(fonts))},
   ensure_ascii=False))
