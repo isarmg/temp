@@ -192,3 +192,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 完整生成物只发到 [GitHub Releases](https://github.com/isarmg/temp/releases)，不再把大文件提交到源码分支。下载校园发行版附带的 `cugb-campus-integrated.blend`；自动发行版也附有 `SHA256SUMS`。已发布的 [v51](https://github.com/isarmg/temp/releases/tag/cugb-campus-v51) 仍然可用。
 
 `main` 的校园文件更新会触发 **CUGB Campus Release**：用仓库内的输入和 Blender 4.3.2 构建，重新打开整场验收，通过后自动以源码提交号发布。五个小型场景输入继续保留在源码中。
+
+东操场南侧独立网球设施的三片实景划线见 [EAST-TENNIS-COURTS.md](EAST-TENNIS-COURTS.md)。

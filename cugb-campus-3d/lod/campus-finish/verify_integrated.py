@@ -61,6 +61,7 @@ from refine_research_east_sign import check_research_east_sign
 from check_grandstand import check_grandstand
 from check_west_track import check_west_track
 from refine_east_courts import check_east_courts
+from refine_east_tennis import check_east_tennis
 from check_teach10 import check_teach10
 from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
@@ -355,6 +356,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
+    readback["east_tennis"]=check_east_tennis(exterior)
     print(json.dumps(readback,ensure_ascii=False),flush=True)
     raise SystemExit(0)
 ids={o.get("档案编号") for o in exterior.objects
@@ -516,6 +518,7 @@ with gzip.open(a.layers,"rt") as f:
     west_stand=check_grandstand(exterior,layers)
     west_track=check_west_track(exterior,layers)
     check_east_courts(exterior)
+    check_east_tennis(exterior)
     lecture=check_lecture_hall(exterior,layers)
     east_pair=check_east_pair(exterior,layers)
     teach10=check_teach10(exterior,layers)
