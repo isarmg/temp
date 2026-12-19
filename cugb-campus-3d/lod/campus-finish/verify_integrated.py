@@ -138,6 +138,7 @@ from check_east_gate_diagonal_road import check_east_gate_diagonal_road
 from check_yaolan_east_road import check_yaolan_east_road
 from check_teach2_north import check_teach2_north
 from refine_teach2_nw_wing import check_teach2_nw_wing
+from refine_teach2_ne_wing import check_teach2_ne_wing
 from check_teach2_west import check_teach2_west
 from check_conference_north import check_conference_north
 from check_teach4_west import check_teach4_west
@@ -298,6 +299,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B009_north"]=check_teach2_north(exterior,active_layers)
     readback["B009_west"]=check_teach2_west(exterior,active_layers)
     readback["B009_nw_wing"]=check_teach2_nw_wing(exterior,active_layers)
+    readback["B009_ne_wing"]=check_teach2_ne_wing(exterior,active_layers)
     readback["B029_west"]=check_teach4_west(exterior,active_layers)
     readback["B029_north"]=check_teach4_north(exterior,active_layers)
     readback["B029_north_drain"]=check_teach4_north_drain(exterior,active_layers)
@@ -479,6 +481,7 @@ with gzip.open(a.layers,"rt") as f:
     research_garden=check_research_garden(exterior,layers)
     teaching_corners=check_teaching_corners(exterior,layers)
     teaching24_ends=check_teaching24_ends(exterior,layers)
+    teach2_ne_wing=check_teach2_ne_wing(exterior,layers)
     grounded_rough=check_rough_grounding(exterior,layers)
     b038_south=check_b038_south(exterior,layers)
     b047_north=check_b047_north(exterior,layers)
@@ -673,7 +676,7 @@ print(json.dumps({"gym_crest":gym_crest,"campus_buildings":len(ids),"gyms":len(i
   "external_image_files":0,"teaching_detail_meshes":teaching_counts,
   "B105_passage":studies["B105_passage"],"zhongbei":street,"B065":museum,
   "B006":fifth,"B007":first,"B017":yifu,"B017_current_crest":yifu_crest,"yaolan_B029":poplars,
-  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"B020_north":lecture_north,"east_pair_2026":east_pair,"B059_north":b059_north,"B064_corner":b064_corner,"chengfu_north_approach":chengfu_north,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
+  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"B020_north":lecture_north,"east_pair_2026":east_pair,"B059_north":b059_north,"B064_corner":b064_corner,"chengfu_north_approach":chengfu_north,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"B009_ne_wing":teach2_ne_wing,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
   "packed_fonts_total":len(packed_fonts),
   "editable_signs":dict(sign_counts),"packed_sign_fonts":len(set(fonts))},
   ensure_ascii=False))
