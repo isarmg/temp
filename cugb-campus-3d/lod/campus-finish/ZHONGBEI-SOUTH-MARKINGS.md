@@ -14,3 +14,5 @@
 blender -b PATH/cugb-campus-integrated.blend -t 4 --python-exit-code 5 \
   -P refine_zhongbei_south_markings.py -- verify
 ```
+
+路口东北角四格[宣传栏及浅棚](YAOLAN-NOTICE-SHELTER.md)是单独的相邻构件，不改变本页的路面及标线。

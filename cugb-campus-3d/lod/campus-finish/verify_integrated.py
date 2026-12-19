@@ -125,6 +125,7 @@ from check_library_west import check_library_west
 from check_library_east import check_library_east
 from check_library_east_entry import check_library_east_entry
 from refine_zhongbei_south_markings import check_zhongbei_south_markings
+from refine_yaolan_notice_shelter import check_yaolan_notice_shelter
 from check_library_returns import check_library_returns
 from check_library_terrace import check_library_terrace
 from check_library_north import check_library_north
@@ -278,6 +279,7 @@ if exterior.get(SCOPE_CUT_MARK):
     with gzip.open(a.layers,"rt") as f: active_layers=json.load(f)
     readback=verify_scope(exterior)
     readback["zhongbei_south_markings"]=check_zhongbei_south_markings(exterior)
+    readback["yaolan_notice_shelter"]=check_yaolan_notice_shelter(exterior)
     readback["B066_west"]=check_b066_west(exterior,active_layers)
     readback["B066_south_return"]=check_b066_south_return(exterior)
     readback["B066_north_door"]=check_b066_north_door(exterior)
