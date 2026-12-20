@@ -8,10 +8,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from refine_grandstand import CODE,KEY,GROUP,ROWS,RISE,ROW0,BASE,PLINTH,D0,TREAD
 
 
-def check_grandstand(scene,data):
+def check_grandstand(scene,data,*,scoped=False):
     b=next(x for x in data["buildings"] if x["key"]==KEY)
     ids={o.get("档案编号") for o in scene.objects if o.get("档案编号") and (o.get("校区边界内") or o.get("档案编号")=="B023")}
-    assert len(ids)==57
+    if scoped:
+        from refine_scope_correction import verify_scope
+        assert verify_scope(scene)["campus_buildings"]==46
+    else:
+        assert len(ids)==57
     assert len(bpy.data.scenes)==22 and scene.get("体育馆室内场景数")==21
     root=next(o for o in scene.objects if o.get("档案编号")==CODE and o.get("地图ID")==KEY)
     c=bpy.data.collections[GROUP]

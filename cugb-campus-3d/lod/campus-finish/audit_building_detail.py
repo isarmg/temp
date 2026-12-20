@@ -23,7 +23,7 @@ DETAIL = {
 PARTIAL = {
     "B066": ("B066-WEST.md / B066-SOUTH-RETURN.md", "西面分段窗带、首层玻璃门和木格栅；西南近角玻璃、窄框和檐口短返折；其余南面未核"),
     "B038": ("B038-SOUTH.md", "成府路南、清真餐厅以北家属区29号楼（高三楼）；南面八条可见窗带与灰白封阳台，其他面未核；估顶27.8m"),
-    "B095": ("GRANDSTAND-B095.md / WEST-TRACK.md", "校方实景核过西场看台波浪棚、分色座席与阶梯；原占地保留，未实测座位数/尺寸"),
+    "B095": ("GRANDSTAND-B095.md / GRANDSTAND-NORTH-STAIR.md / GRANDSTAND-NORTH-WALL.md / WEST-TRACK.md", "已核波浪棚、分色座席、北端外梯与外梯内侧明见的斜顶实墙；西侧门窗位置、南端及准确尺寸未核"),
     "B025": ("TESTING-EAST-B025.md / TEACH11-SOUTHEAST.md", "教11楼东侧低部窗、入口和蓝底牌；南端朝东的南门门组，非整南墙；其余立面未核"),
     "B033": ("TEACH10-WEST.md / TEACH10-SOUTHWEST-EVIDENCE.md / TEACH10-WEST-PLANTER.md", "教10楼亦称南翼楼；西门、门旁低花池与南墙西端短段据实景；不外推余段或入口属性"),
     "B020": ("LECTURE-HALL-B020.md / LECTURE-HALL-NORTH.md", "西面方砖和角门、南面玻璃窗带；北面据两向实景补六组可见窗及灰绿方砖；东面与遮挡处未核"),
@@ -39,7 +39,7 @@ PARTIAL = {
     "B014": ("DORM-EAST.md", "夏日广场东侧凹庭的五层暖砖、翼端封窗和可见玻璃门；南墙东端约6米首层窗组与栏杆；其余外墙与正门属性未核"),
     "B015": ("DORM-EAST.md", "北面红砖灰框窗、深蓝灰基脚、可见北门；西短面三处浅色挑阳台；未核其他面及正门身份"),
     "B007": ("TEACHING-1.md / TEACHING-CORNERS.md / TEACH1-WEST.md", "南墙和东、西短面；西短面 i2 的主要窗列、浅窗裙与棚沿经双视角核对；北墙及被遮挡入口未核"),
-    "B008": ("TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md / TEACH3-WEST.md / TEACH3-MATH-CANOPY.md", "南立面及字牌、西门玻璃雨罩、西墙六轴三排、东北侧门雨篷石阶；北院和东墙其余段未核"),
+    "B008": ("TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md / TEACH3-WEST.md / TEACH3-MATH-CANOPY.md / TEACH3-WEST-WING-NORTH-RETURN.md", "南立面及字牌、西门玻璃雨罩、西墙六轴三排、西翼夹道短墙腰线及勒脚；旧东北门定位待复核"),
     "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md", "南院宽檐与学院牌、东侧窗列；转角外开窗和步道、北面西短翼三组低窗；不补东侧入口"),
     "B010": ("RESEARCH.md / RESEARCH-GARDEN.md", "南面、东侧近处三组下部深窗及两侧种植分区已核；北墙、东侧远段和上部未核"),
     "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
