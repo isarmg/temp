@@ -59,6 +59,7 @@ from check_dorm17_east import check_dorm17_east
 from refine_teach13_north import MARK as NORTH_SIGN_MARK
 from refine_research_east_sign import check_research_east_sign
 from check_grandstand import check_grandstand
+from check_grandstand_north_stair import check_grandstand_north_stair
 from check_west_track import check_west_track
 from refine_east_courts import check_east_courts
 from refine_east_tennis import check_east_tennis
@@ -372,6 +373,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_gate_letters"]=check_east_gate_letters(exterior)
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
+    readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)
     readback["B059_north"]=check_b059_north(exterior)
@@ -542,6 +544,7 @@ with gzip.open(a.layers,"rt") as f:
     teach12_sign=check_teach12_sign(exterior,layers)
     exterior_crest=check_school_crest(exterior)
     west_stand=check_grandstand(exterior,layers)
+    west_stand["north_stair"]=check_grandstand_north_stair(exterior,layers)
     west_track=check_west_track(exterior,layers)
     check_east_courts(exterior)
     check_east_tennis(exterior)

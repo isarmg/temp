@@ -136,6 +136,7 @@ from refine_teach13_sw_openings import apply_teach13_sw_openings
 from refine_research_east_sign import apply_research_east_sign
 from refine_research_east_upper import apply_research_east_upper
 from refine_grandstand import apply_grandstand, VIEWS as STAND_VIEWS
+from refine_grandstand_north_stair import apply_grandstand_north_stair
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
 from refine_east_courts import apply_east_courts
 from refine_east_tennis import apply_east_tennis
@@ -612,6 +613,7 @@ def main(a):
     apply_b066_south_return(scene,parent)
     apply_b066_north_door(scene,parent)
     apply_grandstand(scene,parent,data)
+    apply_grandstand_north_stair(scene,parent,data)
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
     apply_east_tennis(scene)
