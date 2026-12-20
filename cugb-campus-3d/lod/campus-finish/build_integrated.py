@@ -47,6 +47,7 @@ from refine_yaolan_junction import apply_yaolan_junction
 from refine_yaolan_four_crossings import apply_yaolan_four_crossings
 from refine_zhongbei_south_markings import apply_zhongbei_south_markings
 from refine_yaolan_notice_shelter import apply_yaolan_notice_shelter
+from refine_yaolan_stone import apply_yaolan_stone
 from refine_test11_east_upper import apply_test11_east
 from refine_dorm9_west import apply_dorm9_west
 from refine_dorm9_lawn_edge import apply_dorm9_lawn_edge
@@ -722,6 +723,7 @@ def main(a):
     bpy.context.view_layer.update()
     apply_zhongbei_south_markings(scene)
     apply_yaolan_notice_shelter(scene)
+    apply_yaolan_stone(scene)
     bpy.context.view_layer.update()
     apply_test11_east(scene)
     bpy.context.view_layer.update()
