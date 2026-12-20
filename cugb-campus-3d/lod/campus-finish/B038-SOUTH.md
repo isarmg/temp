@@ -1,8 +1,16 @@
-# B038 · 夏日广场北侧长楼，南立面
+# B038 · 家属区29号楼（高三楼），南立面
 
 [南立面中段 Blender 实渲](b038-south.jpg)
 
-**所建目标是 B038 / OSM w658096480，不给“北五楼”或其他未经定位的楼名。** 楼栋外观参考 2023 年校方全景，不等同 2026 年逐项现勘。
+**所建目标是 B038 / OSM w658096480。** 南立面来自 2023 年校方全景，其他立面没有复原。
+ 
+## 楼名核对
+ 
+- [校方会议站平面图](https://cgtp.cugb.edu.cn/site.html)标作「眷29楼」。成府路以南、清真餐厅以北、学17楼以西，四者图上相对位置和 B038/B027/B021 层同向相符；B038 是该窄带唯一东西向长条。该图原 JPG 23,454,533 字节、19055×12559，SHA-256 为 `819d4ce5a38e5bf9ee25709a0844cb0a6244b5b7249bd91b1acf70c47ba5cf59`。
+- 原有七地标示意图仿射（详见 [楼名登记](verified-building-names.json)）将 B038 中心投到 1250px 复核图约 (590.7,271.1)，会议站公开图对应长条中心约 (596.4,275)。只以它核身份和排序，不把示意图偏差换算为工程测量。
+- [校方后勤通知](https://hqjt.cugb.edu.cn/c/2021-08-13/701006.shtml)将家属区29号楼和「高三楼」明确指为同一栋。主模型仅更新对象名及拓扑档案的楼名，原地图名称仍为空，**不加实景未证的实体门牌**；不改屋顶、南立面、道路、范围。
+ 
+## 南面实景
 
 - [098/6664820 前面](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820817/imgs/mobile_f.jpg) 与[同站右面](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820817/imgs/mobile_r.jpg)沿夏日广场南侧看北侧楼，见西端、连续南面和东部可辨窗带；灰白封闭阳台与砖红窄窗带相间，橙红屋檐封边与深窗/银白梃，多处分体空调外机。
 - **锚一：** [100/6664818 背面](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820819/imgs/mobile_b.jpg)，向东北越过广场草地与铺道看同一上部窗带，结构与 098 匹配；[校方广场命名说明](https://www.cugb.edu.cn/xynews/43236.jhtml)和 [100 正面](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820819/imgs/mobile_f.jpg)可用实际餐饮中心门名把相机限制在广场西端。

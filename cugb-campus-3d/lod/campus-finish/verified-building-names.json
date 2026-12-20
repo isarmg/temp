@@ -101,6 +101,21 @@
         458.2
       ],
       "prior": "中国地质大学信息工程学院"
+    },
+    {
+      "id": "B038",
+      "osm": "w658096480",
+      "name": "家属区29号楼",
+      "review_xy_px": [
+        596.4,
+        275.0
+      ],
+      "prior": "",
+      "plan_label": "眷29楼",
+      "alias": "高三楼",
+      "alias_source": "https://hqjt.cugb.edu.cn/c/2021-08-13/701006.shtml",
+      "crosscheck_plan": "https://cgtp.cugb.edu.cn/site.html",
+      "crosscheck_plan_sha256": "819d4ce5a38e5bf9ee25709a0844cb0a6244b5b7249bd91b1acf70c47ba5cf59"
     }
   ]
 }

@@ -133,7 +133,6 @@ def remove_exterior(scene):
     index=bpy.data.texts.get("北地东段 · 场景和楼栋索引")
     if index:
         t=index.as_string().replace("21栋尚未精修的粗模","11栋尚未精修的粗模")
-        t=t.replace("B038仅南面有实证；B047仅北面中段有实证，两栋楼名及其余立面未核。","B038仅南面有实证，楼名及其余立面未核。")
         index.clear()
         index.write("v37 范围校正：依两张截图删除体育馆南侧、操场西南及南侧的校外背景。现保留 46 个校内模型楼栋和 21 个体育馆室内视图。原 GIS 不改写。\n"+t)
     return keep

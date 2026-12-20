@@ -77,6 +77,7 @@ from refine_lecture_north import VIEWS as LECTURE_NORTH_VIEWS
 from check_dongxu_statue import check_dongxu_statue
 from ground_rough_masses import check_rough_grounding
 from check_b038_south import check_b038_south
+from refine_b022_west_return import check_b022_west_return
 from check_b047_north import check_b047_north
 from check_b066_west import check_b066_west
 from refine_b066_south_return import check_b066_south_return
@@ -296,6 +297,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
+    readback["B038_south"]=check_b038_south(exterior,active_layers)
+    readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
     readback["B024_south_lawn_edge"]=check_dorm9_lawn_edge(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
     assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())

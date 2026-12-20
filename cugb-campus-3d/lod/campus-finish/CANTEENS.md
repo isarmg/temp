@@ -24,3 +24,7 @@ blender -b canteens-test.blend --python-exit-code 7 --python check_canteens.py -
 ```
 
 `check_canteens.py` 核原轮廓、可见网格归属、两组出入贴字、短坡、两栋门前铺装、附翼格网与小篷，以及三个视点到六片门玻璃的无遮挡射线。完整装配再验保存的机位和取景；这些检查不能替代尺寸测绘。
+
+## 教工餐厅西南折面
+
+教工餐厅西南翼朝西短面根据双机位补三窗、两道石柱面和转角百叶，详见 [西南折面证据与验收](B022-SOUTHWEST-RETURN.md)。

@@ -160,6 +160,7 @@ from refine_dongxu_sward import apply_dongxu_sward
 from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
+from refine_b022_west_return import apply_b022_west_return
 from refine_b047_north import apply_b047_north
 from refine_b066_west import apply_b066_west
 from refine_b066_south_return import apply_b066_south_return
@@ -494,6 +495,11 @@ def main(a):
         obj["校方平面图建筑名"]=row["name"]
         obj["原底图标签"]=row["prior"]
         obj["来源 · 原校方平面"]=confirmed_names["official_tour"]
+        if "alias" in row:
+            obj["楼栋别称"]=row["alias"]
+            obj["平面图标识"]=row["plan_label"]
+            obj["别称出处"]=row["alias_source"]
+            obj["楼名交叉校核"]=row["crosscheck_plan"]
         obj.name=f"{row['id']} · {row['name']} · {row['osm']}"
     for row in data["buildings"]:
         if row["archive_code"] in by_id:
@@ -563,6 +569,7 @@ def main(a):
     dormitories=apply_dorm_east(scene,parent,data)
     scene["宿舍新增外立面网格"]=len(dormitories.all_objects)
     canteens=apply_canteens(scene,parent,data)
+    apply_b022_west_return(scene,parent,data)
     scene["双餐厅新增网格"]=sum(v["objects"] for v in canteens.values())
     west=apply_teaching13_west(scene,parent,data)
     scene["综合教学楼西面新增网格"]=len(west.objects)
@@ -750,7 +757,7 @@ def main(a):
                 "B059 东2楼与 B064 东1楼：以校方2026年9月照片为准，精修新通道与相对立面，另补东2楼北长墙、两处石门套。\n"
                 "B033 教10楼（南翼楼）西门：保留原两块活字和西南返墙，角外草池按两机位复原。B025 测试楼（教11楼）：以两处学校全景校对东墙南段材院门及能源学院牌；东侧北部低窗保留。\n"
                 "B020 老阶梯教室：按全景建南面玻璃带和西面方砖、角门；未补不可辨的北东侧。\n"
-                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038仅南面有实证，楼名及其他立面未核；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066复原西立面、南折角及北墙西端单门，不改档案名称、屋顶或邻近连廊。\n"
+                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038为家属区29号楼（高三楼），仅南立面有实景依据；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066复原西立面、南折角及北墙西端单门，不改档案名称、屋顶或邻近连廊。\n"
                 "B095 西运动场看台：波浪棚、分色座席与原足球场方向一致；环道由模板重建，非测绘。\n"
                 "教2楼朝淼园北凹段依据两站全景复原；两侧短翼未改。学19楼中北路侧外西墙中高段按全景复原，西北端车库未测。\n"
                 "东门斜路接冬旭广场内侧，不穿门柱；摇篮路东段沿原路轴拟合宽度并开放五个支口，非实测。\n"

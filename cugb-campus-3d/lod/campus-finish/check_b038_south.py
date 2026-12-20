@@ -9,6 +9,10 @@ def check_b038_south(scene,layers):
     root,=[o for o in scene.objects if o.get("档案编号")==CODE]
     row,=[r for r in layers["buildings"] if r["archive_code"]==CODE]
     assert root["地图ID"]==KEY==row["key"] and root["地图名称"]==row["name"]==""
+    assert root["校方平面图建筑名"]=="家属区29号楼" and root["楼栋别称"]=="高三楼"
+    assert root["平面图标识"]=="眷29楼"
+    assert root["别称出处"]=="https://hqjt.cugb.edu.cn/c/2021-08-13/701006.shtml"
+    assert root.name==f"{CODE} · 家属区29号楼 · {KEY}"
     world=[root.matrix_world@v.co for v in root.data.vertices]
     floor=min(p.z for p in world);top=max(p.z for p in world)
     assert abs(floor+.027)<.0001
