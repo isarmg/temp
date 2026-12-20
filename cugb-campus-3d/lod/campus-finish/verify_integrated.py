@@ -64,6 +64,7 @@ from check_west_track import check_west_track
 from refine_east_courts import check_east_courts
 from refine_east_tennis import check_east_tennis
 from check_teach10 import check_teach10
+from refine_teach10_planter import check_teach10_planter
 from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
 from check_b059_north import check_b059_north
@@ -374,6 +375,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
+    readback["B033_west_planter"]=check_teach10_planter(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)
     readback["B059_north"]=check_b059_north(exterior)
