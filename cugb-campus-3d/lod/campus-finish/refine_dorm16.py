@@ -78,15 +78,74 @@ def facade_base(e,g,m):
     e.box(g,"红砖檐线",m["spandrel"],w/2,.115,HEIGHT-.105,w+.019,.256,.185)
 
 
-def strip(e,g,ac,m,lo,hi,z,j,pairs,guard=False):
+def strip(e,g,ac,m,lo,hi,z,j,pairs,guard=False,above_entrance=False):
     w=hi-lo
     x=(lo+hi)/2
-    e.box(g,"成排封窗下玫红窗裙",m["spandrel"],x,.197,z-1.18,w+.23,.347,.675)
+    skirt_bottom,skirt_top=z-1.5175,z-.8425
+    pieces=[(lo-.115,hi+.115,skirt_bottom,skirt_top)]
+    if above_entrance:
+        door_u=STAIR_X+1.91
+        a,b=door_u-1.23,door_u+1.23
+        lintel=STAIR_STEPS*.152+2.681
+        assert lo<a<b<hi and skirt_bottom<lintel<skirt_top
+        pieces=[(lo-.115,a,skirt_bottom,skirt_top),(b,hi+.115,skirt_bottom,skirt_top),
+                (a,b,lintel,skirt_top)]
+    for a,b,c,d in pieces:
+        e.box(g,"成排封窗下玫红窗裙",m["spandrel"],(a+b)/2,.197,(c+d)/2,b-a,.347,d-c)
     window(e,g,m,"连排封窗",x,z,w,1.69,pairs,.347,guard,j)
     for n in range(pairs):
         q=lo+(n+.78)*w/pairs
         if (n*2+j)%4!=1:
             condenser(e,ac,m,q,z-.993,"立面可见外机（布置近似）")
+
+
+WEST_DOOR_TRANSOM_BAYS=14
+WEST_DOOR_FIELDS=((.145,.835,2),(1.060,2.075,3))
+WEST_DOOR_LEAF_CENTERS=(-.528,.528)
+
+
+def west_door(e,g,m,u,z):
+    """The two installed leaves in the closed presentation state."""
+    metal=m["dark_wire"]
+    e.box(g,"西门框后暗底",m["opening"],u,.111,z+1.33,2.42,.079,2.66)
+    for dx in (-1.12,1.12):
+        e.box(g,"西门外框",metal,u+dx,.193,z+1.31,.078,.088,2.62)
+    for h in (.017,2.23,2.64):
+        e.box(g,"西门外框",metal,u,.193,z+h,2.31,.088,.053)
+    for lc in WEST_DOOR_LEAF_CENTERS:
+        c=u+lc
+        for dx in (-.476,.476):
+            e.box(g,"西门扇深色边梃",metal,c+dx,.215,z+1.126,.093,.095,2.19)
+        for h,t in ((.092,.106),(.948,.225),(2.123,.096)):
+            e.box(g,"西门扇实心横档",metal,c,.217,z+h,1.045,.103,t)
+        for low,high,rows in WEST_DOOR_FIELDS:
+            w=.859
+            for i in range(3):
+                for j in range(rows):
+                    e.box(g,"西门扇分格玻璃",m["glass"],c+w*((i+.5)/3-.5),.173,
+                          z+low+(high-low)*(j+.5)/rows,w/3-.009,.034,(high-low)/rows-.009)
+            for j in (1,2):
+                e.box(g,"西门扇竖向细格",metal,c+w*(j/3-.5),.214,z+(low+high)/2,
+                      .024,.059,high-low)
+            for j in range(1,rows):
+                e.box(g,"西门扇横向细格",metal,c,.219,z+low+(high-low)*j/rows,w,.061,.024)
+        near=u+(-.138 if lc<0 else .138)
+        far=near+(-.153 if lc<0 else .153)
+        e.tube(g,"西门扇水平执手",m["frame"],(near,.262,z+.951),(near,.324,z+.951),.017)
+        e.tube(g,"西门扇水平执手",m["frame"],(near,.324,z+.951),(far,.324,z+.951),.017)
+    lo,hi=2.268,2.617
+    rows=(lo,lo+.081,hi-.080,hi)
+    wid=2.14
+    for i in range(WEST_DOOR_TRANSOM_BAYS):
+        c=u+wid*((i+.5)/WEST_DOOR_TRANSOM_BAYS-.5)
+        for a,b in zip(rows,rows[1:]):
+            e.box(g,"西门门楣分格玻璃",m["glass_alt"],c,.172,z+(a+b)/2,
+                  wid/WEST_DOOR_TRANSOM_BAYS-.005,.032,b-a-.006)
+    for i in range(WEST_DOOR_TRANSOM_BAYS+1):
+        e.box(g,"西门门楣竖格",m["wire"],u+wid*(i/WEST_DOOR_TRANSOM_BAYS-.5),.209,
+              z+(lo+hi)/2,.016,.036,hi-lo)
+    for h in rows:
+        e.box(g,"西门门楣横格",m["wire"],u,.214,z+h,wid+.02,.043,.016)
 
 
 def entrance(e,g,m):
@@ -115,14 +174,7 @@ def entrance(e,g,m):
     e.box(g,"西门浅色水平厚雨檐",m["stone"],x,1.087,4.40,W+.04,2.26,.66)
     e.box(g,"雨檐上部细灰收边",m["tread"],x,2.224,4.648,W+.05,.08,.11)
     door_u=x+1.91
-    door_z=top+1.14
-    e.box(g,"西入口暗色门龛",m["opening"],door_u,.111,door_z,2.42,.079,2.62)
-    e.box(g,"西入口可见深玻璃双门",m["glass"],door_u,.155,door_z,2.13,.046,2.18)
-    for xx in (-1.08,.0,1.08):
-        e.box(g,"门扇深灰框",m["wire"],door_u+xx,.195,door_z,.063,.079,2.27)
-    e.box(g,"门楣亮窗",m["glass_alt"],door_u,.159,top+2.447,2.14,.047,.38)
-    for xx in (-.128,.128):
-        e.tube(g,"门扇竖把",m["frame"],(door_u+xx,.267,door_z-.28),(door_u+xx,.267,door_z+.13),.021)
+    west_door(e,g,m,door_u,top)
     window(e,g,m,"台面旁已见窗",x-2,top+1.545,2.63,2.14,1)
     # Only the legible plain blue 入口 plaque; do not add the small temporary board.
     plaque=door_u-1.79
@@ -158,8 +210,8 @@ def apply_dorm16(scene,parent,data):
     root["底图粗块估高 m"]=float(b["height"])
     root["高度 m"]=HEIGHT
     root["高度来源"]="校方六层；按可见层带和常规层距复建约18.91m，非实测"
-    root["外观证据"]=PANO+"；118/6664800 f/l，楼名热点向东93.245°"
-    root["外观限制"]="仅西长面及北翼南向短回面。其余方位无复测，不补其他门、屋面设备或全部外机。"
+    root["外观证据"]=PANO+"；118/6664800 f/l，楼名热点向东93.245°；西门分格 https://www.cugb.edu.cn/xynews/45968.jhtml"
+    root["外观限制"]="本组件只覆盖西长面及北翼南向短回面；门扇按闭合展示，窗格与楼高按照片估设。"
     root["校方参考链接"]=WELCOME
     ring=b["polygon"][0]
     edges=[Front(y,x) for x,y in zip(ring,ring[1:]+ring[:1])]
@@ -177,7 +229,7 @@ def apply_dorm16(scene,parent,data):
             z=1.91+j*3.045
             if i==2:
                 if j:
-                    strip(e,wall,ac,m,.26,13.67,z,j,6)
+                    strip(e,wall,ac,m,.26,13.67,z,j,6,above_entrance=j==1)
                 else:
                     # Left of the canopy, the continuous first-floor band survives.
                     window(e,wall,m,"门廊北端首层窗",2.28,z,3.70,1.69,2,guard=True)

@@ -168,6 +168,7 @@ from refine_b015_ginkgo import check_b015_ginkgo
 from check_dongxu_sward import check_dongxu_sward
 from check_health_center import check_health_center
 from check_dorm16_9 import check_dorm16_9
+from check_dorm16_door import verify as check_dorm16_door
 from build_integrated import SOUTH_DORM_VIEWS, HEALTH_VIEWS, LECTURE_VIEWS, DONGXU_VIEWS, EAST_PAIR_VIEWS, B025_VIEWS, B033_VIEW, STAND_VIEWS, WEST_TRACK_VIEWS, TEACH12_SIGN_VIEWS, EAST1_ROSE_VIEWS
 from check_teach2_corner import study_teach2_corner
 from refine_teach2_corner import VIEW as TEACH2_CORNER_VIEW
@@ -294,6 +295,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dining_north_access"]=verify_dining_north_access(exterior)
     readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
+    readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
     readback["B024_south_lawn_edge"]=check_dorm9_lawn_edge(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
     assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())
