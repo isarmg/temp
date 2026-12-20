@@ -6,4 +6,6 @@
 - **教3楼东北角。** 同一全景 016 / 6664902 的 b 面明确看到东翼一处阶上双扇门，薄透明罩有独立钢托，台阶有一侧金属扶手。蓝白挂牌辨得“教3楼”和右侧大“3”，015 / 6664903 的 b 面补证楼角砖肋及位置。旧南门/字牌不挪动，不把此门当作正门。所用字形是工程中已有的 OFL 开放替代字体，标题可编辑；没猜底部英文及小字；校徽按[新版盾徽证据](SCHOOL-CREST.md)补齐。
 - 两楼相对位置通过 [校方平面图](https://bm.cugb.edu.cn/yjsyzsb/upload/resources/file/2023/03/22/217688.pdf#page=3)与原足迹复核。[教3改造报道](https://www.cugb.edu.cn/xynews/43283.jhtml)只辅助身份和时代判断。尺寸不等同测绘，照片不嵌入、不分发，无来源不明的标识或人物。
 
+**后续定位复核：** 015/b 与 016/b 所显示的是[西翼夹道周边](TEACH3-WEST-WING-NORTH-RETURN.md)；这里的旧东北入口是上一阶段几何，不能再用这两张图认证具体位置。保留原构造待另行复核，不据单图搬移。
+
 用 `apply_teaching_corners(scene, parent, layers)` 在原教1、教3立面及南面字牌加载后叠加。静态视角选择 `teaching1-east`、`teaching3-northeast`。用 `check_teaching_corners(scene,layers)` 检查旧档案唯一、东向窗/侧门实际射线、四级石步、已有打包字体复用、原生可编辑几何。教2、4未在此轮修改。

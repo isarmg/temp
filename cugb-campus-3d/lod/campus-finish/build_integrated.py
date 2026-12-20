@@ -102,6 +102,7 @@ from refine_teach4_north_drain import apply_teach4_north_drain
 from refine_teach4_wing_entry import apply as apply_teach4_wing_entry
 from refine_teach4_south_narrow import apply_teach4_south_narrow
 from refine_teach3_west import apply_teach3_west
+from refine_teach3_west_wing_return import apply_teach3_west_wing_return
 from refine_teach3_math_canopy import apply_teach3_math_canopy
 from refine_teaching_1 import apply_teaching_1, VIEWS as TEACHING_1_VIEWS
 from refine_teach1_west import apply_teach1_west
@@ -531,6 +532,7 @@ def main(a):
     teaching=apply_east_teaching(parent,data)
     bpy.context.view_layer.update()
     apply_teach3_west(scene,parent,data)
+    apply_teach3_west_wing_return(scene,parent,data)
     studies=apply_teaching(scene,data)
     scene["教3楼和综合教学楼立面索引"]="B008 / B011"
     scene["教3楼和综合教学楼新增网格"]=len(teaching.all_objects)
