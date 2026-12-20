@@ -21,6 +21,7 @@ from refine_east_gate import refinate_gate
 from refine_east_gate_fixed import apply_east_gate_fixed
 from refine_dongxu_lamps import add_lamps
 from refine_teaching_lane import apply_teaching_lane
+from refine_lane_terminal import apply_lane_terminal
 from refine_miaoyuan_pergola import apply_miaoyuan_pergola, VIEW as MIAOYUAN_VIEW
 from refine_zhongbei import refine_zhongbei
 from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
@@ -694,6 +695,7 @@ def main(a):
     apply_senyuan_ginkgos(scene,parent,data)
     apply_senyuan_canopy(scene,parent,data)
     apply_teaching_lane(scene,parent,data)
+    apply_lane_terminal(scene,parent,data)
     apply_miaoyuan_pergola(scene,parent,data)
     apply_east_gate_diagonal_road(scene,parent,data)
     apply_yaolan_east_road(scene,parent,data)

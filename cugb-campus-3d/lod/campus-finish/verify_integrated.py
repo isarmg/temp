@@ -28,6 +28,7 @@ from refine_teaching_1 import VIEWS as TEACHING_1_VIEWS
 from check_yifu import check_yifu
 from refine_dongxu_lamps import check_lamps
 from check_teaching_lane import check_teaching_lane
+from refine_lane_terminal import check_lane_terminal
 from refine_miaoyuan_pergola import check_miaoyuan_pergola
 from refine_yifu_crest_current import check_yifu_current_crest
 from check_teaching_5 import check_teaching_5
@@ -299,6 +300,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
     readback["B038_south"]=check_b038_south(exterior,active_layers)
     readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
+    readback["teaching_lane_terminal"]=check_lane_terminal(exterior)
     readback["B024_south_lawn_edge"]=check_dorm9_lawn_edge(exterior)
     readback["B014_B015_dorms"]=check_dorm_east(exterior)
     assert exterior["宿舍新增外立面网格"] == sum(x["editable_meshes"] for x in readback["B014_B015_dorms"].values())

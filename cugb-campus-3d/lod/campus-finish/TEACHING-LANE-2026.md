@@ -6,6 +6,8 @@
 
 不会移动、替换或隐藏既有地表、道路和建筑，不改教2南门、教3东门、教2东侧旧砖步道及旧路缘，也不触及任何外墙石勒脚。只新增 2 个本地可编辑网格：石板与低石边。
 
+较东的可见端头另见 [教2教3夹道东端](TEACHING-LANE-EAST-TERMINAL.md)；该组件与本文铺面保持分离。
+
 ## 复现
 
 总装入口 `apply_teaching_lane(scene, parent, layers)`；验证入口 `check_teaching_lane(scene, layers=None)`。单独：
