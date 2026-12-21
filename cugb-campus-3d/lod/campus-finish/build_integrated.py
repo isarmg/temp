@@ -73,6 +73,7 @@ from refine_yaolan_gym_corridor import apply_yaolan_gym_corridor
 from refine_gym_northeast_stair import apply_gym_northeast_stair
 from refine_jinshiping_exhibits import apply_jinshiping_exhibits
 from refine_jinshiping_east import apply_jinshiping_east
+from refine_teach2_south_lawn import apply_teach2_south_lawn
 from refine_jinshiping_sport_edge import apply_jinshiping_sport_edge
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
@@ -753,6 +754,7 @@ def main(a):
     apply_jinshiping_exhibits(scene, scene.collection)
     apply_jinshiping_east(scene)
     apply_jinshiping_sport_edge(scene, scene.collection)
+    apply_teach2_south_lawn(scene)
     bpy.context.view_layer.update()
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)
