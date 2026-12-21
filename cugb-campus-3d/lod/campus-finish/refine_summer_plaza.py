@@ -4,6 +4,7 @@ Optional root links it below an existing landscape collection with build(data, p
 """
 import argparse
 import gzip
+from itertools import combinations
 import json
 import math
 import random
@@ -127,12 +128,80 @@ def clip(poly, convex):
     return poly
 
 
+# Cross-plaza pitch and phase still follow the layout model. Two north/south
+# views independently constrain the longitudinal band/centre-spacing ratio.
+STRIPE_PITCH = 6.9
+NORTH_SOUTH_BAND = .42
+EAST_WEST_BAND = .286
+STRIPE_OBJECT = '炭灰石带 · 粗方格'
+
+
+def add_bands(geometry, material, ring):
+    xmin, xmax = min(v[0] for v in ring), max(v[0] for v in ring)
+    ymin, ymax = min(v[1] for v in ring), max(v[1] for v in ring)
+    half_x, half_y = NORTH_SOUTH_BAND / 2, EAST_WEST_BAND / 2
+
+    def stripe(x0,y0,x1,y1):
+        polygon=clip([(x0,y0),(x1,y0),(x1,y1),(x0,y1)],ring)
+        geometry.pad(STRIPE_OBJECT,material,polygon,.246,.016)
+
+    centres=[xmin+1.6+STRIPE_PITCH*i for i in range(6)]
+    for x in centres:
+        stripe(x-half_x,ymin,x+half_x,ymax)
+    bays=list(zip([xmin]+[x+half_x for x in centres],
+                  [x-half_x for x in centres]+[xmax]))
+    for i in range(9):
+        y=ymin+1.75+STRIPE_PITCH*i
+        # Ends of the transverse pieces abut, not overlap, the longitudinal
+        # stone, while the whole pattern remains clipped to the mapped outline.
+        for a,b in bays:
+            if b>a:
+                stripe(a,y-half_y,b,y+half_y)
+
+
+def check_bands(root):
+    bands=[o for o in root.all_objects if o.name==STRIPE_OBJECT]
+    assert len(bands)==1 and bands[0].type=='MESH'
+    ob=bands[0]
+    assert len(ob.data.materials)==1 and '炭灰' in ob.data.materials[0].name
+    longs=[]
+    cross=[]
+    top=[]
+    for p in ob.data.polygons:
+        if p.normal.z<.99 or abs(p.center.z-.246)>.001:
+            continue
+        vs=[ob.data.vertices[i].co for i in p.vertices]
+        xmin,xmax=min(v.x for v in vs),max(v.x for v in vs)
+        ymin,ymax=min(v.y for v in vs),max(v.y for v in vs)
+        top.append((xmin,xmax,ymin,ymax))
+        dx,dy=xmax-xmin,ymax-ymin
+        if dy>5:
+            assert abs(dx-NORTH_SOUTH_BAND)<.00007,dx
+            longs.append((xmin+xmax)/2)
+        elif abs(dy-EAST_WEST_BAND)<.00007:
+            cross.append(dy)
+    centres=sorted(longs)
+    assert len(centres)>=4 and all(abs(b-a-STRIPE_PITCH)<.00007
+                                    for a,b in zip(centres,centres[1:])),centres
+    assert len(cross)>=12 and len(top)>=len(cross)+len(longs)
+    contacts=0
+    for (a,b,c,d),(e,f,g,h) in combinations(top,2):
+        dx,dy=min(b,f)-max(a,e),min(d,h)-max(c,g)
+        assert min(dx,dy)<.00006, 'stone bands overlap'
+        if abs(dx)<.00006 and dy>.25:
+            contacts+=1
+    assert contacts>=2*(len(centres)-1), 'stone crossing contacts missing'
+    return {'longitudinal_bands':len(longs),'transverse_full_width_pieces':len(cross),
+            'top_faces':len(top),'edge_contacts':contacts,'width_ratio':NORTH_SOUTH_BAND/STRIPE_PITCH}
+
+
 def build(data,parent=None):
     scene=bpy.context.scene
     parent=parent or scene.collection
     root=collection('夏日广场精化 · 铺装、廊架、植物',parent)
     root['参考照片']='https://www.cugb.edu.cn/xyfg2/39115.jhtml ; https://www.cugb.edu.cn/u/cms/www/202210/311305316h1n.jpg'
     root['场地记述']='https://www.cugb.edu.cn/xynews/43236.jhtml'
+    root['石带比例复核']='https://www.cugb.edu.cn/xynews/49479.jhtml ; https://bm.cugb.edu.cn/70xq/c/2022-10-31/765528.shtml'
     root['范围与精度']='仅夏日广场与南侧廊架。铺装边界用OSM；构件尺寸、铺纹、石色和植物个体为估设，非测绘。'
     pcol=collection('01 · 石板与边带',root)
     scol=collection('02 · 廊架与长椅',root)
@@ -185,19 +254,7 @@ def build(data,parent=None):
                 continue
             k=rnd.choices([0,1,2,3],[48,22,22,8])[0]
             g.pad('错缝花岗岩板 · '+str(k+1),paving[k],clipped,.240+rnd.uniform(-.0010,.0010),.036)
-    # The 2022 official square photograph confirms wide orthogonal charcoal bands.
-    # Exact pitch and width are not surveyed. Clip each band to the footprint.
-    def stripe(x0,y0,x1,y1):
-        result=clip([(x0,y0),(x1,y0),(x1,y1),(x0,y1)],ring)
-        g.pad('炭灰石带 · 粗方格',paving[4],result,.246,.016)
-    for x in [xmin+1.6+6.9*i for i in range(6)]:
-        stripe(x-.143,ymin,x+.143,ymax)
-    for y in [ymin+1.75+6.9*i for i in range(9)]:
-        # Interrupt one band at the crossing so dark stone bands never z-fight.
-        xs=[xmin]+[xmin+1.6+6.9*i for i in range(6)]+[xmax]
-        for a,b in zip(xs,xs[1:]):
-            h=.143
-            stripe(a+(h if a!=xmin else 0),y-h,b-(h if b!=xmax else 0),y+h)
+    add_bands(g,paving[4],ring)
     out=g.flush(pcol)
     for o in out:o['尺寸']='非实测。程序生成原生几何，可按材质编辑或按松散块分离。'
 
