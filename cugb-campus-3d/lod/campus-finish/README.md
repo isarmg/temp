@@ -176,7 +176,7 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 
 ### 夏日广场
 
-根据[夏日广场照片](https://www.cugb.edu.cn/xyfg2/39115.jhtml)及[校方介绍](https://www.cugb.edu.cn/xynews/43236.jhtml)，将统一铺纹替换为浅色石板与炭灰方格带。南侧廊架用红褐细双柱、暖棕梁、可编辑紫藤，以及座椅和树池表达。外轮廓沿既有 OSM 广场地块，构件尺寸、石色和植物个体均为参考估设，不是测绘值。原照片没有嵌入模型；可在 Blender 的「夏日广场精化」集合按四个部件类别编辑。[南北向深石带的相对宽度](SUMMER-PLAZA-PAVING.md)另有两期现场照片复核。重生成时添加 `--views plaza` 可渲染静帧。
+根据[夏日广场照片](https://www.cugb.edu.cn/xyfg2/39115.jhtml)及[校方介绍](https://www.cugb.edu.cn/xynews/43236.jhtml)，将统一铺纹替换为浅色石板与炭灰方格带。南侧廊架用红褐细双柱、暖棕梁、可编辑紫藤，以及座椅和树池表达。外轮廓沿既有 OSM 广场地块，构件尺寸、石色和植物个体均为参考估设，不是测绘值。原照片没有嵌入模型；可在 Blender 的「夏日广场精化」集合按部件类别编辑。[南北向深石带的相对宽度](SUMMER-PLAZA-PAVING.md)另有两期现场照片复核。[平台高差和东、南两侧局部台阶](SUMMER-PLAZA-LEVELS.md)按校方地面全景复核，石带平面格局不变。重生成时添加 `--views plaza` 可渲染静帧。
 
 ### 国际会议中心
 

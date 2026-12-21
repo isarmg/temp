@@ -372,6 +372,11 @@ def build(data,parent=None):
                               YYY+rnd.uniform(-.37,.37),ZZZ+rnd.uniform(-.25,.33),
                               rnd.uniform(.115,.235),rnd.uniform(0,6.28),rnd.uniform(-.07,.10))
     g.flush(tcol)
+    from summer_plaza_steps import apply as apply_steps, check as check_steps
+    step_face=mat('石级立面 · 中灰花岗岩',(.34,.326,.30),(.27,.254,.23),9,.005)
+    step_walk=mat('石级外侧 · 浅暖色接步带',(.56,.52,.43),(.42,.389,.322),11,.0035)
+    apply_steps(root,paving[1],step_face,step_walk)
+    check_steps(root)
     return root
 
 

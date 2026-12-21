@@ -458,12 +458,15 @@ if exterior.get("全景立面更新"):
     assert {"B005","B016"}==set(exterior["全景立面更新"].split(" / "))
     assert exterior.get("中北路参考源")
     assert any(o.name.startswith("中北路斑马线") for o in exterior.objects)
-if exterior.get("夏日广场参考源"):
-    plazas=[c for c in child_collections(exterior.collection) if c.name=="夏日广场精化 · 铺装、廊架、植物"]
-    assert len(plazas)==1 and len(plazas[0].children)==4
-    assert sum(o.type=="MESH" for o in plazas[0].all_objects)==35
+# The older property-only gate missed this collection in integrated scope.
+plazas=[c for c in child_collections(exterior.collection) if c.name=="夏日广场精化 · 铺装、廊架、植物"]
+if plazas or exterior.get("夏日广场参考源"):
+    assert len(plazas)==1 and len(plazas[0].children)==5
+    assert sum(o.type=="MESH" for o in plazas[0].all_objects)==37
     from refine_summer_plaza import check_bands
+    from summer_plaza_steps import check as check_plaza_steps
     print("Summer Plaza stone-band audit:", check_bands(plazas[0]), flush=True)
+    print("Summer Plaza stairs audit:", check_plaza_steps(plazas[0]), flush=True)
     assert all(c.hide_render for c in child_collections(exterior.collection)
                if c.name=="夏日广场 · 花岗岩板、树池和紫藤廊架")
 if exterior.get("国际会议中心外立面网格"):
