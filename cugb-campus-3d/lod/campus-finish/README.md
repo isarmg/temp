@@ -46,7 +46,7 @@ blender -b --factory-startup --python-exit-code 7 --python lod/campus-finish/bui
 
 ## 最终验收
 
-Blender 4.3.2 重新打开验证：原 55 个校内室外楼栋加学18楼和社区卫生服务中心，体育馆官网 21 个场景 ID 全部有对应的可编辑室内，未发现外部链接库或动画动作。大厅的多个视角不是多个物理房间。模型中的名称、场景编号与公开来源可在 Blender 内检查。
+Blender 4.3.2 重新打开验证：当前范围内 46 栋（含学18楼、社区卫生服务中心两处例外）、17 栋明确剔除，体育馆官网 21 个场景 ID 全部有对应的可编辑室内，未发现外部链接库或动画动作。大厅的多个视角不是多个物理房间。模型中的名称、场景编号与公开来源可在 Blender 内检查。
 
 ```sh
 blender -b lod/campus-finish/cugb-campus-integrated.blend --python-exit-code 7 \
@@ -196,3 +196,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 `main` 的校园文件更新会触发 **CUGB Campus Release**：用仓库内的输入和 Blender 4.3.2 构建，重新打开整场验收，通过后自动以源码提交号发布。五个小型场景输入继续保留在源码中。
 
 东操场南侧独立网球设施的三片实景划线见 [EAST-TENNIS-COURTS.md](EAST-TENNIS-COURTS.md)。
+
+[摇篮路斜路口北侧导览及局部灰铺](YAOLAN-MAP-SIGN.md)：两机位对位后新增原生可编辑校名、薄箱和17.5米连续灰砖铺装，不修改车道宽度或其余楼体。
