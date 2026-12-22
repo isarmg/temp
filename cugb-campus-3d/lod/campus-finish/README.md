@@ -198,3 +198,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 东操场南侧独立网球设施的三片实景划线见 [EAST-TENNIS-COURTS.md](EAST-TENNIS-COURTS.md)。
 
 [摇篮路斜路口北侧导览及局部灰铺](YAOLAN-MAP-SIGN.md)：两机位对位后新增原生可编辑校名、薄箱和17.5米连续灰砖铺装，不修改车道宽度或其余楼体。
+
+[摇篮路两处树池细化](YAOLAN-TREE-PITS.md)：沿用原树和道路，仅按已核近景增加浅石边框、卵石、局部白灰树干，保持原人行动线。

@@ -134,6 +134,7 @@ from refine_yaolan_notice_shelter import check_yaolan_notice_shelter
 from refine_yaolan_stone import check_yaolan_stone
 from leiyuan_sign import check as check_leiyuan_sign
 from yaolan_map_sign import check as check_yaolan_map_sign
+from yaolan_tree_pits import check as check_yaolan_tree_pits
 from refine_jinshiping_east import check_jinshiping_east
 from refine_teach2_south_lawn import check_teach2_south_lawn
 from check_library_returns import check_library_returns
@@ -295,6 +296,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yaolan_stone"]=check_yaolan_stone(exterior)
     readback["leiyuan_sign"]=check_leiyuan_sign(exterior)
     readback["yaolan_map_sign"]=check_yaolan_map_sign(exterior)
+    readback["yaolan_tree_pits"]=check_yaolan_tree_pits(exterior)
     readback["jinshiping_east"]=check_jinshiping_east(exterior)
     readback["B009_south_lawn"]=check_teach2_south_lawn(exterior)
     readback["B066_west"]=check_b066_west(exterior,active_layers)
