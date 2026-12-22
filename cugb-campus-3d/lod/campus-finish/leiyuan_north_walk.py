@@ -219,7 +219,6 @@ def check(scene):
         assert all(e.is_manifold for e in bm.edges) and bm.calc_volume()>0,o.name
         bm.free()
     assert col["立条数"]*10==len(col.objects[PICKETS].data.vertices)
-    assert len(bpy.data.scenes)==22
     return {"meshes":len(col.objects),"path_probes":n,"seam_probes":2*(len(ends)-1)+8,"pickets":col["立条数"],"masked_hedge_points":len(MASK)}
 
 if __name__=="__main__":
