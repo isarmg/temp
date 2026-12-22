@@ -51,6 +51,7 @@ from refine_yaolan_stone import apply_yaolan_stone
 from leiyuan_sign import build as build_leiyuan_sign
 from yaolan_map_sign import build as build_yaolan_map_sign
 from yaolan_tree_pits import build as build_yaolan_tree_pits
+from staff_library import build as build_staff_library
 from refine_test11_east_upper import apply_test11_east
 from refine_dorm9_west import apply_dorm9_west
 from refine_dorm9_lawn_edge import apply_dorm9_lawn_edge
@@ -761,6 +762,7 @@ def main(a):
     build_leiyuan_sign(scene)
     build_yaolan_map_sign(scene,data)
     build_yaolan_tree_pits(scene)
+    build_staff_library(scene,data)
     bpy.context.view_layer.update()
     views["plaza"]=next(o for o in scene.objects if o.type=="CAMERA" and "夏日广场" in o.name)
     names=indoor(scene,a.interior)

@@ -28,3 +28,7 @@ blender -b canteens-test.blend --python-exit-code 7 --python check_canteens.py -
 ## 教工餐厅西南折面
 
 教工餐厅西南翼朝西短面根据双机位补三窗、两道石柱面和转角百叶，详见 [西南折面证据与验收](B022-SOUTHWEST-RETURN.md)。
+
+## 教工餐厅东侧室外自助图书馆
+
+[双机位与校方资料](STAFF-LIBRARY.md)核实既有廊下柜体的功能及相对位置。保留原棚架、柜体和入口，补北端蓝板/设备窗、正面金属与操作区、棚下横梁及红色可编辑名称。不外推不可见的机内结构，不改变原餐厅建筑精度档。
