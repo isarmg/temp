@@ -29,12 +29,15 @@ def check_jingyuan_sward(scene,data=None):
     pts={o.name:max(p.co.xy.length for p in o.data.vertices) for o in lib.objects}
     radius={o.name:max(p.co.length for p in o.data.vertices) for o in lib.objects}
     ctr=Counter()
+    hedge_centers=Counter()
     gap=100.;clear=1000.;n=0;cells=set()
     roots=_roots(scene)
     for inst in v.depsgraph.object_instances:
         if not inst.is_instance or not inst.parent:continue
         name=inst.parent.original.name
-        if name==OLD:ctr[OLD]+=1
+        if name==OLD:
+            ctr[OLD]+=1
+            hedge_centers[tuple(round(x,5) for x in inst.matrix_world.translation)]+=1
         elif name in sprays:
             ctr[name]+=1
             m=inst.matrix_world
@@ -52,7 +55,15 @@ def check_jingyuan_sward(scene,data=None):
                     hit=turf.ray_cast(p+UP*.115,-UP,.24)[0]
                     assert hit and abs(hit.z-Z)<1e-5
                 n+=1;cells.add((int(p.x),int(p.y)))
-    assert ctr.pop(OLD)==count
+    # Leiyuan replaces only its separately evidenced nine schematic hedge balls.
+    # Preserve the original Jingyuan mask and independently verify all remaining
+    # source anchors, not merely a relaxed total count.
+    from leiyuan_north_walk import GROUP as LEIYUAN, MASK as LEIYUAN_MASK
+    extra=set(LEIYUAN_MASK) if LEIYUAN in scene.collection.children else set()
+    if extra:
+        assert set(hedge.get("磊园北口遮罩原点号",[]))==extra and all(flags[i].value for i in extra)
+    want_centers=Counter(tuple(round(x,5) for x in hedge.matrix_world@pt.co) for pt,k in zip(hedge.data.vertices,flags) if k.value and pt.index not in extra)
+    assert ctr.pop(OLD)==count-len(extra) and hedge_centers==want_centers
     assert ctr==Counter({k:len(o.data.vertices) for k,o in sprays.items()})
     assert n==g["短草簇"] and n>6000 and len(cells)>450
     stalks=scene.objects["晶园 · 分节细竹秆"]
@@ -67,7 +78,7 @@ def check_jingyuan_sward(scene,data=None):
     for o in bamboo:
         for v in o.data.vertices:clear=min(clear,to_axis(o.matrix_world@v.co))
     assert clear>4.2,clear
-    return dict(retained_hedges=count,replaced_interior_hedges=41,grass_clumps=n,
+    return dict(retained_hedges=count-len(extra),leiyuan_separate_replacements=len(extra),replaced_interior_hedges=41,grass_clumps=n,
                 blades=n*g["单簇叶数"],covered_m2_cells=len(cells),supported_bamboo=tested,
                 bamboo_sprays=sum(ctr.values())-n,grass_edge_gap_m=round(gap,3),
                 nearest_axis_clearance_bound_m=round(clear,3),physical_turf_rays=(n+16)//17+tested)

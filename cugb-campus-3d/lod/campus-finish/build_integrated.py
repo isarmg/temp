@@ -49,6 +49,7 @@ from refine_zhongbei_south_markings import apply_zhongbei_south_markings
 from refine_yaolan_notice_shelter import apply_yaolan_notice_shelter
 from refine_yaolan_stone import apply_yaolan_stone
 from leiyuan_sign import build as build_leiyuan_sign
+from leiyuan_north_walk import build as build_leiyuan_north_walk
 from yaolan_map_sign import build as build_yaolan_map_sign
 from yaolan_tree_pits import build as build_yaolan_tree_pits
 from staff_library import build as build_staff_library
@@ -761,6 +762,7 @@ def main(a):
     apply_jinshiping_sport_edge(scene, scene.collection)
     apply_teach2_south_lawn(scene)
     build_leiyuan_sign(scene)
+    build_leiyuan_north_walk(scene)
     build_yaolan_map_sign(scene,data)
     build_yaolan_tree_pits(scene)
     build_staff_library(scene,data)
