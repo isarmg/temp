@@ -17,6 +17,10 @@ IMAGE = "https://www.cugb.edu.cn/u/cms/www/202611/01143452m4f7.jpg"
 VIEWS = {
     "west-field-stand": ("西运动场看台 · 东侧看台正面",(246,13,4.9),(166,2,5.8),19),
 }
+# Full-width 2023 school photograph resolves both ends; 2026 close front
+# confirms the three center arches and one narrow transition per wing.
+CANOPY_WEIGHTS=(1.,)*7+(.65,)+(1.,)*3+(.50,)*3+(1.,)*3+(.65,)+(1.,)*7
+CANOPY_SOURCE="https://www.cugb.edu.cn/u/cms/www/202304/21203608nt0w.jpg"
 ROWS=12
 RISE=.315
 ROW0=2.94
@@ -153,14 +157,15 @@ def undercroft(e,g,m):
 
 def canopy(e,g,s,m):
     # Variable-width scallops; a small central group visibly nests between wider modules.
-    weights=[1]*7+[.50,.50,.50]+[1]*7
+    weights=CANOPY_WEIGHTS
     L=e.w-.70
+    full_width=L/sum(weights)
     u0=.35
     for i,wt in enumerate(weights):
         w=L*wt/sum(weights)
         def shape(a,t):
             d=BACK+(FRONT-BACK)*t
-            z=7.31+3.01*math.sin(t*math.pi/2)+(.52+.44*t)*(w/9.63)**.63*math.sin(math.pi*a)**.81
+            z=7.31+3.01*math.sin(t*math.pi/2)+(.52+.44*t)*(w/full_width)**.63*math.sin(math.pi*a)**.81
             return (u0+w*a,d,z)
         nu,nv=12,12
         pts=[transform(e,*shape(k/nu,j/nv)) for j in range(nv+1) for k in range(nu+1)]
@@ -171,8 +176,9 @@ def canopy(e,g,s,m):
                 quads.append((ia,ia+nu+1,ia+nu+2,ia+1))
         g.surf("拱形轻质膜罩 · 小分幅" if wt<1 else "拱形轻质膜罩 · 宽分幅",m["roof"],pts,quads)
         def bar(a,b,th):
-            a=tuple((*a[:2],a[2]-.054))
-            b=tuple((*b[:2],b[2]-.054))
+            offset=max(.054,th+.035)
+            a=tuple((*a[:2],a[2]-offset))
+            b=tuple((*b[:2],b[2]-offset))
             e.tube(s,"棚下管桁格构",m["structure"],a,b,th)
         for k in range(0,nu+1,3):
              for j in range(nv):
@@ -223,9 +229,11 @@ def apply_grandstand(scene,parent,data):
             o.hide_render=o.hide_viewport=True
     root["结构识别"]="西运动场看台 · B095，原地图XY未改变"
     root["官方时相证据"]=EVENT+"；"+PANO+" 操场1–3 / 10100534–36"
-    root["非测绘说明"]="波浪形拱棚、三色分区顺序及座型有证据；分跨、12级、座位数量与标高用于陈列估设，不作为测绘或结构依据。"
+    root["非测绘说明"]="波浪形拱棚、三色分区顺序及座型有证据；25棚面分跨的顺序有实景证据；各宽度、12级、座位数量与标高用于陈列估设，不作为测绘或结构依据。"
     c=collection(GROUP,parent)
     c["正面证据"]=IMAGE
+    c["棚面分跨证据"]=CANOPY_SOURCE
+    c["棚面分跨数"]=len(CANOPY_WEIGHTS)
     c["净空界限"]="看台主体及棚架留在原图东边线上或以内；未改跑道和球场。"
     e=stand_axis(rec["polygon"][0],Front)
     def batch(title):
