@@ -83,6 +83,7 @@ from refine_teach2_south_lawn import apply_teach2_south_lawn
 from refine_jinshiping_sport_edge import apply_jinshiping_sport_edge
 from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
+from jingyuan_bamboo_walk import build as build_jingyuan_bamboo_walk
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
 from refine_senyuan_canopy import apply_senyuan_canopy
 from refine_east_gate_diagonal_road import apply_east_gate_diagonal_road
@@ -705,6 +706,7 @@ def main(a):
     apply_dongxu_sward(scene,parent)
     apply_diagonal_grove(scene,parent,data)
     apply_jingyuan_sward(scene,parent,data)
+    build_jingyuan_bamboo_walk(scene,parent)
     apply_senyuan_ginkgos(scene,parent,data)
     apply_senyuan_canopy(scene,parent,data)
     apply_teaching_lane(scene,parent,data)

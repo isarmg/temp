@@ -23,6 +23,20 @@ def check_jingyuan_sward(scene,data=None):
         count+=int(k.value)
     assert count==g['保留园外原绿篱'] and len(flags)-count==41
     sprays={o.name:o for o in g.objects if o.modifiers}
+    from jingyuan_bamboo_walk import GROUP as WALK, MASK as WALK_MASK, covered, SHIFT, SOIL, NAMES
+    has_walk=WALK in bpy.data.collections
+    visible_counts={}
+    expected_grass_centers=Counter()
+    visible_grass_centers=Counter()
+    for name,o in sprays.items():
+        if has_walk and "短草" in name:
+            grass_flags=o.data.attributes[WALK_MASK].data
+            for vertex,k in zip(o.data.vertices,grass_flags):
+                p=o.matrix_world@vertex.co
+                assert k.value==(not covered(p.x,p.y))
+                if k.value:expected_grass_centers[(name,tuple(round(x,5) for x in p))]+=1
+            visible_counts[name]=sum(k.value for k in grass_flags)
+        else:visible_counts[name]=len(o.data.vertices)
     bamboo=[o for o in g.objects if not o.modifiers]
     assert len(sprays)==4 and len(bamboo)==3
     assert all(not o.hide_render and not o.hide_get(view_layer=v) for o in g.objects)
@@ -46,6 +60,7 @@ def check_jingyuan_sward(scene,data=None):
             rr=(pts if grass else radius)[inst.object.original.name]*max(m.to_scale())
             clear=min(clear,to_axis(p)-rr)
             if grass:
+                if has_walk:visible_grass_centers[(name,tuple(round(x,5) for x in p))]+=1
                 d=signed_clearance(p.x,p.y,ring)-rr
                 gap=min(gap,d)
                 assert abs(p.z-Z)<1e-5 and d>.11
@@ -64,15 +79,20 @@ def check_jingyuan_sward(scene,data=None):
         assert set(hedge.get("磊园北口遮罩原点号",[]))==extra and all(flags[i].value for i in extra)
     want_centers=Counter(tuple(round(x,5) for x in hedge.matrix_world@pt.co) for pt,k in zip(hedge.data.vertices,flags) if k.value and pt.index not in extra)
     assert ctr.pop(OLD)==count-len(extra) and hedge_centers==want_centers
-    assert ctr==Counter({k:len(o.data.vertices) for k,o in sprays.items()})
-    assert n==g["短草簇"] and n>6000 and len(cells)>450
+    assert ctr==Counter(visible_counts)
+    if has_walk:assert visible_grass_centers==expected_grass_centers
+    assert g["短草簇"]==sum(len(o.data.vertices) for k,o in sprays.items() if "短草" in k)
+    assert n==sum(v for k,v in visible_counts.items() if "短草" in k) and n>6000 and len(cells)>450
     stalks=scene.objects["晶园 · 分节细竹秆"]
+    bamboo_ground=_bvh([scene.objects[NAMES["soil"]]]) if has_walk else turf
     tested=0
     for j in range(0,len(stalks.data.vertices),14):
         p=sum((v.co for v in stalks.data.vertices[j:j+7]),Vector())/7
         if p.z>.024:continue
-        hit=turf.ray_cast(p+.15*UP,-UP,.25)[0]
-        assert hit and hit.z>p.z and signed_clearance(p.x,p.y,ring)>.96
+        q=stalks.matrix_world@p
+        hit=bamboo_ground.ray_cast(q+.15*UP,-UP,.25)[0]
+        assert hit and hit.z>q.z and signed_clearance(p.x,p.y,ring)>.96
+        if has_walk:assert (q-p-SHIFT).length<.0001 and signed_clearance(q.x,q.y,SOIL)>.10
         tested+=1
     assert tested==g['竹秆']
     for o in bamboo:
