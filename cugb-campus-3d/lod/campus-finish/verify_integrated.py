@@ -148,6 +148,9 @@ from refine_teach2_parking import check_teach2_parking
 from check_diagonal_grove import check_diagonal_grove
 from check_jingyuan_sward import check_jingyuan_sward
 from jingyuan_bamboo_walk import verify as verify_jingyuan_bamboo_walk
+from southwing_north_garden import check as check_southwing_north_garden
+from dorm17_north_apron import check as check_dorm17_north_apron
+from check_teach5_west_south import check_teach5_west_south
 from refine_senyuan_ginkgos import check_senyuan_ginkgos
 from refine_senyuan_canopy import check_senyuan_canopy
 from check_east_gate_diagonal_road import check_east_gate_diagonal_road
@@ -362,6 +365,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["jingyuan_trees"]=check_diagonal_grove(exterior,active_layers)
     readback["jingyuan_sward"]=check_jingyuan_sward(exterior,active_layers)
     readback["jingyuan_bamboo_walk"]=verify_jingyuan_bamboo_walk(exterior)
+    readback["southwing_north_garden"]=check_southwing_north_garden(exterior,active_layers)
+    readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
+    readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
     readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)
     readback["east_diagonal"]=check_east_gate_diagonal_road(exterior)

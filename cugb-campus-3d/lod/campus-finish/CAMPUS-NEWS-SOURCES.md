@@ -18,6 +18,10 @@
 | **东1、东2及学17附近通道** | [后勤集团 2026-09-04 暑期改造](https://hqjt.cugb.edu.cn/c/2026-09-04/856787.shtml)及[通道原照](https://hqjt.cugb.edu.cn/upload/resources/image/2026/09/08/314475.jpg) | 明确东1、东2周边部分平房拆除及新东西通道，照片可核位置相对关系；未点明每一处旧 OSM 足迹，不直接批量删除。学18、学19维护项目文字不证明户外改造。 |
 | **淼园** | [建设处 2022-11-03 竣工图文](https://xyjs.cugb.edu.cn/c/2022-11-03/766573.shtml)、[夜景原图](https://xyjs.cugb.edu.cn/upload/resources/image/2022/11/03/212398.jpg)与[全景](https://www.cugb.edu.cn/pano/qjxy/b/) 065–067 | 新闻明确新增平台、水系、步道及廊架；全景066面 f/r 可见黑细钢柱、暖棕木格转折及坐凳。[仅已核的一组廊架合入模型](MIAOYUAN-PERGOLA.md)，精确落位与全园设施分布仍非测绘。 |
 
+| **南翼楼北侧绿地 B104 误标占位** | [学校2024植树](https://www.cugb.edu.cn/xynews/45983.jhtml)、[后勤记录](https://hqjt.cugb.edu.cn/c/2024-05-02/804781.shtml)、[OSM历史](https://api.openstreetmap.org/api/0.6/way/1213749875/history)、多版正射见[实证](SOUTHWING-NORTH-GARDEN.md) | 原概念楼体已纠正为开放绿地；准确株位、现存株数与北墙窗轴仍未确认。 |
+
+| **教5楼西面南端翼 B006** | [2026雪景原图](https://www.cugb.edu.cn/u/cms/www/202612/071723283eyc.jpg)、[2025东操场活动原图](https://xgh.cugb.edu.cn/upload/resources/image/2025/04/21/263729.png) | [上两排四轴](TEACH5-WEST-SOUTH.md)可核，遮挡的中下层及其余墙面不推断。 |
+
 ## 扩展图库
 
 [学校“定格韶华”照片档案](https://www.cugb.edu.cn/dgsh.jhtml)包括[2026校园秋景及转角照出处](https://www.cugb.edu.cn/dgsh/52777.jhtml)、[2025北地的冬](https://www.cugb.edu.cn/dgsh/50152.jhtml)、[2025校园四时](https://www.cugb.edu.cn/dgsh/49990.jhtml)及[2024校园春景](https://www.cugb.edu.cn/dgsh/46034.jhtml)等。2025冬景中有[东校门原照](https://www.cugb.edu.cn/u/cms/www/202512/152131484teg.jpg)、[冬旭广场雕像原照](https://www.cugb.edu.cn/u/cms/www/202512/15213150yyb4.jpg)；作为形体和照明参照，不把雪和季节装饰作为常态。图库无逐图建筑标签；取用必须先交叉确认楼号、拍摄方位和时相，不能把新闻配图或壁纸日期直接写成翻修日期。
