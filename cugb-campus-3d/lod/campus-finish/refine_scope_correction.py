@@ -160,7 +160,7 @@ def verify_scope(scene):
         assert tree.ray_cast(Vector((x,y,5)),Vector((0,0,-1)),20)[0] is None,(x,y)
     for x,y in ((-54,55),(90,71),(220,20),(350,-78),(135,-100)):
         assert tree.ray_cast(Vector((x,y,5)),Vector((0,0,-1)),20)[0] is not None,(x,y)
-    nonbuilding=[o["档案编号"] for o in scene.objects if o.get("档案编号")=="B104" and o.get("当前形态") and o.hide_render]
+    nonbuilding=sorted(o["档案编号"] for o in scene.objects if o.get("档案编号") in {"B101","B104"} and o.get("当前形态") and o.hide_render)
     return {"campus_buildings":len(kept),"scope_archive_records":len(kept),"corrected_nonbuilding_records":nonbuilding,"removed_outside_buildings":len(EXCLUDED),"gym_views":21,
             "outside_ground_probes":5,"protected_ground_probes":5,
             "clipped_layers":json.loads(scene["裁切平面层"])}

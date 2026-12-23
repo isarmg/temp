@@ -85,6 +85,7 @@ from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from jingyuan_bamboo_walk import build as build_jingyuan_bamboo_walk
 from southwing_north_garden import apply as apply_southwing_north_garden
+from b101_open_strip import apply as apply_b101_open_strip
 from dorm17_north_apron import build as build_dorm17_north_apron
 from refine_teach5_west_south import apply_teach5_west_south
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -832,9 +833,11 @@ def main(a):
     apply_southwing_north_garden(scene,layers=data)
     build_dorm17_north_apron(scene,data)
     apply_teach5_west_south(scene,data)
+    apply_b101_open_strip(scene,data)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
-                "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n")
+                "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"
+                "B101：学院路西侧开放浅色条带，原错误概念楼和档案保留，隐藏楼体并修正地表。\n")
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

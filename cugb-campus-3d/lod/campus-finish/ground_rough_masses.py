@@ -66,7 +66,7 @@ def check_rough_grounding(scene,layers):
     roof_revisions=[]
     superseded=[]
     for code,o in by_id.items():
-        if (code=="B103" or (code=="B104" and o.get("实景校正"))) and o.hide_render and o.hide_viewport:
+        if (code=="B103" or (code in {"B101","B104"} and o.get("实景校正"))) and o.hide_render and o.hide_viewport:
             assert o["地图ID"]==rows[code]["key"]
             superseded.append(code)
             continue

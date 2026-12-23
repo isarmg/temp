@@ -67,6 +67,15 @@ def difference(layer_path, names_path):
         if corrected and corrected["osm"] != row["key"]:
             raise ValueError(f"Identity changed: {code}")
         name = corrected["name"] if corrected else (row.get("name") or "未确认楼名")
+        if code in {"B101", "B104"}:
+            info={"B101":("学院路西侧开放浅色条带（原误标建筑）","B101-OPEN-STRIP.md","保留档案，隐藏错误的11.2米概念楼、示意窗及编号；浅灰硬质条带以多版本原生影像核证，不认定用途"),
+                  "B104":("南翼楼北侧开放绿地（原误标建筑）","SOUTHWING-NORTH-GARDEN.md","保留原档案，隐藏错误的15.2米楼体与示意门窗；按校方原照和多期正射建开放绿地、弯径、代表性树木；北立面与精确单株位置未确认")}
+            title,ref,note=info[code]
+            rows.append((code,title,row["key"],"非建筑",ref,note,""))
+            continue
+        if code=="B102":
+            rows.append((code,name,row["key"],"C","B102-ROOF-EVIDENCE.md","多版本浅灰屋面和足迹已核；高度、立面和模板窗未核，原几何保留",""))
+            continue
         if code=="B030":
             rows.append((code,"未确认楼名（底图原标校医院）",row["key"],"C","HEALTH-CENTER.md",
                          "保留原粗体量；公开全景所示社区卫生服务中心已确认是 B031，不把本站另认成第二院舍",""))
