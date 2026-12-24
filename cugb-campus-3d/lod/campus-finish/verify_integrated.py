@@ -155,6 +155,7 @@ from refine_gym_east_paving import check as check_gym_east_paving
 from refine_leiyuan_pavilion import check as check_leiyuan_pavilion
 from refine_dorm_west_walk import check as check_dorm_west_walk
 from refine_b022_court import check as check_b022_court
+from refine_rose096 import check as check_rose096
 from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from check_teach5_west_south import check_teach5_west_south
@@ -379,6 +380,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["leiyuan_pavilion"]=check_leiyuan_pavilion(exterior)
     readback["dorm_west_walk"]=check_dorm_west_walk(exterior)
     readback["B022_court"]=check_b022_court(exterior)
+    readback["rose096_corner"]=check_rose096(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
