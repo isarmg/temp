@@ -74,7 +74,13 @@ def check(scene):
     ground_count=0
     for s in (1.14,2.93,4.79,6.14,6.92):
         name,p=ray(dg,f.point(s,2.92,1),Vector((0,0,-1)),1.5)
-        assert name=="OSM 校园地表" and abs(p.z+.02)<.005,(name,p[:])
+        # Later evidence-backed west connector covers exactly these five
+        # former bare-ground probes. Require the actual new mesh at its
+        # new datum, retain the original assertion for historical builds.
+        if bpy.data.collections.get("学9／学15西侧 · 实景灰石通道"):
+            assert name=="学9西门 · 暖灰石砖短接" and abs(p.z-.080)<.005,(name,p[:])
+        else:
+            assert name=="OSM 校园地表" and abs(p.z+.02)<.005,(name,p[:])
         ground_count+=1
     for obj in parts.objects:
         assert obj.parent==root and obj.type=="MESH" and len(obj.data.vertices)>0

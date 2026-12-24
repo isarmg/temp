@@ -153,6 +153,8 @@ from b101_open_strip import check as check_b101_open_strip
 from refine_teach12_frontage import check as check_teach12_frontage
 from refine_gym_east_paving import check as check_gym_east_paving
 from refine_leiyuan_pavilion import check as check_leiyuan_pavilion
+from refine_dorm_west_walk import check as check_dorm_west_walk
+from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from check_teach5_west_south import check_teach5_west_south
 from refine_senyuan_ginkgos import check_senyuan_ginkgos
@@ -374,6 +376,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach12_frontage"]=check_teach12_frontage(exterior)
     readback["gym_east_paving"]=check_gym_east_paving(exterior)
     readback["leiyuan_pavilion"]=check_leiyuan_pavilion(exterior)
+    readback["dorm_west_walk"]=check_dorm_west_walk(exterior)
+    check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
