@@ -90,6 +90,7 @@ from refine_teach12_frontage import apply as apply_teach12_frontage
 from refine_gym_east_paving import apply as apply_gym_east_paving
 from refine_leiyuan_pavilion import apply as apply_leiyuan_pavilion
 from refine_dorm_west_walk import apply as apply_dorm_west_walk
+from refine_b022_court import apply as apply_b022_court
 from dorm17_north_apron import build as build_dorm17_north_apron
 from refine_teach5_west_south import apply_teach5_west_south
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
@@ -842,6 +843,7 @@ def main(a):
     apply_gym_east_paving(scene)
     apply_leiyuan_pavilion(scene)
     apply_dorm_west_walk(scene)
+    apply_b022_court(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
                 "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"
