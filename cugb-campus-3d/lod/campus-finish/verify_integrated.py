@@ -159,6 +159,7 @@ from refine_rose096 import check as check_rose096
 from refine_northroad_link import check as check_northroad_link
 from refine_southspur104 import check as check_southspur104
 from refine_plants104 import check as check_plants104
+from refine_court104 import check as check_court104
 from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from check_teach5_west_south import check_teach5_west_south
@@ -387,6 +388,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["northroad098_link"]=check_northroad_link(exterior)
     readback["southspur104"]=check_southspur104(exterior)
     readback["plants104"]=check_plants104(exterior)
+    readback["court104"]=check_court104(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
