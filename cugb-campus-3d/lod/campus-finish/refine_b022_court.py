@@ -18,10 +18,10 @@ BANDS=(
 (244.90,245.70,13.5,45.0,32.15,45.1),
 (245.70,249.5,32.15,45.1,32.0,45.9),
 (249.5,252.8,32.0,45.9,32.1,45.6),
-(252.8,254.4,32.1,45.6,36.2,44.7),
-(254.4,261.0,36.2,44.7,36.35,44.6),
-(261.0,265.6,36.35,44.6,36.4,44.8),
-(265.6,271.6,36.4,44.8,36.5,44.1))
+(252.8,254.4,32.1,45.6,36.30,44.7),
+(254.4,261.0,36.30,44.7,36.00,44.6),
+(261.0,265.6,36.00,44.6,35.80,44.8),
+(265.6,271.6,35.80,44.8,35.55,44.1))
 TREES=((28.2,239.15,.68,6.8),(31.05,239.45,.68,7.35))
 LID=(19.9,240.9,.31)
 ROUND=(40.6,263.35,.31)
@@ -205,6 +205,20 @@ def check(scene):
     for x,y in ((12.3,236.8),(16.4,239.2),(23.7,240.7),(34.3,240.2),(38.4,232.1),(39.6,238.8),(38.5,250.4),(43.,250.6),(39.5,258.7),(41.7,262.2),(42.2,270.4)):
         hit,loc,normal,idx,o,m=scene.ray_cast(d,Vector((x,y,.20)),Vector((0,0,-1)),distance=.24)
         assert hit and o.name in {BASE,*TILES} and .049<loc.z<.064,(x,y,o.name if hit else None,loc);n+=1
+    # Old curb and doorway outer vertices in world space, actual measured
+    # geometry of the baseline. No exposed strip of legacy asphalt remains
+    # between the new court and either lawn or original entry walkway.
+    joins=(("B022 · 草坪端缘",(36.37520,254.18338),(36.06346,261.56387),.1655),
+           ("B022 · 入口石道",(36.15411,261.59772),(36.05705,263.89569),.09),
+           ("B022 · 草坪端缘",(35.96387,263.92178),(35.65213,271.30228),.1655))
+    for old,a,b,h in joins:
+        o=scene.objects[old];world=[o.matrix_world@v.co for v in o.data.vertices]
+        for x,y in (a,b):assert min((q-Vector((x,y,h))).length for q in world)<2e-5
+        for i in range(1,20):
+            t=i/20;x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t
+            for delta in (.022,.06,.12):
+                xx=x+delta;hit,loc,normal,idx,o0,m=scene.ray_cast(d,Vector((xx,y,.20)),Vector((0,0,-1)),distance=.24)
+                assert hit and o0.name in {BASE,*TILES} and .049<loc.z<.064,(old,xx,y,o0.name if hit else None,loc);n+=1
     for x,y in ((36.7,229.9),(45.2,231.),(39.,272.2),(9.9,240.),(46.8,250.),(28.,260.)):
         assert z(BASE,x,y) is None;n+=1
     return {"editable_meshes":len(c.objects),"closed_paving_and_fittings":sum(not o.name.startswith(LEAF) for o in c.objects),"probes":n,"stone_tile_pieces":sum(c.objects[k]["实体件数"] for k in TILES),"stone_faces":sum(len(c.objects[k].data.polygons) for k in TILES),"tree_grilles":2,"physical_recessed_covers":2,"estimated_stripes":4,"bounded_y_m":[230.5,271.6]}
