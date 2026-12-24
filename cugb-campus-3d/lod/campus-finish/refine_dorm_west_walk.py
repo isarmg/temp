@@ -18,7 +18,10 @@ LEAF_DARK=LEAVES+' · 深叶'
 LEAF_MED=LEAVES+' · 中叶'
 LEAF_TIP=LEAVES+' · 叶梢'
 SOURCE='校方114/6664804 b,f,r；独立096/6664822 l、105/6664813 l,r、115/6664803 b；Esri多期航影。视觉估配，不是施工测绘。'
-Y0,Y1=124.0,198.3
+Y0,Y1=126.0,198.3
+# Previous gate apron reaches y125.97436; keep its complete shape and all old probes.
+OLD_GATE_MAX=125.97436
+OLD_ROAD_Z=.0522
 HALF=2.8
 WEST=(155.9,161.0,-6.1)
 EAST=(193.45,198.0,8.0)
@@ -28,7 +31,7 @@ def cx(y):
     return 40.4885-.019147*(y-158.449)
 def pos(u,y,z):return (cx(y)+u,y,z)
 def zsurf(y):
-    return .056+.026*max(0,min(1.,(y-Y0)/1.5,(Y1-y)/1.2))
+    return min(OLD_ROAD_Z+(.082-OLD_ROAD_Z)*max(0,min(1.,(y-Y0)/1.5)), .056+.026*max(0,min(1.,(Y1-y)/1.2)))
 # Three clearly visible grids from the 114/b image. Relative positions are
 # fitted to junction, not exact drainage survey. No underground pipe modeled.
 PITS=((-0.08,162.0,.47,.31),(-.1,166.05,.40,.27),(1.73,159.35,.46,.42))
@@ -166,7 +169,7 @@ def check(scene):
         p,n,f,dist=bv[name].ray_cast(Vector(pos(u,y,.35)),Vector((0,0,-1)),.5)
         return p.z if p is not None else None
     n=0
-    for y in (124.05,125.0,126.,130.,135.,140.,145.,149.,153.,157.,160.,163.,168.,175.,180.,185.,190.,193.7,196.,198.25):
+    for y in (126.05,126.5,127.0,130.,135.,140.,145.,149.,153.,157.,160.,163.,168.,175.,180.,185.,190.,193.7,196.,198.25):
         for u in (-2.6,-1.1,.75,2.5):
             if pit_at(u,y):continue
             assert abs(height(SLAB,u,y)-zsurf(y))<1e-5,(u,y);n+=1
@@ -199,8 +202,15 @@ def check(scene):
     for t in (1.14,2.93,4.79,6.14,6.92):
         p=f.point(t,2.92,0)
         assert abs(height(ENTRY,p.x-cx(p.y),p.y)-.080)<1e-5;n+=1
-    for y in (122.8,199.1):
+    for y in (122.8,124.45,125.95,199.1):
         assert height(SLAB,0,y) is None;n+=1
+    apron=scene.objects["摇篮路体育馆段 · 学9西口连通面"]
+    assert abs(max((apron.matrix_world@v.co).y for v in apron.data.vertices)-OLD_GATE_MAX)<1e-4
+    for u in (-2.,-1.,0.,1.,2.):
+        hit,loc,normal,idx,obj0,mat0=scene.ray_cast(d,Vector(pos(u,Y0-.02,.4)),Vector((0,0,-1)))
+        assert hit and obj0.name=="residential · w544569993" and abs(loc.z-OLD_ROAD_Z)<1e-5
+        assert abs(height(SLAB,u,Y0+.02)-OLD_ROAD_Z)<.0005
+        n+=2
     for u,y in ((-4.,153.),(4.,161.2),(4.,189.),(-4.2,194.)):
         assert height(SLAB,u,y) is None;n+=1
     # Actual new crown and stem vertices clear the nominal 5.6m aisle.
