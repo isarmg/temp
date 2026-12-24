@@ -100,6 +100,21 @@ def vegetation(c):
                         v=t+Vector((rng.gauss(0,.245),rng.gauss(0,.245),rng.gauss(0,.245)))
                         if v.z<3.30:continue
                         folded_leaf(g,LEAF,leaves[(k+i+j+kk)%3],v,rng.uniform(0,math.tau),rng.uniform(.115,.205),rng.uniform(.042,.075),rng.uniform(-.9,.9))
+        saved_rng_state=rng.getstate()
+        # Fill the naturally inhabited inner crown with connected short
+        # living twigs. Looking down should see continuous irregular foliage,
+        # not a radially empty ring and not a solid artificial leaf proxy.
+        for k,(joint,bend,end,a0) in enumerate(stems):
+            for i in range(15):
+                q=bend.lerp(end,.18+i*.052)
+                th=a0+i*2.39996+rng.uniform(-.38,.38)
+                length=rng.uniform(.30,.65)
+                tip=q+Vector((math.cos(th)*length,math.sin(th)*length,rng.uniform(.12,.54)))
+                g.tube(TREE,bark,q,tip,.013,.0025,6)
+                for j in range(108):
+                    v=tip+Vector((rng.gauss(0,.23),rng.gauss(0,.23),rng.gauss(0,.24)))
+                    folded_leaf(g,LEAF,leaves[(k+i+j)%3],v,rng.uniform(0,math.tau),rng.uniform(.10,.185),rng.uniform(.037,.065),rng.uniform(-.85,.85))
+        rng.setstate(saved_rng_state)
     sb=mat(SHRUB,(.21,.18,.10));sh=[noise_mat(SHLEAF+str(i),a,b,.86,25,180,.002)for i,(a,b)in enumerate((("2a4820","5b7636"),("365926","6b8738"),("45652a","829d43")))]
     dark=mat(SHLEAF+"内部叶团",(.08,.145,.033))
     for x,u,r,h in SHRUBS:
@@ -159,6 +174,19 @@ def check(s):
     for x,u,r,h in TREES:
         assert abs(z(SOIL,x,u)-SOILTOP)<2e-5
         assert z(WHITE,x,u,2.2,2)>1.53;n+=2
+    # Real top-down leaf hits across each center, not a canopy bbox.
+    # The initial preview's exposed core ring hit only 21–35 of 81, despite
+    # acceptable eye-level appearance. Require coverage in every center.
+    crown_bvs=[v for name,v in bv.items()if name.startswith(LEAF)]
+    core_hits=[]
+    for x,u,r,h in TREES:
+        x,y=xy(x,u);hits=0
+        for ix in range(-4,5):
+            for iy in range(-4,5):
+                v=Vector((x+ix*.12,y+iy*.12,12.5))
+                if any(t.ray_cast(v,Vector((0,0,-1)),8.)[0] is not None for t in crown_bvs):hits+=1
+        assert hits>=77,(x,hits)
+        core_hits.append(hits)
     for x0,x1,y0,y1 in FEET:
         x=(x0+x1)/2;y=(y0+y1)/2
         assert z(SOIL,x,y-plaza(x)) is None;old+=1
@@ -169,4 +197,4 @@ def check(s):
     for x in (-42,-38,-33,-29,-26,-22,-18,-14,-10,-6):
         for u in (-.11,-.31,-.7,-1.5):
             k,v=hit(x,u,.88,.86);assert k not in bv,(x,u,k,v);old+=1
-    return {"editable_meshes":len(c.objects),"closed_meshes":len(closed),"two_actual_stair_flanking_faces":2,"representative_trees_not_inventory":len(TREES),"representative_round_shrubs_not_inventory":len(SHRUBS),"physical_mesh_probes":n,"old_steps_footings_and_road_probes":old}
+    return {"editable_meshes":len(c.objects),"closed_meshes":len(closed),"two_actual_stair_flanking_faces":2,"representative_trees_not_inventory":len(TREES),"representative_round_shrubs_not_inventory":len(SHRUBS),"physical_mesh_probes":n,"old_steps_footings_and_road_probes":old,"actual_central_foliage_hits_per_81_rays":core_hits}
