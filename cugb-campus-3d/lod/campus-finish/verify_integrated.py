@@ -162,6 +162,7 @@ from refine_plants104 import check as check_plants104
 from refine_court104 import check as check_court104
 from refine_frontage105 import check as check_frontage105
 from refine_southbeds105 import check as check_southbeds105
+from refine_pergola105 import check as check_pergola105, MARK as PERGOLA105_MARK
 from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from check_teach5_west_south import check_teach5_west_south
@@ -393,6 +394,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["court104"]=check_court104(exterior)
     readback["frontage105"]=check_frontage105(exterior)
     readback["southbeds105"]=check_southbeds105(exterior)
+    readback["south_pergola105"]=check_pergola105(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
@@ -510,7 +512,10 @@ if exterior.get("全景立面更新"):
 plazas=[c for c in child_collections(exterior.collection) if c.name=="夏日广场精化 · 铺装、廊架、植物"]
 if plazas or exterior.get("夏日广场参考源"):
     assert len(plazas)==1 and len(plazas[0].children)==5
-    assert sum(o.type=="MESH" for o in plazas[0].all_objects)==37
+    if plazas[0].get(PERGOLA105_MARK):
+        print("Summer Plaza southern pergola audit:",check_pergola105(exterior),flush=True)
+    else:
+        assert sum(o.type=="MESH" for o in plazas[0].all_objects)==37
     from refine_summer_plaza import check_bands
     from summer_plaza_steps import check as check_plaza_steps
     print("Summer Plaza stone-band audit:", check_bands(plazas[0]), flush=True)
