@@ -169,7 +169,12 @@ def check(scene):
     for o in c.objects:
         if o.name.startswith(LEAF):continue
         bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges),o.name;bm.free()
-    bv={o.name:BVHTree.FromObject(o,d) for o in c.objects}
+    from refine_b022_surface import COL as FLATCOL, FLOOR, local_bvh
+    flat=FLATCOL in bpy.data.collections
+    active={FLOOR} if flat else {BASE,*TILES}
+    # Readback of preserved archived solid meshes uses their original
+    # vertices (not the hidden object's unevaluated depsgraph cache).
+    bv={o.name:(local_bvh(o) if flat and o.name in {BASE,*TILES} else BVHTree.FromObject(o,d))for o in c.objects}
     def z(name,x,y):
         p,n,i,dist=bv[name].ray_cast(Vector((x,y,.20)),Vector((0,0,-1)),.24)
         return p.z if p is not None else None
@@ -204,7 +209,7 @@ def check(scene):
         assert hit and o.name==key,(x,y,key,o.name if hit else None);n+=1
     for x,y in ((12.3,236.8),(16.4,239.2),(23.7,240.7),(34.3,240.2),(38.4,232.1),(39.6,238.8),(38.5,250.4),(43.,250.6),(39.5,258.7),(41.7,262.2),(42.2,270.4)):
         hit,loc,normal,idx,o,m=scene.ray_cast(d,Vector((x,y,.20)),Vector((0,0,-1)),distance=.24)
-        assert hit and o.name in {BASE,*TILES} and .049<loc.z<.064,(x,y,o.name if hit else None,loc);n+=1
+        assert hit and o.name in active and .049<loc.z<.064,(x,y,o.name if hit else None,loc);n+=1
     # Old curb and doorway outer vertices in world space, actual measured
     # geometry of the baseline. No exposed strip of legacy asphalt remains
     # between the new court and either lawn or original entry walkway.
@@ -218,7 +223,7 @@ def check(scene):
             t=i/20;x=a[0]+(b[0]-a[0])*t;y=a[1]+(b[1]-a[1])*t
             for delta in (.022,.06,.12):
                 xx=x+delta;hit,loc,normal,idx,o0,m=scene.ray_cast(d,Vector((xx,y,.20)),Vector((0,0,-1)),distance=.24)
-                assert hit and o0.name in {BASE,*TILES} and .049<loc.z<.064,(old,xx,y,o0.name if hit else None,loc);n+=1
+                assert hit and o0.name in active and .049<loc.z<.064,(old,xx,y,o0.name if hit else None,loc);n+=1
     for x,y in ((36.7,229.9),(45.2,231.),(39.,272.2),(9.9,240.),(46.8,250.),(28.,260.)):
         assert z(BASE,x,y) is None;n+=1
     return {"editable_meshes":len(c.objects),"closed_paving_and_fittings":sum(not o.name.startswith(LEAF) for o in c.objects),"probes":n,"stone_tile_pieces":sum(c.objects[k]["实体件数"] for k in TILES),"stone_faces":sum(len(c.objects[k].data.polygons) for k in TILES),"tree_grilles":2,"physical_recessed_covers":2,"estimated_stripes":4,"bounded_y_m":[230.5,271.6]}

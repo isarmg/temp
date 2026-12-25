@@ -280,7 +280,7 @@ def check(scene):
         assert hit and o.name in {LINK,*TILES} and .049<loc.z<.065,(x,y,o.name if hit else None,loc);n+=1
     # Seam into the prior B022 patch, both sides match its actual start datum.
     for x in (36.5,37.2,38.0,38.8,39.4,40.05):
-        for y,allowed in ((230.48,{LINK,*TILES}),(230.52,{o.name for o in scene.objects if o.name.startswith("B022东南广场 · 实体错缝板") or o.name=="B022东南广场 · 闭合基层"})):
+        for y,allowed in ((230.48,{LINK,*TILES}),(230.52,{o.name for o in scene.objects if o.name.startswith("B022东南广场 · 实体错缝板") or o.name in ("B022东南广场 · 闭合基层","B022东南广场 · 连续石铺面")})):
             hit,loc,_,_,o,_=scene.ray_cast(d,Vector((x,y,.20)),Vector((0,0,-1)),distance=.2)
             assert hit and o.name in allowed and .048<loc.z<.055,(x,y,o.name if hit else None,loc);n+=1
     # Prior B022 court approach remains real and unblocked; these exact
