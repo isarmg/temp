@@ -86,8 +86,12 @@ def apply(s):
     return c
 def check(s):
     c=bpy.data.collections[COL];assert {o.name for o in c.objects}=={STAIR,BASE,*TILES}
+    from refine_plaza_surface import COL as FLATCOL, LANDING
+    flat=FLATCOL in bpy.data.collections
+    active=(LANDING,)if flat else (BASE,*TILES)
     for o in c.objects:
-        assert not o.hide_render and o.type=="MESH"
+        assert o.type=="MESH" and o.hide_render==bool(flat and o.name in (BASE,*TILES))
+        if flat:assert o.hide_viewport==o.hide_render
         bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges),o.name;bm.free()
         assert all(len(p.vertices)>=3 for p in o.data.polygons),o.name
     ob=s.objects[STAIR];assert len(ob.data.vertices)==16 and len(ob.data.polygons)==10
@@ -105,7 +109,7 @@ def check(s):
             n,v=hit(x,edge(x)+off);assert n==STAIR and abs(v-z)<.00015,(x,off,n,v,z);nr+=1
         n,v=hit(x,edge(x)-.12);assert n!=STAIR and .425<v<.470,(n,v);nr+=1
         for y in (edge(x)+D3+.045,(edge(x)+D3+road(x))*.5,road(x)-.035):
-            n,v=hit(x,y);assert n in (BASE,*TILES) and abs(v-height(s,x,y))<.0041,(x,y,n,v);nr+=1
+            n,v=hit(x,y);assert n in active and abs(v-height(s,x,y))<.0041,(x,y,n,v);nr+=1
         n,v=hit(x,road(x)+.035);assert n.startswith("北马路098 · ") and abs(v-level(s,x))<.0035,(x,n,v);nr+=1
         # Horizontal ray from north into face of each riser, not just top probes.
         for off,z in ((D3,LOW+.5*H),(D2,LOW+1.5*H),(D1,LOW+2.5*H)):
@@ -117,7 +121,7 @@ def check(s):
     for i in range(17):
         y=228.0+i*.2; x=foot_w(y)
         for dx in (-.25,-.10,-.020):
-            n,v=hit(x+dx,y);assert n in (BASE,*TILES) and abs(v-height(s,x+dx,y))<.0045,(x+dx,y,n,v);nr+=1;join+=1
+            n,v=hit(x+dx,y);assert n in active and abs(v-height(s,x+dx,y))<.0045,(x+dx,y,n,v);nr+=1;join+=1
         for dx in (.020,.10):
             n,v=hit(x+dx,y);assert n=="footway · w1046074500" and abs(v-.045)<.003,(x+dx,y,n,v);nr+=1;join+=1
         n0,z0=hit(x-.02,y);n1,z1=hit(x+.02,y)
@@ -125,5 +129,5 @@ def check(s):
     # No new edge wrap or extra stairs; neighboring unrefined exposed
     # control points remain original objects, and old stairs stay untouched.
     for x in (-20.,-19.,-11.,-9.):
-        n,z=hit(x,edge(x)+.45);assert n not in {STAIR,BASE,*TILES},(x,n,z);nr+=1
+        n,z=hit(x,edge(x)+.45);assert n not in {STAIR,*active},(x,n,z);nr+=1
     return {"objects":len(c.objects),"closed_solids":len(c.objects),"actual_vertical_horizontal_rays":nr,"retained_footway_join_probes":join,"riser_count":3,"model_width_m":B-A,"model_step_rise_m":H,"estimated_not_survey":True}

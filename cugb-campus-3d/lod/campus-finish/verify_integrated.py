@@ -165,6 +165,7 @@ from refine_southbeds105 import check as check_southbeds105
 from refine_pergola105 import check as check_pergola105, MARK as PERGOLA105_MARK
 from refine_northstairs098 import check as check_northstairs098
 from refine_northbeds098 import check as check_northbeds098
+from refine_plaza_surface import check as check_plaza_surface
 from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from check_teach5_west_south import check_teach5_west_south
@@ -399,6 +400,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["south_pergola105"]=check_pergola105(exterior)
     readback["north_stairs098"]=check_northstairs098(exterior)
     readback["north_beds098"]=check_northbeds098(exterior)
+    readback["summer_plaza_continuous_surface"]=check_plaza_surface(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)

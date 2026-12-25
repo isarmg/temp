@@ -214,7 +214,7 @@ def check(scene):
         # supports it: actual previous paved level persists below new bed.
         for u,y in ((l+.07,a+.28),(r-.07,b-.28),(2.6,a+.075),(2.6,b-.075)):
             n,v=hit(u,y,.457,.08)
-            assert n and (n=="抬起的广场基体" or n.startswith("错缝花岗岩板")or n=="炭灰石带 · 粗方格"),(u,y,n,v);tests+=1
+            assert n and (n=="抬起的广场基体" or n.startswith("错缝花岗岩板")or n=="炭灰石带 · 粗方格" or n=="夏日广场 · 连续平面石板与炭灰嵌带"),(u,y,n,v);tests+=1
     for y,u,r,h in TREES:
         assert abs(z(PATCH,u,y,.53,.10)-.494)<2e-5;tests+=1
         x0,y0=xy(u,y)

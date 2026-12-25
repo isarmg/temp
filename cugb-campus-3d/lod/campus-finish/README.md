@@ -243,3 +243,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 [夏日广场098东北入口三级石阶](SUMMER-PLAZA-NORTHEAST-STAIRS.md)：校方098/103双站定位北缘东端入口，补可编辑三级踏步及必要的北马路接道，保留原平台、东阶/南阶及已验植物和建筑；坐标、级高为视觉估配。
 
 [夏日广场098东北阶两侧实景石池近端](SUMMER-PLAZA-NORTHEAST-BEDS.md)：098/103/099三站辨认明确低石床、保留原三级阶及北马路接道，另记录B036北门东坡道实景存在但与旧门阶定位冲突，待进一步配准后再建。
+
+- [夏日广场连续铺面校正](SUMMER-PLAZA-CONTINUOUS-SURFACE.md)：按校方全景与用户反馈去除虚构碎砖，保持真实嵌带、错缝、阶差；旧九对象隐藏可恢复。
