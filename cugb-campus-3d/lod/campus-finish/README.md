@@ -249,3 +249,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 - [教工餐厅东南广场连续铺面核证](B022-CONTINUOUS-SURFACE.md)：同板同材碎实体隐藏可恢复，原坡、孔、边界、嵌条和正常3mm石缝严格保留。
 
 [北马路098连续真实石铺面修正](NORTHROAD098-CONTINUOUS-SURFACE.md)仅合并同板内部虚假实体分片，保留原坡度、真孔边、深嵌石、保护接道和正常砖缝。
+
+[学14西侧104稳定灰石段连续面修正](SOUTHSPUR104-CONTINUOUS-SURFACE.md)：仅合并两段同板假碎片，原端部及阶脚复杂灰石、全部暖砖、路缘和四真实地面配件不动。

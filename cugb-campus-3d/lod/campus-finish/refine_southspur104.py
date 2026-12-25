@@ -189,7 +189,9 @@ def check(scene):
     for o in c.objects:
         assert o.type=="MESH" and o["依据"]==SOURCE
         bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges),o.name;bm.free()
-    bv={o.name:BVHTree.FromObject(o,d)for o in c.objects}
+    from refine_southspur_surface import active as gray_active,local_bvh
+    gray=gray_active(scene)
+    bv={o.name:local_bvh(o)for o in c.objects}
     def z(name,x,y,h=.35):
         p,_,_,_=bv[name].ray_cast(Vector((x,y,h)),Vector((0,0,-1)),h+.15);return None if p is None else p.z
     def hit(x,y,h=.32):
@@ -208,7 +210,7 @@ def check(scene):
             if any(l<x<r and b<y<t for l,r,b,t in HOLES):continue
             q=z(BASE,x,y);assert q is not None and abs(q-(surface(x,y)-.0032))<.0018,(x,y,q)
             if m%4==0 and i%2==0:
-                n,u=hit(x,y);assert n in (BASE,*GRAY)and abs(u-surface(x,y))<.0036,(x,y,n,u)
+                n,u=hit(x,y);assert n in gray and abs(u-surface(x,y))<.0036,(x,y,n,u)
             tests+=1
     # True north seams onto previous 098 proven by actual whole-scene rays.
     from refine_northroad_link import BASE as NBASE,TILES as NTILES
@@ -217,15 +219,15 @@ def check(scene):
     for x in [-7.0,-6.75,-6.2,-5.6,-5.1,-4.5,-3.9,-3.2,-2.5,-1.8,-.8,-.05,.5]:
         y=north_edge(x)
         for dy in (-.075,-.012,.012,.075):
-            n,u=hit(x,y+dy);assert n in ((BASE,*GRAY)if dy<0 else north_active),(x,y,dy,n,u)
+            n,u=hit(x,y+dy);assert n in (gray if dy<0 else north_active),(x,y,dy,n,u)
             assert abs(u-.063)<.0036,(x,y,dy,u);joins+=1
     for y in (194.35,195.9,197.45,199.25,201.,202.85):
         x=-4.498034+(y-194.027405)*(-.171425)/9.000213
         oldn,oldz=hit(x-.025,y);assert oldn=="夏日广场 · 东侧 · 三级石阶与接步带" and abs(oldz-.098)<.002,(x,y,oldn,oldz)
-        newn,newz=hit(x+.018,y);assert newn in (BASE,*GRAY)and abs(newz-.0506)<.0036,(x,y,newn,newz);joins+=2;old_control+=1
+        newn,newz=hit(x+.018,y);assert newn in gray and abs(newz-.0506)<.0036,(x,y,newn,newz);joins+=2;old_control+=1
     for x in(-4.27,-3.5,-2.5,-1.5,-.5,0.):
         for y in(164.66,164.71,164.8,165.0):
-            n,u=hit(x,y);assert n in ("residential · w1478721514",BASE,*GRAY), (x,y,n,u)
+            n,u=hit(x,y);assert n in ("residential · w1478721514",*gray), (x,y,n,u)
             assert .047<u<.0631;joins+=1
     # curb and side strips must be solid above actual former asphalt; local
     # low segment remains lowered, without an arbitrary high obstruction.
@@ -243,5 +245,5 @@ def check(scene):
     # Preserve old plaza and floor areas outside observed corridor, and old
     # NorthRoad outside this bounded branch.
     for x,y in ((-8,168),(-8,180),(-8,201),(-8,220),(-8,226),(-10,228),(3,190),(3,201),(1.7,215),(3,230),(0,240),(-3,162)):
-        n,u=hit(x,y);assert n not in bv,(x,y,n);old_control+=1
+        n,u=hit(x,y);assert n not in bv and n not in gray,(x,y,n);old_control+=1
     return {"editable_meshes":len(c.objects),"actual_pavement_and_fitting_probes":tests,"old_join_probes":joins,"outside_or_preserved":old_control,"two_round_covers_one_square_one_grate":4,"bounded_model_y_m":[164.70,235.5],"existing_stair_untouched":True}
