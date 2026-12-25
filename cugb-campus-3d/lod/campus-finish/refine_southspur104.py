@@ -212,10 +212,12 @@ def check(scene):
             tests+=1
     # True north seams onto previous 098 proven by actual whole-scene rays.
     from refine_northroad_link import BASE as NBASE,TILES as NTILES
+    from refine_northroad_surface import COL as NFLAT,FLOOR as NFLOOR
+    north_active=(NFLOOR,)if NFLAT in bpy.data.collections else (NBASE,*NTILES)
     for x in [-7.0,-6.75,-6.2,-5.6,-5.1,-4.5,-3.9,-3.2,-2.5,-1.8,-.8,-.05,.5]:
         y=north_edge(x)
         for dy in (-.075,-.012,.012,.075):
-            n,u=hit(x,y+dy);assert n in ((BASE,*GRAY)if dy<0 else(NBASE,*NTILES)),(x,y,dy,n,u)
+            n,u=hit(x,y+dy);assert n in ((BASE,*GRAY)if dy<0 else north_active),(x,y,dy,n,u)
             assert abs(u-.063)<.0036,(x,y,dy,u);joins+=1
     for y in (194.35,195.9,197.45,199.25,201.,202.85):
         x=-4.498034+(y-194.027405)*(-.171425)/9.000213

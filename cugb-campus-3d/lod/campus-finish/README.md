@@ -247,3 +247,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 - [夏日广场连续铺面校正](SUMMER-PLAZA-CONTINUOUS-SURFACE.md)：按校方全景与用户反馈去除虚构碎砖，保持真实嵌带、错缝、阶差；旧九对象隐藏可恢复。
 
 - [教工餐厅东南广场连续铺面核证](B022-CONTINUOUS-SURFACE.md)：同板同材碎实体隐藏可恢复，原坡、孔、边界、嵌条和正常3mm石缝严格保留。
+
+[北马路098连续真实石铺面修正](NORTHROAD098-CONTINUOUS-SURFACE.md)仅合并同板内部虚假实体分片，保留原坡度、真孔边、深嵌石、保护接道和正常砖缝。

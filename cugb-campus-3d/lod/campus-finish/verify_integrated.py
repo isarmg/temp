@@ -157,6 +157,7 @@ from refine_dorm_west_walk import check as check_dorm_west_walk
 from refine_b022_court import check as check_b022_court
 from refine_rose096 import check as check_rose096
 from refine_northroad_link import check as check_northroad_link
+from refine_northroad_surface import check as check_northroad_surface
 from refine_southspur104 import check as check_southspur104
 from refine_plants104 import check as check_plants104
 from refine_court104 import check as check_court104
@@ -403,6 +404,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["north_beds098"]=check_northbeds098(exterior)
     readback["summer_plaza_continuous_surface"]=check_plaza_surface(exterior)
     readback["B022_continuous_surface"]=check_b022_surface(exterior)
+    readback["northroad098_continuous_surface"]=check_northroad_surface(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)

@@ -143,7 +143,11 @@ def check(scene):
     for o in c.objects:
         assert o.type=="MESH" and o["依据"]==SOURCE
         bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges),o.name;bm.free()
-    bv={o.name:BVHTree.FromObject(o,d)for o in c.objects}
+    from refine_northroad_surface import COL as FLATCOL,FLOOR,local_bvh
+    flat=FLATCOL in bpy.data.collections
+    active=(FLOOR,)if flat else (BASE,*TILES)
+    if flat:assert all(scene.objects[n].hide_render and scene.objects[n].hide_viewport for n in (BASE,*TILES))
+    bv={o.name:local_bvh(o)for o in c.objects}
     def loc(name,x,y,h=.5):
         p,_,_,_=bv[name].ray_cast(Vector((x,y,h)),Vector((0,0,-1)),h+.15);return None if p is None else p.z
     def hit(x,y,h=.28):
@@ -166,7 +170,7 @@ def check(scene):
             y=so+(no-so)*(j+.5)/11
             if any(l<x<r and b<y<t for l,r,b,t in COVERS):continue
             n,z=hit(x,y)
-            assert n in (BASE,*TILES)and abs(z-lev(x))<.0035,(x,y,n,z);tests+=1
+            assert n in active and abs(z-lev(x))<.0035,(x,y,n,z);tests+=1
     for x,y in ((-6.85,236.9),(-6.57,241.3),(-2.13,236.7),(-2.10,241.0)):
         assert loc(TILES[3],x,y) is not None,(x,y);tests+=1
     for x,y in ((-7.29,239.55),(-7.14,239.55),(-7.27,239.80)):
@@ -184,7 +188,7 @@ def check(scene):
         y=a+(b-a)*(i+.5)/9;zz=[]
         for x in (-21.08,-21.02,-20.98,-20.91,-20.83,-20.795,-20.785,-20.76,-20.70):
             n,z=hit(x,y)
-            assert n in (old.OLD,*old.NEW,BASE,*TILES),(x,y,n,z)
+            assert n in (old.OLD,*old.NEW,*active),(x,y,n,z)
             if -21.<x<SPLIT:assert n==old.OLD,(x,y,n);keep+=1
             assert .050<z<.0635,(x,y,n,z);zz.append(z);joins+=1
         assert max(abs(a-b)for a,b in zip(zz,zz[1:]))<.0035,zz
@@ -192,15 +196,15 @@ def check(scene):
     for x in (-25.70,-24.7,-23.9,-22.7,-21.6,-21.08,-20.91):
         a,b,_=old.at(olddat,x) if x<=-21 else old.old_section(scene.objects[old.OLD],x)
         for y in (a-.06,a+.06,b-.06,b+.06):
-            n,z=hit(x,y);assert n in (old.OLD,*old.NEW,BASE,*TILES),(x,y,n,z);joins+=1
+            n,z=hit(x,y);assert n in (old.OLD,*old.NEW,*active),(x,y,n,z);joins+=1
     # East exact stable original edge and new west side.
     for y in (236.,237.5,238.4,239.6,240.8,242.1,242.8,243.5,244.2):
         x=10.6 if y<=242.25 else 10.6+(y-242.25)*2.9/2.65
         for v in (-.12,-.024,.024,.12):
-            n,z=hit(x+v,y);assert (n in (BASE,*TILES) if v<0 else n.startswith("B022东南广场 · ")),(x,y,v,n,z)
+            n,z=hit(x+v,y);assert (n in active if v<0 else n.startswith("B022东南广场 · ")),(x,y,v,n,z)
             assert abs(z-.063)<.0035;joins+=1
     for x,y in ((-23.,245.9),(-10.,245.95),(2.,246.2),(6.,246.0),(-10.,228.),(5.,232.0),(11.5,240.0),(40.5,229.0)):
-        n,z=hit(x,y);assert n not in bv,(x,y,n,z);keep+=1
+        n,z=hit(x,y);assert n not in bv and n not in active,(x,y,n,z);keep+=1
     for x,y in ((-19.,243.6),(-9.,244.3),(0.,244.65)):
         n,z=hit(x,y);assert n==GRASS,(x,y,n,z);tests+=1
     return {"editable_meshes":len(c.objects),"visible_dark_inlays":2,"visible_square_covers":2,"physical_paving_probes":tests,"actual_old_join_probes":joins,"old_protected_or_outside":keep,"bounded_x_m":[-25.9,round(EAST[-1][0],2)],"all_old_objects_retained":True}
