@@ -100,6 +100,7 @@ from refine_plants104 import apply as apply_plants104
 from refine_court104 import apply as apply_court104
 from refine_court104_fragments import apply as apply_court104_fragments
 from refine_westplaza106 import apply as apply_westplaza106
+from refine_conference_east_lawn107 import apply as apply_conference_east_lawn107
 from refine_frontage105 import apply as apply_frontage105
 from refine_southbeds105 import apply as apply_southbeds105
 from refine_pergola105 import apply as apply_pergola105
@@ -876,6 +877,7 @@ def main(a):
     apply_southspur_surface(scene)
     apply_court104_fragments(scene)
     apply_westplaza106(scene)
+    apply_conference_east_lawn107(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
                 "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"
