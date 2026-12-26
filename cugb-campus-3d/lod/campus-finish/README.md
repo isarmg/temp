@@ -251,3 +251,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 [北马路098连续真实石铺面修正](NORTHROAD098-CONTINUOUS-SURFACE.md)仅合并同板内部虚假实体分片，保留原坡度、真孔边、深嵌石、保护接道和正常砖缝。
 
 [学14西侧104稳定灰石段连续面修正](SOUTHSPUR104-CONTINUOUS-SURFACE.md)：仅合并两段同板假碎片，原端部及阶脚复杂灰石、全部暖砖、路缘和四真实地面配件不动。
+
+[学14凹庭暖砖同砖假分片精确合并](COURT104-FRAGMENT-CORRECTION.md)：真实小砖、物理砖缝和全部边缘/高度保留，只合并253确认的同砖碎分片。

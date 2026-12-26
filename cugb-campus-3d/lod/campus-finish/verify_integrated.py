@@ -162,6 +162,7 @@ from refine_southspur104 import check as check_southspur104
 from refine_southspur_surface import check as check_southspur_surface
 from refine_plants104 import check as check_plants104
 from refine_court104 import check as check_court104
+from refine_court104_fragments import check as check_court104_fragments
 from refine_frontage105 import check as check_frontage105
 from refine_southbeds105 import check as check_southbeds105
 from refine_pergola105 import check as check_pergola105, MARK as PERGOLA105_MARK
@@ -407,6 +408,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B022_continuous_surface"]=check_b022_surface(exterior)
     readback["northroad098_continuous_surface"]=check_northroad_surface(exterior)
     readback["southspur104_continuous_surface"]=check_southspur_surface(exterior)
+    readback["court104_same_brick_fragments"]=check_court104_fragments(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)

@@ -123,12 +123,14 @@ def vegetation(c):
     for o in g.flush():o["依据"]=SRC
 def check(s):
     c=bpy.data.collections.get(COL);assert c and c.name in {a.name for a in s.collection.children_recursive}
+    from refine_court104_fragments import COL as FCOL,FLOOR
+    active=(BASE,FLOOR)if FCOL in bpy.data.collections else (BASE,*BRICK)
     dg=bpy.context.evaluated_depsgraph_get();probes=0
     for x in (2.,4.5,6.2,8.7,11.1,14.2,16.5):
         for y in (183.7,186.7,189.7,192.7,195.7,198.7,201.7,204.7,207.7,209.7):
             if abs(x-TX)<1.3 and abs(y-TY)<1.3:continue
             if x>16.3 and 195.4<y<198.5:continue
-            hit,p,n,i,o,m=s.ray_cast(dg,Vector((x,y,.32)),Vector((0,0,-1)));assert hit and o.name in (BASE,*BRICK),(x,y,p,o)
+            hit,p,n,i,o,m=s.ray_cast(dg,Vector((x,y,.32)),Vector((0,0,-1)));assert hit and o.name in active,(x,y,p,o)
             assert abs(p.z-top(x,y))<.006,(x,y,p.z,top(x,y));probes+=1
     for y in (185,190,195,200,205,209):
         for side in (-.025,.025):
