@@ -253,3 +253,5 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 [学14西侧104稳定灰石段连续面修正](SOUTHSPUR104-CONTINUOUS-SURFACE.md)：仅合并两段同板假碎片，原端部及阶脚复杂灰石、全部暖砖、路缘和四真实地面配件不动。
 
 [学14凹庭暖砖同砖假分片精确合并](COURT104-FRAGMENT-CORRECTION.md)：真实小砖、物理砖缝和全部边缘/高度保留，只合并253确认的同砖碎分片。
+
+[夏日广场106西南挡墙及暖石步带](SUMMER-PLAZA-WEST-EDGE.md)：校方106/105独立照片与三期航影确认的西南局部真实挡墙、连续暖砖和低石缘，精确接旧南缘和原西侧道路；北端远阶未充分定位不开建，旧平台和原三处阶梯保持。
