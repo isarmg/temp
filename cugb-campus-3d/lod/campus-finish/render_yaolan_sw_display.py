@@ -2,6 +2,7 @@
 import bpy,sys
 from pathlib import Path
 from mathutils import Vector
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from refine_yaolan_sw_display import COL
 out=Path(sys.argv[sys.argv.index("--")+1]).resolve()
 out.mkdir(parents=True,exist_ok=True)
