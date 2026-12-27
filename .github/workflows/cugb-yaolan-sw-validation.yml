@@ -2,6 +2,11 @@ name: Validate Yaolan southwest corner candidate
 on:
   push:
     branches: ['verify/yaolan-sw-display']
+    paths:
+      - 'cugb-campus-3d/lod/campus-finish/refine_yaolan_sw_display.py'
+      - 'cugb-campus-3d/lod/campus-finish/build_integrated.py'
+      - 'cugb-campus-3d/lod/campus-finish/verify_integrated.py'
+      - 'cugb-campus-3d/lod/campus-finish/check_yaolan_sw_display_snapshot.py'
   workflow_dispatch:
 permissions:
   contents: read
