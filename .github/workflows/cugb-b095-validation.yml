@@ -1,0 +1,86 @@
+name: Validate B095 campus candidate
+on:
+  push:
+    branches: ['verify/b095-west-shell']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-b095:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Cache pinned Blender archive
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-4.3.2-linux-x64-4da1c956673c0485
+
+      - name: Install Blender 4.3.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=blender-4.3.2-linux-x64.tar.xz
+          archive="$RUNNER_TEMP/$name"
+          digest=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          check() { printf '%s  %s\n' "$digest" "$1" | sha256sum -c -; }
+
+          if [[ ! -s "$archive" ]] || ! check "$archive"; then
+            partial="$archive.part"
+            trap 'rm -f "$partial"' EXIT
+            valid=false
+            for mirror in \
+              https://mirror.blender.org/release \
+              https://ftp.halifax.rwth-aachen.de/blender/release \
+              https://ftp.nluug.nl/graphics/blender/release \
+              https://download.blender.org/release; do
+              echo "Using Blender source: $mirror"
+              if curl -fLsS --connect-timeout 10 --max-time 90 \
+                   "$mirror/Blender4.3/$name" -o "$partial" && check "$partial"; then
+                mv "$partial" "$archive"
+                valid=true
+                break
+              fi
+            done
+            [[ "$valid" == true ]] || { echo "::error::No Blender mirror returned the pinned archive"; exit 1; }
+          fi
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+
+
+      - name: Build fresh scene and independently verify all 150 groups
+        working-directory: cugb-campus-3d/lod/campus-finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-b095-validation"
+          mkdir -p "$out"
+          blender -b -t 4 --python-exit-code 1 --python build_integrated.py -- --out "$out" 2>&1 | tee "$out/build.log"
+          blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python verify_integrated.py -- --rooms 21 2>&1 | tee "$out/verify.log"
+          python - "$out" <<'PYVERIFY'
+          import sys, pathlib, json, hashlib
+          p = pathlib.Path(sys.argv[1])
+          report = next(json.loads(x) for x in (p / "verify.log").read_text().splitlines() if x.startswith('{"campus_buildings"'))
+          assert len(report) == 150, len(report)
+          new = report.pop("B095_west_shell")
+          assert new == {"editable_meshes":4,"roof_model_support_stations":26,"closed_meshes":4,"unsurveyed_openings_omitted":True}, new
+          digest=hashlib.sha256(json.dumps(report, sort_keys=True, ensure_ascii=False, separators=(',',':')).encode()).hexdigest()
+          print("Baseline 149-group canonical SHA:",digest,flush=True)
+          assert digest == "fb0a4386b45ad640a2123a4b6f17cb07062c38685d1ca1f23ddd9e6ea4239f2c", digest
+          print("All previous 149 results exact; B095 new check passed", new,flush=True)
+          PYVERIFY
+          cd "$out"
+          sha256sum cugb-campus-integrated.blend | tee SHA256SUMS
+      - name: Preserve test logs and verified candidate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: b095-candidate-${{ github.sha }}
+          path: ${{ runner.temp }}/cugb-b095-validation/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 2
