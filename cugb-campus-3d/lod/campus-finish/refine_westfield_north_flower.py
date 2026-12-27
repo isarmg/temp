@@ -99,19 +99,30 @@ def plants(c):
         for j in range(3):
             p=bedpoint(-3.3+.66*i+rng.uniform(-.045,.045),-.73+.73*j+rng.uniform(-.035,.035))
             root=Vector((p.x,p.y,SOIL_TOP-.006));sites+=1
-            h=rng.uniform(.40,.73);color=(0,0,1,0,2,0)[(i+2*j)%6]
-            for k in range(5):
-                a=k*2.39996+rng.uniform(-.29,.29);r=rng.uniform(.16,.25)
-                tip=root+Vector((math.cos(a)*r,math.sin(a)*r,h*rng.uniform(.75,1.08)))
-                joint=root.lerp(tip,.45);g.tube(STEM,stem,root,joint,.009,.0055,7);g.tube(STEM,stem,joint,tip,.0055,.0028,6)
-                for s in range(4):
-                    t=(s+.7)/5.0;q=root.lerp(tip,t)
-                    for k2 in (-1,1):
-                        b=a+k2*1.18+s*.42
-                        q2=q+Vector((math.cos(b)*.075,math.sin(b)*.075,.014))
-                        g.tube(STEM,stem,q,q2,.003,.0017,5)
-                        leaf(g,LEAF[(k+s+1)%3],lm[(k+s+1)%3],q2,b,rng.uniform(.075,.115),.027,rng.uniform(-.2,.45))
-                if rng.random()<.59:flower(g,BLOOM[color],fm[color],tip,a,rng.uniform(.055,.074))
+            h=rng.uniform(.47,.69);color=(0,0,1,0,2,1)[(i+2*j)%6]
+            # Three vertically overlapping foliage strata; every little leaf
+            # is an editable folded mesh, not a billboard or an opaque blob.
+            for layer,nb in ((0,15),(1,14),(2,10)):
+                for k in range(nb):
+                    a=k*math.tau/nb+layer*.47+rng.uniform(-.16,.16)
+                    r=rng.uniform(.29,.37) if layer<2 else rng.uniform(.15,.29)
+                    hv=h*(.54+.21*layer)*rng.uniform(.88,1.07)
+                    tip=root+Vector((math.cos(a)*r,math.sin(a)*r,hv))
+                    joint=root.lerp(tip,.42)
+                    g.tube(STEM,stem,root,joint,.006,.0038,6);g.tube(STEM,stem,joint,tip,.0038,.0024,5)
+                    for ss in range(4):
+                        t=(ss+1.65)/5.0
+                        q=root.lerp(tip,t)
+                        for sign in (-1,1):
+                            b=a+sign*.91+ss*.53+rng.uniform(-.3,.3)
+                            q2=q+Vector((math.cos(b)*.038,math.sin(b)*.038,.009))
+                            g.tube(STEM,stem,q,q2,.0021,.0011,5)
+                            shade=(i+j+k+ss+layer)%3
+                            leaf(g,LEAF[shade],lm[shade],q2,b,rng.uniform(.120,.175),rng.uniform(.040,.057),rng.uniform(-.25,.44))
+                    if layer==2 and rng.random()<.68:
+                        q=tip+Vector((0,0,rng.uniform(.02,.061)))
+                        g.tube(STEM,stem,tip,q,.0024,.0013,5)
+                        flower(g,BLOOM[color],fm[color],q,a,rng.uniform(.047,.076))
     for o in g.flush():
         o["依据"]=SRC
         if o.name==STEM:
@@ -192,6 +203,19 @@ def check(s):
             a,t,_,_,o,_=s.ray_cast(d,eye,delta.normalized(),distance=delta.length+.04)
             assert a and o.name==WALL,(tuple(eye),u,o.name if a else None)
             view_rays+=1
+    # Projected leaf canopy coverage uses actual folded mesh intersections,
+    # not a painted bed or a material alpha estimate. Sample three inset
+    # grids so the visible soil perimeter is deliberately not forced shut.
+    covers=[]
+    for lim in (.10,.22,.32):
+        hits=0
+        for i in range(40):
+            for j in range(12):
+                p=bedpoint(-L/2+TH+lim+i*(L-2*TH-2*lim)/39,-W/2+TH+lim+j*(W-2*TH-2*lim)/11)
+                p.z=2.
+                hits+=any(bv[key].ray_cast(p,Vector((0,0,-1)),1.48)[0] is not None for key in LEAF)
+        covers.append(hits)
+    assert covers[0]>=370 and covers[1]>=410 and covers[2]>=425 and covers[0]<480,covers
     pairs=0;excluded={"OSM 校园地表","S2B_50TMK_20260923_0_L2A"}
     for new in c.objects:
         pts=[new.matrix_world@Vector(v)for v in new.bound_box]
@@ -205,7 +229,7 @@ def check(s):
             other=BVHTree.FromPolygons([eo.matrix_world@v.co for v in eo.data.vertices],[tuple(p.vertices)for p in eo.data.polygons])
             assert not bv[new.name].overlap(other),(new.name,old.name)
             pairs+=1
-    return dict(editable_meshes=len(NAMES),closed_mesh_groups=len(SOLIDS),wood_pickets=len(ps),real_open_gap_probes=gaps,physical_probes=count,two_station_and_entry_view_rays=view_rays,old_nearby_bvh_pairs=pairs,representative_plant_mass_sites=33,unknown_kiosk_and_vehicles_omitted=True,material_reuse=True)
+    return dict(editable_meshes=len(NAMES),closed_mesh_groups=len(SOLIDS),wood_pickets=len(ps),real_open_gap_probes=gaps,physical_probes=count,two_station_and_entry_view_rays=view_rays,old_nearby_bvh_pairs=pairs,representative_plant_mass_sites=33,foliage_actual_ray_hits_per_480=covers,unknown_kiosk_and_vehicles_omitted=True,material_reuse=True)
 
 if __name__=="__main__":
     sc=next(s for s in bpy.data.scenes if s.name.startswith("主场景"))
