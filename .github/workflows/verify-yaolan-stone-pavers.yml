@@ -70,7 +70,9 @@ jobs:
           assert new=={'objects':1,'closed_components':15,'top_probes':75,'open_grass_gap_probes':22,'nearby_meshes_compared':11,'row_count':3,'column_count':5},new
           assert d['yaolan_stone']['nearby_meshes_compared']==12
           digest=hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
-          assert digest=='ae59c3f90e5c10a578e49f37524a86c6e3b5d8d0bec5c91168c18efe27070da7',digest
+          # Python canonical JSON of official run 52143258290 with only stone count 11 -> 12.
+          # Preserve numeric types (float .0), unlike JS JSON serialization.
+          assert digest=='b04aa965596e16f00569cf870f6565c1a8b536aa8aeaee65b03df5b55c9b5a14',digest
           print('OLD 152 GROUPS PASS: only expected stone nearby comparison 11 -> 12; all other old values exact:',digest)
           PY
           blender -b "$out/cugb-campus-integrated.blend" -t 2 --python-exit-code 1 --python-expr "import bpy; print('FRESH COUNTS',len(bpy.data.objects),len(bpy.data.materials),len(bpy.data.scenes)); assert len(bpy.data.objects)==10433 and len(bpy.data.materials)==1850 and len(bpy.data.scenes)==22"
