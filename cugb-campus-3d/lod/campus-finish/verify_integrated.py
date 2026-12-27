@@ -167,6 +167,7 @@ from refine_court104_fragments import check as check_court104_fragments
 from refine_westplaza106 import check as check_westplaza106
 from refine_conference_east_lawn107 import check as check_conference_east_lawn107
 from refine_yaolan_sw_display import check as check_yaolan_sw_display
+from refine_westfield_north_flower import check as check_westfield_north_flower
 from refine_frontage105 import check as check_frontage105
 from refine_southbeds105 import check as check_southbeds105
 from refine_pergola105 import check as check_pergola105, MARK as PERGOLA105_MARK
@@ -416,6 +417,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["westplaza106_retaining_edge"]=check_westplaza106(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
+    readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
