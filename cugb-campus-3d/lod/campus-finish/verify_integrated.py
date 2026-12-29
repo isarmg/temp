@@ -93,6 +93,10 @@ from refine_b022_west_middle import check as check_b022_west_middle
 from refine_history_south_hut084 import check as check_history_south_hut084
 from east_pair_side_courts import check_east_pair_side_courts
 from refine_east_north_basketball import check_east_north_basketball
+from refine_east_small_field import check_east_small_field
+from dorm17_ne_forecourt import check_dorm17_ne_forecourt
+from refine_dorm10_east113 import check as check_dorm10_east113
+from refine_xinshengdai_paths import check as check_xinshengdai_paths
 from check_b047_north import check_b047_north
 from check_b066_west import check_b066_west
 from refine_b066_south_return import check_b066_south_return
@@ -480,6 +484,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm14_south_paving114"]=check_dorm14_south_paving114(exterior)
     readback["dorm14_north_forecourt"]=check_dorm14_north_forecourt(exterior)
     readback["dorm10_north_annex105"]=check_dorm10_north_annex105(exterior)
+    readback["dorm10_east113"]=check_dorm10_east113(exterior)
+    readback["xinshengdai_paths"]=check_xinshengdai_paths(exterior)
     readback["teach3_north_lawn"]=check_teach3_north_lawn(exterior,active_layers)
     readback["dorm14_east_ends"]=check_dorm14_east_ends(exterior)
     readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
@@ -489,6 +495,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
+    readback["dorm17_ne_forecourt"]=check_dorm17_ne_forecourt(exterior,active_layers)
     readback["B021_north_lawn"]=check_dorm17_north_lawn(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
     readback["B006_west_north_wing"]=check_teach5_west_north(exterior,active_layers)
@@ -547,6 +554,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B033_west_planter"]=check_teach10_planter(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_north_basketball"]=check_east_north_basketball(exterior,active_layers)
+    readback["east_small_field"]=check_east_small_field(exterior,active_layers)
     readback["east_pair_side_courts"]=check_east_pair_side_courts(exterior,active_layers)
     readback["history_south_hut084"]=check_history_south_hut084(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)

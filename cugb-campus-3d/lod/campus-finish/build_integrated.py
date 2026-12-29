@@ -242,6 +242,10 @@ from refine_b022_west_middle import apply as apply_b022_west_middle
 from refine_history_south_hut084 import apply as apply_history_south_hut084
 from east_pair_side_courts import apply_east_pair_side_courts
 from refine_east_north_basketball import apply_east_north_basketball
+from refine_east_small_field import apply_east_small_field
+from dorm17_ne_forecourt import apply_dorm17_ne_forecourt
+from refine_dorm10_east113 import apply as apply_dorm10_east113
+from refine_xinshengdai_paths import apply as apply_xinshengdai_paths
 from refine_b047_north import apply_b047_north
 from refine_b066_west import apply_b066_west
 from refine_b066_south_return import apply_b066_south_return
@@ -719,6 +723,7 @@ def main(a):
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
     apply_east_north_basketball(scene,parent,data)
+    apply_east_small_field(scene,parent,data)
     apply_east_tennis(scene)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     uncertain["原底图标签"]="中国地质大学校医院"
@@ -832,6 +837,7 @@ def main(a):
     apply_zhongbei_middle_link(scene)
     apply_qiuzhen_west_mouth(scene)
     apply_dining_north_access(scene)
+    apply_xinshengdai_paths(scene)
     apply_dining_north_forecourt(scene)
     apply_dongxu_understory(scene, scene.collection)
     apply_b066_south_facade(scene, scene.collection)
@@ -912,6 +918,7 @@ def main(a):
     apply_chengfu_north_approach(scene)
     apply_southwing_north_garden(scene,layers=data)
     build_dorm17_north_apron(scene,data)
+    apply_dorm17_ne_forecourt(scene,data)
     build_dorm17_north_lawn(scene,data)
     apply_teach5_west_south(scene,data)
     apply_teach5_west_north(scene,data)
@@ -959,6 +966,7 @@ def main(a):
     apply_east_field_floodlights(scene,parent,data)
     apply_dorm14_south_paving114(scene)
     apply_dorm10_north_annex105(scene)
+    apply_dorm10_east113(scene)
     apply_teach3_north_lawn(scene,parent,data)
     apply_dorm14_east_ends(scene)
     apply_dorm9_east_upper085(scene)
