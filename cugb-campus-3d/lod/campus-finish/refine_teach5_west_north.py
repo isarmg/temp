@@ -201,6 +201,12 @@ def check_teach5_west_north(scene,data):
         other={p.index for p in legacy.data.vertices if any(g.group==sg.index and g.weight==1. for g in p.groups)}
         assert not affected & other
         affected |= other
+    central_label="西中央 · 通用窗片局部遮罩"
+    if legacy.modifiers.get(central_label):
+        gp=legacy.vertex_groups[central_label]
+        central_affected={p.index for p in legacy.data.vertices if any(g.group==gp.index and g.weight==1. for g in p.groups)}
+        assert not affected & central_affected and len(central_affected)==260
+        affected |= central_affected
     def faces(mesh,omit=frozenset()):
         return Counter(tuple(sorted(tuple(round(n,5) for n in mesh.vertices[j].co) for j in p.vertices))
                        for p in mesh.polygons if not (set(p.vertices)&omit))

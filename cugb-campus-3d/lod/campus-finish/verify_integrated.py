@@ -31,6 +31,8 @@ from refine_dongxu_lamps import check_lamps
 from check_teaching_lane import check_teaching_lane
 from refine_lane_terminal import check_lane_terminal
 from refine_miaoyuan_pergola import check_miaoyuan_pergola
+from refine_miaoyuan_platform067 import check_miaoyuan_platform067
+from refine_teach5_west_centre import check_teach5_west_centre
 from refine_yifu_crest_current import check_yifu_current_crest
 from check_teaching_5 import check_teaching_5
 from refine_teaching_5 import VIEWS as TEACHING_5_VIEWS
@@ -506,6 +508,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B021_north_lawn"]=check_dorm17_north_lawn(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
     readback["B006_west_north_wing"]=check_teach5_west_north(exterior,active_layers)
+    readback["B006_west_centre"]=check_teach5_west_centre(exterior,active_layers)
+    readback["miaoyuan_platform067"]=check_miaoyuan_platform067(exterior,active_layers)
     readback["B015_south_visible"]=check_dorm10_south_visible(exterior)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
     readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)

@@ -26,6 +26,8 @@ from refine_dongxu_lamps import add_lamps
 from refine_teaching_lane import apply_teaching_lane
 from refine_lane_terminal import apply_lane_terminal
 from refine_miaoyuan_pergola import apply_miaoyuan_pergola, VIEW as MIAOYUAN_VIEW
+from refine_miaoyuan_platform067 import apply_miaoyuan_platform067
+from refine_teach5_west_centre import apply_teach5_west_centre
 from refine_zhongbei import refine_zhongbei
 from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
 from facade_landmarks import apply_facades
@@ -805,6 +807,7 @@ def main(a):
     apply_teaching_lane(scene,parent,data)
     apply_lane_terminal(scene,parent,data)
     apply_miaoyuan_pergola(scene,parent,data)
+    apply_miaoyuan_platform067(scene,data)
     apply_east_gate_diagonal_road(scene,parent,data)
     apply_yaolan_east_road(scene,parent,data)
     apply_xueyuan_profile(scene,parent)
@@ -928,6 +931,7 @@ def main(a):
     build_dorm17_north_lawn(scene,data)
     apply_teach5_west_south(scene,data)
     apply_teach5_west_north(scene,data)
+    apply_teach5_west_centre(scene,data)
     apply_b101_open_strip(scene,data)
     apply_teach12_frontage(scene)
     apply_gym_east_paving(scene)
