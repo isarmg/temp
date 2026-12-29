@@ -88,6 +88,10 @@ from refine_lecture_north import VIEWS as LECTURE_NORTH_VIEWS
 from check_dongxu_statue import check_dongxu_statue
 from ground_rough_masses import check_rough_grounding
 from check_b038_south import check_b038_south
+from refine_b038_east import check_b038_east
+from refine_dorm14_east_link import check as check_dorm14_east_link
+from refine_dorm10_south_green111 import check as check_dorm10_south_green111
+from refine_east_main_football import check_east_main_football
 from refine_b022_west_return import check_b022_west_return
 from refine_b022_west_middle import check as check_b022_west_middle
 from refine_history_south_hut084 import check as check_history_south_hut084
@@ -396,6 +400,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
     readback["B038_south"]=check_b038_south(exterior,active_layers)
+    readback["b038_east"]=check_b038_east(exterior,active_layers)
     readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
     readback["B022_west_middle"]=check_b022_west_middle(exterior)
     readback["teaching_lane_terminal"]=check_lane_terminal(exterior)
@@ -447,6 +452,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm_west_walk"]=check_dorm_west_walk(exterior)
     readback["B022_court"]=check_b022_court(exterior)
     readback["rose096_corner"]=check_rose096(exterior)
+    readback["dorm14_east_link"]=check_dorm14_east_link(exterior)
     readback["northroad098_link"]=check_northroad_link(exterior)
     readback["southspur104"]=check_southspur104(exterior)
     readback["plants104"]=check_plants104(exterior)
@@ -480,6 +486,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach10_blue_shapes"]=check_teach10_blue_shapes(exterior,active_layers)
     readback["dorm17_west_path"]=check_dorm17_west_path(exterior,active_layers)
     readback["dorm10_south_lawn"]=check_dorm10_south_lawn(exterior)
+    readback["dorm10_south_green111"]=check_dorm10_south_green111(exterior)
     readback["east_field_floodlights"]=check_east_field_floodlights(exterior,active_layers)
     readback["dorm14_south_paving114"]=check_dorm14_south_paving114(exterior)
     readback["dorm14_north_forecourt"]=check_dorm14_north_forecourt(exterior)
@@ -555,6 +562,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_north_basketball"]=check_east_north_basketball(exterior,active_layers)
     readback["east_small_field"]=check_east_small_field(exterior,active_layers)
+    readback["east_main_football"]=check_east_main_football(exterior,active_layers)
     readback["east_pair_side_courts"]=check_east_pair_side_courts(exterior,active_layers)
     readback["history_south_hut084"]=check_history_south_hut084(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)

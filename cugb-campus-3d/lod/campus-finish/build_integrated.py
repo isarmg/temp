@@ -237,6 +237,10 @@ from refine_dongxu_sward import apply_dongxu_sward
 from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
+from refine_b038_east import apply_b038_east
+from refine_dorm14_east_link import apply as apply_dorm14_east_link
+from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
+from refine_east_main_football import apply_east_main_football
 from refine_b022_west_return import apply_b022_west_return
 from refine_b022_west_middle import apply as apply_b022_west_middle
 from refine_history_south_hut084 import apply as apply_history_south_hut084
@@ -712,6 +716,7 @@ def main(a):
     apply_teach11_southeast(scene,parent,full)
     apply_rough_grounding(scene)
     apply_b038_south(scene,parent,data)
+    apply_b038_east(scene,parent,data)
     apply_b047_north(scene,parent,data)
     apply_b066_west(scene,parent,data)
     apply_b066_south_return(scene,parent)
@@ -724,6 +729,7 @@ def main(a):
     apply_east_courts(scene)
     apply_east_north_basketball(scene,parent,data)
     apply_east_small_field(scene,parent,data)
+    apply_east_main_football(scene,parent,data)
     apply_east_tennis(scene)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     uncertain["原底图标签"]="中国地质大学校医院"
@@ -929,6 +935,7 @@ def main(a):
     apply_dorm_west_walk(scene)
     apply_b022_court(scene)
     apply_rose096(scene)
+    apply_dorm14_east_link(scene)
     apply_northroad_link(scene)
     apply_southspur104(scene)
     apply_plants104(scene)
@@ -963,6 +970,7 @@ def main(a):
     apply_teach10_blue_shapes(scene,parent,data)
     apply_dorm17_west_path(scene,data)
     apply_dorm10_south_lawn(scene)
+    apply_dorm10_south_green111(scene)
     apply_east_field_floodlights(scene,parent,data)
     apply_dorm14_south_paving114(scene)
     apply_dorm10_north_annex105(scene)
