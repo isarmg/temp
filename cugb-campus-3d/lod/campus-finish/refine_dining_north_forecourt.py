@@ -62,7 +62,23 @@ def apply(scene):
     grout=bpy.data.materials['北门接道 · 灰色灰缝基层']
     mats=[bpy.data.materials[f'北门接道 · 灰石 {i+1}'] for i in range(4)]
     # Grid closes a volume. Existing facade/road/landing meshes are unaltered.
-    base=p.solid(c,BASE,[(point(r,0,t),point(r,1,t)) for t in (0,.125,.25,.375,.5,.625,.75,.875,1.)],grout)
+    # Dense grid avoids a large nonplanar face being triangulated across the
+    # graded apron differently from its visible tiles. The top is intentionally
+    # recessed 0.5 mm relative to its nominal envelope for realistic seams.
+    nx,ny=52,14
+    vv=[point(r,i/nx,j/ny) for j in range(ny+1) for i in range(nx+1)]
+    count=len(vv)
+    vv=[(x,y,z-.0005) for x,y,z in vv]+[(x,y,-.063) for x,y,z in vv]
+    ff=[]
+    def k(i,j):return j*(nx+1)+i
+    for j in range(ny):
+        for i in range(nx):
+            a,b,d,e=k(i,j),k(i+1,j),k(i+1,j+1),k(i,j+1)
+            ff.extend(((a,b,d),(a,d,e),(a+count,e+count,d+count),(a+count,d+count,b+count)))
+    perimeter=[k(i,0) for i in range(nx+1)]+[k(nx,j) for j in range(1,ny+1)]+[k(i,ny) for i in range(nx-1,-1,-1)]+[k(0,j) for j in range(ny-1,0,-1)]
+    for a,b in zip(perimeter,perimeter[1:]+perimeter[:1]):
+        ff.append((a,a+count,b+count,b))
+    base=p.make(c,BASE,vv,ff,[grout])
     rng=random.Random(36100);v=[];f=[];indices=[]
     for j in range(14):
         t0=j/14+.0004;t1=(j+1)/14-.0004
