@@ -26,6 +26,7 @@ from check_teaching_1 import check as check_teaching_1
 from check_teach1_west import check_teach1_west
 from refine_teaching_1 import VIEWS as TEACHING_1_VIEWS
 from check_yifu import check_yifu
+from refine_yifu_north_ramp import check_yifu_north_ramp
 from refine_dongxu_lamps import check_lamps
 from check_teaching_lane import check_teaching_lane
 from refine_lane_terminal import check_lane_terminal
@@ -71,6 +72,7 @@ from refine_teach10_planter import check_teach10_planter
 from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
 from check_b059_north import check_b059_north
+from refine_b059_west import check_b059_west
 from check_b064_corner import check_b064_corner
 from check_chengfu_north_approach import check_chengfu_north_approach
 from refine_b064_corner import VIEWS as EAST1_CORNER_VIEWS
@@ -94,6 +96,8 @@ from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from refine_dining_north_forecourt import check as check_dining_north_forecourt
 from refine_dining_southeast_lamps import check as check_dining_southeast_lamps
+from refine_dining_south_highface import check as check_dining_south_highface
+from refine_dorm16_dual_globe118 import check as check_dorm16_dual_globe118
 from check_gym_northeast_stair import check_gym_northeast_stair
 from refine_dorm9_lawn_edge import check_dorm9_lawn_edge
 from refine_dorm19_arcades import check_dorm19_arcades
@@ -443,6 +447,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["zhongbei_gate_forecourt"]=check_zhongbei_gate_forecourt(exterior)
     readback["B021_west_lawn"]=check_dorm17_west_lawn(exterior)
     readback["dining_southeast_lamps"]=check_dining_southeast_lamps(exterior)
+    readback["dining_south_highface"]=check_dining_south_highface(exterior)
+    readback["dorm16_dual_globe118"]=check_dorm16_dual_globe118(exterior)
+    readback["yifu_north_ramp"]=check_yifu_north_ramp(exterior,active_layers)
     readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
     readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
     check_dorm9_west(exterior)
@@ -505,6 +512,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)
     readback["B059_north"]=check_b059_north(exterior)
+    readback["B059_west_end"]=check_b059_west(exterior,active_layers)
     readback["B064_corner"]=check_b064_corner(exterior)
     readback["chengfu_north_approach"]=check_chengfu_north_approach(exterior)
     readback["B020_north"]=check_lecture_north(exterior,active_layers)

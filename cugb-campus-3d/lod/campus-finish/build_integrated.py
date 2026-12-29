@@ -75,6 +75,8 @@ from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
 from refine_dining_north_access import apply_dining_north_access
 from refine_dining_north_forecourt import apply as apply_dining_north_forecourt
 from refine_dining_southeast_lamps import apply as apply_dining_southeast_lamps
+from refine_dorm16_dual_globe118 import apply as apply_dorm16_dual_globe118
+from refine_dining_south_highface import apply as apply_dining_south_highface
 from refine_dongxu_understory import apply_dongxu_understory
 from refine_b066_south_facade import apply_b066_south_facade
 from refine_b066_east_facade import apply_b066_east_facade
@@ -160,6 +162,7 @@ from refine_teach3_math_canopy import apply_teach3_math_canopy
 from refine_teaching_1 import apply_teaching_1, VIEWS as TEACHING_1_VIEWS
 from refine_teach1_west import apply_teach1_west
 from refine_yifu import apply_yifu, YIFU_VIEWS
+from refine_yifu_north_ramp import apply_yifu_north_ramp
 from refine_yifu_crest_current import apply_yifu_current_crest
 from refine_teaching_5 import apply_teaching_5, VIEWS as TEACHING_5_VIEWS
 from refine_priority_dorms import apply_priority_dorms, VIEWS as DORM17_VIEWS
@@ -177,6 +180,7 @@ from refine_dorm9 import apply_dorm9, VIEWS as DORM9_VIEWS
 from refine_dorm15 import apply_dorm15, VIEWS as DORM15_VIEWS
 from refine_east_pair import apply_east_pair, VIEWS as EAST_PAIR_VIEWS
 from refine_b059_north import apply_b059_north
+from refine_b059_west import apply_b059_west
 from refine_b064_corner import apply_b064_corner, VIEWS as EAST1_CORNER_VIEWS
 from refine_east1_rose import apply_east1_rose, VIEW as EAST1_ROSE_VIEW
 from refine_teach12_sign import apply_teach12_sign, VIEW as TEACH12_SIGN_VIEW
@@ -620,6 +624,7 @@ def main(a):
     bpy.context.view_layer.update()
     apply_teaching_1(scene,parent,data)
     apply_yifu(scene,data)
+    apply_yifu_north_ramp(scene,data)
     apply_yifu_current_crest(scene,parent,data)
     bpy.context.view_layer.update()
     refine_yaolan_b029(scene,parent,data)
@@ -662,6 +667,7 @@ def main(a):
     apply_lecture_north(scene,parent,data)
     apply_east_pair(scene,parent,data)
     apply_b059_north(scene,parent,data)
+    apply_b059_west(scene,parent,data)
     apply_b064_corner(scene,parent,data)
     apply_east1_rose(scene,parent,data)
     apply_teach10(scene,parent,data)
@@ -916,6 +922,8 @@ def main(a):
     apply_zhongbei_gate_forecourt(scene)
     apply_dorm17_west_lawn(scene)
     apply_dining_southeast_lamps(scene)
+    apply_dining_south_highface(scene)
+    apply_dorm16_dual_globe118(scene)
     apply_leiyuan_red_roof118(scene)
     apply_leiyuan_northeast_edge119(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
