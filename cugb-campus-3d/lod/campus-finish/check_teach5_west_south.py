@@ -43,6 +43,12 @@ def check_teach5_west_south(scene,data):
         north_affected={p.index for p in legacy.data.vertices if any(g.group==north.index and g.weight==1. for g in p.groups)}
         assert not combined & north_affected and len(north_affected)==80
         combined |= north_affected
+    central_label="西中央 · 通用窗片局部遮罩"
+    if legacy.modifiers.get(central_label):
+        central=legacy.vertex_groups[central_label]
+        central_affected={p.index for p in legacy.data.vertices if any(g.group==central.index and g.weight==1. for g in p.groups)}
+        assert not combined & central_affected and len(central_affected)==260
+        combined |= central_affected
     evaluated=legacy.evaluated_get(dg).data
     assert faces(evaluated)==faces(legacy.data,combined)
     assert len(legacy.data.polygons)-len(evaluated.polygons)==len(combined)//4
