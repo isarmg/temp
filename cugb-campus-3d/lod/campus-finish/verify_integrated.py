@@ -70,6 +70,7 @@ from refine_east_tennis import check_east_tennis
 from check_teach10 import check_teach10
 from refine_teach10_planter import check_teach10_planter
 from refine_teach10_blue_shapes import check_teach10_blue_shapes
+from refine_east_field_floodlights import check_east_field_floodlights
 from check_teach11_southeast import check_teach11_southeast
 from check_east_pair import check_east_pair
 from check_b059_north import check_b059_north
@@ -180,10 +181,12 @@ from refine_yaolan_stone_pavers import check as check_yaolan_stone_pavers
 from refine_conference_road108_marking import check as check_conference_road108_marking
 from refine_conference_south_walk108 import check as check_conference_south_walk108
 from refine_dorm14_south_upper114 import check as check_dorm14_south_upper114
+from refine_dorm14_south_paving114 import check as check_dorm14_south_paving114
 from refine_gym_north_apron111 import check as check_gym_north_apron111
 from refine_leiyuan_red_roof118 import check as check_leiyuan_red_roof118
 from refine_leiyuan_northeast_edge119 import check as check_leiyuan_northeast_edge119
 from refine_dorm10_south_visible import check as check_dorm10_south_visible
+from refine_dorm10_south_lawn import check as check_dorm10_south_lawn
 from refine_frontage105 import check as check_frontage105
 from refine_frontage106_notice import check as check_frontage106_notice
 from refine_southbeds105 import check as check_southbeds105
@@ -196,6 +199,7 @@ from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from dorm17_north_lawn import check as check_dorm17_north_lawn
 from dorm17_west_lawn import check as check_dorm17_west_lawn
+from dorm17_west_path import check as check_dorm17_west_path
 from dorm17_south_walk import check as check_dorm17_south_walk
 from check_teach5_west_south import check_teach5_west_south
 from refine_teach5_west_north import check_teach5_west_north
@@ -457,6 +461,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm14_south_upper114"]=check_dorm14_south_upper114(exterior)
     readback["conference_south_walk108"]=check_conference_south_walk108(exterior)
     readback["teach10_blue_shapes"]=check_teach10_blue_shapes(exterior,active_layers)
+    readback["dorm17_west_path"]=check_dorm17_west_path(exterior,active_layers)
+    readback["dorm10_south_lawn"]=check_dorm10_south_lawn(exterior)
+    readback["east_field_floodlights"]=check_east_field_floodlights(exterior,active_layers)
+    readback["dorm14_south_paving114"]=check_dorm14_south_paving114(exterior)
     readback["yifu_north_ramp"]=check_yifu_north_ramp(exterior,active_layers)
     readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
     readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
