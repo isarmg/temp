@@ -35,9 +35,17 @@ def check_teach5_west_south(scene,data):
     def faces(mesh,omit=frozenset()):
         return Counter(tuple(sorted(tuple(round(n,5) for n in mesh.vertices[j].co) for j in p.vertices))
                        for p in mesh.polygons if not (set(p.vertices)&omit))
+    # The two west end wings now have independent, disjoint masks.
+    combined=set(affected)
+    north_label="西北端翼 · 通用窗片局部遮罩"
+    if legacy.modifiers.get(north_label):
+        north=legacy.vertex_groups[north_label]
+        north_affected={p.index for p in legacy.data.vertices if any(g.group==north.index and g.weight==1. for g in p.groups)}
+        assert not combined & north_affected and len(north_affected)==80
+        combined |= north_affected
     evaluated=legacy.evaluated_get(dg).data
-    assert faces(evaluated)==faces(legacy.data,affected)
-    assert len(legacy.data.polygons)-len(evaluated.polygons)==20
+    assert faces(evaluated)==faces(legacy.data,combined)
+    assert len(legacy.data.polygons)-len(evaluated.polygons)==len(combined)//4
     col=bpy.data.collections[COL]; objs=set(col.objects)
     assert len(objs)==scene[MARK]["网格数"] and scene[MARK]["窗数"]==8
     assert objs=={o for o in scene.objects if o.get(MARK)}

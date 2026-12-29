@@ -68,6 +68,7 @@ from refine_teach10_planter import apply_teach10_planter
 from refine_qiushi_forecourt import apply_qiushi_forecourt
 from refine_miaoyuan_north_walk import apply_miaoyuan_north_walk
 from refine_dorm10_west_entry import apply_dorm10_west_entry
+from refine_dorm10_south_visible import apply as apply_dorm10_south_visible
 from refine_zhongbei_middle_link import apply_zhongbei_middle_link
 from refine_qiuzhen_west_mouth import apply_qiuzhen_west_mouth
 from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
@@ -112,6 +113,7 @@ from refine_yaolan_stone_pavers import apply as apply_yaolan_stone_pavers
 from refine_conference_road108_marking import apply as apply_conference_road108_marking
 from refine_gym_north_apron111 import apply as apply_gym_north_apron111
 from refine_leiyuan_red_roof118 import apply as apply_leiyuan_red_roof118
+from refine_leiyuan_northeast_edge119 import apply as apply_leiyuan_northeast_edge119
 from refine_frontage105 import apply as apply_frontage105
 from refine_frontage106_notice import apply as apply_frontage106_notice
 from refine_southbeds105 import apply as apply_southbeds105
@@ -124,6 +126,7 @@ from dorm17_north_apron import build as build_dorm17_north_apron
 from dorm17_north_lawn import build as build_dorm17_north_lawn
 from dorm17_west_lawn import apply as apply_dorm17_west_lawn
 from refine_teach5_west_south import apply_teach5_west_south
+from refine_teach5_west_north import apply_teach5_west_north
 from refine_senyuan_ginkgos import apply_senyuan_ginkgos
 from refine_senyuan_canopy import apply_senyuan_canopy
 from refine_east_gate_diagonal_road import apply_east_gate_diagonal_road
@@ -236,6 +239,7 @@ from refine_dorm19_arcades import apply_dorm19_arcades, VIEWS as DORM19_ARCADE_V
 from refine_dorm19_lintels import apply_dorm19_lintels
 from refine_dorm19_street import apply_dorm19_street
 from refine_dorm19_west import apply_dorm19_west
+from refine_dorm19_east_upper import apply_dorm19_east_upper
 from refine_dorm19_east import apply_dorm19_east
 from refine_dorm19_south_entry import apply_dorm19_south_entry
 from refine_dorm19_south_east_return import apply_dorm19_south_east_return
@@ -700,6 +704,7 @@ def main(a):
     apply_dorm19_lintels(scene,parent,data)
     apply_dorm19_street(scene,parent,data)
     apply_dorm19_west(scene,parent,data)
+    apply_dorm19_east_upper(scene,parent,data)
     apply_dorm19_east(scene,parent,data)
     apply_dorm19_south_entry(scene,parent,data)
     apply_dorm19_south_east_return(scene,parent,data)
@@ -792,6 +797,7 @@ def main(a):
     apply_qiushi_forecourt(scene, scene.collection)
     apply_miaoyuan_north_walk(scene)
     apply_dorm10_west_entry(scene)
+    apply_dorm10_south_visible(scene)
     apply_zhongbei_middle_link(scene)
     apply_qiuzhen_west_mouth(scene)
     apply_dining_north_access(scene)
@@ -877,6 +883,7 @@ def main(a):
     build_dorm17_north_apron(scene,data)
     build_dorm17_north_lawn(scene,data)
     apply_teach5_west_south(scene,data)
+    apply_teach5_west_north(scene,data)
     apply_b101_open_strip(scene,data)
     apply_teach12_frontage(scene)
     apply_gym_east_paving(scene)
@@ -910,6 +917,7 @@ def main(a):
     apply_dorm17_west_lawn(scene)
     apply_dining_southeast_lamps(scene)
     apply_leiyuan_red_roof118(scene)
+    apply_leiyuan_northeast_edge119(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
                 "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"

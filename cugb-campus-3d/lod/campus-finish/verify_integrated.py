@@ -100,6 +100,7 @@ from refine_dorm19_arcades import check_dorm19_arcades
 from refine_dorm19_lintels import check_dorm19_lintels
 from refine_dorm19_street import check_dorm19_street
 from refine_dorm19_west import check_dorm19_west
+from refine_dorm19_east_upper import check_dorm19_east_upper
 from check_dorm19_east import check_dorm19_east
 from check_dorm19_south_entry import check_dorm19_south_entry
 from check_dorm19_south_east_return import check_dorm19_south_east_return
@@ -174,6 +175,8 @@ from refine_yaolan_stone_pavers import check as check_yaolan_stone_pavers
 from refine_conference_road108_marking import check as check_conference_road108_marking
 from refine_gym_north_apron111 import check as check_gym_north_apron111
 from refine_leiyuan_red_roof118 import check as check_leiyuan_red_roof118
+from refine_leiyuan_northeast_edge119 import check as check_leiyuan_northeast_edge119
+from refine_dorm10_south_visible import check as check_dorm10_south_visible
 from refine_frontage105 import check as check_frontage105
 from refine_frontage106_notice import check as check_frontage106_notice
 from refine_southbeds105 import check as check_southbeds105
@@ -187,6 +190,7 @@ from dorm17_north_apron import check as check_dorm17_north_apron
 from dorm17_north_lawn import check as check_dorm17_north_lawn
 from dorm17_west_lawn import check as check_dorm17_west_lawn
 from check_teach5_west_south import check_teach5_west_south
+from refine_teach5_west_north import check_teach5_west_north
 from refine_senyuan_ginkgos import check_senyuan_ginkgos
 from refine_senyuan_canopy import check_senyuan_canopy
 from check_east_gate_diagonal_road import check_east_gate_diagonal_road
@@ -440,16 +444,20 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B021_west_lawn"]=check_dorm17_west_lawn(exterior)
     readback["dining_southeast_lamps"]=check_dining_southeast_lamps(exterior)
     readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
+    readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B021_north_lawn"]=check_dorm17_north_lawn(exterior,active_layers)
     readback["B006_west_south_wing"]=check_teach5_west_south(exterior,active_layers)
+    readback["B006_west_north_wing"]=check_teach5_west_north(exterior,active_layers)
+    readback["B015_south_visible"]=check_dorm10_south_visible(exterior)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
     readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)
     readback["east_diagonal"]=check_east_gate_diagonal_road(exterior)
     readback["yaolan_east"]=check_yaolan_east_road(exterior,active_layers)
     readback["north_gate_ginkgos"]=check_zhongbei_ginkgos(exterior,active_layers)
     readback["B012_west"]=check_dorm19_west(exterior,active_layers)
+    readback["B012_east_upper"]=check_dorm19_east_upper(exterior,active_layers)
     readback["B012_east"]=check_dorm19_east(exterior,active_layers)
     with gzip.open(HERE.parent.parent/"model"/"campus-layers.json.gz","rt") as f:
         full_layers=json.load(f)
