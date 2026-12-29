@@ -227,6 +227,10 @@ from refine_teach3_west import MARK as TEACH3_WEST_MARK
 from refine_teach3_math_canopy import check_teach3_math_canopy, MARK as TEACH3_MATH_CANOPY_MARK
 from check_zhongbei_approach_road import check_zhongbei_approach_road
 from check_dorm19_vehicle_entry import check_dorm19_vehicle_entry
+from refine_dorm19_north_returns import check_dorm19_north_returns
+from refine_dorm14_east_ends import check as check_dorm14_east_ends
+from refine_dorm9_east_upper085 import check as check_dorm9_east_upper085
+from refine_outdoor_climbing_wall import check_outdoor_climbing_wall
 from check_zhongbei_gate import check_zhongbei_gate
 from zhongbei_gate_forecourt import check as check_zhongbei_gate_forecourt
 from check_east_gate_fixed import check_east_gate_fixed
@@ -472,6 +476,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm14_north_forecourt"]=check_dorm14_north_forecourt(exterior)
     readback["dorm10_north_annex105"]=check_dorm10_north_annex105(exterior)
     readback["teach3_north_lawn"]=check_teach3_north_lawn(exterior,active_layers)
+    readback["dorm14_east_ends"]=check_dorm14_east_ends(exterior)
+    readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
+    readback["outdoor_climbing_wall"]=check_outdoor_climbing_wall(exterior,active_layers)
     readback["yifu_north_ramp"]=check_yifu_north_ramp(exterior,active_layers)
     readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
     readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
@@ -502,6 +509,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_arcades"]=check_dorm19_arcades(exterior,active_layers)
     readback["B012_lintels"]=check_dorm19_lintels(exterior,active_layers)
     readback["B012_north"]=check_dorm19_street(exterior,active_layers)
+    readback["B012_north_returns"]=check_dorm19_north_returns(exterior,active_layers)
     readback["B012_south_entry"]=check_dorm19_south_entry(exterior,active_layers)
     readback["B012_south_east_return"]=check_dorm19_south_east_return(exterior,active_layers)
     readback["B012_south_west_return"]=check_dorm19_south_west_return(exterior,active_layers)

@@ -65,6 +65,9 @@ from refine_dorm14_north import apply_dorm14_north
 from refine_dorm14_south_upper114 import apply as apply_dorm14_south_upper114
 from refine_dorm14_south_paving114 import apply as apply_dorm14_south_paving114
 from refine_dorm14_north_forecourt import apply as apply_dorm14_north_forecourt
+from refine_dorm14_east_ends import apply as apply_dorm14_east_ends
+from refine_dorm9_east_upper085 import apply as apply_dorm9_east_upper085
+from refine_outdoor_climbing_wall import apply_outdoor_climbing_wall
 from refine_dorm10_north_annex105 import apply as apply_dorm10_north_annex105
 from refine_teach3_north_lawn import apply_teach3_north_lawn
 from refine_northeast_teach1_access import apply_northeast_teach1_access
@@ -275,6 +278,7 @@ from refine_teach2_sw_stair import apply_teach2_sw_stair
 from refine_teach2_west import apply_teach2_west
 from refine_zhongbei_approach_road import apply_zhongbei_approach_road
 from refine_dorm19_vehicle_entry import apply_dorm19_vehicle_entry
+from refine_dorm19_north_returns import apply_dorm19_north_returns
 from refine_teaching13_west import apply_teaching13_west, VIEWS as TEACHING13_WEST_VIEWS
 from refine_canteens import apply_canteens, VIEWS as CANTEEN_VIEWS
 from refine_dorm_east import apply_dorm_east, VIEWS as DORM_VIEWS
@@ -767,6 +771,7 @@ def main(a):
     apply_zhongbei_gate_hardware(scene,parent,data)
     apply_zhongbei_approach_road(scene,parent,data)
     apply_dorm19_vehicle_entry(scene,parent,data)
+    apply_dorm19_north_returns(scene,parent,data)
     apply_east_tree_crowns(scene,parent,data)
     apply_b015_ginkgo(scene,parent,data)
     apply_museum_ginkgo_crowns(scene,parent,data)
@@ -948,6 +953,9 @@ def main(a):
     apply_dorm14_south_paving114(scene)
     apply_dorm10_north_annex105(scene)
     apply_teach3_north_lawn(scene,parent,data)
+    apply_dorm14_east_ends(scene)
+    apply_dorm9_east_upper085(scene)
+    apply_outdoor_climbing_wall(scene,parent,data)
     apply_leiyuan_red_roof118(scene)
     apply_leiyuan_northeast_edge119(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
