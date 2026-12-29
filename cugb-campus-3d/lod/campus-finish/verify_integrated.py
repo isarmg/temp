@@ -93,6 +93,7 @@ from check_qiuzhen_west_mouth import verify_qiuzhen_west_mouth
 from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from refine_dining_north_forecourt import check as check_dining_north_forecourt
+from refine_dining_southeast_lamps import check as check_dining_southeast_lamps
 from check_gym_northeast_stair import check_gym_northeast_stair
 from refine_dorm9_lawn_edge import check_dorm9_lawn_edge
 from refine_dorm19_arcades import check_dorm19_arcades
@@ -172,6 +173,7 @@ from refine_westfield_north_flower import check as check_westfield_north_flower
 from refine_yaolan_stone_pavers import check as check_yaolan_stone_pavers
 from refine_conference_road108_marking import check as check_conference_road108_marking
 from refine_gym_north_apron111 import check as check_gym_north_apron111
+from refine_leiyuan_red_roof118 import check as check_leiyuan_red_roof118
 from refine_frontage105 import check as check_frontage105
 from refine_frontage106_notice import check as check_frontage106_notice
 from refine_southbeds105 import check as check_southbeds105
@@ -183,6 +185,7 @@ from refine_b022_surface import check as check_b022_surface
 from check_dorm9_west import check as check_dorm9_west
 from dorm17_north_apron import check as check_dorm17_north_apron
 from dorm17_north_lawn import check as check_dorm17_north_lawn
+from dorm17_west_lawn import check as check_dorm17_west_lawn
 from check_teach5_west_south import check_teach5_west_south
 from refine_senyuan_ginkgos import check_senyuan_ginkgos
 from refine_senyuan_canopy import check_senyuan_canopy
@@ -209,6 +212,7 @@ from zhongbei_gate_forecourt import check as check_zhongbei_gate_forecourt
 from check_east_gate_fixed import check_east_gate_fixed
 from refine_east_gate_fixed_north import check_east_gate_fixed_north
 from refine_east_gate_garden_stones import check_east_gate_garden_stones
+from refine_east_gate_info_cabinet import check_east_gate_info_cabinet
 from check_ne_gate_low_rows import check_rendered_ne_rows
 from check_ne_gate_parcel_strip import check_rendered_ne_parcel
 from refine_museum_ginkgo_crowns import check_museum_ginkgo_crowns
@@ -433,6 +437,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["frontage106_notice"]=check_frontage106_notice(exterior)
     readback["gym_north_apron111"]=check_gym_north_apron111(exterior)
     readback["zhongbei_gate_forecourt"]=check_zhongbei_gate_forecourt(exterior)
+    readback["B021_west_lawn"]=check_dorm17_west_lawn(exterior)
+    readback["dining_southeast_lamps"]=check_dining_southeast_lamps(exterior)
+    readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
     check_dorm9_west(exterior)
     readback["B021_north_apron"]=check_dorm17_north_apron(exterior,active_layers)
     readback["B021_north_lawn"]=check_dorm17_north_lawn(exterior,active_layers)
@@ -480,6 +487,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_gate_fence"]=check_east_gate_fixed(exterior)
     readback["east_gate_north_fence"]=check_east_gate_fixed_north(exterior)
     readback["east_gate_garden_stones"]=check_east_gate_garden_stones(exterior)
+    readback["east_gate_info_cabinet"]=check_east_gate_info_cabinet(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
