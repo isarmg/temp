@@ -238,6 +238,10 @@ from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
 from refine_b022_west_return import apply_b022_west_return
+from refine_b022_west_middle import apply as apply_b022_west_middle
+from refine_history_south_hut084 import apply as apply_history_south_hut084
+from east_pair_side_courts import apply_east_pair_side_courts
+from refine_east_north_basketball import apply_east_north_basketball
 from refine_b047_north import apply_b047_north
 from refine_b066_west import apply_b066_west
 from refine_b066_south_return import apply_b066_south_return
@@ -654,6 +658,7 @@ def main(a):
     scene["宿舍新增外立面网格"]=len(dormitories.all_objects)
     canteens=apply_canteens(scene,parent,data)
     apply_b022_west_return(scene,parent,data)
+    apply_b022_west_middle(scene)
     scene["双餐厅新增网格"]=sum(v["objects"] for v in canteens.values())
     west=apply_teaching13_west(scene,parent,data)
     scene["综合教学楼西面新增网格"]=len(west.objects)
@@ -682,6 +687,7 @@ def main(a):
     apply_lecture_hall(scene,parent,data)
     apply_lecture_north(scene,parent,data)
     apply_east_pair(scene,parent,data)
+    apply_east_pair_side_courts(scene,data)
     apply_b059_north(scene,parent,data)
     apply_b059_west(scene,parent,data)
     apply_b059_east(scene,parent,data)
@@ -712,6 +718,7 @@ def main(a):
     apply_grandstand_west_shell(scene,parent,data)
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
+    apply_east_north_basketball(scene,parent,data)
     apply_east_tennis(scene)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     uncertain["原底图标签"]="中国地质大学校医院"
@@ -956,6 +963,7 @@ def main(a):
     apply_dorm14_east_ends(scene)
     apply_dorm9_east_upper085(scene)
     apply_outdoor_climbing_wall(scene,parent,data)
+    apply_history_south_hut084(scene)
     apply_leiyuan_red_roof118(scene)
     apply_leiyuan_northeast_edge119(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
