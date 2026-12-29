@@ -23,13 +23,14 @@ def site_check(data):
     # Check the front wall footprint and two canopy footprint shapes against
     # the retained campus boundary, not the adjacent sports field.
     shape=((-11,-8.4),(0,-8.8),(11.7,-7.4),(11.7,4.8),(0,5.0),(-11,3.7))
+    obstacles=[a["polygon"][0] for k in ("buildings","road_surfaces","area_surfaces") for a in data[k]]
     n=0
     for i in range(23):
         for j in range(14):
             x=-10.8+i;y=-8.4+j
             if not inside(x,y,shape):continue
             q,p=x+ORIGIN[0],y+ORIGIN[1]
-            assert inside(q,p,data["campus"][0]) and not inside(q,p,field["polygon"][0]),(q,p)
+            assert inside(q,p,data["campus"][0]) and not any(inside(q,p,r) for r in obstacles),(q,p)
             n+=1
     return n
 
