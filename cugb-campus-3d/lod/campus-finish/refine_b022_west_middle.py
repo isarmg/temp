@@ -57,15 +57,20 @@ class Meshes:
             self.box("纵横深色窗挺",a-.027,b+.027,.117,.177,z-.025,z+.025)
         self.box("连续浅灰檐边窗台",a-.075,b+.075,.080,.236,lo-.085,lo-.017)
         self.box("暖砖下裙",a-.044,b+.044,.009,.082,.067,lo-.085)
-    def emit(self,c):
+    def emit(self,c,root):
         for key,(v,f) in self.parts.items():
             name="B022西中 · "+key
             me=bpy.data.meshes.new(name);me.from_pydata(v,[],f);me.update()
             bm=bmesh.new();bm.from_mesh(me);bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces));bm.to_mesh(me);bm.free()
             me.update();o=bpy.data.objects.new(name,me);c.objects.link(o);me.materials.append(material(key));o["依据"]=SRC
             o["档案关联"]="B022/w299166891"
+            # Mesh vertices are authored in world coordinates; inverse parent
+            # cancels the existing archive transform without changing their
+            # geometry, and keeps the whole facade attached when B022 moves.
+            o.parent=root
+            o.matrix_parent_inverse=root.matrix_world.inverted()
 def apply(scene):
-    original(scene)
+    root=original(scene)
     if scene.collection.children.get(COL):raise ValueError("Duplicate B022 west central wall")
     c=bpy.data.collections.new(COL);scene.collection.children.link(c)
     c["依据"]=SRC;c["范围"]="西墙由南向北8.22–24.87m；四组确见窗，旧南翼8.05m与远北树遮段不改"
@@ -80,17 +85,19 @@ def apply(scene):
     # The narrow fascia under the existing pitched roof is visible in both
     # views; do not replace the already modelled tiled roof or add equipment.
     m.box("连续浅灰檐边窗台",START,END,.035,.247,3.68,3.86)
-    m.emit(c);return c
+    m.emit(c,root);bpy.context.view_layer.update();return c
 def check(scene):
-    original(scene)
+    root=original(scene)
+    bpy.context.view_layer.update()
     c=scene.collection.children.get(COL);assert c and len(c.objects)==len(MATS)
     for o in c.objects:
+        assert o.parent==root,o.name
         bm=bmesh.new()
         try:
             bm.from_mesh(o.data)
             assert all(e.is_manifold for e in bm.edges) and bm.calc_volume(signed=True)>0,o.name
         finally:bm.free()
         for v in o.data.vertices:
-            q=v.co-A
+            q=(o.matrix_world@v.co)-A
             assert START-.001<=q.dot(U)<=END+.001 and q.dot(N)>.0,o.name
     return {"editable_meshes":len(c.objects),"visible_window_groups":len(WINDOWS),"paired_stone_pilasters":len(PIERS),"nominal_face_extent_m":round(END-START,2),"prior_south_return_preserved":True}
