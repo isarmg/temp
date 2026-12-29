@@ -64,6 +64,9 @@ from refine_xue19_south_road import apply_xue19_south
 from refine_dorm14_north import apply_dorm14_north
 from refine_dorm14_south_upper114 import apply as apply_dorm14_south_upper114
 from refine_dorm14_south_paving114 import apply as apply_dorm14_south_paving114
+from refine_dorm14_north_forecourt import apply as apply_dorm14_north_forecourt
+from refine_dorm10_north_annex105 import apply as apply_dorm10_north_annex105
+from refine_teach3_north_lawn import apply_teach3_north_lawn
 from refine_northeast_teach1_access import apply_northeast_teach1_access
 from refine_teach10_southwest import apply_teach10_southwest
 from refine_teach10_planter import apply_teach10_planter
@@ -189,6 +192,7 @@ from refine_dorm15 import apply_dorm15, VIEWS as DORM15_VIEWS
 from refine_east_pair import apply_east_pair, VIEWS as EAST_PAIR_VIEWS
 from refine_b059_north import apply_b059_north
 from refine_b059_west import apply_b059_west
+from refine_b059_east import apply_b059_east
 from refine_b064_corner import apply_b064_corner, VIEWS as EAST1_CORNER_VIEWS
 from refine_east1_rose import apply_east1_rose, VIEW as EAST1_ROSE_VIEW
 from refine_teach12_sign import apply_teach12_sign, VIEW as TEACH12_SIGN_VIEW
@@ -676,6 +680,7 @@ def main(a):
     apply_east_pair(scene,parent,data)
     apply_b059_north(scene,parent,data)
     apply_b059_west(scene,parent,data)
+    apply_b059_east(scene,parent,data)
     apply_b064_corner(scene,parent,data)
     apply_east1_rose(scene,parent,data)
     apply_teach10(scene,parent,data)
@@ -917,6 +922,7 @@ def main(a):
     apply_plaza_surface(scene)
     apply_b022_surface(scene)
     apply_northroad_surface(scene)
+    apply_dorm14_north_forecourt(scene)
     apply_southspur_surface(scene)
     apply_court104_fragments(scene)
     apply_westplaza106(scene)
@@ -940,6 +946,8 @@ def main(a):
     apply_dorm10_south_lawn(scene)
     apply_east_field_floodlights(scene,parent,data)
     apply_dorm14_south_paving114(scene)
+    apply_dorm10_north_annex105(scene)
+    apply_teach3_north_lawn(scene,parent,data)
     apply_leiyuan_red_roof118(scene)
     apply_leiyuan_northeast_edge119(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
