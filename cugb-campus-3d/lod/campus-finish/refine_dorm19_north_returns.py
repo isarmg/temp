@@ -56,6 +56,8 @@ def mask_old(root,fs):
         if not .035<u<f.w-.035 or not all(abs((v-f.a).dot(f.n))<.185 for v in vs):continue
         sel.update(p.vertices);count+=1
     if sel:
+        existing={g.index for g in old.vertex_groups}
+        assert not any(g.group in existing for i in sel for g in old.data.vertices[i].groups),"north return mask overlaps an existing face mask"
         g=old.vertex_groups.new(name=VG);g.add(sorted(sel),1.,"REPLACE")
         mod=old.modifiers.new(MOD,"MASK");mod.vertex_group=g.name;mod.invert_vertex_group=True;mod.use_smooth=False
     return count
@@ -119,6 +121,14 @@ def check_dorm19_north_returns(scene,data):
     r,fs=setup(scene,data);c=bpy.data.collections[COL]
     assert signature(r)==c["原体量签名"] and len(r.data.vertices)==24
     assert all(o.type=="MESH" and o.parent==r for o in c.objects)
+    old=next(o for o in r.children if "示意门窗" in o.name and o.type=="MESH")
+    grp=old.vertex_groups.get(VG)
+    if grp:
+        sel={v.index for v in old.data.vertices if any(g.group==grp.index for g in v.groups)}
+        assert all(not any(g.group!=grp.index for g in old.data.vertices[i].groups) for i in sel)
+        assert len(sel)==4*c["遮罩的原上层示意窗面"]
+    else:
+        assert c["遮罩的原上层示意窗面"]==0
     bvh={o.name:BVHTree.FromPolygons([o.matrix_world@v.co for v in o.data.vertices],
                                      [tuple(p.vertices) for p in o.data.polygons],all_triangles=False) for o in c.objects}
     def hit(i,u,z):
