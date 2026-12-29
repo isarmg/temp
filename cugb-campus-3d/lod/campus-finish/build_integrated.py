@@ -20,6 +20,7 @@ from build_east_gate import Batches,noise_mat,rgb,CFG
 from refine_east_gate import refinate_gate
 from refine_east_gate_fixed import apply_east_gate_fixed
 from refine_east_gate_fixed_north import apply_east_gate_fixed_north
+from refine_east_gate_garden_stones import apply_east_gate_garden_stones
 from refine_dongxu_lamps import add_lamps
 from refine_teaching_lane import apply_teaching_lane
 from refine_lane_terminal import apply_lane_terminal
@@ -107,7 +108,9 @@ from refine_yaolan_sw_display import apply as apply_yaolan_sw_display
 from refine_westfield_north_flower import apply as apply_westfield_north_flower
 from refine_yaolan_stone_pavers import apply as apply_yaolan_stone_pavers
 from refine_conference_road108_marking import apply as apply_conference_road108_marking
+from refine_gym_north_apron111 import apply as apply_gym_north_apron111
 from refine_frontage105 import apply as apply_frontage105
+from refine_frontage106_notice import apply as apply_frontage106_notice
 from refine_southbeds105 import apply as apply_southbeds105
 from refine_pergola105 import apply as apply_pergola105
 from refine_northstairs098 import apply as apply_northstairs098
@@ -203,6 +206,7 @@ from refine_ne_gate_low_rows import apply_ne_gate_low_rows
 from refine_ne_gate_parcel_strip import apply_ne_gate_parcel_strip
 from refine_scope_correction import remove_exterior
 from refine_chengfu_north_approach import apply_chengfu_north_approach
+from zhongbei_gate_forecourt import apply as apply_zhongbei_gate_forecourt
 from refine_dongxu_sward import apply_dongxu_sward
 from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
@@ -558,6 +562,7 @@ def main(a):
     refinate_gate(scene,parent,data)
     apply_east_gate_fixed(scene,parent)
     apply_east_gate_fixed_north(scene,parent)
+    apply_east_gate_garden_stones(scene,parent)
     refine_zhongbei(scene,parent,data)
     street_views=refine_zhongbei_walk(scene,parent,data)
     facades=apply_facades(scene,data)
@@ -894,6 +899,9 @@ def main(a):
     apply_westfield_north_flower(scene)
     apply_yaolan_stone_pavers(scene)
     apply_conference_road108_marking(scene)
+    apply_frontage106_notice(scene)
+    apply_gym_north_apron111(scene)
+    apply_zhongbei_gate_forecourt(scene)
     index.write("\nB104：底图误标建筑保留档案但隐藏原楼体，按校方2024记录及多期正射重建南翼楼北侧开放绿地。\n"
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
                 "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"
