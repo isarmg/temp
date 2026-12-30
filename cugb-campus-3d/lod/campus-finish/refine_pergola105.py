@@ -276,6 +276,11 @@ def apply(s):
 
 def check(s):
     root=bpy.data.collections[ROOT];scol=root.children[STR];vcol=root.children[VEG]
+    roof_span=None
+    if root.get("红瓦西端实体修缮"):
+        import refine_summer_west_roof as actual_roof
+        actual_roof.check(s)
+        roof_span=actual_roof.is_covered_x
     assert root.get(MARK)==SOURCE and len(root.children)==5
     old_bands=check_bands(root);old_steps=check_steps(root)
     assert not any(n in s.objects for n in OLD_STRUCT)
@@ -346,6 +351,7 @@ def check(s):
             for j in range(12):
                 x=a+.31+i*(b-a-.62)/math.ceil((b-a-.62)/.38)
                 y=YA+.27+j*(YB-YA-.54)/11
+                if side=="西段" and roof_span and roof_span(x):continue
                 total+=1
                 if any(t.ray_cast(Vector((x,y,5.1)),Vector((0,0,-1)),2.9)[0] is not None for t in trees):hit+=1
         assert hit/total>=.90,(side,hit,total)
@@ -360,6 +366,7 @@ def check(s):
             x=a+.35+i*(b-a-.7)/math.ceil((b-a-.7)/.38)
             for y,dy in ((YA-1.05,1),(YB+1.05,-1)):
                 for z in (3.30,3.48,3.66,3.84):
+                    if side=="西段" and roof_span and roof_span(x):continue
                     t2+=1
                     if any(t.ray_cast(Vector((x,y,z)),Vector((0,dy,0)),1.20)[0] is not None for t in trees):h2+=1
         assert h2/t2>=.78,(side,h2,t2)

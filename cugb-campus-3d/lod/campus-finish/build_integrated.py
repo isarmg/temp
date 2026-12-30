@@ -35,6 +35,7 @@ from refine_climbing_refurbishment import apply_climbing_refurbishment
 from refine_dorm15_north_court import apply as apply_dorm15_north_court
 from refine_dorm9_north_corner import apply as apply_dorm9_north_corner
 from refine_teach5_west_centre import apply_teach5_west_centre
+from refine_teach5_roof import apply_teach5_roof
 from refine_zhongbei import refine_zhongbei
 from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
 from facade_landmarks import apply_facades
@@ -48,6 +49,7 @@ from refine_library_ribs import apply_library_ribs
 from refine_teach2_parking import apply_teach2_parking
 from refine_generic_crowns import apply_generic_crowns, check_generic_crowns
 from refine_research_roof import apply_research_roof
+from refine_research_north_street import apply_research_north_street
 from refine_zhongbei_crossing import apply_zhongbei_crossing
 from refine_zhongbei_north import apply_zhongbei_north
 from refine_zhongbei_crossing_pair import apply_zhongbei_crossing_pair
@@ -55,6 +57,7 @@ from refine_jinshiping import apply_jinshiping
 from refine_jinshiping_screen import apply_jinshiping_screen
 from refine_yaolan_poplar_leaves import apply_yaolan_poplar_leaves
 from refine_dorm16_north import apply_dorm16_north
+from refine_dorm16_east_south import apply as apply_dorm16_east_south
 from refine_yaolan_junction import apply_yaolan_junction
 from refine_yaolan_four_crossings import apply_yaolan_four_crossings
 from refine_zhongbei_south_markings import apply_zhongbei_south_markings
@@ -144,6 +147,7 @@ from refine_frontage105 import apply as apply_frontage105
 from refine_frontage106_notice import apply as apply_frontage106_notice
 from refine_southbeds105 import apply as apply_southbeds105
 from refine_pergola105 import apply as apply_pergola105
+from refine_summer_west_roof import apply as apply_summer_west_roof
 from refine_northstairs098 import apply as apply_northstairs098
 from refine_northbeds098 import apply as apply_northbeds098
 from refine_plaza_surface import apply as apply_plaza_surface
@@ -232,6 +236,7 @@ from refine_east_volleyball_lines import apply_east_volleyball_lines
 from refine_east_tennis import apply_east_tennis
 from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_U
 from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
+from refine_testing_roof_visible import apply_testing_roof_visible
 from refine_teach11_southeast import apply_teach11_southeast
 from refine_lecture_hall import apply_lecture_hall, VIEWS as LECTURE_VIEWS
 from refine_lecture_north import apply_lecture_north, VIEWS as LECTURE_NORTH_VIEWS
@@ -727,6 +732,7 @@ def main(a):
     apply_research_east_upper(scene,parent,data)
     apply_testing_east(scene,parent,data)
     apply_teach11_southeast(scene,parent,full)
+    apply_testing_roof_visible(scene,data)
     apply_rough_grounding(scene)
     apply_b038_south(scene,parent,data)
     apply_b038_east(scene,parent,data)
@@ -831,6 +837,7 @@ def main(a):
     apply_teach2_parking(scene,parent)
     bpy.context.view_layer.update()
     apply_research_roof(scene)
+    apply_research_north_street(scene,parent,data)
     apply_generic_crowns(scene,parent)
     print('CUGB crowns',check_generic_crowns(scene),flush=True)
     apply_zhongbei_crossing(scene)
@@ -840,6 +847,7 @@ def main(a):
     apply_jinshiping_screen(scene,parent)
     apply_yaolan_poplar_leaves(scene)
     apply_dorm16_north(scene)
+    apply_dorm16_east_south(scene)
     apply_yaolan_junction(scene)
     apply_yaolan_four_crossings(scene)
     bpy.context.view_layer.update()
@@ -948,6 +956,7 @@ def main(a):
     apply_teach5_west_south(scene,data)
     apply_teach5_west_north(scene,data)
     apply_teach5_west_centre(scene,data)
+    apply_teach5_roof(scene,data)
     apply_b101_open_strip(scene,data)
     apply_teach12_frontage(scene)
     apply_gym_east_paving(scene)
@@ -963,6 +972,7 @@ def main(a):
     apply_frontage105(scene)
     apply_southbeds105(scene)
     apply_pergola105(scene)
+    apply_summer_west_roof(scene)
     apply_northstairs098(scene)
     apply_northbeds098(scene)
     apply_plaza_surface(scene)
