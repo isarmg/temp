@@ -3,13 +3,14 @@ import gzip
 import json
 from pathlib import Path
 import sys
-import bpy
+import bpy,bmesh
+from mathutils.bvhtree import BVHTree
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from refine_canteens import VIEWS, SITES
+from refine_canteens import VIEWS, SITES, HALAL_WING_END, HALAL_ROOF_JOIN, HALAL_ROOF_EAVE, HALAL_ROOF_PEAK
 
 
 def check_canteens(scene,data,cameras=True):
@@ -47,6 +48,57 @@ def check_canteens(scene,data,cameras=True):
         assert 5.8<max((ridge.matrix_world@v.co).z for v in ridge.data.vertices)<6.29
         report[code]={"editable_meshes":len(group.objects),"footprint_anchors":4,
                       "old_grid_hidden":True,"visible_door_leaves":0}
+        if code=="B027":
+            assert root.get("B027实景屋面校对")
+            assert abs(root["B027东端短附翼名义长 m"]-HALAL_WING_END)<.0001
+            assert abs(root["B027整宽红瓦起点 m"]-HALAL_ROOF_JOIN)<.0001
+            a,r,rb,ab=(Vector((*rec["polygon"][0][i],.066))for i in order)
+            width=(r-a).length;half=width/2
+            length=((rb-r).length+(ab-a).length)*.5
+            def point(x,d,z):
+                return a.lerp(ab,d/length).lerp(r.lerp(rb,d/length),.5+x/width)+Vector((0,0,z))
+            roof=tagged(code,"东部坡瓦")
+            bm=bmesh.new();bm.from_mesh(roof.data)
+            assert all(e.is_manifold for e in bm.edges)and abs(bm.calc_volume(signed=True))>1.,roof.name
+            bm.free()
+            bvh=BVHTree.FromPolygons([roof.matrix_world@v.co for v in roof.data.vertices],
+                                    [tuple(p.vertices)for p in roof.data.polygons])
+            # Independently reconstruct the two control planes from the
+            # exact archived skew footprint. A bilinear local-coordinate
+            # height formula alone differs by a few mm from the actual
+            # triangulated roof when the map quadrilateral is not square.
+            eave=HALAL_ROOF_EAVE-.26*(HALAL_ROOF_PEAK-HALAL_ROOF_EAVE)/half
+            coordinates=[point(x,d,z)for d in (HALAL_ROOF_JOIN,length+.14)
+                         for x,z in ((-half-.26,eave),(0.,HALAL_ROOF_PEAK),(half+.26,eave))]
+            reference=BVHTree.FromPolygons(coordinates,[(0,1,4,3),(1,2,5,4)])
+            probes=0
+            # The entire central/rear gable must be real, continuous,
+            # full width with its centered ridge and physical thickness.
+            for i in range(17):
+                x=-half+.08+(width-.16)*i/16
+                for j in range(23):
+                    d=HALAL_ROOF_JOIN+.20+(length-HALAL_ROOF_JOIN-.45)*j/22
+                    q,n,*_=bvh.ray_cast(point(x,d,7.),Vector((0,0,-1)),4.)
+                    z=.066+HALAL_ROOF_PEAK-(HALAL_ROOF_PEAK-HALAL_ROOF_EAVE)*abs(x)/half
+                    expected,*_=reference.ray_cast(point(x,d,7.),Vector((0,0,-1)),4.)
+                    assert q is not None and expected is not None and abs(q.z-expected.z)<.0002 and n.z>.65,(x,d,q,expected)
+                    assert abs(q.z-z)<.030,(x,d,q,z)
+                    q2,*_=bvh.ray_cast(point(x,d,3.50),Vector((0,0,1)),3.)
+                    assert q2 is not None and abs((q.z-q2.z)-.085)<.003,(x,d,q2)
+                    probes+=2
+            # The retained low annex must remain short; the prior full
+            # 45m fictitious flat roof must no longer be present.
+            u=(r-a).normalized();v=Vector((-u.y,u.x,0))
+            wing=tagged(code,"砖附翼")
+            ds=[(wing.matrix_world@p.co-a).dot(v)for p in wing.data.vertices]
+            flat=tagged(code,"砖附翼 · 平顶")
+            fs=[(flat.matrix_world@p.co-a).dot(v)for p in flat.data.vertices]
+            assert HALAL_WING_END-.12<max(ds)<HALAL_WING_END+.12
+            assert max(fs)<HALAL_WING_END+.30
+            assert tagged(code,"后段整宽续接砖体").data.polygons
+            report[code]["verified_full_width_roof_rays"]=probes
+            report[code]["short_flat_annex_nominal_m"]=HALAL_WING_END
+            report[code]["visible_roof_length_m"]=round(length-HALAL_ROOF_JOIN,2)
     for key,(code,label,outward) in portals.items():
         name,eye,aim,lens=VIEWS[key]
         eye=Vector(eye)

@@ -93,6 +93,7 @@ from refine_qiushi_forecourt import apply_qiushi_forecourt
 from refine_miaoyuan_north_walk import apply_miaoyuan_north_walk
 from refine_dorm10_west_entry import apply_dorm10_west_entry
 from refine_dorm10_south_visible import apply as apply_dorm10_south_visible
+from refine_dorm10_south_recess import apply as apply_dorm10_south_recess
 from refine_dorm10_south_lawn import apply as apply_dorm10_south_lawn
 from refine_zhongbei_middle_link import apply_zhongbei_middle_link
 from refine_qiuzhen_west_mouth import apply_qiuzhen_west_mouth
@@ -261,6 +262,7 @@ from refine_dongxu_statue import apply_dongxu_statue, VIEW as DONGXU_VIEW
 from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
 from refine_b038_east import apply_b038_east
+from refine_b038_north_street import apply_b038_north_street
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
 from refine_east_main_football import apply_east_main_football
@@ -741,6 +743,7 @@ def main(a):
     apply_rough_grounding(scene)
     apply_b038_south(scene,parent,data)
     apply_b038_east(scene,parent,data)
+    apply_b038_north_street(scene,parent,data)
     apply_b047_north(scene,parent,data)
     apply_b066_west(scene,parent,data)
     apply_b066_south_return(scene,parent)
@@ -875,6 +878,7 @@ def main(a):
     apply_miaoyuan_north_walk(scene)
     apply_dorm10_west_entry(scene)
     apply_dorm10_south_visible(scene)
+    apply_dorm10_south_recess(scene)
     apply_zhongbei_middle_link(scene)
     apply_qiuzhen_west_mouth(scene)
     apply_dining_north_access(scene)

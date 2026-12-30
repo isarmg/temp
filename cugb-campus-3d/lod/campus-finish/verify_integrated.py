@@ -104,6 +104,7 @@ from check_dongxu_statue import check_dongxu_statue
 from ground_rough_masses import check_rough_grounding
 from check_b038_south import check_b038_south
 from refine_b038_east import check_b038_east
+from refine_b038_north_street import check_b038_north_street
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
 from refine_east_main_football import check_east_main_football
@@ -224,6 +225,7 @@ from refine_gym_north_apron111 import check as check_gym_north_apron111
 from refine_leiyuan_red_roof118 import check as check_leiyuan_red_roof118
 from refine_leiyuan_northeast_edge119 import check as check_leiyuan_northeast_edge119
 from refine_dorm10_south_visible import check as check_dorm10_south_visible
+from refine_dorm10_south_recess import check as check_dorm10_south_recess
 from refine_dorm10_south_lawn import check as check_dorm10_south_lawn
 from refine_frontage105 import check as check_frontage105
 from refine_frontage106_notice import check as check_frontage106_notice
@@ -426,6 +428,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
     readback["B038_south"]=check_b038_south(exterior,active_layers)
     readback["b038_east"]=check_b038_east(exterior,active_layers)
+    readback["B038_north_street"]=check_b038_north_street(exterior,active_layers)
     readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
     readback["B022_west_middle"]=check_b022_west_middle(exterior)
     readback["teaching_lane_terminal"]=check_lane_terminal(exterior)
@@ -551,6 +554,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B026_north_court"]=check_dorm15_north_court(exterior)
     readback["B024_north_corner"]=check_dorm9_north_corner(exterior)
     readback["B015_south_visible"]=check_dorm10_south_visible(exterior)
+    readback["B015_south_recess"]=check_dorm10_south_recess(exterior)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
     readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)
     readback["east_diagonal"]=check_east_gate_diagonal_road(exterior)
