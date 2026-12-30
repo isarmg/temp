@@ -10,7 +10,7 @@ from bpy_extras.object_utils import world_to_camera_view
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from refine_canteens import VIEWS, SITES, HALAL_WING_END, HALAL_ROOF_JOIN, HALAL_ROOF_EAVE, HALAL_ROOF_PEAK
+from refine_canteens import VIEWS, SITES, HALAL_WING_END, HALAL_ROOF_JOIN, HALAL_ROOF_EAVE, HALAL_ROOF_PEAK, STAFF_ROOF_START, STAFF_ROOF_RIDGE_START, STAFF_ROOF_NORTH_RUN, STAFF_ROOF_EAVE, STAFF_ROOF_PEAK, STAFF_ROOF_OVERHANG, STAFF_ROOF_THICKNESS
 
 
 def check_canteens(scene,data,cameras=True):
@@ -48,6 +48,54 @@ def check_canteens(scene,data,cameras=True):
         assert 5.8<max((ridge.matrix_world@v.co).z for v in ridge.data.vertices)<6.29
         report[code]={"editable_meshes":len(group.objects),"footprint_anchors":4,
                       "old_grid_hidden":True,"visible_door_leaves":0}
+        if code=="B022":
+            assert root.get("B022实景四坡屋面")
+            assert abs(root["B022主屋名义南端进深 m"]-STAFF_ROOF_START)<.0001
+            a,r,rb,ab=(Vector((*rec["polygon"][0][i],.066))for i in order)
+            width=(r-a).length;half=width/2
+            length=((rb-r).length+(ab-a).length)*.5
+            def point(x,d,z):
+                return a.lerp(ab,d/length).lerp(r.lerp(rb,d/length),.5+x/width)+Vector((0,0,z))
+            assert abs(root["B022主屋红瓦名义全宽 m"]-(width+2*STAFF_ROOF_OVERHANG))<.0001
+            roof=tagged(code,"主屋整宽四坡红瓦")
+            bm=bmesh.new();bm.from_mesh(roof.data)
+            assert all(e.is_manifold for e in bm.edges)and abs(bm.calc_volume(signed=True))>1.,roof.name
+            bm.free()
+            bvh=BVHTree.FromPolygons([roof.matrix_world@v.co for v in roof.data.vertices],
+                                    [tuple(p.vertices)for p in roof.data.polygons])
+            # Derive an independent north/south hipped control roof
+            # directly from the exact archived four corners, not a flat
+            # local height formula that ignores the skewed footprint.
+            e=STAFF_ROOF_EAVE;h=STAFF_ROOF_PEAK
+            a0=-half-STAFF_ROOF_OVERHANG;b0=half+STAFF_ROOF_OVERHANG
+            d0=STAFF_ROOF_START;d1=length+.14
+            r0=STAFF_ROOF_RIDGE_START;r1=length-STAFF_ROOF_NORTH_RUN
+            control=[point(x,d,z)for x,d,z in ((a0,d0,e),(b0,d0,e),(b0,d1,e),(a0,d1,e),(0.,r0,h),(0.,r1,h))]
+            reference=BVHTree.FromPolygons(control,[(0,1,4),(1,2,5,4),(2,3,5),(3,0,4,5)])
+            probes=0
+            for i in range(17):
+                x=-half+.13+(width-.26)*i/16
+                for j in range(27):
+                    d=d0+.18+(length-d0-.32)*j/26
+                    q,n,*_=bvh.ray_cast(point(x,d,7.),Vector((0,0,-1)),4.)
+                    expected,*_=reference.ray_cast(point(x,d,7.),Vector((0,0,-1)),4.)
+                    assert q is not None and expected is not None and abs(q.z-expected.z)<.0002 and n.z>.6,(x,d,q,expected)
+                    q2,*_=bvh.ray_cast(point(x,d,3.45),Vector((0,0,1)),3.)
+                    assert q2 is not None and abs((q.z-q2.z)-STAFF_ROOF_THICKNESS)<.003,(x,d,q2)
+                    probes+=2
+            # Both actual hips and the long center ridge are verified,
+            # and the old full-width northern flat roof cannot be present.
+            s0,*_=bvh.ray_cast(point(0,d0+.20,7.),Vector((0,0,-1)),4.)
+            n0,*_=bvh.ray_cast(point(0,length-.18,7.),Vector((0,0,-1)),4.)
+            r,*_=bvh.ray_cast(point(0,(r0+r1)/2,7.),Vector((0,0,-1)),4.)
+            assert s0 is not None and n0 is not None and r is not None
+            assert s0.z<e+.30 and n0.z<e+.35 and r.z>h+.05
+            assert "B022 · 北端 · 平顶" not in scene.objects
+            assert "B022 · 长墙坡瓦" not in scene.objects
+            assert tagged(code,"南部 · 山面逐层百叶").data.polygons
+            report[code]["verified_full_width_hip_roof_rays"]=probes+3
+            report[code]["nominal_full_roof_width_m"]=round(width+2*STAFF_ROOF_OVERHANG,3)
+            report[code]["nominal_hip_roof_length_m"]=round(d1-d0,3)
         if code=="B027":
             assert root.get("B027实景屋面校对")
             assert abs(root["B027东端短附翼名义长 m"]-HALAL_WING_END)<.0001

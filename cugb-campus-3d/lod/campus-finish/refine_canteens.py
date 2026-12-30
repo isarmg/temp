@@ -167,10 +167,10 @@ def parapet(g,tag,x0,x1,y0,y1,h):
         g.strip(tag+" · 檐板缝","carbon",x-.006,x+.006,y0-.285,y0-.276,h-.18,h+.10)
 
 
-def gable(g,tag,x0,x1,start,eave,peak,style):
+def gable(g,tag,x0,x1,start,eave,peak,style,end_override=None,rear_details=True):
     """Two roof slopes; clerestory fins taper to real triangular end profiles."""
-    mid=(x0+x1)/2; end=g.length
-    for d,flip in ((start,False),(end,True)):
+    mid=(x0+x1)/2; end=g.length if end_override is None else end_override
+    for d,flip in (((start,False),(end,True)) if rear_details else ((start,False),)):
         tr=[tuple(g.at(x,d)+UP*z) for x,z in ((x0,eave-.11),(x1,eave-.11),(mid,peak))]
         g.b.surf(g.id+" · "+tag+"山面",g.mat["carbon"],tr,[(2,1,0) if flip else (0,1,2)])
     for i in range(int((peak-eave)/.077)):
@@ -191,7 +191,7 @@ def gable(g,tag,x0,x1,start,eave,peak,style):
             a=mid+(toe-mid)*t; z=peak+(heel-peak)*t
             g.strip(tag+" · 瓦垄","lip",a-.025,a+.025,d0,d1,z-.018,z+.024)
         g.strip(tag+" · 檐底","steel",toe-.05,toe+.05,d0,d1,heel-.16,heel+.016)
-        for d in (d0,d1):
+        for d in ((d0,d1) if rear_details else (d0,)):
             a,b=(g.at(xx,d)+UP*(zz-.102) for xx,zz in (p,q))
             g.b.between(g.id+" · "+tag+"封檐阴线",g.mat["carbon"],a,b,.08,.08)
             g.beam(tag+" · 山墙折边","steel",g_local(g,a),g_local(g,b),.16,.252)
@@ -303,16 +303,67 @@ def clerestory(g,tag,x,d,h):
         if z<h:g.box(tag+" · 浅石分缝","ramp",x,d-.222,z,.73,.016,.010)
 
 
+STAFF_ROOF_START=2.45
+STAFF_ROOF_RIDGE_START=6.45
+STAFF_ROOF_NORTH_RUN=4.25
+STAFF_ROOF_EAVE=3.86
+STAFF_ROOF_PEAK=5.90
+STAFF_ROOF_OVERHANG=.18
+STAFF_ROOF_THICKNESS=.085
+
+def staff_main_hip_roof(g,w):
+    """Photo-bounded red hipped main roof; no unknown north wall detail.
+
+    Two genuinely different captures (2025-04-23 and 2026-01-11)
+    show both red broad slopes, north and south hips, and a long central
+    north-south ridge. Replace only the old guessed exposed flat rear
+    roof and narrow isolated side tiles; preserve the south entrance
+    gable, already observed east and west wall glazing, and the base.
+    """
+    a=-w-STAFF_ROOF_OVERHANG;b=w+STAFF_ROOF_OVERHANG
+    d0=STAFF_ROOF_START;d1=g.length+.14
+    r0=STAFF_ROOF_RIDGE_START;r1=g.length-STAFF_ROOF_NORTH_RUN
+    e=STAFF_ROOF_EAVE;p=STAFF_ROOF_PEAK
+    sections=[(a,d0,e),(b,d0,e),(b,d1,e),(a,d1,e),(0.,r0,p),(0.,r1,p)]
+    v=sections+[(x,d,z-STAFF_ROOF_THICKNESS)for x,d,z in sections]
+    top=[(0,1,4),(1,2,5,4),(2,3,5),(3,0,4,5)]
+    f=top+[tuple(i+6 for i in reversed(q))for q in top]
+    for i in range(4):
+        j=(i+1)%4;f.append((i,i+6,j+6,j))
+    g.b.surf(g.id+" · 主屋整宽四坡红瓦",g.mat["roof"],
+             [tuple(g.at(x,d)+UP*z)for x,d,z in v],f)
+    # Low relief tile laps on the two long main slopes. Each line ends
+    # at the actual hip boundary rather than bleeding across the roof.
+    def world(q):return g.at(q[0],q[1])+UP*q[2]
+    for sign in (-1,1):
+        for i in range(1,round(w/.23)):
+            t=i/round(w/.23);x=sign*(w+STAFF_ROOF_OVERHANG)*t
+            z=p+(e-p)*t+.012
+            c0=r0+(d0-r0)*t;c1=r1+(d1-r1)*t
+            g.b.between(g.id+" · 主屋瓦垄",g.mat["lip"],world((x,c0,z)),world((x,c1,z)),.048,.033)
+    # True dark supplied hip/ridge tile laps and folded grey long eaves.
+    for i,j in ((0,4),(1,4),(2,5),(3,5),(4,5)):
+        x,d,z=sections[i];xx,dd,zz=sections[j]
+        g.b.between(g.id+" · 主四坡脊瓦",g.mat["lip"],world((x,d,z+.025)),world((xx,dd,zz+.025)),.145,.086)
+    for i,j in ((0,1),(1,2),(2,3),(3,0)):
+        x,d,z=sections[i];xx,dd,zz=sections[j]
+        g.b.between(g.id+" · 主屋灰檐沿",g.mat["steel"],world((x,d,z-.065)),world((xx,dd,zz-.065)),.10,.13)
+    g.root["B022实景四坡屋面"]="2025/2026 独立航影整宽红瓦四坡；校方南门原实照；非测绘"
+    g.root["B022主屋名义南端进深 m"]=STAFF_ROOF_START
+    g.root["B022主屋红瓦名义全宽 m"]=g.w+2*STAFF_ROOF_OVERHANG
+
 def staff_south(g):
     w=g.w/2; L=g.length; gap=4.10
     g.strip("主厅","terracotta",-gap,gap,2.62,L,0,4.04)
     g.strip("长墙","terracotta",-w,6.69,8.05,25.1,0,3.83)
     g.strip("北端","terracotta",-w,w,25.1,L,0,3.81)
-    parapet(g,"北端",-w,w,25.1,L,3.86)
+    # The dated nadir captures exclude the old full-width flat north roof.
     for s in (-1,1):
         x0,x1=sorted((gap*s,w*s))
         g.strip("南面翼墙","terracotta",x0,x1,0,8.05,0,3.79)
-        parapet(g,"南翼",x0,x1,0,8.05,3.86)
+        # Only the documented front flat fascia remains; the main roof
+        # above the back portion is now a continuous red slope.
+        parapet(g,"南翼",x0,x1,0,STAFF_ROOF_START,3.86)
         x=(x0+x1)/2
         window(g,"南翼窗",x,0,2.12,2.24,1.88)
         clerestory(g,"南翼窗间",x,.0,3.69)
@@ -320,7 +371,8 @@ def staff_south(g):
         clerestory(g,"南门侧墙",s*3.42,2.619,3.89)
         clerestory(g,"南门后柱",s*1.44,2.619,3.89)
     # Recessed south gable and portico in front of the deeper pitched mass.
-    gable(g,"南部",-gap,gap,2.62,4.04,5.9,"wood")
+    gable(g,"南部",-gap,gap,2.62,4.04,5.9,"wood",
+          end_override=STAFF_ROOF_RIDGE_START,rear_details=False)
     g.box("南檐底","soffit",0,2.34,3.885,8.30,1.18,.16)
     g.box("南檐银边","steel",0,1.80,3.978,8.34,.138,.218)
     for k in range(-4,5):
@@ -335,23 +387,7 @@ def staff_south(g):
             g.box("坡板横纹","stone",x,-1.18+t*1.375,.035+t*.299,1.19,.014,.008)
     vestibule(g,"南出口",.314,2.62,.48,False)
     g.strip("南接道","pave",-w-.56,w+.54,-3.54,.014,-.046,0)
-    # Join each flat wing to the central roof without inventing another floor.
-    for x in (-1,1):
-        a,b=sorted((x*gap,x*(w if x<0 else 6.69)))
-        g.strip("长厅侧坡底板","soffit",a,b,8.05,25.10,3.755,3.824)
-        p,q=(a,b) if x==-1 else (b,a)
-        for i in range(16):
-            f=i/16; t=(i+1)/16
-            x0=p+(q-p)*f;x1=p+(q-p)*t
-            z0=3.86+.79*f;z1=3.86+.79*t
-            v=[tuple(g.at(xx,d)+UP*z) for xx,d,z in
-               [(x0,8.03,z0),(x1,8.03,z1),(x1,25.12,z1),(x0,25.12,z0)]]
-            g.b.surf(g.id+" · 长墙坡瓦",g.mat["roof"],v,[(0,1,2,3) if x==-1 else (3,2,1,0)])
-            g.strip("层瓦收边","lip",x0-.022,x0+.022,8.03,25.12,z0-.01,z0+.023)
-        g.strip("侧坡高墙","wood",q-.032,q+.032,8.03,25.12,3.806,4.654)
-        for d in (8.04,25.10):
-            v=[tuple(g.at(xx,d)+UP*z) for xx,z in ((p,3.82),(q,3.82),(q,4.645))]
-            g.b.surf(g.id+" · 侧坡山面",g.mat["wood"],v,[(0,1,2)])
+    staff_main_hip_roof(g,w)
 
 
 def tree(g,x,y,seed):
