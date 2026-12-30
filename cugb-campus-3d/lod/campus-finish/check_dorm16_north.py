@@ -5,6 +5,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from refine_dorm16_north import BANDS, COL, ROW_Z, SHAFT, apply_dorm16_north, frame
+from refine_dorm16_east_south import COL as SOUTH_EAST_COL, check as check_south_east
 
 def check(scene):
     root, walls = frame(scene)
@@ -41,7 +42,34 @@ def check(scene):
     controls += [(wc,u,z) for u in (5.,11.25,16.8) for z in (3.0,9.,16.)]
     fix = bright + grille + skirt + narrow
     before=cast(controls)
-    assert all(name==root.name and abs(d)<.002 for name,d in before),before
+    # The later, independent, evidence-backed south/east facade deliberately
+    # occupies part of the former coarse east control wall. Its geometry is
+    # separately verified in full, not treated as an arbitrary tolerated hit.
+    south_east = bpy.data.collections.get(SOUTH_EAST_COL)
+    if south_east is None:
+        assert all(name==root.name and abs(d)<.002 for name,d in before),before
+    else:
+        assert south_east in scene.collection.children_recursive
+        assert check_south_east(scene) == south_east
+        allowed = {o.name for o in south_east.objects}
+        for (name,d),(wall,s,z) in zip(before,controls):
+            if name != root.name:
+                assert wall is ec and name in allowed and -.035 < d < .651,(name,d,s,z)
+            else:
+                assert abs(d)<.002,(name,d,s,z)
+        # Hide only the exact tested collection's mesh instances transiently
+        # in this view layer. The original backing-wall probe must still hit
+        # the actual root at zero, detecting any unrelated object or moved root.
+        vl=bpy.context.view_layer
+        saved={o:o.hide_get(view_layer=vl) for o in south_east.objects}
+        try:
+            for o in saved:o.hide_set(True,view_layer=vl)
+            backing=cast(controls)
+            assert all(name==root.name and abs(d)<.002 for name,d in backing),backing
+        finally:
+            for o,hidden in saved.items():o.hide_set(hidden,view_layer=vl)
+            bpy.context.view_layer.update()
+        assert cast(controls)==before,"South/east probe visibility changed"
     if not existed:
         original=cast(fix)
         assert all(name==root.name and abs(d)<.002 for name,d in original), set(original)
