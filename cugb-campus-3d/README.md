@@ -1,10 +1,14 @@
 # 中国地质大学（北京）学院路主校区 · 可编辑 3D 模型
 
-范围为北京市海淀区学院路 29 号主校区及近邻背景，不含雄安、海南校区或任何楼内空间。[校方校园资料](https://www.cugb.edu.cn/xyfg2/)用于核对地址、校门朝向和主要楼名；平面几何来自公开地图。[校园边界](https://www.openstreetmap.org/way/245164271)用于划分主校区。不是工程测绘，也不是按照片重建的实景扫描。
+范围为北京市海淀区学院路 29 号主校区及近邻背景，不含雄安、海南校区。下方底模只含室外；后续精修版另含已建的体育馆室内场景。[校方校园资料](https://www.cugb.edu.cn/xyfg2/)用于核对地址、校门朝向和主要楼名；平面几何来自公开地图。[校园边界](https://www.openstreetmap.org/way/245164271)用于划分主校区。不是工程测绘，也不是按照片重建的实景扫描。
 
-## 打开与重建
+## 下载最新精修版（推荐）
 
-- **[可编辑 Blender 文件](model/cugb-xueyuan.blend)**：用 Blender 4.3 或更新版本打开。校区 114 个建筑、街区 10 个建筑分别保留单体网格，已实测读取和导出。选择建筑，在“对象属性 → 自定义属性”查看地图 ID、轮廓来源及高度来源；Outliner 可独立隐藏示意门窗、绿化、道路与近邻背景。
+在 [仓库 Releases](https://github.com/isarmg/temp/releases) 中选择最新正式发布、名称以 `cugb-campus-` 开头的版本（不是仓库通用 Latest）。下载其中 `cugb-campus-integrated.blend` 与 `SHA256SUMS`。该可编辑文件整合校园外观细化及体育馆室内场景，每期更新通过实际 Blender 重开验证。另见 [实景精修阶段记录](lod/campus-finish/CAMPUS-COVERAGE-REVIEW-50.md)。最新一批见[2026-12-30更新](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30.md)。精修是依据公开照片、全景、地图和用户纠正完成的模型，不是工程测绘。
+
+## 原始底模：打开与重建
+
+- **[原始室外底模 Blender 文件](model/cugb-xueyuan.blend)**：用 Blender 4.3 或更新版本打开。校区 114 个建筑、街区 10 个建筑分别保留单体网格，已实测读取和导出。选择建筑，在“对象属性 → 自定义属性”查看地图 ID、轮廓来源及高度来源；Outliner 可独立隐藏示意门窗、绿化、道路与近邻背景。
 - 场景单位为米，Blender 中 X 东、Y 北、Z 向上。地面是平面示意，不含地形实测高程；楼内、窗型、树位和施工方案未测绘。
 - **[GLB 交换格式（ZIP）](model/cugb-xueyuan-glb.zip)**：解包后可在 Blender 或支持 glTF 2.0 的查看器中打开；已实际回导 Blender。
 - [构建摘要](model/build-summary.json)记录对象及版本。模型不引用外置贴图、第三方 Blender 插件或云端脚本。

@@ -27,6 +27,11 @@ from refine_teaching_lane import apply_teaching_lane
 from refine_lane_terminal import apply_lane_terminal
 from refine_miaoyuan_pergola import apply_miaoyuan_pergola, VIEW as MIAOYUAN_VIEW
 from refine_miaoyuan_platform067 import apply_miaoyuan_platform067
+from refine_miaoyuan_platform068 import apply_miaoyuan_platform068
+from refine_miaoyuan_rock069 import apply_miaoyuan_rock069
+from refine_climbing_refurbishment import apply_climbing_refurbishment
+from refine_dorm15_north_court import apply as apply_dorm15_north_court
+from refine_dorm9_north_corner import apply as apply_dorm9_north_corner
 from refine_teach5_west_centre import apply_teach5_west_centre
 from refine_zhongbei import refine_zhongbei
 from refine_zhongbei_walk import refine_zhongbei_walk, preview_filter as street_preview_filter
@@ -121,6 +126,7 @@ from refine_plants104 import apply as apply_plants104
 from refine_court104 import apply as apply_court104
 from refine_court104_fragments import apply as apply_court104_fragments
 from refine_westplaza106 import apply as apply_westplaza106
+from refine_summer_conifers import apply as apply_summer_conifers
 from refine_conference_east_lawn107 import apply as apply_conference_east_lawn107
 from refine_yaolan_sw_display import apply as apply_yaolan_sw_display
 from refine_westfield_north_flower import apply as apply_westfield_north_flower
@@ -808,6 +814,8 @@ def main(a):
     apply_lane_terminal(scene,parent,data)
     apply_miaoyuan_pergola(scene,parent,data)
     apply_miaoyuan_platform067(scene,data)
+    apply_miaoyuan_platform068(scene,data)
+    apply_miaoyuan_rock069(scene,data)
     apply_east_gate_diagonal_road(scene,parent,data)
     apply_yaolan_east_road(scene,parent,data)
     apply_xueyuan_profile(scene,parent)
@@ -956,6 +964,7 @@ def main(a):
     apply_southspur_surface(scene)
     apply_court104_fragments(scene)
     apply_westplaza106(scene)
+    apply_summer_conifers(scene)
     apply_conference_east_lawn107(scene)
     apply_yaolan_sw_display(scene)
     apply_westfield_north_flower(scene)
@@ -983,6 +992,7 @@ def main(a):
     apply_dorm14_east_ends(scene)
     apply_dorm9_east_upper085(scene)
     apply_outdoor_climbing_wall(scene,parent,data)
+    apply_climbing_refurbishment(scene,parent,data)
     apply_history_south_hut084(scene)
     apply_leiyuan_red_roof118(scene)
     apply_leiyuan_northeast_edge119(scene)
@@ -990,6 +1000,8 @@ def main(a):
                 "B021：学17北长墙前灰色错缝铺面连续接通北门阶与原道路；宽度为模型估配。\n"
                 "B006：教5楼西面南端翼上两排四轴实窗，遮挡余段不外推。\n"
                 "B101：学院路西侧开放浅色条带，原错误概念楼和档案保留，隐藏楼体并修正地表。\n")
+    apply_dorm15_north_court(scene)
+    apply_dorm9_north_corner(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

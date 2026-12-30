@@ -32,6 +32,11 @@ from check_teaching_lane import check_teaching_lane
 from refine_lane_terminal import check_lane_terminal
 from refine_miaoyuan_pergola import check_miaoyuan_pergola
 from refine_miaoyuan_platform067 import check_miaoyuan_platform067
+from refine_miaoyuan_platform068 import check_miaoyuan_platform068
+from refine_miaoyuan_rock069 import check_miaoyuan_rock069
+from refine_climbing_refurbishment import check_climbing_refurbishment
+from refine_dorm15_north_court import check as check_dorm15_north_court
+from refine_dorm9_north_corner import check as check_dorm9_north_corner
 from refine_teach5_west_centre import check_teach5_west_centre
 from refine_yifu_crest_current import check_yifu_current_crest
 from check_teaching_5 import check_teaching_5
@@ -192,6 +197,7 @@ from refine_plants104 import check as check_plants104
 from refine_court104 import check as check_court104
 from refine_court104_fragments import check as check_court104_fragments
 from refine_westplaza106 import check as check_westplaza106
+from refine_summer_conifers import check as check_summer_conifers
 from refine_conference_east_lawn107 import check as check_conference_east_lawn107
 from refine_yaolan_sw_display import check as check_yaolan_sw_display
 from refine_westfield_north_flower import check as check_westfield_north_flower
@@ -470,6 +476,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["southspur104_continuous_surface"]=check_southspur_surface(exterior)
     readback["court104_same_brick_fragments"]=check_court104_fragments(exterior)
     readback["westplaza106_retaining_edge"]=check_westplaza106(exterior)
+    readback["summer_conifers"]=check_summer_conifers(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -499,6 +506,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm14_east_ends"]=check_dorm14_east_ends(exterior)
     readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
     readback["outdoor_climbing_wall"]=check_outdoor_climbing_wall(exterior,active_layers)
+    readback["climbing_refurbishment_2026"]=check_climbing_refurbishment(exterior,active_layers)
     readback["yifu_north_ramp"]=check_yifu_north_ramp(exterior,active_layers)
     readback["leiyuan_red_roof118"]=check_leiyuan_red_roof118(exterior)
     readback["leiyuan_northeast_edge119"]=check_leiyuan_northeast_edge119(exterior)
@@ -510,6 +518,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B006_west_north_wing"]=check_teach5_west_north(exterior,active_layers)
     readback["B006_west_centre"]=check_teach5_west_centre(exterior,active_layers)
     readback["miaoyuan_platform067"]=check_miaoyuan_platform067(exterior,active_layers)
+    readback["miaoyuan_platform068"]=check_miaoyuan_platform068(exterior,active_layers)
+    readback["miaoyuan_rock069"]=check_miaoyuan_rock069(exterior,active_layers)
+    readback["B026_north_court"]=check_dorm15_north_court(exterior)
+    readback["B024_north_corner"]=check_dorm9_north_corner(exterior)
     readback["B015_south_visible"]=check_dorm10_south_visible(exterior)
     readback["senyuan_ginkgos"]=check_senyuan_ginkgos(exterior,active_layers)
     readback["senyuan_canopy"]=check_senyuan_canopy(exterior,active_layers)
