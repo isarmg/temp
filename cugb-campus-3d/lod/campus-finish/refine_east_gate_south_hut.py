@@ -3,7 +3,6 @@ Historic panorama informs overall colour and proportions only. No function infer
 """
 import bpy
 from mathutils import Vector
-from mathutils.bvhtree import BVHTree
 from southwing_north_garden import RING as GARDEN
 
 COL='东门南翼 · 实证浅色低小房'
@@ -20,25 +19,25 @@ def rectangle(s,t,u,v):return ((s,u),(t,u),(t,v),(s,v))
 
 
 def ground_probe(scene):
-    # Only existing near-ground meshes intersecting this footprint. Do not use
-    # garden tree crowns or substitute a generated terrain plane.
-    vertices=[];polygons=[]
-    for o in scene.objects:
-        if o.type!='MESH' or o.get(MARK) or o.hide_render or o.hide_viewport:continue
-        bounds=[o.matrix_world@Vector(p) for p in o.bound_box]
-        if max(p.x for p in bounds)<X0-.1 or min(p.x for p in bounds)>X1+.1 or max(p.y for p in bounds)<Y0-.1 or min(p.y for p in bounds)>Y1+.1 or min(p.z for p in bounds)>.25 or max(p.z for p in bounds)<-.12:continue
-        off=len(vertices);vertices.extend(o.matrix_world@v.co for v in o.data.vertices)
-        polygons.extend(tuple(off+j for j in p.vertices) for p in o.data.polygons)
-    assert polygons
-    bvh=BVHTree.FromPolygons(vertices,polygons)
-    levels=[]
-    for x in (X0+.22,(X0+X1)/2,X1-.22):
-        for y in (Y0+.22,(Y0+Y1)/2,Y1-.22):
-            loc,_,_,_=bvh.ray_cast(Vector((x,y,.26)),Vector((0,0,-1)))
-            assert loc is not None and -.1<loc.z<.20,(x,y,loc)
-            levels.append(loc.z)
-    return levels
-
+    # Native evaluated-scene rays avoid copying every campus mesh into another
+    # BVH (large tree batches). Temporarily hide only this addition, restoring
+    # the view-layer state even when a ground probe fails.
+    layer=scene.view_layers[0]
+    own=[(o,o.hide_get(view_layer=layer)) for o in scene.objects if o.get(MARK)]
+    try:
+        for o,_ in own:o.hide_set(True,view_layer=layer)
+        layer.update()
+        with bpy.context.temp_override(scene=scene,view_layer=layer):
+            dep=bpy.context.evaluated_depsgraph_get();levels=[]
+            for x in (X0+.22,(X0+X1)/2,X1-.22):
+                for y in (Y0+.22,(Y0+Y1)/2,Y1-.22):
+                    hit,loc,_,_,obj,_=scene.ray_cast(dep,Vector((x,y,.26)),Vector((0,0,-1)),distance=.40)
+                    assert hit and -.1<loc.z<.20 and not obj.get(MARK),(x,y,loc,obj)
+                    levels.append(loc.z)
+            return levels
+    finally:
+        for o,was in own:o.hide_set(was,view_layer=layer)
+        layer.update()
 
 def apply_east_gate_south_hut(scene,parent):
     if any(q.name==COL for q in scene.collection.children_recursive):return check_east_gate_south_hut(scene)
