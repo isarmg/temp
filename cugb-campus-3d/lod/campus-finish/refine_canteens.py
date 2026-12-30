@@ -437,12 +437,81 @@ def crossing(f,road):
     return min(hits)
 
 
+HALAL_WING_END=6.40
+HALAL_ROOF_JOIN=7.85
+HALAL_ROOF_EAVE=3.86
+HALAL_ROOF_PEAK=6.04
+
+def halal_wide_roof(g,half,split):
+    """Long full-width red roof established by independent high-res aerials.
+
+    Photograph-visible eastern gable, front fascia and physical slats
+    remain at their original location. Behind the local projecting low
+    wing, the former guessed full-length narrow roof expands to the full
+    documented archive width, with a straight central east-west ridge.
+    """
+    start=3.86;end=g.length;eave=HALAL_ROOF_EAVE;peak=HALAL_ROOF_PEAK
+    front=start-.42;back=end+.14
+    mid=(-half+split)/2
+    # Front gable is photograph-verified, keep its exact pixels-to-model
+    # construction. Rear gable is a neutral roof end, no invented doors.
+    for d,x0,x1,xx,flip in ((start,-half,split,mid,False),(end,-half,half,0.,True)):
+        tr=[tuple(g.at(x,d)+UP*z) for x,z in ((x0,eave-.11),(x1,eave-.11),(xx,peak))]
+        g.b.surf(g.id+" · 东部山面",g.mat["carbon"],tr,[(2,1,0) if flip else (0,1,2)])
+    for i in range(int((peak-eave)/.077)):
+        z=eave+i*.077;w=(half+split)*(peak-z)/(peak-eave)
+        g.strip("东部 · 山面逐层百叶","louvre",mid-w/2,mid+w/2,start-.126,start-.004,z-.025,z+.036)
+    # Three cross-sections, continuous roof surfaces with physically
+    # closed thickness. The first section exactly follows old front
+    # eaves; western/main sections use the full width seen from above.
+    rows=[]
+    for d,a,b,m in ((front,-half,split,mid),(HALAL_ROOF_JOIN,-half,half,0.),(back,-half,half,0.)):
+        zl=eave-.26*(peak-eave)/abs(a-m);zr=eave-.26*(peak-eave)/abs(b-m)
+        rows.append((d,((a-.26,zl),(m,peak),(b+.26,zr))))
+    points=[(x,d,z+dz)for dz in (0.,-.085)for d,row in rows for x,z in row]
+    count=9;faces=[]
+    for i in range(2):
+        for j in range(2):
+            a=i*3+j;b=a+3
+            faces.extend([(a,a+1,b+1,b),(a+count,b+count,b+1+count,a+1+count)])
+    edge=[0,1,2,5,8,7,6,3,0]
+    # Roof top normals point upward; reverse perimeter side winding where
+    # needed so this is a genuine closed manifold solid rather than skins.
+    for a,b in zip(edge,edge[1:]):faces.append((a,a+count,b+count,b))
+    g.b.surf(g.id+" · 东部坡瓦",g.mat["roof"],
+             [tuple(g.at(x,d)+UP*z)for x,d,z in points],faces)
+    # Individual longitudinal raised laps follow the transition, not an
+    # overlaid photo or a set of false flat northern roof panels.
+    def world(d,p):return g.at(p[0],d)+UP*p[1]
+    for side in (0,2):
+        n=round(half/.23)
+        for j in range(1,n):
+            t=j/n
+            ps=[]
+            for d,row in rows:
+                a,b=row[1],row[side]
+                ps.append(world(d,(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t+.012)))
+            for a,b in zip(ps,ps[1:]):g.b.between(g.id+" · 东部 · 瓦垄",g.mat["lip"],a,b,.050,.042)
+        ps=[world(d,(row[side][0],row[side][1]-.07))for d,row in rows]
+        for a,b in zip(ps,ps[1:]):g.b.between(g.id+" · 东部 · 檐底",g.mat["steel"],a,b,.10,.176)
+    for d,row in (rows[0],rows[-1]):
+        for side in (0,2):
+            a=world(d,(row[side][0],row[side][1]-.102));b=world(d,(row[1][0],row[1][1]-.102))
+            g.b.between(g.id+" · 东部封檐阴线",g.mat["carbon"],a,b,.08,.08)
+            g.beam("东部 · 山墙折边","steel",g_local(g,a),g_local(g,b),.16,.252)
+    ps=[world(d,(row[1][0],peak+.019))for d,row in rows]
+    for a,b in zip(ps,ps[1:]):g.b.between(g.id+" · 东部 · 脊瓦",g.mat["lip"],a,b,.156,.098)
+    g.root["B027实景屋面校对"]="2025/2026 Wayback 整宽红瓦主屋与原95/f 东端；非测绘"
+    g.root["B027东端短附翼名义长 m"]=HALAL_WING_END
+    g.root["B027整宽红瓦起点 m"]=HALAL_ROOF_JOIN
+
 def halal_east(g,road):
     half=g.w/2; split=2.72; end=g.length
-    # The projecting low side wing is part of this same archive building. Its
-    # connection in depth is not visible; model it as one contiguous shell.
+    # Keep the exact east entrance frame/shell. Aerial evidence shows a
+    # full-width main house behind the short annex, not a 45m flat wing.
     g.strip("东山墙主体","terracotta",-half,split,3.86,end,0,3.86)
-    gable(g,"东部",-half,split,3.86,3.86,6.04,"louvre")
+    g.strip("后段整宽续接砖体","terracotta",split,half,HALAL_WING_END,end,0,3.86)
+    halal_wide_roof(g,half,split)
     for x in (-4.96,.33):
         clerestory(g,"东面高柱",x,3.86,5.08)
     louvres(g,"东面南端",-half+.28,3.737,3.83)
@@ -468,8 +537,8 @@ def halal_east(g,road):
         for d in (2.83,3.58):g.box("雨篷压扣","steel",ox,d,2.8,.099,.081,.026)
     # Small flat-roof wing. Keep the photographed diamond guard and utility
     # door on its south return, distinct from the recessed east entrance.
-    g.strip("砖附翼","terracotta",split,half,0,end,0,3.234)
-    parapet(g,"砖附翼",split,half,0,end,3.247)
+    g.strip("砖附翼","terracotta",split,half,0,HALAL_WING_END,0,3.234)
+    parapet(g,"砖附翼",split,half,0,HALAL_WING_END,3.247)
     g.strip("附翼勒脚","ramp",split-.035,half+.016,-.036,3.86,0,.219)
     window(g,"附翼东窗",5.30,0,1.714,2.22,1.374,mesh=True)
     wing=copy.copy(g);wing.c=g.at(split,0)
@@ -518,4 +587,5 @@ if __name__=="__main__":
     args.out.parent.mkdir(parents=True,exist_ok=True)
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(args.out.resolve()),compress=True,relative_remap=False)
+
 
