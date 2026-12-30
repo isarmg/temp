@@ -116,3 +116,35 @@ def apply_research_north_street(scene,parent,layers):
         mod=o.modifiers.new(MASK,"MASK");mod.vertex_group=grp.name;mod.invert_vertex_group=True
     bpy.context.view_layer.update()
     return {"meshes":len(objects),"upper_window_axes_estimated":len(MIDDLE+ENDS),"window_rows_estimated":len(ROWS),"continuous_towers":len(TOWERS),"masked_old_north_meshes":len(original)}
+
+def check_research_north_street(scene,layers):
+    """Native mesh/old mask checks and 134 independent actual surface ray tests."""
+    from mathutils.bvhtree import BVHTree
+    root,=[o for o in scene.objects if o.get("档案编号")=="B010"]
+    col=bpy.data.collections[COL];new=[o for o in root.children if o.get(MARK)]
+    assert len(new)==28 and set(new)==set(col.objects)
+    assert all(o.type=="MESH" and not o.data.validate() and len(o.data.polygons)>0 for o in new)
+    dg=bpy.context.evaluated_depsgraph_get()
+    old=[o for o in root.children if o.name.startswith(LEGACY)]
+    assert len(old)==4 and all(len(o.data.vertices)>0 and not len(o.evaluated_get(dg).data.vertices) and o.modifiers.get(MASK) for o in old)
+    c,u,v,w,d=frame(layers)
+    names=[];verts=[];faces=[]
+    for o in new:
+        i=len(verts);verts.extend(o.matrix_world@p.co for p in o.data.vertices)
+        for p in o.data.polygons:
+            faces.append(tuple(i+j for j in p.vertices));names.append(o.name)
+    tree=BVHTree.FromPolygons(verts,faces)
+    def hit(x,z):
+        q=c+u*x+v*(d+2)+Vector((0,0,z))
+        location,n,index,dist=tree.ray_cast(q,-v,2.1)
+        assert index is not None,(x,z)
+        return names[index]
+    for x in TOWERS:
+        for z in (16.2,22.1,28.25,37.5):
+            assert "竖带" in hit(x+.34,z),hit(x+.34,z)
+    for x in MIDDLE+ENDS:
+        for z in ROWS:
+            assert "上部离散窗" in hit(x+.3,z+.17),hit(x+.3,z+.17)
+    for x in (-18.55,-12.25,-6.25,6.25,12.25,18.55):
+        assert "柱廊浅石柱" in hit(x,3.0),hit(x,3.0)
+    return {"meshes":len(new),"masked_originals":len(old),"north_rays":134}
