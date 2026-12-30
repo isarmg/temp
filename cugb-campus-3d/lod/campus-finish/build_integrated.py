@@ -29,6 +29,8 @@ from refine_miaoyuan_pergola import apply_miaoyuan_pergola, VIEW as MIAOYUAN_VIE
 from refine_miaoyuan_platform067 import apply_miaoyuan_platform067
 from refine_miaoyuan_platform068 import apply_miaoyuan_platform068
 from refine_miaoyuan_rock069 import apply_miaoyuan_rock069
+from refine_miaoyuan_west065 import apply_miaoyuan_west065
+from refine_miaoyuan_sign065 import apply_miaoyuan_sign065
 from refine_climbing_refurbishment import apply_climbing_refurbishment
 from refine_dorm15_north_court import apply as apply_dorm15_north_court
 from refine_dorm9_north_corner import apply as apply_dorm9_north_corner
@@ -91,9 +93,11 @@ from refine_zhongbei_middle_link import apply_zhongbei_middle_link
 from refine_qiuzhen_west_mouth import apply_qiuzhen_west_mouth
 from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
 from refine_dining_north_access import apply_dining_north_access
+from refine_dining_west_bollards import apply as apply_dining_west_bollards
 from refine_dining_north_forecourt import apply as apply_dining_north_forecourt
 from refine_dining_southeast_lamps import apply as apply_dining_southeast_lamps
 from refine_dorm16_dual_globe118 import apply as apply_dorm16_dual_globe118
+from refine_dorm16_north_lamp_markings import apply as apply_dorm16_north_lamp_markings
 from refine_dining_south_highface import apply as apply_dining_south_highface
 from refine_dongxu_understory import apply_dongxu_understory
 from refine_b066_south_facade import apply_b066_south_facade
@@ -224,6 +228,7 @@ from refine_grandstand_north_wall import apply_grandstand_north_wall
 from refine_grandstand_west_shell import apply_grandstand_west_shell
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
 from refine_east_courts import apply_east_courts
+from refine_east_volleyball_lines import apply_east_volleyball_lines
 from refine_east_tennis import apply_east_tennis
 from refine_teach10 import apply_teach10, face as teaching10_face, U as TEACH10_U
 from refine_testing_east import apply_testing_east, VIEW as TESTING_EAST_VIEW
@@ -735,6 +740,7 @@ def main(a):
     apply_grandstand_west_shell(scene,parent,data)
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
+    apply_east_volleyball_lines(scene)
     apply_east_north_basketball(scene,parent,data)
     apply_east_small_field(scene,parent,data)
     apply_east_main_football(scene,parent,data)
@@ -816,6 +822,8 @@ def main(a):
     apply_miaoyuan_platform067(scene,data)
     apply_miaoyuan_platform068(scene,data)
     apply_miaoyuan_rock069(scene,data)
+    apply_miaoyuan_west065(scene,data)
+    apply_miaoyuan_sign065(scene,data)
     apply_east_gate_diagonal_road(scene,parent,data)
     apply_yaolan_east_road(scene,parent,data)
     apply_xueyuan_profile(scene,parent)
@@ -977,6 +985,7 @@ def main(a):
     apply_dining_southeast_lamps(scene)
     apply_dining_south_highface(scene)
     apply_dorm16_dual_globe118(scene)
+    apply_dorm16_north_lamp_markings(scene)
     apply_dorm17_south_walk(scene,data)
     apply_dorm14_south_upper114(scene)
     apply_conference_south_walk108(scene)
@@ -1002,6 +1011,7 @@ def main(a):
                 "B101：学院路西侧开放浅色条带，原错误概念楼和档案保留，隐藏楼体并修正地表。\n")
     apply_dorm15_north_court(scene)
     apply_dorm9_north_corner(scene)
+    apply_dining_west_bollards(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

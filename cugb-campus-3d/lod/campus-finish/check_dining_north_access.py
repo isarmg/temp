@@ -31,12 +31,13 @@ def scan(s,omit=()):
     return out,tuple(sorted((s0.name,len(s0.objects))for s0 in bpy.data.scenes if s0!=s))
 
 
-def _local_surface(s,dg):
+def _local_surface(s,dg,omit=()):
     lo=(p.A-1.2,220.4,-.09);hi=(p.B+1.2,250.,2.24)
     vs=[];fs=[];tags=[]
     def off(points):
         return any(max(v[i]for v in points)<lo[i] or min(v[i]for v in points)>hi[i] for i in range(3))
     for obj in s.objects:
+        if obj.name in omit:continue
         if obj.type!="MESH" or obj.hide_render or not obj.visible_get():continue
         if off([obj.matrix_world@Vector(v) for v in obj.bound_box]):continue
         o=obj.evaluated_get(dg);m=o.data;vertices=[o.matrix_world@v.co for v in m.vertices]
@@ -66,10 +67,40 @@ def verify_dining_north_access(s):
     assert len(s.objects[p.STONE].data.polygons)>950 and len(s.objects[p.BRICK].data.polygons)>150
 
     local,tags=_local_surface(s,deps)
+    clean=None
+    covered=0
+    # The photo-proven north corner balls are above otherwise continuous
+    # paving. Only the pavement-volume/elevation probe may look below a
+    # positively identified ball, never the walk or head-clearance probe.
+    try:
+        import refine_dining_west_bollards as balls
+        ball_positions={balls.P+n:(x,y,r) for n,x,y,r,h in balls.LAYOUT
+                        if n.startswith("北侧")}
+    except ImportError:
+        ball_positions={}
 
     def hit(x,y,height=1.20):
         q,n,i,_=local.ray_cast(Vector((x,y,height)),Vector((0,0,-1)),height+.082)
         return q,n,tags[i] if i is not None else None
+
+    def paved_hit(x,y):
+        nonlocal clean,covered
+        q,n,o=hit(x,y)
+        if o in ball_positions:
+            from math import hypot
+            a,b,r=ball_positions[o]
+            ob=s.objects[o]
+            assert ob.get("依据")==balls.SRC and hypot(x-a,y-b)<=r*1.035+.001 and q.z>.064
+            if clean is None:
+                # Validate all physical stone entities before excluding
+                # their exact names from the second, ground-only BVH.
+                balls.check(s)
+                clean=_local_surface(s,deps,ball_positions)
+            bv,bt=clean
+            q,n,i,_=bv.ray_cast(Vector((x,y,1.20)),Vector((0,0,-1)),1.282)
+            o=bt[i] if i is not None else None
+            covered+=1
+        return q,n,o
 
     volume_count=joins=width_count=walk_count=opening_count=keep=0
     for i in range(173):
@@ -80,7 +111,7 @@ def verify_dining_north_access(s):
             width_count+=1
         for t in (.02,.052,.11,.20,.32,.42,.5,.61,.72,.82,.91,.962,.984):
             y=p.mix(a,b,t)
-            q,n,o=hit(x,y)
+            q,n,o=paved_hit(x,y)
             assert o in road_new and abs(q.z-z)<.0011 and n.z>.98,(x,y,q,o)
             volume_count+=1
         if i%6==0 and -95.8<x<-26.1:
@@ -99,7 +130,7 @@ def verify_dining_north_access(s):
             zz=[]
             for k in range(-7,8):
                 x=x0+sgn*(k+.35)*.028
-                q,n,o=hit(x,p.mix(a,b,frac))
+                q,n,o=paved_hit(x,p.mix(a,b,frac))
                 assert o in road_new|{p.OLD} and .050<q.z<.062,(x,frac,q,o)
                 zz.append(q.z)
             assert max(abs(a-b)for a,b in zip(zz,zz[1:]))<.003
@@ -132,7 +163,7 @@ def verify_dining_north_access(s):
             assert o not in p.NEW,(x0,y,q,o)
             keep+=1
 
-    path=dict(paving=volume_count,width_sections=width_count,head_clearance=walk_count,
+    path=dict(photo_ball_ground_probes=covered,paving=volume_count,width_sections=width_count,head_clearance=walk_count,
               old_joins=joins,entrance_and_first_tread=opening_count,controls=keep,
               editable_meshes=len(col.objects),corridor_length_m=round(p.B-p.A,2))
     print("NORTH DINING ACCESS REOPEN",path,flush=True)
