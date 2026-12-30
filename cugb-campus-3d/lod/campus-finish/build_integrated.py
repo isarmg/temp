@@ -50,6 +50,7 @@ from refine_teach2_parking import apply_teach2_parking
 from refine_generic_crowns import apply_generic_crowns, check_generic_crowns
 from refine_research_roof import apply_research_roof
 from refine_research_north_street import apply_research_north_street
+from refine_research_west_street import apply_research_west_street
 from refine_zhongbei_crossing import apply_zhongbei_crossing
 from refine_zhongbei_north import apply_zhongbei_north
 from refine_zhongbei_crossing_pair import apply_zhongbei_crossing_pair
@@ -84,6 +85,7 @@ from refine_dorm10_north_annex105 import apply as apply_dorm10_north_annex105
 from refine_teach3_north_lawn import apply_teach3_north_lawn
 from refine_northeast_teach1_access import apply_northeast_teach1_access
 from refine_teach10_southwest import apply_teach10_southwest
+from refine_teach10_north_upper import apply_teach10_north_upper
 from refine_teach10_planter import apply_teach10_planter
 from refine_teach10_blue_shapes import apply_teach10_blue_shapes
 from refine_east_field_floodlights import apply_east_field_floodlights
@@ -97,6 +99,7 @@ from refine_qiuzhen_west_mouth import apply_qiuzhen_west_mouth
 from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
 from refine_dining_north_access import apply_dining_north_access
 from refine_dining_west_bollards import apply as apply_dining_west_bollards
+from refine_b030_low_hall import apply as apply_b030_low_hall
 from refine_dining_north_forecourt import apply as apply_dining_north_forecourt
 from refine_dining_southeast_lamps import apply as apply_dining_southeast_lamps
 from refine_dorm16_dual_globe118 import apply as apply_dorm16_dual_globe118
@@ -118,6 +121,7 @@ from refine_diagonal_grove import apply_diagonal_grove
 from refine_jingyuan_sward import apply_jingyuan_sward
 from jingyuan_bamboo_walk import build as build_jingyuan_bamboo_walk
 from southwing_north_garden import apply as apply_southwing_north_garden
+from refine_east_gate_south_hut import apply_east_gate_south_hut
 from b101_open_strip import apply as apply_b101_open_strip
 from refine_teach12_frontage import apply as apply_teach12_frontage
 from refine_gym_east_paving import apply as apply_gym_east_paving
@@ -230,6 +234,7 @@ from refine_grandstand import apply_grandstand, VIEWS as STAND_VIEWS
 from refine_grandstand_north_stair import apply_grandstand_north_stair
 from refine_grandstand_north_wall import apply_grandstand_north_wall
 from refine_grandstand_west_shell import apply_grandstand_west_shell
+from refine_grandstand_west_north_openings import apply as apply_grandstand_west_north_openings
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
 from refine_east_courts import apply_east_courts
 from refine_east_volleyball_lines import apply_east_volleyball_lines
@@ -744,6 +749,7 @@ def main(a):
     apply_grandstand_north_stair(scene,parent,data)
     apply_grandstand_north_wall(scene,parent,data)
     apply_grandstand_west_shell(scene,parent,data)
+    apply_grandstand_west_north_openings(scene)
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
     apply_east_volleyball_lines(scene)
@@ -838,6 +844,7 @@ def main(a):
     bpy.context.view_layer.update()
     apply_research_roof(scene)
     apply_research_north_street(scene,parent,data)
+    apply_research_west_street(scene,parent,data)
     apply_generic_crowns(scene,parent)
     print('CUGB crowns',check_generic_crowns(scene),flush=True)
     apply_zhongbei_crossing(scene)
@@ -862,6 +869,7 @@ def main(a):
     apply_dorm14_north(scene)
     apply_northeast_teach1_access(scene)
     apply_teach10_southwest(scene)
+    apply_teach10_north_upper(scene)
     apply_teach10_planter(scene,data)
     apply_qiushi_forecourt(scene, scene.collection)
     apply_miaoyuan_north_walk(scene)
@@ -950,6 +958,7 @@ def main(a):
         remove_exterior(scene)
     apply_chengfu_north_approach(scene)
     apply_southwing_north_garden(scene,layers=data)
+    apply_east_gate_south_hut(scene,scene.collection)
     build_dorm17_north_apron(scene,data)
     apply_dorm17_ne_forecourt(scene,data)
     build_dorm17_north_lawn(scene,data)
@@ -1022,6 +1031,7 @@ def main(a):
     apply_dorm15_north_court(scene)
     apply_dorm9_north_corner(scene)
     apply_dining_west_bollards(scene)
+    apply_b030_low_hall(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

@@ -64,6 +64,7 @@ def check_rough_grounding(scene,layers):
     assert set(rows)==IDS
     count=0
     roof_revisions=[]
+    replacement_peaks={}
     superseded=[]
     for code,o in by_id.items():
         if (code=="B103" or (code in {"B101","B104"} and o.get("实景校正"))) and o.hide_render and o.hide_viewport:
@@ -78,6 +79,19 @@ def check_rough_grounding(scene,layers):
         if code=="B038" and o.get("B038影像估顶 m") is not None:
             expected_top=o["B038影像估顶 m"]
             roof_revisions.append(code)
+        if code=="B030" and o.get("B030实景低屋"):
+            # Raw rough archive still verifies exactly below, but its
+            # old height must not be mistaken for the visible low roof.
+            import refine_b030_low_hall as observed
+            import bpy
+            assert o["地图ID"]==observed.KEY and o[observed.MARK]==observed.SRC
+            assert o.modifiers[observed.MASK].type=="MASK" and o.modifiers[observed.MASK].invert_vertex_group
+            assert len(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.polygons)==0
+            c=scene.collection.children[observed.COL]
+            actual=max((ob.matrix_world@v.co).z for ob in c.objects for v in ob.data.vertices)
+            assert abs(actual-observed.PEAK)<.0001 and abs(o["B030影像估顶 m"]-actual)<.0001
+            replacement_peaks[code]=round(actual,3)
+            roof_revisions.append(code)
         assert o["地图ID"]==original["key"] and abs(top-expected_top)<.0001,code
         footprint={(round(x,3),round(y,3)) for ring in original["polygon"] for x,y in ring}
         assert {(round(p.x,3),round(p.y,3)) for p in world if abs(p.z-bottom)<.0001}==footprint,code
@@ -86,4 +100,4 @@ def check_rough_grounding(scene,layers):
         assert zs and all(abs(z-bottom-INSERT)<.0001 for z in zs),code
         count+=len(zs)
     return {"root_count":len(by_id),"footprint_samples":count,"original_gap_mm":60,
-            "ground_overlap_mm":round(INSERT*1000),"footprint_coordinates_unchanged":True,"photo_based_roof_revision":roof_revisions,"superseded_base_roots":superseded}
+            "ground_overlap_mm":round(INSERT*1000),"footprint_coordinates_unchanged":True,"photo_based_roof_revision":roof_revisions,"photo_based_visible_replacement_peaks_m":replacement_peaks,"superseded_base_roots":superseded}

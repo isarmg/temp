@@ -21,6 +21,7 @@ from check_dining_b036 import check as check_dining, check_north_west_ribs
 from check_research import check_research
 from check_research_east_upper import check_research_east_upper
 from refine_research_north_street import check_research_north_street
+from refine_research_west_street import check_research_west_street
 from check_teaching_24 import check as check_teaching_24
 from refine_teaching_24 import VIEWS as TEACHING_24_VIEWS
 from check_teaching_1 import check as check_teaching_1
@@ -75,6 +76,7 @@ from check_grandstand import check_grandstand
 from check_grandstand_north_stair import check_grandstand_north_stair
 from refine_grandstand_north_wall import check_grandstand_north_wall
 from refine_grandstand_west_shell import check_grandstand_west_shell
+from refine_grandstand_west_north_openings import check as check_grandstand_west_north_openings
 from check_west_track import check_west_track
 from refine_east_courts import check_east_courts
 from refine_east_volleyball_lines import check_east_volleyball_lines
@@ -126,6 +128,7 @@ from check_qiuzhen_west_mouth import verify_qiuzhen_west_mouth
 from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from refine_dining_west_bollards import check as check_dining_west_bollards
+from refine_b030_low_hall import check as check_b030_low_hall
 from refine_dining_north_forecourt import check as check_dining_north_forecourt
 from refine_dining_southeast_lamps import check as check_dining_southeast_lamps
 from refine_dining_south_highface import check as check_dining_south_highface
@@ -191,6 +194,8 @@ from check_diagonal_grove import check_diagonal_grove
 from check_jingyuan_sward import check_jingyuan_sward
 from jingyuan_bamboo_walk import verify as verify_jingyuan_bamboo_walk
 from southwing_north_garden import check as check_southwing_north_garden
+from refine_east_gate_south_hut import check_east_gate_south_hut
+from refine_teach10_north_upper import check_teach10_north_upper
 from b101_open_strip import check as check_b101_open_strip
 from refine_teach12_frontage import check as check_teach12_frontage
 from refine_gym_east_paving import check as check_gym_east_paving
@@ -414,6 +419,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["qiuzhen_b066_frontage"]=verify_qiuzhen_b066_frontage(exterior)
     readback["dining_north_access"]=verify_dining_north_access(exterior)
     readback["dining_west_bollards"]=check_dining_west_bollards(exterior)
+    readback["B030_low_hall"]=check_b030_low_hall(exterior)
     readback["dining_north_forecourt"]=check_dining_north_forecourt(exterior)
     readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
@@ -450,6 +456,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B007_west"]=check_teach1_west(exterior,active_layers)
     readback["B010_east_upper"]=check_research_east_upper(exterior,active_layers)
     readback["B010_north_street"]=check_research_north_street(exterior,active_layers)
+    readback["B010_west_street"]=check_research_west_street(exterior,active_layers)
     readback["B021_east"]=check_dorm17_east(exterior,active_layers)
     readback["B016_wings"]=check_library_west(exterior)
     readback["B016_east"]=check_library_east(exterior)
@@ -465,6 +472,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["jingyuan_sward"]=check_jingyuan_sward(exterior,active_layers)
     readback["jingyuan_bamboo_walk"]=verify_jingyuan_bamboo_walk(exterior)
     readback["southwing_north_garden"]=check_southwing_north_garden(exterior,active_layers)
+    readback["east_gate_south_hut"]=check_east_gate_south_hut(exterior)
+    readback["B033_north_upper"]=check_teach10_north_upper(exterior)
     readback["b101_open_strip"]=check_b101_open_strip(exterior,active_layers)
     readback["teach12_frontage"]=check_teach12_frontage(exterior)
     readback["gym_east_paving"]=check_gym_east_paving(exterior)
@@ -503,7 +512,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dining_south_highface"]=check_dining_south_highface(exterior)
     readback["dorm16_dual_globe118"]=check_dorm16_dual_globe118(exterior)
     readback["dorm16_north_lamp_markings"]=check_dorm16_north_lamp_markings(exterior)
-    readback["dorm16_east_south"]=check_dorm16_east_south(exterior)
+    observed=check_dorm16_east_south(exterior)
+    readback["dorm16_east_south"]={"collection":observed.name,"editable_meshes":len(observed.objects)}
     readback["dorm17_south_walk"]=check_dorm17_south_walk(exterior)
     readback["dorm14_south_upper114"]=check_dorm14_south_upper114(exterior)
     readback["conference_south_walk108"]=check_conference_south_walk108(exterior)
@@ -593,6 +603,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
     readback["B095_north_wall"]=check_grandstand_north_wall(exterior,active_layers)
     readback["B095_west_shell"]=check_grandstand_west_shell(exterior,active_layers)
+    observed=check_grandstand_west_north_openings(exterior)
+    readback["B095_west_north_openings"]={"collection":observed.name,"editable_meshes":len(observed.objects)}
     readback["B033_west_planter"]=check_teach10_planter(exterior,active_layers)
     readback["east_courts"]=check_east_courts(exterior)
     readback["east_volleyball_lines"]=check_east_volleyball_lines(exterior)

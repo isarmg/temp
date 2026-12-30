@@ -4,7 +4,7 @@
 
 ## 下载最新精修版（推荐）
 
-在 [仓库 Releases](https://github.com/isarmg/temp/releases) 中选择最新正式发布、名称以 `cugb-campus-` 开头的版本（不是仓库通用 Latest）。下载其中 `cugb-campus-integrated.blend` 与 `SHA256SUMS`。该可编辑文件整合校园外观细化及体育馆室内场景，每期更新通过实际 Blender 重开验证。另见 [实景精修阶段记录](lod/campus-finish/CAMPUS-COVERAGE-REVIEW-50.md)。最新更新见[2026-12-30第一批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30.md)、[第二批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30-B.md)和[第三批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30-C.md)。精修是依据公开照片、全景、地图和用户纠正完成的模型，不是工程测绘。
+在 [仓库 Releases](https://github.com/isarmg/temp/releases) 中选择最新正式发布、名称以 `cugb-campus-` 开头的版本（不是仓库通用 Latest）。下载其中 `cugb-campus-integrated.blend` 与 `SHA256SUMS`。该可编辑文件整合校园外观细化及体育馆室内场景，每期更新通过实际 Blender 重开验证。另见 [实景精修阶段记录](lod/campus-finish/CAMPUS-COVERAGE-REVIEW-50.md)。最新更新见[2026-12-30第一批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30.md)、[第二批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30-B.md)、[第三批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30-C.md)和[第四批](lod/campus-finish/CAMPUS-REFINEMENT-2026-12-30-D.md)。精修是依据公开照片、全景、地图和用户纠正完成的模型，不是工程测绘。
 
 ## 原始底模：打开与重建
 

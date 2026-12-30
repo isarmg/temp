@@ -1,0 +1,11 @@
+# 东门南弧翼外侧的浅色低小实体：2026时相确认
+
+以往 [EAST-COVERAGE-REVIEW-48](EAST-COVERAGE-REVIEW-48.md) 将它列作2024景观升级后待核项目。旧校方全景 [061/b原图](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820780/imgs/mobile_b.jpg) 在门柱右侧、南岛观赏石后方清楚见一座浅米连续宽平檐低房，西侧面有宽幅深灰玻璃外观。2025-03-17 [东门正面实拍](https://commons.wikimedia.org/wiki/File:East_gate_of_CUGB_(20250317113202).jpg) 因门柱/树遮挡未直接辨认该房，不作为其新立面证据。
+
+本批读现行Esri[19/198506/431586](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/198506/431586)和同列上行、邻列，对照Wayback49999、34007。现行在南弧翼南端以南、学院路西侧能辨认同位浅白矩形顶面（49999亦有，34007树冠遮挡）。关键是通过[Esri原始元数据识别接口](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/identify?f=pjson&geometry=116.34670615196228%2C39.98856554894256&geometryType=esriGeometryPoint&sr=4326&layers=all&tolerance=2&mapExtent=116.34570615196228%2C39.98756554894256%2C116.34770615196229%2C39.98956554894256&imageDisplay=512%2C512%2C96&returnGeometry=false)查询小房顶面中心，返回 `DATE (YYYYMMDD)=20260111`、`DESCRIPTION=WV02`、`RESOLUTION (M)=0.5`、`SOURCE=Vantor`、`ReleaseName=Raster Basemaps 2026.R06`、`ACCURACY (M)=8.47`。这是**2026-01-11影像实际采集日期**，不是地图版本发布日期；绝对精度8.47m故按近邻门翼、道路和已有坐标相对定位，不声称测绘位置。
+
+现行z19拼片左上431585/198505，原生像素屋面角约(290,304.5)..(310,333)，以Web Mercator转WGS84再到EPSG:32650，减原模型原点443707.894406/4426706.448431得到屋面范围x515.36..519.94、y−17.17..−10.67；经估配取4.58×6.50m平顶，约3.06m高。低LOD实体只建落地基、返墙、宽浅米檐肩、平屋顶、西侧一块深灰外观面（侧面依据旧全景，现行正射不证其样式未改变）；不猜用途、不加门窗数量、文字、内部设施。现有东门主石板平台南界y−9.6，小房与其间距1.07m；B104真实开敞绿园网格北界y−19.98，间距2.81m；不恢复旧错误B104楼体，亦不移动草地、道路、门翼、树与景石。不是新增档案编号建筑，而是已有东门范围内低LOD室外小实体。接入 `apply_east_gate_south_hut(scene,parent)`，验证 `check_east_gate_south_hut(scene)`，逐点探针原地面支持并保持园地净空。照片不嵌入。
+
+实读SHA256：现行主片 `8985685d83ea346b2c3612969ef3e938681ae432a497bda3804e38c293635299`；49999主片 `91d78059c568629162af1331aa43c286b9e865c5efd37bac64ac2ea288ba560f`；061/b原照 `1b3d3e911e22833c9a837b7dcdb9cd1e638180a5f97a8cb9fdf0ce540f05dd46`；保存的实际元数据JSON `fe7f059ea2ac34454561ebde0b376e3d605e2c8aa7371a39214a0ecef90f6ee6`。
+
+Blender 4.3.2在真实d4d13af完整校园模型加B033候选的另存副本上实际装配并保存成功（exit0）：`low_structure=1, editable_meshes=8, ground_probes=9, roof_size_m=[4.58,6.50], B104_open_garden_clearance_m=2.81`。原生场景射线临时排除新房自身、恢复其视图可见性，不复制全校大网格；所有原地面探针与净空均通过。
