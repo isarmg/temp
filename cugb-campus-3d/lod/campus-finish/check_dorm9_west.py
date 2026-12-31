@@ -35,10 +35,29 @@ def check(scene):
                 name,p=ray(dg,origin,-n,1.77)
                 south.append((name,round((p-a).dot(n),5)))
         roof=[]
-        for x,y in ((53.,132.),(54.,142.),(80.,138.),(103.,141.)):
-            name,p=ray(dg,Vector((x,y,21)),Vector((0,0,-1)),12)
-            assert name==root.name and abs(p.z-13.12)<.003,(name,p[:])
-            roof.append((name,round(p.z,4)))
+        roof_points=((53.,132.),(54.,142.),(80.,138.),(103.,141.))
+        # The later dated-image roof is a real intended addition, not a
+        # regression of the old west entry. Verify that these exact legacy
+        # positions now see the new roof, then isolate only that collection
+        # and repeat all original shell assertions unchanged.
+        new=bpy.data.collections.get("B024 · 学9楼红色四坡屋顶")
+        if new:
+            from refine_dorm9_hip_roof import check as check_hip
+            check_hip(scene)
+            for x,y in roof_points:
+                name,p=ray(dg,Vector((x,y,21)),Vector((0,0,-1)),12)
+                assert name in new.objects and p.z>13.12,(name,p[:])
+        saved=[] if not new else [(o,o.hide_viewport) for o in new.objects]
+        try:
+            for o,_ in saved:o.hide_viewport=True
+            dg=graph()
+            for x,y in roof_points:
+                name,p=ray(dg,Vector((x,y,21)),Vector((0,0,-1)),12)
+                assert name==root.name and abs(p.z-13.12)<.003,(name,p[:])
+                roof.append((name,round(p.z,4)))
+        finally:
+            for o,flag in saved:o.hide_viewport=flag
+            graph()
         return south+roof
     # West points above the vestibule cannot hit a fabricated third row of slots.
     blank=[(s,z)for s in (10.74,11.62,13.18,14.23)for z in (4.82,7.83,10.80)]
