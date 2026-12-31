@@ -239,9 +239,12 @@ from refine_grandstand_west_north_openings import apply as apply_grandstand_west
 from refine_grandstand_central_booth import apply as apply_grandstand_central_booth
 from refine_dorm9_hip_roof import apply as apply_dorm9_hip_roof
 from refine_b007_roof import apply_b007_roof
+from refine_b007_north_recess import apply_b007_north_recess
 from refine_b036_roof_cover import apply as apply_b036_roof_cover
 from refine_teach5_roof_mast import apply_teach5_roof_mast
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
+from refine_west_field_details import apply as apply_west_field_details
+from refine_dorm15_16_rooftop_covers import apply as apply_dorm1516_rooftop_covers
 from refine_east_courts import apply_east_courts
 from refine_east_volleyball_lines import apply_east_volleyball_lines
 from refine_east_tennis import apply_east_tennis
@@ -273,6 +276,8 @@ from refine_dorm14_plaza2026 import apply as apply_dorm14_plaza2026
 from refine_dorm10_hip_roofs import apply as apply_dorm10_hip_roofs
 from refine_east_tennis_nets import apply_east_tennis_nets
 from refine_summer_stone_platform import apply as apply_summer_stone_platform
+from refine_summer_stage_west_beds import apply as apply_summer_stage_west_beds
+from refine_drilling_practice_low import apply as apply_drilling_practice_low
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
 from refine_east_main_football import apply_east_main_football
@@ -766,6 +771,7 @@ def main(a):
     apply_grandstand_west_north_openings(scene)
     apply_grandstand_central_booth(scene,parent,data)
     apply_west_track(scene,parent,data)
+    apply_west_field_details(scene,parent,data)
     apply_east_courts(scene)
     apply_east_volleyball_lines(scene)
     apply_east_north_basketball(scene,parent,data)
@@ -1054,8 +1060,12 @@ def main(a):
     apply_b030_low_hall(scene)
     apply_dorm10_hip_roofs(scene)
     apply_dorm9_hip_roof(scene)
+    apply_dorm1516_rooftop_covers(scene)
     apply_b007_roof(scene,parent,data)
+    apply_b007_north_recess(scene,parent,data)
     apply_b036_roof_cover(scene)
+    apply_summer_stage_west_beds(scene)
+    apply_drilling_practice_low(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

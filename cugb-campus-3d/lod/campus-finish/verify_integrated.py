@@ -80,9 +80,12 @@ from refine_grandstand_west_north_openings import check as check_grandstand_west
 from refine_grandstand_central_booth import check as check_grandstand_central_booth
 from refine_dorm9_hip_roof import check as check_dorm9_hip_roof
 from refine_b007_roof import check_b007_roof
+from refine_b007_north_recess import check_b007_north_recess
 from refine_b036_roof_cover import check as check_b036_roof_cover
 from refine_teach5_roof_mast import check_teach5_roof_mast
 from check_west_track import check_west_track
+from refine_west_field_details import check as check_west_field_details
+from refine_dorm15_16_rooftop_covers import check as check_dorm1516_rooftop_covers
 from refine_east_courts import check_east_courts
 from refine_east_volleyball_lines import check_east_volleyball_lines
 from refine_east_tennis import check_east_tennis
@@ -115,6 +118,8 @@ from refine_dorm14_plaza2026 import check as check_dorm14_plaza2026
 from refine_dorm10_hip_roofs import check as check_dorm10_hip_roofs
 from refine_east_tennis_nets import check_east_tennis_nets
 from refine_summer_stone_platform import check as check_summer_stone_platform
+from refine_summer_stage_west_beds import check as check_summer_stage_west_beds
+from refine_drilling_practice_low import check as check_drilling_practice_low
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
 from refine_east_main_football import check_east_main_football
@@ -514,6 +519,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["westplaza106_retaining_edge"]=check_westplaza106(exterior)
     readback["summer_conifers"]=check_summer_conifers(exterior)
     readback["summer_stone_platform"]=check_summer_stone_platform(exterior)
+    readback["summer_stage_west_beds"]=check_summer_stage_west_beds(exterior)
+    readback["drilling_practice_low"]=check_drilling_practice_low(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -548,6 +555,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B015_hip_roofs"]=check_dorm10_hip_roofs(exterior)
     readback["B024_hip_roof"]=check_dorm9_hip_roof(exterior)
     readback["B007_roof_2026"]=check_b007_roof(exterior,active_layers)
+    readback["B007_north_recess"]=check_b007_north_recess(exterior,active_layers)
     readback["B036_roof_cover"]=check_b036_roof_cover(exterior)
     readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
     readback["outdoor_climbing_wall"]=check_outdoor_climbing_wall(exterior,active_layers)
@@ -621,6 +629,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_gate_garden_stones"]=check_east_gate_garden_stones(exterior)
     readback["east_gate_info_cabinet"]=check_east_gate_info_cabinet(exterior)
     readback["west_field_track"]=check_west_track(exterior,active_layers)
+    readback["west_field_details"]=check_west_field_details(exterior,active_layers)
+    readback["B026_B028_rooftops"]=check_dorm1516_rooftop_covers(exterior)
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
     readback["B095_central_booth"]=check_grandstand_central_booth(exterior,active_layers)
@@ -821,7 +831,12 @@ with gzip.open(a.layers,"rt") as f:
     west_stand["north_wall"]=check_grandstand_north_wall(exterior,layers)
     west_stand["west_shell"]=check_grandstand_west_shell(exterior,layers)
     west_stand["central_booth"]=check_grandstand_central_booth(exterior,layers)
+    check_b007_north_recess(exterior,layers)
+    check_summer_stage_west_beds(exterior)
+    check_drilling_practice_low(exterior)
     west_track=check_west_track(exterior,layers)
+    west_track["field_details"]=check_west_field_details(exterior,layers)
+    check_dorm1516_rooftop_covers(exterior)
     check_east_courts(exterior)
     check_east_volleyball_lines(exterior)
     check_east_tennis(exterior)
