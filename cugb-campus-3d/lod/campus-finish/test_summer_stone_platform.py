@@ -1,7 +1,8 @@
 """Standalone test on latest released integrated Blender, no full build."""
 import bpy,sys,json,os
 from pathlib import Path
-if os.environ.get("CUGB_CAMPUS_SOURCE"):sys.path.insert(0,os.environ["CUGB_CAMPUS_SOURCE"])
+src=Path(os.environ.get("CUGB_CAMPUS_SOURCE",str(Path(__file__).resolve().parent))).resolve()
+sys.path[:0]=[str(src),str(src.parent),str(src.parent.parent)]
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import refine_summer_stone_platform as m
 from refine_plaza_surface import check as old_floor

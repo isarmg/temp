@@ -17,4 +17,4 @@
 
 ## 接入与验证
 
-`refine_summer_stone_platform.apply(scene)` 在原 `apply_plaza_surface` 与 `apply_summer_conifers` 后执行，要求153个台内基底探针仍命中原0.46m铺面，任何旧设施占位则终止。整场重开调用 `check(scene)`，独立验证1个闭合实体、原铺面签名、153个连续平台顶探针、153个临时仅隐去新石台后原地面回读、104个四侧立边实体探针和80个未涉周界原命中与高程，最后还原可见性。旧楼梯及路网验收不减少。独立候选含 `test_summer_stone_platform.py`；当前只通过Python语法检查，待正式主机真实Blender独立运行及CI重建验收后才认定通过。
+`refine_summer_stone_platform.apply(scene)` 在原 `apply_plaza_surface` 与 `apply_summer_conifers` 后执行，要求153个台内基底探针仍命中原0.46m铺面，任何旧设施占位则终止。整场重开调用 `check(scene)`，独立验证1个闭合实体、原铺面签名、153个连续平台顶探针、153个临时仅隐去新石台后原地面回读、104个四侧立边实体探针和80个未涉周界原命中与高程，最后还原可见性。旧楼梯及路网验收不减少。独立候选含 `test_summer_stone_platform.py`；实际Blender 4.3.2测试在SHA256校验的b20b673正式全校模型中加载、加件并独立执行新模块检查通过：1个闭合网格、306个台顶和原铺面射线、104个侧边、80个旧周界命中不变；旧铺面签名保持。另以小型独立Blender夹具执行相同探针通过。整场重开CI仍待正式集成。
