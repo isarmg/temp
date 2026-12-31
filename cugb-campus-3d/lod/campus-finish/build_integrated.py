@@ -263,6 +263,11 @@ from ground_rough_masses import apply_rough_grounding
 from refine_b038_south import apply_b038_south
 from refine_b038_east import apply_b038_east
 from refine_b038_north_street import apply_b038_north_street
+from refine_b038_roof import apply_b038_roof
+from refine_dorm14_plaza2026 import apply as apply_dorm14_plaza2026
+from refine_dorm10_hip_roofs import apply as apply_dorm10_hip_roofs
+from refine_east_tennis_nets import apply_east_tennis_nets
+from refine_summer_stone_platform import apply as apply_summer_stone_platform
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
 from refine_east_main_football import apply_east_main_football
@@ -744,6 +749,7 @@ def main(a):
     apply_b038_south(scene,parent,data)
     apply_b038_east(scene,parent,data)
     apply_b038_north_street(scene,parent,data)
+    apply_b038_roof(scene,parent,data)
     apply_b047_north(scene,parent,data)
     apply_b066_west(scene,parent,data)
     apply_b066_south_return(scene,parent)
@@ -760,6 +766,7 @@ def main(a):
     apply_east_small_field(scene,parent,data)
     apply_east_main_football(scene,parent,data)
     apply_east_tennis(scene)
+    apply_east_tennis_nets(scene)
     uncertain,=[o for o in scene.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     uncertain["原底图标签"]="中国地质大学校医院"
     uncertain["地图名称"]="未确认楼名"
@@ -996,6 +1003,7 @@ def main(a):
     apply_court104_fragments(scene)
     apply_westplaza106(scene)
     apply_summer_conifers(scene)
+    apply_summer_stone_platform(scene)
     apply_conference_east_lawn107(scene)
     apply_yaolan_sw_display(scene)
     apply_westfield_north_flower(scene)
@@ -1022,6 +1030,7 @@ def main(a):
     apply_dorm10_east113(scene)
     apply_teach3_north_lawn(scene,parent,data)
     apply_dorm14_east_ends(scene)
+    apply_dorm14_plaza2026(scene)
     apply_dorm9_east_upper085(scene)
     apply_outdoor_climbing_wall(scene,parent,data)
     apply_climbing_refurbishment(scene,parent,data)
@@ -1036,6 +1045,7 @@ def main(a):
     apply_dorm9_north_corner(scene)
     apply_dining_west_bollards(scene)
     apply_b030_low_hall(scene)
+    apply_dorm10_hip_roofs(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

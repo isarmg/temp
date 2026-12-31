@@ -105,6 +105,11 @@ from ground_rough_masses import check_rough_grounding
 from check_b038_south import check_b038_south
 from refine_b038_east import check_b038_east
 from refine_b038_north_street import check_b038_north_street
+from refine_b038_roof import check_b038_roof
+from refine_dorm14_plaza2026 import check as check_dorm14_plaza2026
+from refine_dorm10_hip_roofs import check as check_dorm10_hip_roofs
+from refine_east_tennis_nets import check_east_tennis_nets
+from refine_summer_stone_platform import check as check_summer_stone_platform
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
 from refine_east_main_football import check_east_main_football
@@ -429,6 +434,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B038_south"]=check_b038_south(exterior,active_layers)
     readback["b038_east"]=check_b038_east(exterior,active_layers)
     readback["B038_north_street"]=check_b038_north_street(exterior,active_layers)
+    readback["B038_roof_2026"]=check_b038_roof(exterior,active_layers)
     readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
     readback["B022_west_middle"]=check_b022_west_middle(exterior)
     readback["teaching_lane_terminal"]=check_lane_terminal(exterior)
@@ -502,6 +508,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["court104_same_brick_fragments"]=check_court104_fragments(exterior)
     readback["westplaza106_retaining_edge"]=check_westplaza106(exterior)
     readback["summer_conifers"]=check_summer_conifers(exterior)
+    readback["summer_stone_platform"]=check_summer_stone_platform(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -532,6 +539,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["xinshengdai_paths"]=check_xinshengdai_paths(exterior)
     readback["teach3_north_lawn"]=check_teach3_north_lawn(exterior,active_layers)
     readback["dorm14_east_ends"]=check_dorm14_east_ends(exterior)
+    readback["B014_plaza_2026"]=check_dorm14_plaza2026(exterior)
+    readback["B015_hip_roofs"]=check_dorm10_hip_roofs(exterior)
     readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
     readback["outdoor_climbing_wall"]=check_outdoor_climbing_wall(exterior,active_layers)
     readback["climbing_refurbishment_2026"]=check_climbing_refurbishment(exterior,active_layers)
@@ -618,6 +627,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_pair_side_courts"]=check_east_pair_side_courts(exterior,active_layers)
     readback["history_south_hut084"]=check_history_south_hut084(exterior)
     readback["east_tennis"]=check_east_tennis(exterior)
+    readback["east_tennis_nets"]=check_east_tennis_nets(exterior)
     readback["B059_north"]=check_b059_north(exterior)
     readback["B059_west_end"]=check_b059_west(exterior,active_layers)
     readback["B059_east_end"]=check_b059_east(exterior,active_layers)
@@ -804,6 +814,7 @@ with gzip.open(a.layers,"rt") as f:
     check_east_courts(exterior)
     check_east_volleyball_lines(exterior)
     check_east_tennis(exterior)
+    check_east_tennis_nets(exterior)
     lecture=check_lecture_hall(exterior,layers)
     lecture_north=check_lecture_north(exterior,layers)
     east_pair=check_east_pair(exterior,layers)

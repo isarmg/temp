@@ -1,0 +1,12 @@
+filename	sha256	url
+drill-0.jpg	48ae85e27bea676db4e49e6c4b45757b5ddcd04365f74cacfa977b11c0a6d576	https://www.cugb.edu.cn/u/cms/www/202605/13161025i38n.jpg
+08184140m79x.jpg	14dd359e5bd69825f4ffdbbd12ee649a204103dcbf14097f702a7a1a2bd1b3a1	https://www.cugb.edu.cn/u/cms/www/202607/08184140m79x.jpg
+esri-12718-431575-198500.jpg	1c3593e35032631d37f6d45c29c0f4a4221231e89ae5854cd3ae79a1ece4d0b9	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198500/431575
+esri-12718-431576-198500.jpg	89f9044d5584fec670194c35d73bd83d7e8ff0e1989374c2611d33351ade0023	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198500/431576
+esri-12718-431577-198500.jpg	c7526e937843d43d79af27fa1f5eaa9fa2719509b800c8a1434ab3e7d407c61d	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198500/431577
+esri-12718-431578-198500.jpg	1950111e61ae85a686324c1875965b9a296647fc22edf5c1956eca5131027265	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198500/431578
+esri-49999-431575-198500.jpg	b63ad329925307e4078457c4bfaa0f69974d4a3ec4b7da968831963a599a7790	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198500/431575
+esri-49999-431576-198500.jpg	213a671a25b6e60d0bb44adbf07413384fc0b0915925727bcf36423737bd9d1e	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198500/431576
+esri-49999-431577-198500.jpg	440a6d4fe1764b1f2a55e8dda2b9a23add4a2dbd22911727f5d8f2a6df3ae17c	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198500/431577
+esri-49999-431578-198500.jpg	c3e42b8dbe4dd5acbc02e0b93758de151152edb68ccbc243dd44e18b21490607	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198500/431578
+identify-b038-12718.json	40a92d98ab6bee39a5afc13ea61357b51ea73888025a72ca205e05bba5ea5c71	https://metadata.maptiles.arcgis.com/arcgis/rest/services/World_Imagery_Metadata_2026_r12/MapServer/identify?f=json&geometry=12950933.663259378%2C4864704.278251191&geometryType=esriGeometryPoint&sr=3857&mapExtent=12950853.663259378%2C4864624.278251191%2C12951013.663259378%2C4864784.278251191&imageDisplay=1024%2C1024%2C96&tolerance=1&layers=all&returnGeometry=false
