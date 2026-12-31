@@ -236,6 +236,11 @@ from refine_grandstand_north_stair import apply_grandstand_north_stair
 from refine_grandstand_north_wall import apply_grandstand_north_wall
 from refine_grandstand_west_shell import apply_grandstand_west_shell
 from refine_grandstand_west_north_openings import apply as apply_grandstand_west_north_openings
+from refine_grandstand_central_booth import apply as apply_grandstand_central_booth
+from refine_dorm9_hip_roof import apply as apply_dorm9_hip_roof
+from refine_b007_roof import apply_b007_roof
+from refine_b036_roof_cover import apply as apply_b036_roof_cover
+from refine_teach5_roof_mast import apply_teach5_roof_mast
 from refine_west_track import apply_west_track, VIEW as WEST_TRACK_VIEW
 from refine_east_courts import apply_east_courts
 from refine_east_volleyball_lines import apply_east_volleyball_lines
@@ -759,6 +764,7 @@ def main(a):
     apply_grandstand_north_wall(scene,parent,data)
     apply_grandstand_west_shell(scene,parent,data)
     apply_grandstand_west_north_openings(scene)
+    apply_grandstand_central_booth(scene,parent,data)
     apply_west_track(scene,parent,data)
     apply_east_courts(scene)
     apply_east_volleyball_lines(scene)
@@ -977,6 +983,7 @@ def main(a):
     apply_teach5_west_north(scene,data)
     apply_teach5_west_centre(scene,data)
     apply_teach5_roof(scene,data)
+    apply_teach5_roof_mast(scene,data)
     apply_b101_open_strip(scene,data)
     apply_teach12_frontage(scene)
     apply_gym_east_paving(scene)
@@ -1046,6 +1053,9 @@ def main(a):
     apply_dining_west_bollards(scene)
     apply_b030_low_hall(scene)
     apply_dorm10_hip_roofs(scene)
+    apply_dorm9_hip_roof(scene)
+    apply_b007_roof(scene,parent,data)
+    apply_b036_roof_cover(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

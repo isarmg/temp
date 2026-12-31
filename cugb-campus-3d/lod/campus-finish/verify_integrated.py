@@ -77,6 +77,11 @@ from check_grandstand_north_stair import check_grandstand_north_stair
 from refine_grandstand_north_wall import check_grandstand_north_wall
 from refine_grandstand_west_shell import check_grandstand_west_shell
 from refine_grandstand_west_north_openings import check as check_grandstand_west_north_openings
+from refine_grandstand_central_booth import check as check_grandstand_central_booth
+from refine_dorm9_hip_roof import check as check_dorm9_hip_roof
+from refine_b007_roof import check_b007_roof
+from refine_b036_roof_cover import check as check_b036_roof_cover
+from refine_teach5_roof_mast import check_teach5_roof_mast
 from check_west_track import check_west_track
 from refine_east_courts import check_east_courts
 from refine_east_volleyball_lines import check_east_volleyball_lines
@@ -541,6 +546,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dorm14_east_ends"]=check_dorm14_east_ends(exterior)
     readback["B014_plaza_2026"]=check_dorm14_plaza2026(exterior)
     readback["B015_hip_roofs"]=check_dorm10_hip_roofs(exterior)
+    readback["B024_hip_roof"]=check_dorm9_hip_roof(exterior)
+    readback["B007_roof_2026"]=check_b007_roof(exterior,active_layers)
+    readback["B036_roof_cover"]=check_b036_roof_cover(exterior)
     readback["dorm9_east_upper085"]=check_dorm9_east_upper085(exterior)
     readback["outdoor_climbing_wall"]=check_outdoor_climbing_wall(exterior,active_layers)
     readback["climbing_refurbishment_2026"]=check_climbing_refurbishment(exterior,active_layers)
@@ -555,6 +563,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B006_west_north_wing"]=check_teach5_west_north(exterior,active_layers)
     readback["B006_west_centre"]=check_teach5_west_centre(exterior,active_layers)
     readback["B006_roof"]=check_teach5_roof(exterior,active_layers)
+    readback["B006_roof_mast"]=check_teach5_roof_mast(exterior,active_layers)
     readback["miaoyuan_platform067"]=check_miaoyuan_platform067(exterior,active_layers)
     readback["miaoyuan_platform068"]=check_miaoyuan_platform068(exterior,active_layers)
     readback["miaoyuan_rock069"]=check_miaoyuan_rock069(exterior,active_layers)
@@ -614,6 +623,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["west_field_track"]=check_west_track(exterior,active_layers)
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
+    readback["B095_central_booth"]=check_grandstand_central_booth(exterior,active_layers)
     readback["B095_north_wall"]=check_grandstand_north_wall(exterior,active_layers)
     readback["B095_west_shell"]=check_grandstand_west_shell(exterior,active_layers)
     observed=check_grandstand_west_north_openings(exterior)
@@ -810,6 +820,7 @@ with gzip.open(a.layers,"rt") as f:
     west_stand["north_stair"]=check_grandstand_north_stair(exterior,layers)
     west_stand["north_wall"]=check_grandstand_north_wall(exterior,layers)
     west_stand["west_shell"]=check_grandstand_west_shell(exterior,layers)
+    west_stand["central_booth"]=check_grandstand_central_booth(exterior,layers)
     west_track=check_west_track(exterior,layers)
     check_east_courts(exterior)
     check_east_volleyball_lines(exterior)
