@@ -351,6 +351,11 @@ from refine_b021_south_roof_fields import apply_b021_south_roof_fields
 from refine_b100_gable_2027 import apply_b100_gable_2027
 from refine_dorm16_east_hedges2023 import apply as apply_dorm16_east_hedges2023
 from refine_library_west_paving import apply as apply_library_west_paving
+from refine_conference_atrium_grid import apply as apply_conference_atrium_grid
+from refine_east_pair_hip_roofs import apply_east_pair_hip_roofs
+from refine_b099_roof_tone_2027 import apply_b099_roof_tone_2027
+from refine_dorm14_se_corner_paving114 import apply as apply_dorm14_se_corner_paving114
+from refine_xinshengdai_west_spur import apply as apply_xinshengdai_west_spur
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
@@ -1226,6 +1231,11 @@ def main(a):
     apply_b100_gable_2027(scene,data)
     apply_dorm16_east_hedges2023(scene)
     apply_library_west_paving(scene)
+    apply_conference_atrium_grid(scene)
+    apply_east_pair_hip_roofs(scene,parent,data)
+    apply_b099_roof_tone_2027(scene,data)
+    apply_dorm14_se_corner_paving114(scene)
+    apply_xinshengdai_west_spur(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

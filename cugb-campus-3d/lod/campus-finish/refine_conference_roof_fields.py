@@ -59,6 +59,11 @@ def check(scene):
   assert {o.name for o in later.objects}=={"B023 南楼 · 浅灰屋面覆盖","B023 南楼 · 可编辑纵向条带","B023 南楼 · 中部深色矩形"}
   assert all(o.parent==root for o in later.objects)
   later_count=3
+ atrium=bpy.data.collections.get("B023 · 采光顶实见六乘八格")
+ if atrium:
+  assert {o.name for o in atrium.objects}=={"B023 采光顶 · 九道横梁","B023 采光顶 · 七道纵梁"}
+  assert all(o.parent==root for o in atrium.objects)
+  later_count+=2
  assert len(root.children_recursive)==c["旧根对象数"]+2+later_count
  prior=json.loads(c["旧网格签名"]);assert prior and all(signature(scene.objects[n])==h for n,h in prior.items())
  by={o.name:o for o in c.objects};assert set(by)=={name for name,_,_ in FIELDS}

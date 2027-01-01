@@ -81,3 +81,5 @@ python make_all_building_sheets.py
 - 2027-01-01 下午第十五批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-O.md)（新增地质工作者石像、学10前坪、教1东凸翼、南翼楼及会议中心屋面）。
 
 - 2027-01-01 下午第十六批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-P.md)（学17屋面、保留B100长屋、学16绿篱、图书馆西北铺地、会议中心南厅屋面）。
+
+- 2027-01-01 下午第十七批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-Q.md)（东1/东2 L形坡屋顶、学14转角、新生代支径、会议中心采光格架及B099屋面色）。

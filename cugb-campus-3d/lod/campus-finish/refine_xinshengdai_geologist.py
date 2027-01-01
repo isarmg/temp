@@ -126,8 +126,22 @@ def apply(scene):
  bpy.context.view_layer.update();return check(s)
 
 def check(scene):
- s=scene;c=bpy.data.collections[COL];assert preserved(s)==json.loads(c['原对象']);hb,hs=hedge(s);assert hs==c['绿篱实例'];tb=world_bvh(s.objects[TREE]);pb=world_bvh(s.objects[FLOOR]);gb=world_bvh(s.objects[GROUND])
+ s=scene;c=bpy.data.collections[COL];original=json.loads(c['原对象']);current=preserved(s)
+ assert all(current.get(k)==v for k,v in original.items()),'preserved prior mesh missing or modified'
+ extra=set(current)-set(original)
+ hb,hs=hedge(s);assert hs==c['绿篱实例'];tb=world_bvh(s.objects[TREE]);pb=world_bvh(s.objects[FLOOR]);gb=world_bvh(s.objects[GROUND])
  assert set(o.name for o in c.objects)=={PREFIX+n for n in NAMES};objs=[s.objects[PREFIX+n] for n in NAMES];bvs=[world_bvh(o) for o in objs]
+ if extra:
+  # One later independently evidenced B030 west spur is outside this statue's
+  # area. Preserve every recorded original signature and reject all other extras.
+  from refine_xinshengdai_west_spur import COL as SPUR_COL,NAME as SPUR_NAME,X0,X1,Y0,Y1
+  spurcol=bpy.data.collections.get(SPUR_COL);assert extra=={SPUR_NAME} and spurcol and {o.name for o in spurcol.objects}=={SPUR_NAME}
+  sp=s.objects[SPUR_NAME];assert sp.type=='MESH' and not sp.hide_render and not sp.hide_viewport
+  vertices=[sp.matrix_world@v.co for v in sp.data.vertices]
+  assert all(X0-.005<=v.x<=X1+.005 and Y0-.005<=v.y<=Y1+.005 for v in vertices)
+  assert min((v-Vector((X,Y,v.z))).length for v in vertices)>20
+  sb=world_bvh(sp);assert all(not sb.overlap(b) for b in bvs),'west spur overlaps statue'
+
  leaf,leaf_min=evaluated_leaf(s,bpy.context.evaluated_depsgraph_get());recorded=json.loads(c['高位原乔木投影'])
  if leaf is not None:
   assert abs(leaf_min-c['高位叶片原最低标高'])<.00001

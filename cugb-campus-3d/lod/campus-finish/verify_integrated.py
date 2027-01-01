@@ -193,6 +193,11 @@ from refine_b021_south_roof_fields import check_b021_south_roof_fields
 from refine_b100_gable_2027 import check_b100_gable_2027
 from refine_dorm16_east_hedges2023 import check as check_dorm16_east_hedges2023
 from refine_library_west_paving import check as check_library_west_paving
+from refine_conference_atrium_grid import check as check_conference_atrium_grid
+from refine_east_pair_hip_roofs import check_east_pair_hip_roofs
+from refine_b099_roof_tone_2027 import check_b099_roof_tone_2027
+from refine_dorm14_se_corner_paving114 import check as check_dorm14_se_corner_paving114
+from refine_xinshengdai_west_spur import check as check_xinshengdai_west_spur
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
@@ -786,6 +791,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B100_gable"]=check_b100_gable_2027(exterior,active_layers)
     readback["B028_east_hedges2023"]=check_dorm16_east_hedges2023(exterior)
     readback["B016_west_paving"]=check_library_west_paving(exterior)
+    readback["B023_atrium_grid"]=check_conference_atrium_grid(exterior)
+    readback["east_pair_hip_roofs"]=check_east_pair_hip_roofs(exterior,active_layers)
+    readback["B099_roof_tone"]=check_b099_roof_tone_2027(exterior,active_layers)
+    readback["B014_se_corner_paving114"]=check_dorm14_se_corner_paving114(exterior)
+    readback["xinshengdai_west_spur"]=check_xinshengdai_west_spur(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1071,6 +1081,11 @@ with gzip.open(a.layers,"rt") as f:
     check_b100_gable_2027(exterior,layers)
     check_dorm16_east_hedges2023(exterior)
     check_library_west_paving(exterior)
+    check_conference_atrium_grid(exterior)
+    check_east_pair_hip_roofs(exterior,layers)
+    check_b099_roof_tone_2027(exterior,layers)
+    check_dorm14_se_corner_paving114(exterior)
+    check_xinshengdai_west_spur(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
