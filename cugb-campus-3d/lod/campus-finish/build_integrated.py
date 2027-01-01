@@ -331,6 +331,11 @@ from refine_b038_northeast_red import apply_b038_northeast_red
 from refine_testing_west_return_runs import apply_testing_west_return_runs
 from refine_dorm15_east_more081 import apply as apply_dorm15_east_more081
 from refine_library_east_planters import apply as apply_library_east_planters
+from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
+from refine_b038_north_rebuild import apply_b038_north_rebuild
+from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
+from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
+from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
 from refine_dorm14_south_louver_boxes114 import apply as apply_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
@@ -1176,6 +1181,11 @@ def main(a):
     apply_testing_west_return_runs(scene,data)
     apply_dorm15_east_more081(scene)
     apply_library_east_planters(scene)
+    apply_teach14_roof_projections(scene)
+    apply_b038_north_rebuild(scene,parent,data)
+    apply_teach5_south_lower_2027(scene,data)
+    apply_dorm15_north_outer081(scene)
+    apply_senyuan_south_curb(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

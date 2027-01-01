@@ -13,7 +13,7 @@ from refine_teach5_west_south import (AXES,WINDOWS_Z,W,H,D0,D1,X0,X1,Z0,Z1,
   OLD,COL,MARK,MASK,LEGACY_MASK,legacy_plan,get_context,assert_old_bounds,coords)
 
 
-def check_teach5_west_south(scene,data):
+def check_teach5_west_south(scene,data,expected_scenes=22):
     bpy.context.window.scene=scene
     bpy.context.view_layer.update()
     dg=bpy.context.evaluated_depsgraph_get()
@@ -65,10 +65,10 @@ def check_teach5_west_south(scene,data):
     # Explicit ray through each pane inside each real masonry aperture,
     # adjacent window frame, stone below/around, red skirt, shoulder.
     tag="教5西南端翼 · "
-    def see(x,z,label,depth,tol=.001):
+    def see(x,z,label,depth,tol=.001,prefix=tag):
         start=origin+u*x+v*(D0-.26)+Vector((0,0,z))
         h,p,normal,_,ob,_ = scene.ray_cast(dg,start,v,distance=.70)
-        assert h and ob.name.startswith(tag+label),(x,z,label,ob.name if h else None)
+        assert h and ob.name.startswith(prefix+label),(x,z,label,ob.name if h else None)
         assert normal.dot(-v)>.8, (label,normal.dot(-v))
         actual=coords(p,origin,u,v)[1]-D0
         assert abs(actual-depth)<tol,(label,x,z,actual,depth)
@@ -93,14 +93,26 @@ def check_teach5_west_south(scene,data):
             walls+=1
     # This blank lower third deliberately remains intact, not filled with
     # guessed openings behind trees.
+    verified_lower=bpy.data.collections.get("B006 · 教5楼 | 西南端翼第三排可辨窗")
+    new_frame=0
     for x in AXES:
         for z in (5.8,9.9,11.0):
-            see(x,z,"保留原墙轮廓",0.)
-            walls+=1
-    assert len(bpy.data.scenes)==22
+            if verified_lower and x==AXES[2] and z==9.9:
+                see(x,z,"竖框2",.110,prefix="教5西南三排 · ")
+                new_frame+=1
+            else:
+                if verified_lower:
+                    from refine_teach5_south_lower_2027 import A,B,Z
+                    label="下实墙" if z<Z else "上实墙" if z>Z+H else "左实墙" if x<A else "右实墙"
+                    see(x,z,label,0.,prefix="教5西南三排 · ")
+                else:
+                    see(x,z,"保留原墙轮廓",0.)
+                walls+=1
+    assert len(bpy.data.scenes)==expected_scenes
+    if verified_lower:assert new_frame==1
     return {"新增网格":len(objs),"旧占位保留顶点":len(old.data.vertices),
             "原示意窗片局部遮罩":20,"实际窗":8,"玻璃射线":glass,"框射线":frames,"窗裙射线":skirts,
-            "实墙射线":walls,"场景":len(bpy.data.scenes)}
+            "实墙射线":walls,"第三排实证替代旧墙框探针":new_frame,"场景":len(bpy.data.scenes)}
 
 
 if __name__=="__main__":
