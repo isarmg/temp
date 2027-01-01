@@ -336,6 +336,11 @@ from refine_east_small_field_registration import apply_east_small_field_registra
 from refine_library_east_paving import apply as apply_library_east_paving
 from refine_grandstand_north_front_cages import apply as apply_grandstand_north_front_cages
 from refine_dorm10_north_blank114 import apply as apply_dorm10_north_blank114
+from refine_b032_street_two_storeys import apply_b032_street_two_storeys
+from refine_yifu_west_cap_2027 import apply_yifu_west_cap_2027
+from refine_lecture_east_return import apply as apply_lecture_east_return
+from refine_dorm15_east_entry_walk083 import apply as apply_dorm15_east_entry_walk083
+from refine_grandstand_center_entry import apply as apply_grandstand_center_entry
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
@@ -1196,6 +1201,11 @@ def main(a):
     apply_library_east_paving(scene)
     apply_grandstand_north_front_cages(scene,parent,data)
     apply_dorm10_north_blank114(scene)
+    apply_b032_street_two_storeys(scene,parent,data)
+    apply_yifu_west_cap_2027(scene,data)
+    apply_lecture_east_return(scene)
+    apply_dorm15_east_entry_walk083(scene)
+    apply_grandstand_center_entry(scene,parent,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

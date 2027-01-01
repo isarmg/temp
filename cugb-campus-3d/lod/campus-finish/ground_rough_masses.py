@@ -79,6 +79,16 @@ def check_rough_grounding(scene,layers):
         if code=="B038" and o.get("B038影像估顶 m") is not None:
             expected_top=o["B038影像估顶 m"]
             roof_revisions.append(code)
+        if code=="B032" and o.get("原屋面标高") is not None:
+            from refine_b032_street_two_storeys import TOP,TAG,sig
+            import bpy
+            assert abs(float(o["原屋面标高"])-expected_top)<.002
+            original_mesh=bpy.data.meshes[o[TAG]]
+            assert sig(original_mesh)==o[TAG+"哈希"] and original_mesh.use_fake_user
+            assert abs(max((o.matrix_world@v.co).z for v in original_mesh.vertices)-expected_top)<.002
+            expected_top=TOP
+            roof_revisions.append(code)
+            replacement_peaks[code]=round(TOP,3)
         if code=="B030" and o.get("B030实景低屋"):
             # Raw rough archive still verifies exactly below, but its
             # old height must not be mistaken for the visible low roof.

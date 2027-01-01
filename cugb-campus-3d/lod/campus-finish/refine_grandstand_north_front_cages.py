@@ -82,7 +82,18 @@ def check(scene,data):
   assert len(o.data.vertices)-grp[n+"保留点"]==removed,(n,len(o.data.vertices)-grp[n+"保留点"],removed)
   mod=o.modifiers[MASK];assert mod.show_viewport and mod.show_render
   ev=o.evaluated_get(bpy.context.evaluated_depsgraph_get())
-  assert len(ev.data.vertices)==grp[n+"保留点"]
+  primary=o.vertex_groups[MASK]
+  kept={v.index for v in o.data.vertices if any(g.group==primary.index and g.weight>.5 for g in v.groups)}
+  assert kept=={v.index for v in o.data.vertices if coords(a,o,v)<a.w*CUT}
+  assert len(kept)==grp[n+"保留点"]
+  central=o.modifiers.get("B095 中央真实门窗遮罩")
+  if central and central.show_viewport:
+   secondary=o.vertex_groups[central.vertex_group]
+   keep2={v.index for v in o.data.vertices if any(g.group==secondary.index and g.weight>.5 for g in v.groups)}
+   assert keep2=={v.index for v in o.data.vertices if abs(coords(a,o,v)-a.w/2)>13.5}
+   assert len(ev.data.vertices)==len(kept&keep2)
+  else:
+   assert len(ev.data.vertices)==len(kept)
   assert all(coords(a,ev,v)<a.w*CUT for v in ev.data.vertices)
  for o in objs.values():
   bm=bmesh.new();bm.from_mesh(o.data)

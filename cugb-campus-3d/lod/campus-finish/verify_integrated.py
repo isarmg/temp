@@ -178,6 +178,11 @@ from refine_east_small_field_registration import check_east_small_field_registra
 from refine_library_east_paving import check as check_library_east_paving
 from refine_grandstand_north_front_cages import check as check_grandstand_north_front_cages
 from refine_dorm10_north_blank114 import check as check_dorm10_north_blank114
+from refine_b032_street_two_storeys import check_b032_street_two_storeys
+from refine_yifu_west_cap_2027 import check_yifu_west_cap_2027
+from refine_lecture_east_return import check as check_lecture_east_return
+from refine_dorm15_east_entry_walk083 import check as check_dorm15_east_entry_walk083
+from refine_grandstand_center_entry import check as check_grandstand_center_entry
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
@@ -622,7 +627,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["leiyuan_west_landing"]=check_leiyuan_west_landing(exterior)
     readback["B020_roof_pairs"]=check_lecture_roof_pairs(exterior)
     readback["east_gate_north_rock"]=check_east_gate_north_rock(exterior)
-    readback["B032_roof_projection"]=check_b032_roof_projection(exterior,active_layers)
+    readback["B032_street_two_storeys"]=check_b032_street_two_storeys(exterior,active_layers,check_old=True)
+    readback["B032_roof_projection"]=readback["B032_street_two_storeys"]["old_roof_check"]
     readback["yaolan_stone_small_sign"]=check_yaolan_stone_small_sign(exterior)
     readback["gym_ne_forecourt"]=check_gym_ne_forecourt(exterior)
     readback["B019_roof_fields"]=check_teach12_roof_fields(exterior)
@@ -763,7 +769,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
     readback["B095_north_front_cages"]=check_grandstand_north_front_cages(exterior,active_layers)
+    readback["B095_center_entry"]=check_grandstand_center_entry(exterior,active_layers)
     readback["B015_north_blank114"]=check_dorm10_north_blank114(exterior)
+    readback["B017_west_cap_2027"]=check_yifu_west_cap_2027(exterior,active_layers)
+    readback["B020_east_return"]=check_lecture_east_return(exterior)
+    readback["B026_east_entry_walk083"]=check_dorm15_east_entry_walk083(exterior)
     readback["B095_central_booth"]=check_grandstand_central_booth(exterior,active_layers)
     readback["B095_north_wall"]=check_grandstand_north_wall(exterior,active_layers)
     readback["B095_west_shell"]=check_grandstand_west_shell(exterior,active_layers)
@@ -997,7 +1007,7 @@ with gzip.open(a.layers,"rt") as f:
     check_leiyuan_west_landing(exterior)
     check_lecture_roof_pairs(exterior)
     check_east_gate_north_rock(exterior)
-    check_b032_roof_projection(exterior,layers)
+    check_b032_street_two_storeys(exterior,layers,check_old=True)
     check_yaolan_stone_small_sign(exterior)
     check_gym_ne_forecourt(exterior)
     check_teach12_roof_fields(exterior)
@@ -1028,6 +1038,10 @@ with gzip.open(a.layers,"rt") as f:
     check_library_east_paving(exterior)
     check_grandstand_north_front_cages(exterior,layers)
     check_dorm10_north_blank114(exterior)
+    check_yifu_west_cap_2027(exterior,layers)
+    check_lecture_east_return(exterior)
+    check_dorm15_east_entry_walk083(exterior)
+    check_grandstand_center_entry(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
