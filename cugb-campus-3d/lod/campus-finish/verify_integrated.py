@@ -264,6 +264,10 @@ from refine_dorm14_rear_ac2025 import check as check_dorm14_rear_ac2025
 from refine_teach2_parking_north_2027 import check_teach2_parking_north_2027
 from refine_dorm10_se_south_foot113 import check as check_dorm10_se_south_foot113
 from refine_teach3_south_lawn import check as check_teach3_south_lawn
+from refine_yifu_flagstone_branch_2027 import check_yifu_flagstone_branch_2027
+from refine_xinshengdai_east_stepping_2027 import check as check_xinshengdai_east_stepping_2027
+from refine_b031_south_canopy import check as check_b031_south_canopy
+from refine_dorm16_ne_walk087 import check as check_dorm16_ne_walk087
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -928,6 +932,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach2_parking_north_2027"]=check_teach2_parking_north_2027(exterior,active_layers)
     readback["B015_se_south_foot113"]=check_dorm10_se_south_foot113(exterior)
     readback["teach3_south_lawn"]=check_teach3_south_lawn(exterior)
+    readback["yifu_flagstone_branch_2027"]=check_yifu_flagstone_branch_2027(exterior,active_layers)
+    readback["xinshengdai_east_stepping_2027"]=check_xinshengdai_east_stepping_2027(exterior)
+    readback["B031_south_canopy"]=check_b031_south_canopy(exterior)
+    readback["B028_ne_walk087"]=check_dorm16_ne_walk087(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1283,6 +1291,10 @@ with gzip.open(a.layers,"rt") as f:
     check_teach2_parking_north_2027(exterior,layers)
     check_dorm10_se_south_foot113(exterior)
     check_teach3_south_lawn(exterior)
+    check_yifu_flagstone_branch_2027(exterior,layers)
+    check_xinshengdai_east_stepping_2027(exterior)
+    check_b031_south_canopy(exterior)
+    check_dorm16_ne_walk087(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
