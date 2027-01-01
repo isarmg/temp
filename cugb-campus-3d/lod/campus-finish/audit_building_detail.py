@@ -22,7 +22,7 @@ DETAIL = {
 }
 PARTIAL = {
     "B066": ("B066-WEST.md / B066-SOUTH-RETURN.md", "西面分段窗带、首层玻璃门和木格栅；西南近角玻璃、窄框和檐口短返折；其余南面未核"),
-    "B038": ("B038-SOUTH.md", "成府路南、清真餐厅以北家属区29号楼（高三楼）；南面八条可见窗带与灰白封阳台，其他面未核；估顶27.8m"),
+    "B038": ("B038-SOUTH.md", "成府路南、清真餐厅以北家属区29号楼（高三楼）；南北及部分东西墙照片实证，保留原窗排；三独立全景名义估顶34.0m（非测绘）"),
     "B095": ("GRANDSTAND-B095.md / GRANDSTAND-NORTH-STAIR.md / GRANDSTAND-NORTH-WALL.md / WEST-TRACK.md", "已核波浪棚、分色座席、北端外梯与外梯内侧明见的斜顶实墙；西侧门窗位置、南端及准确尺寸未核"),
     "B025": ("TESTING-EAST-B025.md / TEACH11-SOUTHEAST.md", "教11楼东侧低部窗、入口和蓝底牌；南端朝东的南门门组，非整南墙；其余立面未核"),
     "B033": ("TEACH10-WEST.md / TEACH10-SOUTHWEST-EVIDENCE.md / TEACH10-WEST-PLANTER.md", "教10楼亦称南翼楼；西门、门旁低花池与南墙西端短段据实景；不外推余段或入口属性"),

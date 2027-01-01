@@ -1,16 +1,21 @@
-import bpy,gzip,json,sys,hashlib
+import bpy,gzip,json,sys,hashlib,os
 from pathlib import Path
 P=Path(__file__).resolve().parent
-S=Path('/workspace/scratch/43774610e530/campus-root-0101c/seventh-source/cugb-campus-3d')
-N=Path('/workspace/scratch/43774610e530/campus-north0101c/eleventh/b038-east/candidate')
-sys.path[:0]=[str(P),str(N),str(S/'lod/campus-finish'),str(S/'lod')]
+S=Path(os.environ.get("CUGB_CAMPUS_SOURCE",str(P)))
+sys.path[:0]=[str(P),str(S),str(S.parent),str(S.parent.parent)]
 from refine_b038_north_rebuild import *
 from check_b038_south import check_b038_south
 from refine_b038_east import check_b038_east
 from refine_b038_west_corner import check_b038_west_corner
 from refine_b038_roof import check_b038_roof
-L=json.load(gzip.open(S/'lod/conference-east/scope-layers.json.gz','rt'))
-s=bpy.context.scene
+L=json.load(gzip.open(S.parent/'conference-east/scope-layers.json.gz','rt'))
+s=next(sc for sc in bpy.data.scenes if any(o.get('档案编号')=='B038' for o in sc.objects))
+bpy.context.window.scene=s
+bpy.context.view_layer.update()
+from refine_b038_height import rootof,MARK as HEIGHT_MARK,current_check
+if rootof(s).get(HEIGHT_MARK):
+ print("B038_CURRENT_REOPEN_PASS",json.dumps(current_check(s,L),ensure_ascii=False),flush=True)
+ raise SystemExit(0)
 def untouched():
  return {"south":check_b038_south(s,L),"east":check_b038_east(s,L),"west":check_b038_west_corner(s,L),"roof":check_b038_roof(s,L)}
 if COL not in bpy.data.collections:

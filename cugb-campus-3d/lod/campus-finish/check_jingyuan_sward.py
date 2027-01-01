@@ -26,16 +26,21 @@ def check_jingyuan_sward(scene,data=None):
     from jingyuan_bamboo_walk import GROUP as WALK, MASK as WALK_MASK, covered, SHIFT, SOIL, NAMES
     has_walk=WALK in bpy.data.collections
     visible_counts={}
+    from refine_jingyuan_south_paths_2027 import COL as SOUTH, MASK as SOUTH_MASK, covered as south_covered
+    has_south=SOUTH in bpy.data.collections
     expected_grass_centers=Counter()
     visible_grass_centers=Counter()
     for name,o in sprays.items():
         if has_walk and "短草" in name:
             grass_flags=o.data.attributes[WALK_MASK].data
+            south_flags=o.data.attributes[SOUTH_MASK].data if has_south else None
+            if has_south:assert len(south_flags)==len(grass_flags)
             for vertex,k in zip(o.data.vertices,grass_flags):
                 p=o.matrix_world@vertex.co
                 assert k.value==(not covered(p.x,p.y))
-                if k.value:expected_grass_centers[(name,tuple(round(x,5) for x in p))]+=1
-            visible_counts[name]=sum(k.value for k in grass_flags)
+                if has_south:assert south_flags[vertex.index].value==(not south_covered(p.x,p.y))
+                if k.value and (not has_south or south_flags[vertex.index].value):expected_grass_centers[(name,tuple(round(x,5) for x in p))]+=1
+            visible_counts[name]=sum(k.value and (not has_south or south_flags[i].value) for i,k in enumerate(grass_flags))
         else:visible_counts[name]=len(o.data.vertices)
     bamboo=[o for o in g.objects if not o.modifiers]
     assert len(sprays)==4 and len(bamboo)==3

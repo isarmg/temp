@@ -20,6 +20,12 @@ with gzip.open(root_dir/"cugb-campus-3d/lod/conference-east/scope-layers.json.gz
 scene,=[s for s in bpy.data.scenes if any(o.get("档案编号")=="B038" for o in s.objects)]
 bpy.context.window.scene=scene
 bpy.context.view_layer.update()
+from refine_b038_height import rootof,MARK as HEIGHT_MARK,current_check
+if rootof(scene).get(HEIGHT_MARK):
+    assert len(args)==1,"B038 roof was already built; use the single-argument reopen QA for the current model"
+    result=current_check(scene,layers)
+    print("B038_CURRENT_REOPEN_PASS",json.dumps(result,ensure_ascii=False,sort_keys=True),flush=True)
+    raise SystemExit(0)
 def fingerprint(o):
     h=hashlib.sha256(repr((o.name,o.type,o.hide_render,o.hide_viewport,
                          tuple(tuple(row) for row in o.matrix_world),

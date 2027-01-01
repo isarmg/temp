@@ -227,11 +227,15 @@ from refine_miaoyuan_rill066_069 import check as check_miaoyuan_rill066_069
 from refine_dorm16_northwest_lawn119 import check as check_dorm16_northwest_lawn119
 from refine_teach10_west_rock_display_2027 import check_teach10_west_rock_display_2027
 from refine_gym_north_link import check as check_gym_north_link
+from refine_jingyuan_south_paths_2027 import check_jingyuan_south_paths_2027
+from refine_dorm16_north_stair087 import check as check_dorm16_north_stair087
+from refine_museum_east_forecourt import check as check_museum_east_forecourt
 from refine_b012_south_court_paving import check_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import check as check_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import check_yaolan_north_branch_widen_2027
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
+from refine_b038_height import current_check as check_b038_height
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_south_curb import check as check_senyuan_south_curb
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -559,13 +563,14 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
     readback["B028_west_door"]=check_dorm16_door(exterior,active_layers)
-    readback["B038_south"]=check_b038_south(exterior,active_layers)
-    readback["b038_east"]=check_b038_east(exterior,active_layers)
-    # The current rebuilt facade has different measured rows and boundaries.
-    # The new gate also restores archived geometry temporarily and runs every
-    # historical north group without changing its original assertions.
-    readback["B038_north_rebuild"]=check_b038_north_rebuild(exterior,active_layers)
-    readback["B038_roof_2026"]=check_b038_roof(exterior,active_layers)
+    # Validate the current 34m geometry first; old coordinate-specific gates are
+    # invoked unchanged while the module temporarily restores the prior transform.
+    readback["B038_height"]=check_b038_height(exterior,active_layers)
+    b038_history=readback["B038_height"]["historical_rollback_checks"]
+    readback["B038_south"]=b038_history["south"]
+    readback["b038_east"]=b038_history["east"]
+    readback["B038_north_rebuild"]=b038_history["north"]
+    readback["B038_roof_2026"]=b038_history["roof"]
     readback["B022_west_return"]=check_b022_west_return(exterior,active_layers)
     readback["B022_west_middle"]=check_b022_west_middle(exterior)
     readback["teaching_lane_terminal"]=check_lane_terminal(exterior)
@@ -655,7 +660,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["b036_glass_core2026"]=check_b036_glass_core2026(exterior)
     readback["b016_roof_fields"]=check_b016_roof_fields(exterior)
     readback["dorm9_ne_lower084"]=check_dorm9_ne_lower084(exterior)
-    readback["b038_west_corner"]=check_b038_west_corner(exterior,active_layers)
+    readback["b038_west_corner"]=b038_history["west"]
     readback["teach5_north_return_2027"]=check_teach5_north_return_2027(exterior,active_layers)
     readback["b036_southeast_arc"]=check_b036_southeast_arc(exterior)
     readback["teach13_roof_fields"]=check_teach13_roof_fields(exterior)
@@ -861,6 +866,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B028_northwest_lawn119"]=check_dorm16_northwest_lawn119(exterior)
     readback["B033_west_rock_display_2027"]=check_teach10_west_rock_display_2027(exterior)
     readback["gym_north_link"]=check_gym_north_link(exterior)
+    readback["jingyuan_south_paths_2027"]=check_jingyuan_south_paths_2027(exterior)
+    readback["B028_north_stair087"]=check_dorm16_north_stair087(exterior)
+    readback["B065_east_forecourt"]=check_museum_east_forecourt(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1013,7 +1021,8 @@ with gzip.open(a.layers,"rt") as f:
     teaching24_ends=check_teaching24_ends(exterior,layers)
     teach2_ne_wing=check_teach2_ne_wing(exterior,layers)
     grounded_rough=check_rough_grounding(exterior,layers)
-    b038_south=check_b038_south(exterior,layers)
+    b038_height=check_b038_height(exterior,layers)
+    b038_south=b038_height["historical_rollback_checks"]["south"]
     b047_north=check_b047_north(exterior,layers)
     b066_west=check_b066_west(exterior,layers)
     b066_north=check_b066_north_door(exterior)
@@ -1082,12 +1091,10 @@ with gzip.open(a.layers,"rt") as f:
     check_b036_glass_core2026(exterior)
     check_b016_roof_fields(exterior)
     check_dorm9_ne_lower084(exterior)
-    check_b038_west_corner(exterior,layers)
     check_teach5_north_return_2027(exterior,layers)
     check_b036_southeast_arc(exterior)
     check_teach13_roof_fields(exterior)
     check_dorm10_north_roof_block2025(exterior)
-    check_b038_north_rebuild(exterior,layers)
     check_testing_north_end_2027(exterior,layers)
     check_summer_notice106(exterior)
     check_b065_roof_transition(exterior)
@@ -1183,6 +1190,9 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm16_northwest_lawn119(exterior)
     check_teach10_west_rock_display_2027(exterior)
     check_gym_north_link(exterior)
+    check_jingyuan_south_paths_2027(exterior)
+    check_dorm16_north_stair087(exterior)
+    check_museum_east_forecourt(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
@@ -1331,7 +1341,7 @@ print(json.dumps({"gym_crest":gym_crest,"campus_buildings":len(ids),"gyms":len(i
   "external_image_files":0,"teaching_detail_meshes":teaching_counts,
   "B105_passage":studies["B105_passage"],"zhongbei":street,"B065":museum,
   "B006":fifth,"B007":first,"B017":yifu,"B017_current_crest":yifu_crest,"yaolan_B029":poplars,
-  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_fixed_north_fence":east_gate_fixed_north,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"B020_north":lecture_north,"east_pair_2026":east_pair,"B059_north":b059_north,"B064_corner":b064_corner,"chengfu_north_approach":chengfu_north,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"B009_ne_wing":teach2_ne_wing,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
+  "school_crests":exterior_crest,"B010_east_entry_sign":research_east_sign,"B011_north_entry_sign":teach13_north,"B011_entry_steps":teach13_steps,"B011_north_glazing":teach13_glazing,"B011_east_galleries":teach13_east,"B011_south_west":teach13_south,"B021_north":dorm17_north,"rough_grounding":grounded_rough,"B038_height":b038_height,"B038_south":b038_south,"B047_north":b047_north,"B066_west":b066_west,"B066_north_door":b066_north,"B012_arcades":dorm19_arcades,"B012_lintels":dorm19_lintels,"B012_north_street":dorm19_street,"zhongbei_gate":zhongbei_gate,"zhongbei_ginkgos":zhongbei_ginkgos,"zhongbei_hardware":zhongbei_hardware,"east_tree_crowns":east_tree_crowns,"B015_ginkgo":b015_ginkgo,"museum_ginkgo":museum_ginkgo,"north_east_rows":ne_rows,"parcel_station":ne_parcel,"dongxu_sward":dongxu_sward,"east_gate_fixed_fence":east_gate_fixed,"east_gate_fixed_north_fence":east_gate_fixed_north,"east_gate_letters":east_gate_letters,"teaching_gray_lane":lane,"miaoyuan_pergola":miaoyuan,"dongxu_lamps":dongxu_lamps,"teach12_sign":teach12_sign,"east1_rose_bed":east1_rose,"west_field_stand":west_stand,"west_field_track":west_track,"old_lecture_hall":lecture,"B020_north":lecture_north,"east_pair_2026":east_pair,"B059_north":b059_north,"B064_corner":b064_corner,"chengfu_north_approach":chengfu_north,"testing_east":testing_east,"teach10_west":teach10,"dongxu_statue":dongxu,"health_center":health,"south_dorms":south_dorms,"teach2_corner":teach2_corner,"B009_ne_wing":teach2_ne_wing,"teaching24_ends":teaching24_ends,"teaching_corners":teaching_corners,"east_gate_statue":monument.name,"research_garden":research_garden,"priority_dorms":priority_dorms,"teaching13_west":teaching13_west,"canteens":canteens,"dormitories":dormitories,"B036":dining,"B010":research,"B018":admin,"B009":pair["B009"],"B029":pair["B029"],
   "packed_fonts_total":len(packed_fonts),
   "editable_signs":dict(sign_counts),"packed_sign_fonts":len(set(fonts))},
   ensure_ascii=False))

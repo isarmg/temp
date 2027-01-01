@@ -385,11 +385,15 @@ from refine_miaoyuan_rill066_069 import apply as apply_miaoyuan_rill066_069
 from refine_dorm16_northwest_lawn119 import apply as apply_dorm16_northwest_lawn119
 from refine_teach10_west_rock_display_2027 import apply_teach10_west_rock_display_2027
 from refine_gym_north_link import apply as apply_gym_north_link
+from refine_jingyuan_south_paths_2027 import apply_jingyuan_south_paths_2027
+from refine_dorm16_north_stair087 import apply as apply_dorm16_north_stair087
+from refine_museum_east_forecourt import apply as apply_museum_east_forecourt
 from refine_b012_south_court_paving import apply_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import apply as apply_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import apply_yaolan_north_branch_widen_2027
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
+from refine_b038_height import apply as apply_b038_height
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1054,7 +1058,7 @@ def main(a):
                 "B059 东2楼与 B064 东1楼：以校方2026年9月照片为准，精修新通道与相对立面，另补东2楼北长墙、两处石门套。\n"
                 "B033 教10楼（南翼楼）西门：保留原两块活字和西南返墙，角外草池按两机位复原。B025 测试楼（教11楼）：以两处学校全景校对东墙南段材院门及能源学院牌；东侧北部低窗保留。\n"
                 "B020 老阶梯教室：按全景建南面玻璃带和西面方砖、角门；未补不可辨的北东侧。\n"
-                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038为家属区29号楼（高三楼），仅南立面有实景依据；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066复原西立面、南折角及北墙西端单门，不改档案名称、屋顶或邻近连廊。\n"
+                "21栋尚未精修的粗模仅修与原地表接触，原屋顶、原足迹和楼名不变。B095转入独立看台组件；B038为家属区29号楼（高三楼），南北及部分东西立面有照片实证，名义屋顶34.0m非实测；B047是历史记录，不在现行范围。B012学19楼东西翼下部局部架空按校方全景开洞留柱，门厅和两端围合不改；净高按图估算。B066复原西立面、南折角及北墙西端单门，不改档案名称、屋顶或邻近连廊。\n"
                 "B095 西运动场看台：波浪棚、分色座席与原足球场方向一致；环道由模板重建，非测绘。\n"
                 "教2楼朝淼园北凹段依据两站全景复原；两侧短翼未改。学19楼中北路侧外西墙中高段按全景复原，西北端车库未测。\n"
                 "东门斜路接冬旭广场内侧，不穿门柱；摇篮路东段沿原路轴拟合宽度并开放五个支口，非实测。\n"
@@ -1300,6 +1304,10 @@ def main(a):
     apply_dorm16_northwest_lawn119(scene)
     apply_teach10_west_rock_display_2027(scene)
     apply_gym_north_link(scene)
+    apply_jingyuan_south_paths_2027(scene)
+    apply_dorm16_north_stair087(scene)
+    apply_museum_east_forecourt(scene)
+    apply_b038_height(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

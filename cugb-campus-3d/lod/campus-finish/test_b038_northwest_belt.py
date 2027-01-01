@@ -11,6 +11,14 @@ from refine_b038_north_street import check_b038_north_street
 from refine_b038_roof import check_b038_roof
 layers=json.load(gzip.open(s.parent/"conference-east/scope-layers.json.gz","rt"))
 scene=next(sc for sc in bpy.data.scenes if any(o.get('档案编号')=='B038' for o in sc.objects))
+bpy.context.window.scene=scene
+bpy.context.view_layer.update()
+from refine_b038_height import rootof,MARK as HEIGHT_MARK,current_check
+if rootof(scene).get(HEIGHT_MARK):
+    result=current_check(scene,layers)
+    print("B038_CURRENT_REOPEN_PASS",json.dumps(result,ensure_ascii=False),flush=True)
+    if os.environ.get("CUGB_BELT_OUT"):bpy.ops.wm.save_as_mainfile(filepath=os.environ["CUGB_BELT_OUT"])
+    raise SystemExit(0)
 def sig(o):
     h=hashlib.sha256(str((o.name,tuple(tuple(row) for row in o.matrix_world),o.hide_render,o.hide_viewport)).encode())
     if o.type=='MESH':
