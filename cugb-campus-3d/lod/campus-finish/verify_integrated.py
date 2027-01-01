@@ -154,6 +154,11 @@ from refine_east_gate_north_rock import check_east_gate_north_rock
 from refine_b032_roof_projection import check_b032_roof_projection
 from refine_yaolan_stone_small_sign import check as check_yaolan_stone_small_sign
 from refine_gym_ne_forecourt import check as check_gym_ne_forecourt
+from refine_teach12_roof_fields import check as check_teach12_roof_fields
+from refine_east_gate_lawn_overlap import check_east_gate_lawn_overlap
+from refine_b064_east_low_trees import check_b064_east_low_trees
+from refine_dorm9_se_lower2025 import check as check_dorm9_se_lower2025
+from refine_xinshengdai_fossilwood import check as check_xinshengdai_fossilwood
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
@@ -591,6 +596,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B032_roof_projection"]=check_b032_roof_projection(exterior,active_layers)
     readback["yaolan_stone_small_sign"]=check_yaolan_stone_small_sign(exterior)
     readback["gym_ne_forecourt"]=check_gym_ne_forecourt(exterior)
+    readback["B019_roof_fields"]=check_teach12_roof_fields(exterior)
+    readback["east_gate_lawn_overlap"]=check_east_gate_lawn_overlap(exterior)
+    readback["B064_east_low_trees"]=check_b064_east_low_trees(exterior,active_layers)
+    readback["B024_east_se_lower2025"]=check_dorm9_se_lower2025(exterior)
+    readback["xinshengdai_fossilwood"]=check_xinshengdai_fossilwood(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -939,6 +949,11 @@ with gzip.open(a.layers,"rt") as f:
     check_b032_roof_projection(exterior,layers)
     check_yaolan_stone_small_sign(exterior)
     check_gym_ne_forecourt(exterior)
+    check_teach12_roof_fields(exterior)
+    check_east_gate_lawn_overlap(exterior)
+    check_b064_east_low_trees(exterior,layers)
+    check_dorm9_se_lower2025(exterior)
+    check_xinshengdai_fossilwood(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

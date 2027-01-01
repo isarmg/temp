@@ -312,6 +312,11 @@ from refine_east_gate_north_rock import apply_east_gate_north_rock
 from refine_b032_roof_projection import apply_b032_roof_projection
 from refine_yaolan_stone_small_sign import apply as apply_yaolan_stone_small_sign
 from refine_gym_ne_forecourt import apply as apply_gym_ne_forecourt
+from refine_teach12_roof_fields import apply as apply_teach12_roof_fields
+from refine_east_gate_lawn_overlap import apply_east_gate_lawn_overlap
+from refine_b064_east_low_trees import apply_b064_east_low_trees
+from refine_dorm9_se_lower2025 import apply as apply_dorm9_se_lower2025
+from refine_xinshengdai_fossilwood import apply as apply_xinshengdai_fossilwood
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
@@ -1136,6 +1141,11 @@ def main(a):
     apply_b032_roof_projection(scene,parent,data)
     apply_yaolan_stone_small_sign(scene)
     apply_gym_ne_forecourt(scene)
+    apply_teach12_roof_fields(scene)
+    apply_east_gate_lawn_overlap(scene,parent)
+    apply_b064_east_low_trees(scene,parent,data)
+    apply_dorm9_se_lower2025(scene)
+    apply_xinshengdai_fossilwood(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
