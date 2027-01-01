@@ -41,13 +41,20 @@ def check_teaching_lane(scene,layers=None):
             assert tag=='OSM 校园地表' and abs(z+.020)<.001,(x,y,tag,z)
     for end,sgn in ((xmin,1),(xmax,-1)):
         for frac in (.05,.29,.50,.73,.95):
-            baseline=[]
+            baseline=[];joined=False
             for t in (-.03,.03,.17,.30,.50):
                 x=end+sgn*t;a,b,f,g=range_y(x);y=b+(f-b)*frac
                 tag,z=down(x,y)
-                assert tag==('OSM 校园地表' if t<0 else PAVERS),(x,y,tag)
+                new_group=bpy.data.collections.get('B009 · 教2南门至夹道西口实景连续石板')
+                if (t<0 and end==xmin and tag and new_group and tag in new_group.objects
+                        and tag.startswith(new_group.name+' · 东')
+                        and scene.objects[tag].get('教2南院实景连通铺地')):
+                    assert 178.00<=y<=180.72 and -.0201<z<-.0189,(x,y,tag,z)
+                    joined=True
+                else:
+                    assert tag==('OSM 校园地表' if t<0 else PAVERS),(x,y,tag)
                 baseline.append(z)
-            assert -.021<baseline[0]<-.0195 and -.020<baseline[1]<-.0175
+            assert ((-.0201<baseline[0]<-.0189) if joined else (-.021<baseline[0]<-.0195)) and -.020<baseline[1]<-.0175
             assert all(0<=b-a<.004 for a,b in zip(baseline,baseline[1:])),baseline
     for q in (o,e):
         assert abs(min(v.z for v in verts(q))+.027)<1e-5

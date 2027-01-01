@@ -246,6 +246,10 @@ from refine_teach11_south_road_edges_2027 import check_teach11_south_road_edges_
 from refine_dorm14_ne_apron096 import check as check_dorm14_ne_apron096
 from refine_qiushi_south_island import check as check_qiushi_south_island
 from refine_b098_gable_2027 import check_b098_gable_2027
+from refine_teach2_south_forecourt_2027 import check_teach2_south_forecourt_2027
+from refine_yaolan_corner_sidewalk import check as check_yaolan_corner_sidewalk
+from refine_b096_gable_2027 import check_b096_gable_2027
+from refine_dorm9_southwest_lawn113 import check as check_dorm9_southwest_lawn113
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -890,6 +894,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_ne_apron096"]=check_dorm14_ne_apron096(exterior)
     readback["qiushi_south_island"]=check_qiushi_south_island(exterior)
     readback["B098_gable_2027"]=check_b098_gable_2027(exterior,active_layers)
+    readback["teach2_south_forecourt_2027"]=check_teach2_south_forecourt_2027(exterior,active_layers)
+    readback["yaolan_corner_sidewalk"]=check_yaolan_corner_sidewalk(exterior)
+    readback["B096_gable_2027"]=check_b096_gable_2027(exterior,active_layers)
+    readback["B024_southwest_lawn113"]=check_dorm9_southwest_lawn113(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1224,6 +1232,10 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm14_ne_apron096(exterior)
     check_qiushi_south_island(exterior)
     check_b098_gable_2027(exterior,layers)
+    check_teach2_south_forecourt_2027(exterior,layers)
+    check_yaolan_corner_sidewalk(exterior)
+    check_b096_gable_2027(exterior,layers)
+    check_dorm9_southwest_lawn113(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
