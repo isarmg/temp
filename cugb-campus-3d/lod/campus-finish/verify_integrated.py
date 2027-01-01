@@ -239,8 +239,11 @@ from refine_b038_height import current_check as check_b038_height
 from refine_yaoyuan_name_sign_2027 import check_yaoyuan_name_sign_2027
 from refine_dorm16_ne_planters087 import check as check_dorm16_ne_planters087
 from refine_senyuan_sign_bench import check as check_senyuan_sign_bench
+from refine_yifu_north_walk_2027 import check as check_yifu_north_walk_2027
+from refine_dorm10_north_pipes2025 import check as check_dorm10_north_pipes2025
+from refine_admin_west_court_link import check as check_admin_west_court_link
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
-from refine_senyuan_south_curb import check as check_senyuan_south_curb
+from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
 from refine_dorm14_south_louver_boxes114 import check as check_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
@@ -712,7 +715,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B105_roof_projections"]=check_teach14_roof_projections(exterior)
     readback["B006_south_lower_2027"]=check_teach5_south_lower_2027(exterior,active_layers)
     readback["B026_north_outer081"]=check_dorm15_north_outer081(exterior)
-    readback["senyuan_south_curb"]=check_senyuan_south_curb(exterior)
+    readback["senyuan_entry"]=check_senyuan_entry(exterior)
+    readback["senyuan_south_curb"]=readback["senyuan_entry"]["prior_curb_historical_probes"]
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -875,6 +879,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yaoyuan_name_sign_2027"]=check_yaoyuan_name_sign_2027(exterior)
     readback["B028_ne_planters087"]=check_dorm16_ne_planters087(exterior)
     readback["senyuan_sign_bench"]=check_senyuan_sign_bench(exterior)
+    readback["yifu_north_walk_2027"]=check_yifu_north_walk_2027(exterior,active_layers)
+    readback["B015_north_pipes2025"]=check_dorm10_north_pipes2025(exterior)
+    readback["B018_west_court"]=check_admin_west_court_link(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1140,7 +1147,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teach14_roof_projections(exterior)
     check_teach5_south_lower_2027(exterior,layers)
     check_dorm15_north_outer081(exterior)
-    check_senyuan_south_curb(exterior)
+    check_senyuan_entry(exterior)
     check_research_east_northern(exterior,layers,check_old=True)
     check_east_small_field(exterior,layers)
     check_library_east_paving(exterior)
@@ -1202,6 +1209,9 @@ with gzip.open(a.layers,"rt") as f:
     check_yaoyuan_name_sign_2027(exterior)
     check_dorm16_ne_planters087(exterior)
     check_senyuan_sign_bench(exterior)
+    check_yifu_north_walk_2027(exterior,layers)
+    check_dorm10_north_pipes2025(exterior)
+    check_admin_west_court_link(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

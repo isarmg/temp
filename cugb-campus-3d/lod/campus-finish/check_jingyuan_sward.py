@@ -82,8 +82,17 @@ def check_jingyuan_sward(scene,data=None):
     extra=set(LEIYUAN_MASK) if LEIYUAN in scene.collection.children else set()
     if extra:
         assert set(hedge.get("磊园北口遮罩原点号",[]))==extra and all(flags[i].value for i in extra)
-    want_centers=Counter(tuple(round(x,5) for x in hedge.matrix_world@pt.co) for pt,k in zip(hedge.data.vertices,flags) if k.value and pt.index not in extra)
-    assert ctr.pop(OLD)==count-len(extra) and hedge_centers==want_centers
+    from refine_senyuan_entry import COL as SENYUAN, MASK as SENYUAN_MASK, ATTR as SENYUAN_ATTR, TAG as SENYUAN_TAG
+    senyuan_extra=set(SENYUAN_MASK) if SENYUAN in scene.collection.children else set()
+    if senyuan_extra:
+        assert set(hedge.get(SENYUAN_TAG,[]))==senyuan_extra
+        assert not senyuan_extra&extra and all(flags[i].value for i in senyuan_extra)
+        senyuan_flags=hedge.data.attributes[SENYUAN_ATTR].data
+        assert len(senyuan_flags)==len(flags)
+        assert all(k.value==(i not in senyuan_extra) for i,k in enumerate(senyuan_flags))
+    excluded=extra|senyuan_extra
+    want_centers=Counter(tuple(round(x,5) for x in hedge.matrix_world@pt.co) for pt,k in zip(hedge.data.vertices,flags) if k.value and pt.index not in excluded)
+    assert ctr.pop(OLD)==count-len(excluded) and hedge_centers==want_centers
     assert ctr==Counter(visible_counts)
     if has_walk:assert visible_grass_centers==expected_grass_centers
     assert g["短草簇"]==sum(len(o.data.vertices) for k,o in sprays.items() if "短草" in k)
@@ -103,7 +112,7 @@ def check_jingyuan_sward(scene,data=None):
     for o in bamboo:
         for v in o.data.vertices:clear=min(clear,to_axis(o.matrix_world@v.co))
     assert clear>4.2,clear
-    return dict(retained_hedges=count-len(extra),leiyuan_separate_replacements=len(extra),replaced_interior_hedges=41,grass_clumps=n,
+    return dict(retained_hedges=count-len(excluded),leiyuan_separate_replacements=len(extra),senyuan_separate_replacements=len(senyuan_extra),replaced_interior_hedges=41,grass_clumps=n,
                 blades=n*g["单簇叶数"],covered_m2_cells=len(cells),supported_bamboo=tested,
                 bamboo_sprays=sum(ctr.values())-n,grass_edge_gap_m=round(gap,3),
                 nearest_axis_clearance_bound_m=round(clear,3),physical_turf_rays=(n+16)//17+tested)
