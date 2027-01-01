@@ -373,6 +373,10 @@ from refine_teach2_parking_edge_2027 import apply_teach2_parking_edge_2027
 from refine_dorm14_inner_march2026 import apply as apply_dorm14_inner_march2026
 from refine_b031_hip_roof import apply as apply_b031_hip_roof
 from refine_b030_southwest_lawn import apply as apply_b030_southwest_lawn
+from refine_b013_west_roof_blocks import apply as apply_b013_west_roof_blocks
+from refine_dorm10_north_stonebelt2025 import apply as apply_dorm10_north_stonebelt2025
+from refine_teach3_side_entry_relocate_2027 import apply_teach3_side_entry_relocate_2027
+from refine_teach4_north_road_surface import apply as apply_teach4_north_road_surface
 from refine_b012_south_court_paving import apply_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import apply as apply_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import apply_yaolan_north_branch_widen_2027
@@ -1276,6 +1280,10 @@ def main(a):
     apply_dorm14_inner_march2026(scene)
     apply_b031_hip_roof(scene)
     apply_b030_southwest_lawn(scene)
+    apply_teach3_side_entry_relocate_2027(scene,data)
+    apply_dorm10_north_stonebelt2025(scene)
+    apply_b013_west_roof_blocks(scene)
+    apply_teach4_north_road_surface(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

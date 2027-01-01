@@ -215,6 +215,10 @@ from refine_teach2_parking_edge_2027 import check_teach2_parking_edge_2027
 from refine_dorm14_inner_march2026 import check as check_dorm14_inner_march2026
 from refine_b031_hip_roof import check as check_b031_hip_roof
 from refine_b030_southwest_lawn import check as check_b030_southwest_lawn
+from refine_b013_west_roof_blocks import check as check_b013_west_roof_blocks, COL as B013_WEST_ROOF_SCOPE
+from refine_dorm10_north_stonebelt2025 import check as check_dorm10_north_stonebelt2025
+from refine_teach3_side_entry_relocate_2027 import check_teach3_side_entry_relocate_2027
+from refine_teach4_north_road_surface import check as check_teach4_north_road_surface
 from refine_b012_south_court_paving import check_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import check as check_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import check_yaolan_north_branch_widen_2027
@@ -436,6 +440,7 @@ def check_static_eave_controls(scene):
     enabled_meshes = {bpy.data.objects[INFILL], bpy.data.objects[BANDS]} | set(crown.all_objects)
     enabled_meshes.update(bpy.data.collections[B013_SOUTH_CROWN_SCOPE].all_objects)
     enabled_meshes.update(bpy.data.collections[B013_EAST_RETURNS_SCOPE].all_objects)
+    enabled_meshes.update(bpy.data.collections[B013_WEST_ROOF_SCOPE].all_objects)
 
     def expected(driver, expression):
         assert driver.is_simple_expression and driver.expression == expression
@@ -836,6 +841,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_inner_march2026"]=check_dorm14_inner_march2026(exterior)
     readback["B031_hip_roof"]=check_b031_hip_roof(exterior)
     readback["B030_southwest_lawn"]=check_b030_southwest_lawn(exterior)
+    readback["B008_entry_relocation"]=check_teach3_side_entry_relocate_2027(exterior,active_layers)
+    readback["B015_north_stonebelt2025"]=check_dorm10_north_stonebelt2025(exterior)
+    readback["B013_west_roof_blocks"]=check_b013_west_roof_blocks(exterior)
+    readback["teach4_north_road_surface"]=check_teach4_north_road_surface(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1146,6 +1155,10 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm14_inner_march2026(exterior)
     check_b031_hip_roof(exterior)
     check_b030_southwest_lawn(exterior)
+    check_teach3_side_entry_relocate_2027(exterior,layers)
+    check_dorm10_north_stonebelt2025(exterior)
+    check_b013_west_roof_blocks(exterior)
+    check_teach4_north_road_surface(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

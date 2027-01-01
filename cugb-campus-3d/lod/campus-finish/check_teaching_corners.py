@@ -35,16 +35,19 @@ def check_teaching_corners(scene,layers):
     for u in (5.89,9.69,13.34):
         ok,_,_,_,obj,_=scene.ray_cast(dg,e.p(u,1.11,5.75),-e.n,distance=1.0)
         assert ok and obj.name.startswith("教3东翼 · 深青框窗 · 玻璃"),(u,obj.name if obj else "")
-    mouth=e.w-3.75
+    mouth=e.w-3.75; doorface=e; stair_depth=1.0
+    if bpy.data.collections.get("B008 · 西翼内东门实景定位修正 2027"):
+        from refine_teach3_side_entry_relocate_2027 import face,DEPTH
+        doorface,mouth=face(layers);stair_depth=DEPTH
     for i in (1,2):
         u=mouth+(i-1.5)*.795
-        ok,_,_,_,obj,_=scene.ray_cast(dg,e.p(u,3.8,2.00),-e.n,distance=3.58)
+        ok,_,_,_,obj,_=scene.ray_cast(dg,doorface.p(u,3.8,2.00),-doorface.n,distance=3.58)
         assert ok and obj.name.startswith(f"教3东门 · 玻璃门扇 {i}"),(i,obj.name if obj else '')
     stair=next(o for o in sub["B008"].objects if o.name.startswith("教3东门 · 独立石踏面"))
     tree=BVHTree.FromPolygons([stair.matrix_world@v.co for v in stair.data.vertices],
                                [list(p.vertices) for p in stair.data.polygons])
     for i,d in enumerate((2.95,2.52,2.12,1.73),1):
-        hit,*_=tree.ray_cast(e.p(mouth,d,1.8),Vector((0,0,-1)))
+        hit,*_=tree.ray_cast(doorface.p(mouth,d*stair_depth,1.8),Vector((0,0,-1)))
         assert hit is not None and abs(hit.z-(.031+.215*i))<.004
     signs=[o for o in sub["B008"].all_objects if o.type=="FONT"]
     assert sorted(o.data.body for o in signs)==["3","教3楼"]

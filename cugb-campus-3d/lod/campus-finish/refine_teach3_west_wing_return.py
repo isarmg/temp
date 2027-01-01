@@ -91,7 +91,12 @@ def check_teach3_west_wing_return(scene,layers):
         tangent=Vector((other.nx,other.ny,0))
         for u in (.61,4.43):
             ok,p,normal,_,found,_=scene.ray_cast(dg,Vector(other.p(u,.52,sample_z)),-tangent,distance=.55)
-            assert ok and found==root and normal.dot(tangent)>.999,(name,u,found.name if found else None)
+            # The separately proven inner-door trim supersedes the former blank-wall expectation only here.
+            if bpy.data.collections.get("B008 · 西翼内东门实景定位修正 2027"):
+                target="教3内东门 · "+name
+                assert ok and found.name.startswith(target) and normal.dot(tangent)>.999,(name,u,found.name if found else None)
+            else:
+                assert ok and found==root and normal.dot(tangent)>.999,(name,u,found.name if found else None)
             outside+=1
     for u in (.62,3.17,7.2,11.1,e.l-.52):
         ok,p,normal,_,found,_=ray(u,8.29)
