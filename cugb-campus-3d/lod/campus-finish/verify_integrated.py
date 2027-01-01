@@ -168,6 +168,11 @@ from refine_b012_roof_boxes import check_b012_roof_boxes
 from refine_testing_west_top_extension import check_testing_west_top_extension
 from refine_dorm10_east_planters113 import check as check_dorm10_east_planters113
 from refine_senyuan_dili import check as check_senyuan_dili
+from refine_teach4_roof_forms import check as check_teach4_roof_forms
+from refine_b038_northeast_red import check_b038_northeast_red
+from refine_testing_west_return_runs import check_testing_west_return_runs
+from refine_dorm15_east_more081 import check as check_dorm15_east_more081
+from refine_library_east_planters import check as check_library_east_planters
 from refine_dorm14_south_louver_boxes114 import check as check_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
@@ -621,6 +626,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B025_west_top_extension"]=check_testing_west_top_extension(exterior,active_layers)
     readback["B015_east_planters113"]=check_dorm10_east_planters113(exterior)
     readback["senyuan_dili"]=check_senyuan_dili(exterior)
+    readback["B029_roof_forms"]=check_teach4_roof_forms(exterior)
+    readback["B038_northeast_red"]=check_b038_northeast_red(exterior,active_layers)
+    readback["B025_west_return_runs"]=check_testing_west_return_runs(exterior,active_layers)
+    readback["B026_east_more081"]=check_dorm15_east_more081(exterior)
+    readback["B016_east_planters"]=check_library_east_planters(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -984,6 +994,11 @@ with gzip.open(a.layers,"rt") as f:
     check_testing_west_top_extension(exterior,layers)
     check_dorm10_east_planters113(exterior)
     check_senyuan_dili(exterior)
+    check_teach4_roof_forms(exterior)
+    check_b038_northeast_red(exterior,layers)
+    check_testing_west_return_runs(exterior,layers)
+    check_dorm15_east_more081(exterior)
+    check_library_east_planters(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

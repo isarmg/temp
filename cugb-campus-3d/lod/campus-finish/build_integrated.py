@@ -326,6 +326,11 @@ from refine_b012_roof_boxes import apply_b012_roof_boxes
 from refine_testing_west_top_extension import apply_testing_west_top_extension
 from refine_dorm10_east_planters113 import apply as apply_dorm10_east_planters113
 from refine_senyuan_dili import apply as apply_senyuan_dili
+from refine_teach4_roof_forms import apply as apply_teach4_roof_forms
+from refine_b038_northeast_red import apply_b038_northeast_red
+from refine_testing_west_return_runs import apply_testing_west_return_runs
+from refine_dorm15_east_more081 import apply as apply_dorm15_east_more081
+from refine_library_east_planters import apply as apply_library_east_planters
 from refine_dorm14_south_louver_boxes114 import apply as apply_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
@@ -1166,6 +1171,11 @@ def main(a):
     apply_testing_west_top_extension(scene,data)
     apply_dorm10_east_planters113(scene)
     apply_senyuan_dili(scene)
+    apply_teach4_roof_forms(scene)
+    apply_b038_northeast_red(scene,parent,data)
+    apply_testing_west_return_runs(scene,data)
+    apply_dorm15_east_more081(scene)
+    apply_library_east_planters(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
