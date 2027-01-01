@@ -356,6 +356,10 @@ from refine_east_pair_hip_roofs import apply_east_pair_hip_roofs
 from refine_b099_roof_tone_2027 import apply_b099_roof_tone_2027
 from refine_dorm14_se_corner_paving114 import apply as apply_dorm14_se_corner_paving114
 from refine_xinshengdai_west_spur import apply as apply_xinshengdai_west_spur
+from refine_ne_west_roof_gable_2027 import apply_ne_west_roof_gable_2027
+from refine_dorm10_northeast_apron114 import apply as apply_dorm10_northeast_apron114
+from refine_b064_south_middle import apply_b064_south_middle
+from refine_west_north_blue_courts import apply as apply_west_north_blue_courts
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
@@ -1236,6 +1240,10 @@ def main(a):
     apply_b099_roof_tone_2027(scene,data)
     apply_dorm14_se_corner_paving114(scene)
     apply_xinshengdai_west_spur(scene)
+    apply_ne_west_roof_gable_2027(scene,data)
+    apply_dorm10_northeast_apron114(scene)
+    apply_b064_south_middle(scene,parent,data)
+    apply_west_north_blue_courts(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

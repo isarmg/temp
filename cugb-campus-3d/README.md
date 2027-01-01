@@ -83,3 +83,5 @@ python make_all_building_sheets.py
 - 2027-01-01 下午第十六批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-P.md)（学17屋面、保留B100长屋、学16绿篱、图书馆西北铺地、会议中心南厅屋面）。
 
 - 2027-01-01 下午第十七批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-Q.md)（东1/东2 L形坡屋顶、学14转角、新生代支径、会议中心采光格架及B099屋面色）。
+
+- 2027-01-01 下午第十八批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-R.md)（西场北三蓝篮球场、学10东北暖砖前坪、北区低屋、东1楼南墙及CI兼容性）。
