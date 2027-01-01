@@ -202,6 +202,10 @@ from refine_ne_west_roof_gable_2027 import check_ne_west_roof_gable_2027
 from refine_dorm10_northeast_apron114 import check as check_dorm10_northeast_apron114
 from refine_b064_south_middle import check_b064_south_middle
 from refine_west_north_blue_courts import check as check_west_north_blue_courts
+from refine_west_north_red_apron import check as check_west_north_red_apron
+from refine_b012_south_court_paving import check_b012_south_court_paving
+from refine_dorm9_west_mouth_stone_balls115 import check as check_dorm9_west_mouth_stone_balls115
+from refine_yaolan_north_branch_widen_2027 import check_yaolan_north_branch_widen_2027
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
@@ -804,6 +808,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B015_northeast_apron114"]=check_dorm10_northeast_apron114(exterior)
     readback["B064_south_middle"]=check_b064_south_middle(exterior,active_layers)
     readback["west_north_blue_courts"]=check_west_north_blue_courts(exterior)
+    readback["B012_south_court_paving"]=check_b012_south_court_paving(exterior,active_layers)
+    readback["dorm9_west_mouth_stones"]=check_dorm9_west_mouth_stone_balls115(exterior)
+    readback["yaolan_north_branch_widen"]=check_yaolan_north_branch_widen_2027(exterior,active_layers)
+    readback["west_north_red_apron"]=check_west_north_red_apron(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1098,6 +1106,10 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm10_northeast_apron114(exterior)
     check_b064_south_middle(exterior,layers)
     check_west_north_blue_courts(exterior)
+    check_b012_south_court_paving(exterior,layers)
+    check_dorm9_west_mouth_stone_balls115(exterior)
+    check_yaolan_north_branch_widen_2027(exterior,layers)
+    check_west_north_red_apron(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

@@ -151,7 +151,9 @@ def verify_preservation(s,after):
 if __name__=='__main__':
     s=bpy.context.scene
     args=sys.argv[sys.argv.index('--')+1:]if '--'in sys.argv else []
-    verify_yaolan_gym_corridor(s,'--skip-prior' not in args)
+    from refine_dorm9_west_mouth_stone_balls115 import legacy_clearance_view
+    with legacy_clearance_view(s):
+        verify_yaolan_gym_corridor(s,'--skip-prior' not in args)
     args=[a for a in args if a!='--skip-prior']
     if args:
         after=scene_state(s,omit=p.NAMES)
