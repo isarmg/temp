@@ -381,6 +381,10 @@ from refine_b010_roof_forms import apply as apply_b010_roof_forms
 from refine_dorm14_north_mid096 import apply as apply_dorm14_north_mid096
 from refine_yifu_south_garden_path_2027 import apply_yifu_south_garden_path_2027
 from refine_teach13_north_forecourt import apply as apply_teach13_north_forecourt
+from refine_miaoyuan_rill066_069 import apply as apply_miaoyuan_rill066_069
+from refine_dorm16_northwest_lawn119 import apply as apply_dorm16_northwest_lawn119
+from refine_teach10_west_rock_display_2027 import apply_teach10_west_rock_display_2027
+from refine_gym_north_link import apply as apply_gym_north_link
 from refine_b012_south_court_paving import apply_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import apply as apply_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import apply_yaolan_north_branch_widen_2027
@@ -1292,6 +1296,10 @@ def main(a):
     apply_dorm14_north_mid096(scene)
     apply_yifu_south_garden_path_2027(scene,data)
     apply_teach13_north_forecourt(scene)
+    apply_miaoyuan_rill066_069(scene)
+    apply_dorm16_northwest_lawn119(scene)
+    apply_teach10_west_rock_display_2027(scene)
+    apply_gym_north_link(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

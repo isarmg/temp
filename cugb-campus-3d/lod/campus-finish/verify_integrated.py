@@ -223,6 +223,10 @@ from refine_b010_roof_forms import check as check_b010_roof_forms
 from refine_dorm14_north_mid096 import check as check_dorm14_north_mid096
 from refine_yifu_south_garden_path_2027 import check_yifu_south_garden_path_2027
 from refine_teach13_north_forecourt import check as check_teach13_north_forecourt
+from refine_miaoyuan_rill066_069 import check as check_miaoyuan_rill066_069
+from refine_dorm16_northwest_lawn119 import check as check_dorm16_northwest_lawn119
+from refine_teach10_west_rock_display_2027 import check_teach10_west_rock_display_2027
+from refine_gym_north_link import check as check_gym_north_link
 from refine_b012_south_court_paving import check_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import check as check_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import check_yaolan_north_branch_widen_2027
@@ -853,6 +857,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_north_mid096"]=check_dorm14_north_mid096(exterior)
     readback["yifu_south_garden_path_2027"]=check_yifu_south_garden_path_2027(exterior,active_layers)
     readback["B011_north_forecourt"]=check_teach13_north_forecourt(exterior)
+    readback["miaoyuan_rill066_069"]=check_miaoyuan_rill066_069(exterior)
+    readback["B028_northwest_lawn119"]=check_dorm16_northwest_lawn119(exterior)
+    readback["B033_west_rock_display_2027"]=check_teach10_west_rock_display_2027(exterior)
+    readback["gym_north_link"]=check_gym_north_link(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1171,6 +1179,10 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm14_north_mid096(exterior)
     check_yifu_south_garden_path_2027(exterior,layers)
     check_teach13_north_forecourt(exterior)
+    check_miaoyuan_rill066_069(exterior)
+    check_dorm16_northwest_lawn119(exterior)
+    check_teach10_west_rock_display_2027(exterior)
+    check_gym_north_link(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
