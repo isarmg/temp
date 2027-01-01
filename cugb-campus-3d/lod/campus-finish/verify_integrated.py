@@ -149,6 +149,11 @@ from refine_yifu_roof_fields import check as check_yifu_roof_fields
 from refine_dorm9_south_plaque113 import check as check_dorm9_south_plaque113
 from refine_east_field_tree_row import check_east_field_tree_row
 from refine_leiyuan_west_landing import check as check_leiyuan_west_landing
+from refine_lecture_roof_pairs import check as check_lecture_roof_pairs
+from refine_east_gate_north_rock import check_east_gate_north_rock
+from refine_b032_roof_projection import check_b032_roof_projection
+from refine_yaolan_stone_small_sign import check as check_yaolan_stone_small_sign
+from refine_gym_ne_forecourt import check as check_gym_ne_forecourt
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
@@ -581,6 +586,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B024_south_plaque113"]=check_dorm9_south_plaque113(exterior)
     readback["east_field_tree_row"]=check_east_field_tree_row(exterior,active_layers)
     readback["leiyuan_west_landing"]=check_leiyuan_west_landing(exterior)
+    readback["B020_roof_pairs"]=check_lecture_roof_pairs(exterior)
+    readback["east_gate_north_rock"]=check_east_gate_north_rock(exterior)
+    readback["B032_roof_projection"]=check_b032_roof_projection(exterior,active_layers)
+    readback["yaolan_stone_small_sign"]=check_yaolan_stone_small_sign(exterior)
+    readback["gym_ne_forecourt"]=check_gym_ne_forecourt(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -924,6 +934,11 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm9_south_plaque113(exterior)
     check_east_field_tree_row(exterior,layers)
     check_leiyuan_west_landing(exterior)
+    check_lecture_roof_pairs(exterior)
+    check_east_gate_north_rock(exterior)
+    check_b032_roof_projection(exterior,layers)
+    check_yaolan_stone_small_sign(exterior)
+    check_gym_ne_forecourt(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

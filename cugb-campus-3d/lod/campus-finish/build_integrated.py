@@ -307,6 +307,11 @@ from refine_yifu_roof_fields import apply as apply_yifu_roof_fields
 from refine_dorm9_south_plaque113 import apply as apply_dorm9_south_plaque113
 from refine_east_field_tree_row import apply_east_field_tree_row
 from refine_leiyuan_west_landing import apply as apply_leiyuan_west_landing
+from refine_lecture_roof_pairs import apply as apply_lecture_roof_pairs
+from refine_east_gate_north_rock import apply_east_gate_north_rock
+from refine_b032_roof_projection import apply_b032_roof_projection
+from refine_yaolan_stone_small_sign import apply as apply_yaolan_stone_small_sign
+from refine_gym_ne_forecourt import apply as apply_gym_ne_forecourt
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
@@ -1126,6 +1131,11 @@ def main(a):
     apply_dorm9_south_plaque113(scene)
     apply_east_field_tree_row(scene,parent,data)
     apply_leiyuan_west_landing(scene)
+    apply_lecture_roof_pairs(scene)
+    apply_east_gate_north_rock(scene,parent)
+    apply_b032_roof_projection(scene,parent,data)
+    apply_yaolan_stone_small_sign(scene)
+    apply_gym_ne_forecourt(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
