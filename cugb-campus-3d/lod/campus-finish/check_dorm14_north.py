@@ -128,7 +128,15 @@ def verify(scene,parts):
             stats["retained_no_unsupported_openings"]+=1
     dg=bpy.context.evaluated_depsgraph_get()
     for s in (1.05,6.25,12.0,16.0,21.1,26.3,29.55):
-        a,p,_,_,m,_=scene.ray_cast(dg,f.p(s,.15,.45),Vector((0.,0.,-1.)),distance=.70)
+        # Newly documented louver at this exact original open-foot control only.
+        # The current physical hit is separately authenticated; rerun the old
+        # original foot probe with just the three new exact meshes hidden.
+        if s==26.3 and bpy.data.collections.get("学14东北096 · 两组实见楼脚百叶"):
+            from refine_dorm14_north_vents096 import legacy_native_foot
+            a,p,_,_,m,_=legacy_native_foot(scene,f,s)
+            dg=bpy.context.evaluated_depsgraph_get()
+        else:
+            a,p,_,_,m,_=scene.ray_cast(dg,f.p(s,.15,.45),Vector((0.,0.,-1.)),distance=.70)
         assert a and abs(p.z)<.17 and m.name!="B014 · 夏日广场北面 · 红褐窗下墙",(s,p,m)
         stats["native_foot_clearance"]+=1
     return dict(stats)

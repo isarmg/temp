@@ -254,6 +254,9 @@ from refine_teach2_opposite_grove_2027 import check_teach2_opposite_grove_2027
 from refine_teach4_east_walk import check as check_teach4_east_walk
 from refine_b066_roof_forms import check as check_b066_roof_forms
 from refine_dorm9_south_walk113 import check as check_dorm9_south_walk113
+from refine_teach2_opposite_grove_trees_2027 import check_teach2_opposite_grove_trees_2027
+from refine_teach4_southeast_lawn import check as check_teach4_southeast_lawn
+from refine_dorm14_north_vents096 import check as check_dorm14_north_vents096
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -307,7 +310,7 @@ from check_dorm19_b1_side_stairs import check_dorm19_b1_side_stairs
 from check_dorm19_east_corner_cells import check_dorm19_east_corner_cells
 from check_dorm19_west_corner_cells import check_dorm19_west_corner_cells
 from check_dorm19_south_middle import check_dorm19_south_middle
-from check_dorm19_west_inner_upper import check_dorm19_west_inner_upper
+from refine_b012_chimney_2026 import check as check_b012_chimney_2026
 from check_dorm19_east_inner_ledge_correction import check_dorm19_east_inner_ledge_correction
 from check_dorm17_west import check_dorm17_west
 from check_dorm17_northeast import check_dorm17_northeast
@@ -821,7 +824,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B012_east_corner_cells"]=check_dorm19_east_corner_cells(exterior,active_layers)
     readback["B012_west_corner_cells"]=check_dorm19_west_corner_cells(exterior,active_layers)
     readback["B012_south_middle"]=check_dorm19_south_middle(exterior,active_layers)
-    readback["B012_west_inner_upper"]=check_dorm19_west_inner_upper(exterior,active_layers)
+    readback["B012_chimney_2026"]=check_b012_chimney_2026(exterior,active_layers)
+    readback["B012_west_inner_upper"]=readback["B012_chimney_2026"]["historical_west_inner_upper"]
     readback["B012_east_inner_ledge_correction"]=check_dorm19_east_inner_ledge_correction(exterior,active_layers)
     readback["B021_west"]=check_dorm17_west(exterior,active_layers)
     readback["B021_northeast"]=check_dorm17_northeast(exterior,active_layers)
@@ -906,6 +910,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach4_east_walk"]=check_teach4_east_walk(exterior)
     readback["B066_roof_forms"]=check_b066_roof_forms(exterior,active_layers,check_old=False)
     readback["B024_south_walk113"]=check_dorm9_south_walk113(exterior)
+    readback["teach2_opposite_grove_trees_2027"]=check_teach2_opposite_grove_trees_2027(exterior,active_layers)
+    readback["teach4_southeast_lawn"]=check_teach4_southeast_lawn(exterior)
+    readback["B014_north_vents096"]=check_dorm14_north_vents096(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1078,7 +1085,9 @@ with gzip.open(a.layers,"rt") as f:
     print("DORM19_EAST_CORNER_QA",json.dumps(check_dorm19_east_corner_cells(exterior,layers),ensure_ascii=False))
     print("DORM19_WEST_CORNER_QA",json.dumps(check_dorm19_west_corner_cells(exterior,layers),ensure_ascii=False))
     print("DORM19_SOUTH_MIDDLE_QA",json.dumps(check_dorm19_south_middle(exterior,layers),ensure_ascii=False))
-    print("DORM19_WEST_INNER_UPPER_QA",json.dumps(check_dorm19_west_inner_upper(exterior,layers),ensure_ascii=False))
+    chimney_qa=check_b012_chimney_2026(exterior,layers)
+    print("DORM19_WEST_INNER_UPPER_QA",json.dumps(chimney_qa["historical_west_inner_upper"],ensure_ascii=False))
+    print("DORM19_CHIMNEY_2026_QA",json.dumps(chimney_qa,ensure_ascii=False))
     print("DORM19_EAST_INNER_LEDGE_QA",json.dumps(check_dorm19_east_inner_ledge_correction(exterior,layers),ensure_ascii=False))
     print("DORM17_WEST_QA",json.dumps(check_dorm17_west(exterior,layers),ensure_ascii=False))
     print("DORM17_NORTHEAST_QA",json.dumps(check_dorm17_northeast(exterior,layers),ensure_ascii=False))
@@ -1249,6 +1258,9 @@ with gzip.open(a.layers,"rt") as f:
     check_teach4_east_walk(exterior)
     check_b066_roof_forms(exterior,layers,check_old=False)
     check_dorm9_south_walk113(exterior)
+    check_teach2_opposite_grove_trees_2027(exterior,layers)
+    check_teach4_southeast_lawn(exterior)
+    check_dorm14_north_vents096(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

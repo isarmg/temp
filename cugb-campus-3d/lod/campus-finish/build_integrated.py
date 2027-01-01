@@ -413,6 +413,9 @@ from refine_teach2_opposite_grove_2027 import apply_teach2_opposite_grove_2027
 from refine_teach4_east_walk import apply as apply_teach4_east_walk
 from refine_b066_roof_forms import apply as apply_b066_roof_forms
 from refine_dorm9_south_walk113 import apply as apply_dorm9_south_walk113
+from refine_teach2_opposite_grove_trees_2027 import apply_teach2_opposite_grove_trees_2027
+from refine_teach4_southeast_lawn import apply as apply_teach4_southeast_lawn
+from refine_dorm14_north_vents096 import apply as apply_dorm14_north_vents096
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -462,6 +465,7 @@ from refine_dorm19_east_corner_cells import apply_dorm19_east_corner_cells
 from refine_dorm19_west_corner_cells import apply_dorm19_west_corner_cells
 from refine_dorm19_south_middle import apply_dorm19_south_middle
 from refine_dorm19_west_inner_upper import apply_dorm19_west_inner_upper
+from refine_b012_chimney_2026 import apply as apply_b012_chimney_2026
 from refine_dorm19_east_inner_ledge_correction import apply_dorm19_east_inner_ledge_correction
 from refine_teach2_north import apply_teach2_north
 from refine_teach2_nw_wing import apply_teach2_nw_wing
@@ -1345,7 +1349,11 @@ def main(a):
     apply_teach2_opposite_grove_2027(scene,data)
     apply_teach4_east_walk(scene)
     apply_b066_roof_forms(scene,data,check_old=False)
+    apply_b012_chimney_2026(scene,parent,data)
     apply_dorm9_south_walk113(scene)
+    apply_teach2_opposite_grove_trees_2027(scene,data)
+    apply_teach4_southeast_lawn(scene)
+    apply_dorm14_north_vents096(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
