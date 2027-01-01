@@ -201,7 +201,15 @@ def check(scene):
     for o in ar.objects:
         before=prior[o.name];assert signature(o)==before[0] and matrix_signature(o)==before[1]
         assert o.parent is None and o.hide_render and o.hide_viewport and not o.animation_data
-    assert snapshot(scene,old_critical(scene))==ast.literal_eval(c['旧关键构件签名与矩阵'])
+    expected=ast.literal_eval(c['旧关键构件签名与矩阵'])
+    actual=snapshot(scene,old_critical(scene))
+    from refine_b036_southeast_arc import COL as corrected, OLD as relocated_old, PREFIX
+    if corrected in bpy.data.collections:
+        for n in set(relocated_old)&set(expected):
+            assert actual[n][:2]==expected[n][:2] and actual[n][2:]==(True,True),n
+        for n in set(expected)-set(relocated_old):assert actual[n]==expected[n],n
+    else:assert actual==expected
+
     for o in c.objects:
         assert o.type=='MESH' and not o.hide_render and not o.modifiers and not o.get('档案编号')
         bm=bmesh.new();bm.from_mesh(o.data)
@@ -250,6 +258,8 @@ def check(scene):
     # tests. Contact with original building skin/low old stone ledge is
     # intentionally not considered a conflict.
     blockers=[scene.objects[n]for n in ('餐饮楼弧面玻璃 · 上部连续浅石弧面','东南弧廊 · 后退暖石围护','东南弧廊 · 三道连续石阶','东南弧廊 · 三根圆柱',ROOF,'北门 · 四级石板踏步','北门 · 连续的深化基座',FLOOR)]
+    if corrected in bpy.data.collections:
+        blockers[:4]=[scene.objects[PREFIX+x] for x in ('曲面上部连续浅石罩面','后退暖石围护','三阶整体石踏步','三根圆柱')]
     # Envelope clearance from each retained mesh independent of BVH
     # triangle contact; separate actual BVH overlaps as additional guard.
     for o in c.objects:

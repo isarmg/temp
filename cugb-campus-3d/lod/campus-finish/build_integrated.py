@@ -287,6 +287,11 @@ from refine_miaoyuan_stepping070 import apply_miaoyuan_stepping070
 from refine_dorm9_15_display_cases import apply as apply_dorm9_15_display_cases
 from refine_east_gate_south_hut_windows import apply_east_gate_south_hut_windows
 from refine_b036_glass_core2026 import apply as apply_b036_glass_core2026
+from refine_b016_roof_fields import apply as apply_b016_roof_fields
+from refine_dorm9_ne_lower084 import apply as apply_dorm9_ne_lower084
+from refine_b038_west_corner import apply_b038_west_corner
+from refine_teach5_north_return_2027 import apply_teach5_north_return_2027
+from refine_b036_southeast_arc import apply as apply_b036_southeast_arc
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
@@ -1086,6 +1091,11 @@ def main(a):
     apply_dorm9_15_display_cases(scene)
     apply_east_gate_south_hut_windows(scene,parent)
     apply_b036_glass_core2026(scene)
+    apply_b016_roof_fields(scene)
+    apply_dorm9_ne_lower084(scene)
+    apply_b038_west_corner(scene,parent,data)
+    apply_teach5_north_return_2027(scene,data)
+    apply_b036_southeast_arc(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

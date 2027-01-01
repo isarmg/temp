@@ -22,15 +22,41 @@ def check(scene):
     assert all(o.data.body not in ("学一餐厅","学二餐厅") for o in new_signs)
     def coords(o):
         return [o.matrix_world@Vector(v.co) for v in o.data.vertices]
+    steps=next(o for o in detail if o.name.startswith("北门 · 四级石板踏步"))
+    levels=sorted({round(v.z,2) for v in coords(steps)})
+    assert levels==[0,.14,.28,.42,.56]
+    assert min(v.y for v in coords(steps))>221.75 and max(v.y for v in coords(steps))<224.1
+    # A later evidence-based re-registration relocates the originally misplaced
+    # arcade from the straight east edge to the actual southeast curved OSM
+    # boundary. Keep the previous check for every prior release; for the
+    # corrected version use equivalent counts, contact rays and perimeter bounds.
+    from refine_b036_southeast_arc import COL as relocated, PREFIX, check as check_relocated
+    if relocated in bpy.data.collections:
+        check_relocated(scene)
+        curve=scene.objects[PREFIX+'曲面上部连续浅石罩面']
+        vertices=coords(curve)
+        assert -75<min(v.x for v in vertices)<-70 and 165<min(v.y for v in vertices)<170
+        plaza=next(o for o in scene.objects if o.name.startswith("错缝花岗岩板 · "))
+        assert max(v.x for v in vertices)<min(v.x for v in coords(plaza))
+        columns=scene.objects[PREFIX+'三根圆柱']
+        stair=scene.objects[PREFIX+'三阶整体石踏步']
+        wall=scene.objects[PREFIX+'后退暖石围护']
+        cv=coords(columns)
+        assert len(cv)==3*56
+        assert {round(v.z,3) for v in cv}=={.345,3.528}
+        assert {round(v.z,3) for v in coords(stair)}=={0,.115,.23,.345}
+        assert {round(v.z,3) for v in coords(wall)}=={.25,3.51}
+        return {"retained_map_id":parent["地图ID"],"storeys":4,
+                "new_meshes":sum(o.type=="MESH" for o in detail)+len(bpy.data.collections[relocated].objects),
+                "hidden_legacy_meshes":len(legacy),"readable_glyphs":len(new_signs),
+                "north_steps":len(levels)-1,"arc_columns":3,"arc_treads":3,
+                "arc_open_intervals":2,"outside_plaza_tiles":True,"external_fonts":0,
+                "arc_southeast_re_registered":True}
     curve=next(o for o in detail if o.name.startswith("餐饮楼弧面玻璃"))
     vertices=coords(curve)
     assert -54<min(v.x for v in vertices)<-47 and 176<min(v.y for v in vertices)<201
     plaza=next(o for o in scene.objects if o.name.startswith("错缝花岗岩板 · "))
     assert max(v.x for v in vertices)<min(v.x for v in coords(plaza))
-    steps=next(o for o in detail if o.name.startswith("北门 · 四级石板踏步"))
-    levels=sorted({round(v.z,2) for v in coords(steps)})
-    assert levels==[0,.14,.28,.42,.56]
-    assert min(v.y for v in coords(steps))>221.75 and max(v.y for v in coords(steps))<224.1
     # The three circular supports have hard contact with both the upper
     # arcade edge and the top step, with open space between them.
     columns,=[o for o in detail if o.name.startswith("东南弧廊 · 三根圆柱")]
