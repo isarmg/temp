@@ -120,6 +120,11 @@ from refine_east_tennis_nets import check_east_tennis_nets
 from refine_summer_stone_platform import check as check_summer_stone_platform
 from refine_summer_stage_west_beds import check as check_summer_stage_west_beds
 from refine_drilling_practice_low import check as check_drilling_practice_low
+from refine_gym_west_roof import check as check_gym_west_roof
+from refine_summer_name_sign import check as check_summer_name_sign
+from refine_dorm15_east_visible import check as check_dorm15_east_visible
+from refine_testing_nw_2027 import check_testing_nw_2027
+from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
 from refine_east_main_football import check_east_main_football
@@ -521,6 +526,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["summer_stone_platform"]=check_summer_stone_platform(exterior)
     readback["summer_stage_west_beds"]=check_summer_stage_west_beds(exterior)
     readback["drilling_practice_low"]=check_drilling_practice_low(exterior)
+    readback["gym_west_roof"]=check_gym_west_roof(exterior)
+    readback["miaoyuan_rill067"]=check_miaoyuan_rill067(exterior,active_layers)
+    readback["summer_name_sign"]=check_summer_name_sign(exterior)
+    readback["dorm15_east_visible"]=check_dorm15_east_visible(exterior)
+    readback["testing_nw_2027"]=check_testing_nw_2027(exterior,active_layers)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -834,6 +844,11 @@ with gzip.open(a.layers,"rt") as f:
     check_b007_north_recess(exterior,layers)
     check_summer_stage_west_beds(exterior)
     check_drilling_practice_low(exterior)
+    check_gym_west_roof(exterior)
+    check_miaoyuan_rill067(exterior,layers)
+    check_summer_name_sign(exterior)
+    check_dorm15_east_visible(exterior)
+    check_testing_nw_2027(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

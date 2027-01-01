@@ -278,6 +278,11 @@ from refine_east_tennis_nets import apply_east_tennis_nets
 from refine_summer_stone_platform import apply as apply_summer_stone_platform
 from refine_summer_stage_west_beds import apply as apply_summer_stage_west_beds
 from refine_drilling_practice_low import apply as apply_drilling_practice_low
+from refine_gym_west_roof import apply as apply_gym_west_roof
+from refine_summer_name_sign import apply as apply_summer_name_sign
+from refine_dorm15_east_visible import apply as apply_dorm15_east_visible
+from refine_testing_nw_2027 import apply_testing_nw_2027
+from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
 from refine_east_main_football import apply_east_main_football
@@ -1066,6 +1071,11 @@ def main(a):
     apply_b036_roof_cover(scene)
     apply_summer_stage_west_beds(scene)
     apply_drilling_practice_low(scene)
+    apply_gym_west_roof(scene)
+    apply_miaoyuan_rill067(scene,data)
+    apply_summer_name_sign(scene)
+    apply_dorm15_east_visible(scene)
+    apply_testing_nw_2027(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
