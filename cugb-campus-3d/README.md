@@ -73,3 +73,5 @@ blender -b model/cugb-xueyuan.blend --python render_buildings.py -- \
   --all --samples 13 --out preview/all-buildings
 python make_all_building_sheets.py
 ```
+
+- 2027-01-01 下午第十三批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-M.md)（科研楼东返、东小场、学10北墙、图书馆及西看台）。

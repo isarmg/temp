@@ -126,5 +126,9 @@ def check_east_small_field(scene,data):
         p,_,_,_=tree.ray_cast(pos(x,y,1.),Vector((0,0,-1)),2.)
         assert p is not None and abs(p.z-Z)<.001
         probes+=1
+    if bpy.data.collections.get("东操场西侧 · 小场线门影像再配准"):
+        from refine_east_small_field_registration import check_east_small_field_registration
+        assert all(o.hide_render and o.hide_viewport for o in c.objects)
+        return {"historical_archived_meshes":len(c.objects),"historical_extent_probes":site(data),"existing_surface_probes":probes,**check_east_small_field_registration(scene,data)}
     return {"marked_field_m2":round(W*L,2),"actual_curved_penalty_lines":2,"white_goal_frames":2,
             "editable_meshes":len(c.objects),"clear_samples":site(data),"existing_surface_probes":probes}

@@ -173,6 +173,11 @@ from refine_b038_northeast_red import check_b038_northeast_red
 from refine_testing_west_return_runs import check_testing_west_return_runs
 from refine_dorm15_east_more081 import check as check_dorm15_east_more081
 from refine_library_east_planters import check as check_library_east_planters
+from refine_research_east_northern import check_research_east_northern
+from refine_east_small_field_registration import check_east_small_field_registration
+from refine_library_east_paving import check as check_library_east_paving
+from refine_grandstand_north_front_cages import check as check_grandstand_north_front_cages
+from refine_dorm10_north_blank114 import check as check_dorm10_north_blank114
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
@@ -536,9 +541,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B008_west_wing_return"]=check_teach3_west_wing_return(exterior,active_layers)
     readback["B008_math_canopy"]=check_teach3_math_canopy(exterior,active_layers)
     readback["B007_west"]=check_teach1_west(exterior,active_layers)
-    readback["B010_east_upper"]=check_research_east_upper(exterior,active_layers)
+    readback["B010_east_northern"]=check_research_east_northern(exterior,active_layers,check_old=True)
+    readback["B010_east_upper"]=readback["B010_east_northern"]["historical_rollback_checks"]["historical_south_east"]
     readback["B010_north_street"]=check_research_north_street(exterior,active_layers)
-    readback["B010_west_street"]=check_research_west_street(exterior,active_layers)
+    readback["B010_west_street"]=readback["B010_east_northern"]["historical_rollback_checks"]["historical_west"]
     readback["B021_east"]=check_dorm17_east(exterior,active_layers)
     readback["B016_wings"]=check_library_west(exterior)
     readback["B016_east"]=check_library_east(exterior)
@@ -639,6 +645,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B025_west_return_runs"]=check_testing_west_return_runs(exterior,active_layers)
     readback["B026_east_more081"]=check_dorm15_east_more081(exterior)
     readback["B016_east_planters"]=check_library_east_planters(exterior)
+    readback["B016_east_paving"]=check_library_east_paving(exterior)
     readback["B105_roof_projections"]=check_teach14_roof_projections(exterior)
     readback["B006_south_lower_2027"]=check_teach5_south_lower_2027(exterior,active_layers)
     readback["B026_north_outer081"]=check_dorm15_north_outer081(exterior)
@@ -755,6 +762,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B026_B028_rooftops"]=check_dorm1516_rooftop_covers(exterior)
     readback["B095_north_stair"]=check_grandstand_north_stair(exterior,active_layers)
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
+    readback["B095_north_front_cages"]=check_grandstand_north_front_cages(exterior,active_layers)
+    readback["B015_north_blank114"]=check_dorm10_north_blank114(exterior)
     readback["B095_central_booth"]=check_grandstand_central_booth(exterior,active_layers)
     readback["B095_north_wall"]=check_grandstand_north_wall(exterior,active_layers)
     readback["B095_west_shell"]=check_grandstand_west_shell(exterior,active_layers)
@@ -1014,6 +1023,11 @@ with gzip.open(a.layers,"rt") as f:
     check_teach5_south_lower_2027(exterior,layers)
     check_dorm15_north_outer081(exterior)
     check_senyuan_south_curb(exterior)
+    check_research_east_northern(exterior,layers,check_old=True)
+    check_east_small_field(exterior,layers)
+    check_library_east_paving(exterior)
+    check_grandstand_north_front_cages(exterior,layers)
+    check_dorm10_north_blank114(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
