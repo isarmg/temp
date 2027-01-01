@@ -183,6 +183,11 @@ from refine_yifu_west_cap_2027 import check_yifu_west_cap_2027
 from refine_lecture_east_return import check as check_lecture_east_return
 from refine_dorm15_east_entry_walk083 import check as check_dorm15_east_entry_walk083
 from refine_grandstand_center_entry import check as check_grandstand_center_entry
+from refine_conference_roof_fields import check as check_conference_roof_fields
+from refine_b007_ne_wing import check_b007_ne_wing
+from refine_teach10_roof_edge_2027 import check_teach10_roof_edge_2027
+from refine_xinshengdai_geologist import check as check_xinshengdai_geologist
+from refine_dorm10_northwest_apron107 import check as check_dorm10_northwest_apron107
 from refine_teach14_roof_projections import check as check_teach14_roof_projections
 from refine_b038_north_rebuild import check_b038_north_rebuild
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
@@ -770,6 +775,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
     readback["B095_north_front_cages"]=check_grandstand_north_front_cages(exterior,active_layers)
     readback["B095_center_entry"]=check_grandstand_center_entry(exterior,active_layers)
+    readback["B023_roof_fields"]=check_conference_roof_fields(exterior)
+    readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
+    readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
+    readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
+    readback["B015_northwest_apron107"]=check_dorm10_northwest_apron107(exterior)
     readback["B015_north_blank114"]=check_dorm10_north_blank114(exterior)
     readback["B017_west_cap_2027"]=check_yifu_west_cap_2027(exterior,active_layers)
     readback["B020_east_return"]=check_lecture_east_return(exterior)
@@ -1042,6 +1052,11 @@ with gzip.open(a.layers,"rt") as f:
     check_lecture_east_return(exterior)
     check_dorm15_east_entry_walk083(exterior)
     check_grandstand_center_entry(exterior,layers)
+    check_conference_roof_fields(exterior)
+    check_b007_ne_wing(exterior,layers)
+    check_teach10_roof_edge_2027(exterior,layers)
+    check_xinshengdai_geologist(exterior)
+    check_dorm10_northwest_apron107(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

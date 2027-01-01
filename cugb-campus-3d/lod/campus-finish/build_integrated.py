@@ -341,6 +341,11 @@ from refine_yifu_west_cap_2027 import apply_yifu_west_cap_2027
 from refine_lecture_east_return import apply as apply_lecture_east_return
 from refine_dorm15_east_entry_walk083 import apply as apply_dorm15_east_entry_walk083
 from refine_grandstand_center_entry import apply as apply_grandstand_center_entry
+from refine_conference_roof_fields import apply as apply_conference_roof_fields
+from refine_b007_ne_wing import apply_b007_ne_wing
+from refine_teach10_roof_edge_2027 import apply_teach10_roof_edge_2027
+from refine_xinshengdai_geologist import apply as apply_xinshengdai_geologist
+from refine_dorm10_northwest_apron107 import apply as apply_dorm10_northwest_apron107
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
@@ -1206,6 +1211,11 @@ def main(a):
     apply_lecture_east_return(scene)
     apply_dorm15_east_entry_walk083(scene)
     apply_grandstand_center_entry(scene,parent,data)
+    apply_conference_roof_fields(scene)
+    apply_b007_ne_wing(scene,parent,data)
+    apply_teach10_roof_edge_2027(scene,data)
+    apply_xinshengdai_geologist(scene)
+    apply_dorm10_northwest_apron107(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
