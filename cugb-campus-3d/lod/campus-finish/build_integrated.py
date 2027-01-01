@@ -377,6 +377,10 @@ from refine_b013_west_roof_blocks import apply as apply_b013_west_roof_blocks
 from refine_dorm10_north_stonebelt2025 import apply as apply_dorm10_north_stonebelt2025
 from refine_teach3_side_entry_relocate_2027 import apply_teach3_side_entry_relocate_2027
 from refine_teach4_north_road_surface import apply as apply_teach4_north_road_surface
+from refine_b010_roof_forms import apply as apply_b010_roof_forms
+from refine_dorm14_north_mid096 import apply as apply_dorm14_north_mid096
+from refine_yifu_south_garden_path_2027 import apply_yifu_south_garden_path_2027
+from refine_teach13_north_forecourt import apply as apply_teach13_north_forecourt
 from refine_b012_south_court_paving import apply_b012_south_court_paving
 from refine_dorm9_west_mouth_stone_balls115 import apply as apply_dorm9_west_mouth_stone_balls115
 from refine_yaolan_north_branch_widen_2027 import apply_yaolan_north_branch_widen_2027
@@ -1284,6 +1288,10 @@ def main(a):
     apply_dorm10_north_stonebelt2025(scene)
     apply_b013_west_roof_blocks(scene)
     apply_teach4_north_road_surface(scene)
+    apply_b010_roof_forms(scene)
+    apply_dorm14_north_mid096(scene)
+    apply_yifu_south_garden_path_2027(scene,data)
+    apply_teach13_north_forecourt(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
