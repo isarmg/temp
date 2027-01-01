@@ -317,6 +317,11 @@ from refine_east_gate_lawn_overlap import apply_east_gate_lawn_overlap
 from refine_b064_east_low_trees import apply_b064_east_low_trees
 from refine_dorm9_se_lower2025 import apply as apply_dorm9_se_lower2025
 from refine_xinshengdai_fossilwood import apply as apply_xinshengdai_fossilwood
+from refine_teach3_roof_end_bars import apply as apply_teach3_roof_end_bars
+from refine_east_pair_drying_racks import apply_east_pair_drying_racks
+from refine_b021_court_core import apply_b021_court_core
+from refine_xinshengdai_east_rock import apply as apply_xinshengdai_east_rock
+from refine_dorm14_south_louver_boxes114 import apply as apply_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
@@ -1146,6 +1151,11 @@ def main(a):
     apply_b064_east_low_trees(scene,parent,data)
     apply_dorm9_se_lower2025(scene)
     apply_xinshengdai_fossilwood(scene)
+    apply_teach3_roof_end_bars(scene)
+    apply_east_pair_drying_racks(scene,parent)
+    apply_b021_court_core(scene,parent,data)
+    apply_dorm14_south_louver_boxes114(scene)
+    apply_xinshengdai_east_rock(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

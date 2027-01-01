@@ -159,6 +159,11 @@ from refine_east_gate_lawn_overlap import check_east_gate_lawn_overlap
 from refine_b064_east_low_trees import check_b064_east_low_trees
 from refine_dorm9_se_lower2025 import check as check_dorm9_se_lower2025
 from refine_xinshengdai_fossilwood import check as check_xinshengdai_fossilwood
+from refine_teach3_roof_end_bars import check as check_teach3_roof_end_bars
+from refine_east_pair_drying_racks import check_east_pair_drying_racks
+from refine_b021_court_core import check_b021_court_core
+from refine_xinshengdai_east_rock import check as check_xinshengdai_east_rock
+from refine_dorm14_south_louver_boxes114 import check as check_dorm14_south_louver_boxes114
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
@@ -601,6 +606,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B064_east_low_trees"]=check_b064_east_low_trees(exterior,active_layers)
     readback["B024_east_se_lower2025"]=check_dorm9_se_lower2025(exterior)
     readback["xinshengdai_fossilwood"]=check_xinshengdai_fossilwood(exterior)
+    readback["B008_roof_end_bars"]=check_teach3_roof_end_bars(exterior)
+    readback["east_pair_drying_racks"]=check_east_pair_drying_racks(exterior)
+    readback["B021_court_core"]=check_b021_court_core(exterior,active_layers)
+    readback["B014_south_louver_boxes114"]=check_dorm14_south_louver_boxes114(exterior)
+    readback["xinshengdai_east_rock"]=check_xinshengdai_east_rock(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -954,6 +964,11 @@ with gzip.open(a.layers,"rt") as f:
     check_b064_east_low_trees(exterior,layers)
     check_dorm9_se_lower2025(exterior)
     check_xinshengdai_fossilwood(exterior)
+    check_teach3_roof_end_bars(exterior)
+    check_east_pair_drying_racks(exterior)
+    check_b021_court_core(exterior,layers)
+    check_dorm14_south_louver_boxes114(exterior)
+    check_xinshengdai_east_rock(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
