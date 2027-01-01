@@ -53,7 +53,13 @@ def apply(scene):
 def check(scene):
  root=next(o for o in scene.objects if o.get("档案编号")=="B023" and o.get("地图ID")=="w299166909")
  c=bpy.data.collections[GROUP];old=scene.objects[ROOF];assert signature(old)==c["原屋面签名"] and c["新增前真实支承"]==98
- assert len(root.children_recursive)==c["旧根对象数"]+2
+ later=bpy.data.collections.get("B023 · 南楼低厅浅条带与中央深色屋面")
+ later_count=0
+ if later:
+  assert {o.name for o in later.objects}=={"B023 南楼 · 浅灰屋面覆盖","B023 南楼 · 可编辑纵向条带","B023 南楼 · 中部深色矩形"}
+  assert all(o.parent==root for o in later.objects)
+  later_count=3
+ assert len(root.children_recursive)==c["旧根对象数"]+2+later_count
  prior=json.loads(c["旧网格签名"]);assert prior and all(signature(scene.objects[n])==h for n,h in prior.items())
  by={o.name:o for o in c.objects};assert set(by)=={name for name,_,_ in FIELDS}
  tree=roof_tree(old);dg=bpy.context.evaluated_depsgraph_get();n=0

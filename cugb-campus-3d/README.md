@@ -79,3 +79,5 @@ python make_all_building_sheets.py
 - 2027-01-01 下午第十四批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-N.md)（海业楼两层体量、逸夫楼西端、学15入户铺装、阶梯教室和西看台）。
 
 - 2027-01-01 下午第十五批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-O.md)（新增地质工作者石像、学10前坪、教1东凸翼、南翼楼及会议中心屋面）。
+
+- 2027-01-01 下午第十六批：[实景校正记录](lod/campus-finish/CAMPUS-REFINEMENT-2027-01-01-PM-P.md)（学17屋面、保留B100长屋、学16绿篱、图书馆西北铺地、会议中心南厅屋面）。

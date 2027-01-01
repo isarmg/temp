@@ -346,6 +346,11 @@ from refine_b007_ne_wing import apply_b007_ne_wing
 from refine_teach10_roof_edge_2027 import apply_teach10_roof_edge_2027
 from refine_xinshengdai_geologist import apply as apply_xinshengdai_geologist
 from refine_dorm10_northwest_apron107 import apply as apply_dorm10_northwest_apron107
+from refine_conference_south_roof_cover import apply as apply_conference_south_roof_cover
+from refine_b021_south_roof_fields import apply_b021_south_roof_fields
+from refine_b100_gable_2027 import apply_b100_gable_2027
+from refine_dorm16_east_hedges2023 import apply as apply_dorm16_east_hedges2023
+from refine_library_west_paving import apply as apply_library_west_paving
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
@@ -1216,6 +1221,11 @@ def main(a):
     apply_teach10_roof_edge_2027(scene,data)
     apply_xinshengdai_geologist(scene)
     apply_dorm10_northwest_apron107(scene)
+    apply_conference_south_roof_cover(scene)
+    apply_b021_south_roof_fields(scene,parent,data)
+    apply_b100_gable_2027(scene,data)
+    apply_dorm16_east_hedges2023(scene)
+    apply_library_west_paving(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
