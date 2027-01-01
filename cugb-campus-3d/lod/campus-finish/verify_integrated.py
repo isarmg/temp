@@ -189,7 +189,7 @@ from refine_teach10_roof_edge_2027 import check_teach10_roof_edge_2027
 from refine_xinshengdai_geologist import check as check_xinshengdai_geologist
 from refine_dorm10_northwest_apron107 import check as check_dorm10_northwest_apron107
 from refine_conference_south_roof_cover import check as check_conference_south_roof_cover
-from refine_b021_south_roof_fields import check_b021_south_roof_fields
+from refine_b021_north_roof import check_b021_north_roof
 from refine_b100_gable_2027 import check_b100_gable_2027
 from refine_dorm16_east_hedges2023 import check as check_dorm16_east_hedges2023
 from refine_library_west_paving import check as check_library_west_paving
@@ -261,6 +261,9 @@ from refine_teach11_south_entry_walk_2027 import check_teach11_south_entry_walk_
 from refine_teach3_west_walk import check as check_teach3_west_walk
 from refine_b105_roof_fields_2027 import check as check_b105_roof_fields_2027
 from refine_dorm14_rear_ac2025 import check as check_dorm14_rear_ac2025
+from refine_teach2_parking_north_2027 import check_teach2_parking_north_2027
+from refine_dorm10_se_south_foot113 import check as check_dorm10_se_south_foot113
+from refine_teach3_south_lawn import check as check_teach3_south_lawn
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -716,7 +719,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["xinshengdai_fossilwood"]=check_xinshengdai_fossilwood(exterior)
     readback["B008_roof_end_bars"]=check_teach3_roof_end_bars(exterior)
     readback["east_pair_drying_racks"]=check_east_pair_drying_racks(exterior)
-    readback["B021_south_roof_fields"]=check_b021_south_roof_fields(exterior,active_layers,check_old=True)
+    readback["B021_north_roof_fields"]=check_b021_north_roof(exterior,active_layers,check_old=True)
+    readback["B021_south_roof_fields"]=readback["B021_north_roof_fields"]["old_south_and_court_check"]
     readback["B021_court_core"]=readback["B021_south_roof_fields"]["old_courtyard_check"]
     readback["B014_south_louver_boxes114"]=check_dorm14_south_louver_boxes114(exterior)
     readback["xinshengdai_east_rock"]=check_xinshengdai_east_rock(exterior)
@@ -921,6 +925,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach3_west_walk"]=check_teach3_west_walk(exterior)
     readback["B105_roof_fields_2027"]=check_b105_roof_fields_2027(exterior)
     readback["B014_rear_ac2025"]=check_dorm14_rear_ac2025(exterior)
+    readback["teach2_parking_north_2027"]=check_teach2_parking_north_2027(exterior,active_layers)
+    readback["B015_se_south_foot113"]=check_dorm10_se_south_foot113(exterior)
+    readback["teach3_south_lawn"]=check_teach3_south_lawn(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1174,7 +1181,7 @@ with gzip.open(a.layers,"rt") as f:
     check_xinshengdai_fossilwood(exterior)
     check_teach3_roof_end_bars(exterior)
     check_east_pair_drying_racks(exterior)
-    check_b021_south_roof_fields(exterior,layers,check_old=True)
+    check_b021_north_roof(exterior,layers,check_old=True)
     check_dorm14_south_louver_boxes114(exterior)
     check_xinshengdai_east_rock(exterior)
     check_teach2_roof_fields(exterior)
@@ -1273,6 +1280,9 @@ with gzip.open(a.layers,"rt") as f:
     check_teach3_west_walk(exterior)
     check_b105_roof_fields_2027(exterior)
     check_dorm14_rear_ac2025(exterior)
+    check_teach2_parking_north_2027(exterior,layers)
+    check_dorm10_se_south_foot113(exterior)
+    check_teach3_south_lawn(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
