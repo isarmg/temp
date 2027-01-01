@@ -19,7 +19,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     # Preserve complete geometry and download verification as the model grows.
-    timeout-minutes: 75
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -62,15 +62,29 @@ jobs:
           tar -xf "$archive" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
 
-      - name: Build and reopen the complete Blender scene
+      - name: Validate Blender source and imports
+        working-directory: cugb-campus-3d/lod/campus-finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          blender -b -t 1 --python-exit-code 1 --python check_source_compatibility.py
+
+      - name: Build complete Blender scene
         working-directory: cugb-campus-3d/lod/campus-finish
         shell: bash
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/cugb-release"
           mkdir -p "$out"
-          blender -b -t 1 --python-exit-code 1 --python check_source_compatibility.py
           blender -b -t 4 --python-exit-code 1 --python build_integrated.py -- --out "$out"
+          test -s "$out/cugb-campus-integrated.blend"
+
+      - name: Independently reopen and verify complete Blender scene
+        working-directory: cugb-campus-3d/lod/campus-finish
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-release"
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python verify_integrated.py -- --rooms 21
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_research_roof.py
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python refine_generic_crowns.py -- verify
