@@ -139,6 +139,11 @@ from refine_dorm10_north_roof_block2025 import check as check_dorm10_north_roof_
 from refine_b038_northwest_belt import check_b038_northwest_belt
 from refine_testing_north_end_2027 import check_testing_north_end_2027
 from refine_summer_notice106 import check as check_summer_notice106
+from refine_b065_roof_transition import check as check_b065_roof_transition
+from refine_b007_north_top import check_b007_north_top
+from refine_east_football_practice_wall import check_east_football_practice_wall
+from refine_dorm14_rear_awnings104 import check as check_dorm14_rear_awnings104
+from refine_summer_west_foliage_clear import check as check_summer_west_foliage_clear
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
@@ -561,6 +566,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["b038_northwest_belt"]=check_b038_northwest_belt(exterior,active_layers)
     readback["testing_north_end_2027"]=check_testing_north_end_2027(exterior,active_layers)
     readback["summer_notice106"]=check_summer_notice106(exterior)
+    readback["B065_roof_transition"]=check_b065_roof_transition(exterior)
+    readback["B007_north_top"]=check_b007_north_top(exterior,active_layers)
+    readback["east_football_practice_wall"]=check_east_football_practice_wall(exterior,active_layers)
+    readback["B014_rear_awnings104"]=check_dorm14_rear_awnings104(exterior)
+    readback["summer_west_foliage_clear"]=check_summer_west_foliage_clear(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -894,6 +904,11 @@ with gzip.open(a.layers,"rt") as f:
     check_b038_northwest_belt(exterior,layers)
     check_testing_north_end_2027(exterior,layers)
     check_summer_notice106(exterior)
+    check_b065_roof_transition(exterior)
+    check_b007_north_top(exterior,layers)
+    check_east_football_practice_wall(exterior,layers)
+    check_dorm14_rear_awnings104(exterior)
+    check_summer_west_foliage_clear(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

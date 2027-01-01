@@ -179,9 +179,18 @@ def check(s):
         if ARCH not in o:continue
         arc=bpy.data.meshes[o[ARCH]];assert arc.use_fake_user
         k=o["未涉旧点数"];n=o["未涉旧面数"]
-        vs=[tuple(v.co)for v in o.data.vertices[:k]]
-        fs=[tuple(f.vertices)for f in o.data.polygons[:n]]
-        mi=[f.material_index for f in o.data.polygons[:n]]
+        # Later 2026 photo-backed clearance removes only actual roof-
+        # colliding artificial components. Preserve this historical exact
+        # audit against the complete pre-clearance mesh, not a weaker
+        # signature of a reconstructed approximation. The later checker
+        # separately verifies every retained point/face and zero overlap.
+        historical=o.data
+        if root.get("西端红瓦真实藤枝避让复核") and "瓦面避让前原网格" in o:
+            historical=bpy.data.meshes[o["瓦面避让前原网格"]]
+            assert historical.use_fake_user
+        vs=[tuple(v.co)for v in historical.vertices[:k]]
+        fs=[tuple(f.vertices)for f in historical.polygons[:n]]
+        mi=[f.material_index for f in historical.polygons[:n]]
         assert digest(vs,fs,mi)==o["未涉网格SHA256"]
         preserved+=k
     r=col.objects[P+COVER];b=BVHTree.FromObject(r,deps);count=0

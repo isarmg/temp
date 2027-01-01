@@ -1,0 +1,9 @@
+version_or_file	sha256	url
+49999-198502-431579	56093f923604a999bf894e230fd85d9187498f4116e22ab15aeeeb86049f5850	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198502/431579
+49999-198502-431580	91105c7fccc0e4e85a3faa0bab1cd35053899efcf5446092b0d092d70cc2946b	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198502/431580
+49999-198503-431579	24e8f5841fe48587928fe6889344e8b945d60077b12ac37544b834e24f47c156	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198503/431579
+49999-198503-431580	b094ca4d654c1246f7818566463ccfac8173b29be6d6835f9fbbd4cc8fa975ec	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/49999/19/198503/431580
+12718-198502-431579	18db098468363f5a9d0c9fbaec254dcfe97f5973c5a8ea951fa3407eb2102359	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198502/431579
+12718-198502-431580	3465a6a0fea19edb238c847ac977c3d40e03fa8cf22be69f29d07056904ef49a	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198502/431580
+12718-198503-431579	62839bf7cdef6af89889387ec3ab712f2573ddcc659a8fcab5d65c4175eee36e	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198503/431579
+12718-198503-431580	580961339b32bbf0f9053a9143c9440f20884605a15036c457e7a54e4da41efe	https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/12718/19/198503/431580
