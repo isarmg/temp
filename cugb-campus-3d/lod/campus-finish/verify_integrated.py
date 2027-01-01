@@ -250,6 +250,10 @@ from refine_teach2_south_forecourt_2027 import check_teach2_south_forecourt_2027
 from refine_yaolan_corner_sidewalk import check as check_yaolan_corner_sidewalk
 from refine_b096_gable_2027 import check_b096_gable_2027
 from refine_dorm9_southwest_lawn113 import check as check_dorm9_southwest_lawn113
+from refine_teach2_opposite_grove_2027 import check_teach2_opposite_grove_2027
+from refine_teach4_east_walk import check as check_teach4_east_walk
+from refine_b066_roof_forms import check as check_b066_roof_forms
+from refine_dorm9_south_walk113 import check as check_dorm9_south_walk113
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -898,6 +902,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yaolan_corner_sidewalk"]=check_yaolan_corner_sidewalk(exterior)
     readback["B096_gable_2027"]=check_b096_gable_2027(exterior,active_layers)
     readback["B024_southwest_lawn113"]=check_dorm9_southwest_lawn113(exterior)
+    readback["teach2_opposite_grove_2027"]=check_teach2_opposite_grove_2027(exterior,active_layers)
+    readback["teach4_east_walk"]=check_teach4_east_walk(exterior)
+    readback["B066_roof_forms"]=check_b066_roof_forms(exterior,active_layers,check_old=False)
+    readback["B024_south_walk113"]=check_dorm9_south_walk113(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1054,6 +1062,7 @@ with gzip.open(a.layers,"rt") as f:
     b038_south=b038_height["historical_rollback_checks"]["south"]
     b047_north=check_b047_north(exterior,layers)
     b066_west=check_b066_west(exterior,layers)
+    b066_south_return=check_b066_south_return(exterior)
     b066_north=check_b066_north_door(exterior)
     print("B066_SOUTH_QA",json.dumps(check_b066_south_facade(exterior),ensure_ascii=False))
     print("B066_EAST_QA",json.dumps(check_b066_east_facade(exterior),ensure_ascii=False))
@@ -1236,6 +1245,10 @@ with gzip.open(a.layers,"rt") as f:
     check_yaolan_corner_sidewalk(exterior)
     check_b096_gable_2027(exterior,layers)
     check_dorm9_southwest_lawn113(exterior)
+    check_teach2_opposite_grove_2027(exterior,layers)
+    check_teach4_east_walk(exterior)
+    check_b066_roof_forms(exterior,layers,check_old=False)
+    check_dorm9_south_walk113(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
