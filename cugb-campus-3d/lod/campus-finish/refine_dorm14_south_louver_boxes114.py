@@ -39,7 +39,7 @@ def parts(s):
         for a,b in ((x0,x0+.025),(x1-.025,x1)):
             slat.box(a,b,BACK+POST,FRONT-POST,z,z+.025)
     return frame,slat
-def piece_name(i,j):return f"学14南墙114白百叶 · {i:02d} · {("边框","横叶")[j]}"
+def piece_name(i,j):return f"学14南墙114白百叶 · {i:02d} · {('边框','横叶')[j]}"
 def apply(scene):
     original(scene);assert scene.objects[SLAB] and scene.objects[CURB] and not bpy.data.collections.get(GROUP)
     c=bpy.data.collections.new(GROUP);scene.collection.children.link(c)
