@@ -144,6 +144,11 @@ from refine_b007_north_top import check_b007_north_top
 from refine_east_football_practice_wall import check_east_football_practice_wall
 from refine_dorm14_rear_awnings104 import check as check_dorm14_rear_awnings104
 from refine_summer_west_foliage_clear import check as check_summer_west_foliage_clear
+from refine_b007_nw_wing import check_b007_nw_wing
+from refine_yifu_roof_fields import check as check_yifu_roof_fields
+from refine_dorm9_south_plaque113 import check as check_dorm9_south_plaque113
+from refine_east_field_tree_row import check_east_field_tree_row
+from refine_leiyuan_west_landing import check as check_leiyuan_west_landing
 from refine_miaoyuan_rill067 import check_miaoyuan_rill067
 from refine_dorm14_east_link import check as check_dorm14_east_link
 from refine_dorm10_south_green111 import check as check_dorm10_south_green111
@@ -571,6 +576,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["east_football_practice_wall"]=check_east_football_practice_wall(exterior,active_layers)
     readback["B014_rear_awnings104"]=check_dorm14_rear_awnings104(exterior)
     readback["summer_west_foliage_clear"]=check_summer_west_foliage_clear(exterior)
+    readback["B007_nw_wing"]=check_b007_nw_wing(exterior,active_layers)
+    readback["B017_roof_fields"]=check_yifu_roof_fields(exterior)
+    readback["B024_south_plaque113"]=check_dorm9_south_plaque113(exterior)
+    readback["east_field_tree_row"]=check_east_field_tree_row(exterior,active_layers)
+    readback["leiyuan_west_landing"]=check_leiyuan_west_landing(exterior)
     readback["conference_east_lawn107"]=check_conference_east_lawn107(exterior)
     readback["yaolan_sw_display"]=check_yaolan_sw_display(exterior)
     readback["westfield_north_flower"]=check_westfield_north_flower(exterior)
@@ -909,6 +919,11 @@ with gzip.open(a.layers,"rt") as f:
     check_east_football_practice_wall(exterior,layers)
     check_dorm14_rear_awnings104(exterior)
     check_summer_west_foliage_clear(exterior)
+    check_b007_nw_wing(exterior,layers)
+    check_yifu_roof_fields(exterior)
+    check_dorm9_south_plaque113(exterior)
+    check_east_field_tree_row(exterior,layers)
+    check_leiyuan_west_landing(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
