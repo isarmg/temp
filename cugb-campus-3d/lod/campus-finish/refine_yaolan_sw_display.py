@@ -209,7 +209,16 @@ def check(s):
             eo=old.evaluated_get(d)
             if not eo.data.polygons:continue
             other=BVHTree.FromPolygons([eo.matrix_world@v.co for v in eo.data.vertices],[tuple(p.vertices) for p in eo.data.polygons])
-            assert not bv[new.name].overlap(other),(new.name,old.name)
+            overlap=bv[new.name].overlap(other)
+            if overlap and new.name==GROUND and old.name in (
+                "学16北角花池087 · 北石池四边","学16北角花池087 · 两池深栽培面"):
+                # Only the later, exact 0.5mm planter-to-previous-grass
+                # supporting contact is physical and intended. Never exclude
+                # arbitrary planter entities or the previous screen structure.
+                from refine_dorm16_ne_planters087 import display_support_contact
+                assert display_support_contact(s,new,old),(new.name,old.name)
+            else:
+                assert not overlap,(new.name,old.name)
             candidate_pairs+=1
     return dict(editable_closed_meshes=len(NAMES),single_support=1,real_pickets=len(ps),real_open_gap_probes=gaps,physical_probes=rays,independent_view_rays=view_rays,nearby_old_bvh_pairs=candidate_pairs,unknown_display_content_omitted=True,old_road_and_building_untouched=True,material_reuse=True)
 
