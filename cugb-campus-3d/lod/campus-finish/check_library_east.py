@@ -98,8 +98,26 @@ def check_library_east(scene):
         for i,d in enumerate((.73,1.205,1.525,1.845)):
             _,z=ray(d,DOOR+s,1.1,down,"门槛平台" if not i else "三级踏步")
             assert abs(z-(.42-.12*i))<.001
-        hit,p,_,_,ob,_=scene.ray_cast(dg,world(2.16,DOOR+s,.4),down,distance=1.0)
-        assert hit and ob.name=="OSM 校园地表" and abs(p.z+.02)<.003,(ob,p)
+        start=world(2.16,DOOR+s,.4)
+        hit,p,_,_,ob,_=scene.ray_cast(dg,start,down,distance=1.0)
+        # The later documented east paving intentionally covers these exact
+        # three bottom-step approach samples. Preserve the old underlying
+        # ground check and prove the new physical surface, not a generic hit.
+        from refine_library_east_paving import COL as PAVING_COL, NAME as PAVING_NAME, FLAT
+        pavement=bpy.data.collections.get(PAVING_COL)
+        if pavement is not None and hit and ob.name==PAVING_NAME:
+            assert ob in pavement.objects[:] and len(pavement.objects)==1
+            assert abs(p.z-FLAT)<.003,(ob,p)
+            terrain=scene.objects["OSM 校园地表"]
+            inverse=terrain.matrix_world.inverted()
+            ok,q,_,_=terrain.ray_cast(inverse@start,inverse.to_3x3()@down,distance=1.0)
+            assert ok and abs((terrain.matrix_world@q).z+.02)<.003,(terrain.name,q)
+            # Raw source terrain is still exactly the mesh signed by the
+            # incremental pavement verifier; its physical QA runs elsewhere.
+            from refine_library_east_planters import sig
+            assert json.loads(pavement["旧网格"])["OSM 校园地表"]==sig(terrain)
+        else:
+            assert hit and ob.name=="OSM 校园地表" and abs(p.z+.02)<.003,(ob,p)
     for label in ("门槛平台","三级踏步","侧门石栏","转角石脚","褐石基座分板"):
         o=scene.objects[PREFIX+label]
         assert min((o.matrix_world @ p.co).z for p in o.data.vertices)<-.024
