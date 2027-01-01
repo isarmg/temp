@@ -100,6 +100,25 @@ def check_dorm_east(scene):
                     else:
                         assert not o.hide_render and not o.hide_viewport and o.visible_get()
                 allowed.update(shell)
+            # Fourth batch: confirmed permanent roof projection geometry has
+            # deliberately been parented to B015 while the original roof and
+            # dormant generic meshes stay in their original sets. Admit ONLY
+            # its three exact tagged meshes; do not weaken the legacy check.
+            from refine_dorm10_north_roof_block2025 import GROUP as ROOF_BLOCK_COL, TAG as ROOF_BLOCK_TAG, check as check_roof_block
+            roof_block = bpy.data.collections.get(ROOF_BLOCK_COL)
+            if roof_block is not None:
+                parts = set(roof_block.objects)
+                assert len(parts) == 3 and parts == set(roof_block.all_objects)
+                assert allowed.isdisjoint(parts)
+                assert {o.get(ROOF_BLOCK_TAG) for o in parts} == {1,2,3}
+                assert all(o.type == "MESH" and o.parent == parent
+                           and scene.objects.get(o.name) == o and o.data.vertices and o.data.polygons
+                           and not o.hide_render and not o.hide_viewport and o.visible_get()
+                           and not o.animation_data and not o.library and not o.data.library
+                           and not o.get("地图ID") and not o.get("档案编号") for o in parts)
+                report = check_roof_block(scene)
+                assert report["new_meshes"] == 3 and report["confirmed_roof_projection_count"] == 1
+                allowed.update(parts)
         hidden=[o for o in parent.children_recursive if o not in allowed and o.type=="MESH"]
         assert hidden and all(o.hide_render and o.hide_viewport for o in hidden)
         rows=Counter(round((obj.matrix_world@p.center).z,3)

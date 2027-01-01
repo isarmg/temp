@@ -292,6 +292,11 @@ from refine_dorm9_ne_lower084 import apply as apply_dorm9_ne_lower084
 from refine_b038_west_corner import apply_b038_west_corner
 from refine_teach5_north_return_2027 import apply_teach5_north_return_2027
 from refine_b036_southeast_arc import apply as apply_b036_southeast_arc
+from refine_teach13_roof_fields import apply as apply_teach13_roof_fields
+from refine_dorm10_north_roof_block2025 import apply as apply_dorm10_north_roof_block2025
+from refine_b038_northwest_belt import apply_b038_northwest_belt
+from refine_testing_north_end_2027 import apply_testing_north_end_2027
+from refine_summer_notice106 import apply as apply_summer_notice106
 from refine_miaoyuan_rill067 import apply_miaoyuan_rill067
 from refine_dorm14_east_link import apply as apply_dorm14_east_link
 from refine_dorm10_south_green111 import apply as apply_dorm10_south_green111
@@ -1096,6 +1101,11 @@ def main(a):
     apply_b038_west_corner(scene,parent,data)
     apply_teach5_north_return_2027(scene,data)
     apply_b036_southeast_arc(scene)
+    apply_teach13_roof_fields(scene)
+    apply_dorm10_north_roof_block2025(scene)
+    apply_b038_northwest_belt(scene,parent,data)
+    apply_testing_north_end_2027(scene,data)
+    apply_summer_notice106(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
