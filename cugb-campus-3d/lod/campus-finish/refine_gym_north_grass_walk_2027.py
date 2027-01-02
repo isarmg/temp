@@ -151,7 +151,25 @@ def apply(s):
  return check(s)
 def check(s):
  c=bpy.data.collections[COL];assert c['实景']==SOURCE and len(c.objects)==4
- for n,v in json.loads(c['原签名']).items():assert sig(s.objects[n])==v,n
+ # The later, photographed southeast stair replaces a known schematic
+ # set of 21 visible objects and masks only two lower window components.
+ # Keep the original north-grass signature checks strict: first certify
+ # the exact active correction, restore only its historical state for the
+ # stored signatures, and restore the current scene in all cases.
+ old=json.loads(c['原签名'])
+ from refine_gym_southeast_stair_maker import GROUP as se_group, LEGACY as se_legacy, WINDOWS as se_windows, check as check_se, set_active as set_se_active
+ if s.collection.children.get(se_group):
+  assert all(n in old for n in se_legacy+se_windows)
+  check_se(s)
+  set_se_active(s,False)
+  try:
+   for n,v in old.items():assert sig(s.objects[n])==v,n
+  finally:
+   set_se_active(s,True)
+ else:
+  for n,v in old.items():assert sig(s.objects[n])==v,n
+ # Every old north geometry, clearance and physical ray below is run in
+ # the actual current scene, never in the temporarily restored state.
  pp,gp,wall,lo,hi=geometry(s);d=bpy.context.evaluated_depsgraph_get();p=c.objects[PATH];g=c.objects[GRASS]
  assert p.data.materials[0]==s.objects[OLD].data.materials[0]
  vols={}

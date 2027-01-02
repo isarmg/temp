@@ -8,11 +8,11 @@ GLASS='B031入口实景 · 连续玻璃续片';METAL='B031入口实景 · 铝框
 SRC='校医院2021近照172666与校方102/b，砖翼至南玻璃折返下连续透明雨罩、绿底白院名；原窄罩保留，不补照片遮挡的门洞。'
 def p(u,d,z):return A+V*u+N*d+Z*z
 def local(v):return (float((v-A).dot(V)),float((v-A).dot(N)),v.z)
-def signature(o):
+def signature(o,exclude=()):
  if o.type=='MESH':d=([tuple(v.co)for v in o.data.vertices],[(tuple(p.vertices),p.material_index)for p in o.data.polygons]);m=tuple(x.name for x in o.data.materials)
  elif o.type=='FONT':d=(o.data.body,o.data.font.name,o.data.size,o.data.extrude);m=tuple(x.name for x in o.data.materials)
  else:d=();m=()
- return hashlib.sha256(repr((d,m,tuple(tuple(r)for r in o.matrix_world),o.parent.name if o.parent else None,o.hide_render,o.hide_viewport,tuple((x.name,x.type,x.show_render,x.show_viewport)for x in o.modifiers))).encode()).hexdigest()
+ return hashlib.sha256(repr((d,m,tuple(tuple(r)for r in o.matrix_world),o.parent.name if o.parent else None,o.hide_render,o.hide_viewport,tuple((x.name,x.type,x.show_render,x.show_viewport)for x in o.modifiers if x.name not in exclude))).encode()).hexdigest()
 def anchors(s):return tuple(sorted({o.name for n in (SCOPE,NORTH,ROOF)for o in bpy.data.collections[n].all_objects}))
 def ref(s):
  old=s.objects[OLD];o,=[o for o in s.objects if o.get('档案编号')=='B031'and o.get('地图ID')=='w436059505'];assert old.parent==o
@@ -64,7 +64,12 @@ def apply(s):
  font=next(x.data.font for x in bpy.data.collections[SCOPE].all_objects if x.type=='FONT');assert font.packed_file;f=bpy.data.curves.new(TEXT,'FONT');f.body=BODY;f.font=font;f.size=.29;f.align_x='CENTER';f.align_y='CENTER';f.extrude=.0015;ob=bpy.data.objects.new(TEXT,f);c.objects.link(ob);pose=Matrix((V,Z,N)).transposed().to_4x4();pose.translation=p((left+right)/2,d1+.054,2.393);ob.matrix_world=pose;ob.parent=o;ob.matrix_parent_inverse=o.matrix_world.inverted();f.materials.append(material('B031入口 · 暖白院名',(.91,.93,.88),.74));bpy.context.view_layer.update();xx=[v[0]for v in ob.bound_box];yy=[v[1]for v in ob.bound_box];ob.scale.x=min(1,(right-left-.15)/(max(xx)-min(xx)));ob.scale.y=min(1,.25/(max(yy)-min(yy)));ob['依据']=SRC+' 原子集字库不含括号和英文，本版不冒称原字形。';c['原签名JSON']=json.dumps(old,sort_keys=True,ensure_ascii=False);c['原控制JSON']=json.dumps(controls,ensure_ascii=False);c['原无罩射线']=n;bpy.context.view_layer.update();return check(s)
 def check(s):
  o,b=ref(s);c=bpy.data.collections[COL];ks=anchors(s);old=json.loads(c['原签名JSON']);assert set(ks)==set(old)
- for n in ks:assert signature(s.objects[n])==old[n],n
+ # A later evidence-bound south window module installs six exact, independently
+ # authenticated reversible modifiers. Preserve the complete old signature
+ # for all other mesh data and modifier fields; live canopy rays stay unchanged.
+ from b031_south_upper_reveals import authenticated_modifiers
+ excluded=authenticated_modifiers(s)
+ for n in ks:assert signature(s.objects[n],excluded.get(n,()))==old[n],n
  assert len(c.objects)==4 and all(q.parent==o for q in c.objects);u0,u1,d0,d1,z0,z1,ax=plan(b)
  for name in (GLASS,METAL,SIGN):
   q=c.objects[name];bm=bmesh.new();bm.from_mesh(q.data);assert all(e.is_manifold for e in bm.edges)and bm.calc_volume(signed=True)>0,name;bm.free()

@@ -321,6 +321,9 @@ from refine_staff_library_platform095 import check as check_staff_library_platfo
 from refine_yifu_east_cap_2027 import check_yifu_east_cap_2027
 from refine_teaching_lane_east_extension2027 import check as check_teaching_lane_east_extension2027
 from b036_nw_corner_louvers import check as check_b036_nw_corner_louvers
+from b031_south_upper_reveals import check as check_b031_south_upper_reveals
+from refine_gym_southeast_stair_maker import check as check_gym_southeast_stair_maker
+from refine_teach13_east_upper_2027 import check_teach13_east_upper_2027
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -1043,6 +1046,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yifu_east_cap_2027"]=check_yifu_east_cap_2027(exterior,active_layers)
     readback["teaching_lane_east_extension2027"]=check_teaching_lane_east_extension2027(exterior)
     readback["b036_nw_corner_louvers"]=check_b036_nw_corner_louvers(exterior,active_layers)
+    readback["b031_south_upper_reveals"]=check_b031_south_upper_reveals(exterior,full_layers)
+    readback["gym_southeast_stair_maker"]=check_gym_southeast_stair_maker(exterior)
+    readback["teach13_east_upper_2027"]=check_teach13_east_upper_2027(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1168,8 +1174,37 @@ for code,map_id in teaching_ids.items():
     assert all(o.type=="MESH" and len(o.data.polygons)>0 and not o.get("档案编号")
                and not o.get("地图ID") and o.hide_render==bool(is_replaced_b008_plate(o))
                for o in detail)
+    # Four independently verified B011 additive collections use exact owner,
+    # member counts and per-value marker histograms from their native meshes.
+    # None belongs to the original 54/42 bucket or historical hidden facade.
+    # Marker-bearing outsiders, wrong values and excess members still fail.
+    east_upper=set()
+    if code=="B011":
+        from refine_teach13_east_upper_2027 import COL as EAST_UPPER_COL, MARK as EAST_UPPER_MARK
+        from refine_teach13_east_soffit import COL as SOFFIT_COL, MARK as SOFFIT_MARK
+        from refine_teach13_sw_openings import COL as SW_COL, MARK as SW_MARK
+        from refine_teach13_west_upper import SCOPE as WEST_UPPER_COL, MARK as WEST_UPPER_MARK
+        for name,marker,counts,affiliation in (
+            (EAST_UPPER_COL,EAST_UPPER_MARK,{True:80},None),
+            (SOFFIT_COL,SOFFIT_MARK,{True:4},None),
+            (SW_COL,SW_MARK,{"西":13,"南":4},"档案归属"),
+            (WEST_UPPER_COL,WEST_UPPER_MARK,{4:2,5:4,6:4,7:4,8:4},"立面归属"),
+        ):
+            col=bpy.data.collections.get(name)
+            if col is None:continue  # independent entrypoints require present groups in current releases
+            assert col in exterior.collection.children_recursive and not list(col.children),name
+            members=set(col.objects)
+            assert len(members)==sum(counts.values()) and members.isdisjoint(detail) and members.isdisjoint(west_objs) and members.isdisjoint(east_upper),name
+            assert {k:sum(o.get(marker)==k for o in members) for k in counts}==counts,name
+            assert all(o.parent==root and o.type=="MESH" and (affiliation is None or o.get(affiliation)==code)
+                       and exterior.objects.get(o.name)==o and set(o.users_collection)=={col}
+                       and not o.hide_render and not o.hide_viewport and not o.hide_get()
+                       and not o.get("档案编号") and not o.get("地图ID") and not o.library
+                       and not o.data.library and not o.animation_data
+                       and len(o.data.vertices)>0 and len(o.data.polygons)>0 for o in members),name
+            east_upper.update(members)
     assert all(o.hide_render and o.hide_viewport for o in root.children
-               if o.type=="MESH" and o not in detail and o not in west_objs
+               if o.type=="MESH" and o not in detail and o not in west_objs and o not in east_upper
                and not (code=="B008" and o.name in bpy.data.collections["B008 · 教3楼东翼与北端转角"].all_objects)
                and not (code=="B008" and (o.get(TEACH3_WEST_MARK) or o.get(TEACH3_WEST_RETURN_MARK) or o.get(TEACH3_MATH_CANOPY_MARK)))
                and not (code=="B011" and (o.get(NORTH_SIGN_MARK) or o.get(EAST_GALLERY_MARK) or o.get(SOUTH_TEACH13_MARK))))
@@ -1456,6 +1491,8 @@ with gzip.open(a.layers,"rt") as f:
     check_yifu_east_cap_2027(exterior,layers)
     check_teaching_lane_east_extension2027(exterior)
     check_b036_nw_corner_louvers(exterior,layers)
+    check_gym_southeast_stair_maker(exterior)
+    check_teach13_east_upper_2027(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
@@ -1494,6 +1531,7 @@ with gzip.open(a.layers,"rt") as f:
         testing_east=check_teach11_southeast(exterior,full_data,layers)
         priority_dorms=check_priority_dorms(exterior,layers,full_data)
         health=check_health_center(exterior,layers,full_data)
+        check_b031_south_upper_reveals(exterior,full_data)
     hospital_alias,=[o for o in exterior.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
     assert hospital_alias["地图名称"]=="未确认楼名" and hospital_alias["原底图标签"]=="中国地质大学校医院"
     for title,eye,*_ in TEACHING13_WEST_VIEWS.values():
