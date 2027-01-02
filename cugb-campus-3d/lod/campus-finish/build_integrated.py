@@ -368,6 +368,7 @@ from refine_b099_roof_tone_2027 import apply_b099_roof_tone_2027
 from refine_dorm14_se_corner_paving114 import apply as apply_dorm14_se_corner_paving114
 from refine_xinshengdai_west_spur import apply as apply_xinshengdai_west_spur
 from refine_ne_west_roof_gable_2027 import apply_ne_west_roof_gable_2027
+from refine_ne_n2_red_wall import apply as apply_ne_n2_red_wall
 from refine_dorm10_northeast_apron114 import apply as apply_dorm10_northeast_apron114
 from refine_b064_south_middle import apply_b064_south_middle
 from refine_west_north_blue_courts import apply as apply_west_north_blue_courts
@@ -498,6 +499,7 @@ from refine_teach13_east_parking_apron2027 import apply as apply_teach13_east_pa
 from refine_testing_south_upper_2027 import apply_testing_south_upper_2027
 from b064_east_lower_reveals import apply as apply_b064_east_lower_reveals
 from teach12_east_reveals import apply as apply_teach12_east_reveals
+from refine_b019_ne_hedge2027 import apply as apply_b019_ne_hedge2027
 from refine_admin_east_apron2027 import apply as apply_admin_east_apron2027
 from refine_teach14_east_apron2027 import apply as apply_teach14_east_apron2027
 from b105_east_south_lawn import apply as apply_b105_east_south_lawn
@@ -1393,6 +1395,7 @@ def main(a):
     apply_dorm14_se_corner_paving114(scene)
     apply_xinshengdai_west_spur(scene)
     apply_ne_west_roof_gable_2027(scene,data)
+    apply_ne_n2_red_wall(scene,data)
     apply_dorm10_northeast_apron114(scene)
     apply_b064_south_middle(scene,parent,data)
     apply_west_north_blue_courts(scene)
@@ -1514,6 +1517,7 @@ def main(a):
     apply_testing_south_upper_2027(scene,data)
     apply_b064_east_lower_reveals(scene,data)
     apply_teach12_east_reveals(scene,data)
+    apply_b019_ne_hedge2027(scene)
     apply_teach14_east_apron2027(scene)
     apply_b105_east_south_lawn(scene,data)
     apply_admin_east_apron2027(scene)

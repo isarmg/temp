@@ -1,0 +1,6 @@
+cold {"new_closed_meshes": 10, "nominal_visible_wall_extent_m": 50.1, "new_red_continuation_area_m2": 68.629, "new_visible_west_ribs": 4, "actual_surface_and_old_wall_support_probes": 210, "old_parcel_wall_probes": 14, "outside_scope_probes": 120, "whole_scene_new_wall_clearance_probes": 300, "actual_old_mesh_overlap_tests": 19, "named_bonded_old_contacts": 11, "named_bonded_new_pairs": 5}
+old cold {"rows": {"open_lane_samples": 546, "middle_lane_air_probes": 1638, "preserved_low_rows": 5, "joins": 81}, "parcel": {"station_group_objects": 84, "floor_samples": 216, "aisle_air_samples": 1080, "roof_samples": 5, "open_sky_samples": 4, "separate_road_to_keep": true}, "gable": {"new_editable_solids": 2, "raw_previous_wall_roof_foot_kept": true, "roof_peak_estimate_m": 3.88, "eave_estimate_m": 3.23, "actual_two_slope_probes": 36, "original_footprint_m2": 204.71}} 112 5795db86dac8ef0a7775962f2d7807620171eb6f37acc0de365e1142f5e771a0
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/scratch/43774610e530/campus-ne-row-0103/result.blend"
+
+Blender quit

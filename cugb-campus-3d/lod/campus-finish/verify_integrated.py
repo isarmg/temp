@@ -210,6 +210,7 @@ from refine_b099_roof_tone_2027 import check_b099_roof_tone_2027
 from refine_dorm14_se_corner_paving114 import check as check_dorm14_se_corner_paving114
 from refine_xinshengdai_west_spur import check as check_xinshengdai_west_spur
 from refine_ne_west_roof_gable_2027 import check_ne_west_roof_gable_2027
+from refine_ne_n2_red_wall import check as check_ne_n2_red_wall
 from refine_dorm10_northeast_apron114 import check as check_dorm10_northeast_apron114
 from refine_b064_south_middle import check_b064_south_middle
 from refine_west_north_blue_courts import check as check_west_north_blue_courts
@@ -336,6 +337,7 @@ from refine_teach13_east_parking_apron2027 import check as check_teach13_east_pa
 from refine_testing_south_upper_2027 import check_testing_south_upper_2027
 from b064_east_lower_reveals import check as check_b064_east_lower_reveals
 from teach12_east_reveals import check as check_teach12_east_reveals
+from refine_b019_ne_hedge2027 import check as check_b019_ne_hedge2027
 from refine_admin_east_apron2027 import check as check_admin_east_apron2027
 from refine_teach14_east_apron2027 import check as check_teach14_east_apron2027
 from b105_east_south_lawn import check as check_b105_east_south_lawn
@@ -963,6 +965,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_se_corner_paving114"]=check_dorm14_se_corner_paving114(exterior)
     readback["xinshengdai_west_spur"]=check_xinshengdai_west_spur(exterior)
     readback["NE_west_roof_gable"]=check_ne_west_roof_gable_2027(exterior,active_layers)
+    readback["NE_n2_red_wall"]=check_ne_n2_red_wall(exterior,active_layers)
     readback["B015_northeast_apron114"]=check_dorm10_northeast_apron114(exterior)
     readback["B064_south_middle"]=check_b064_south_middle(exterior,active_layers)
     readback["west_north_blue_courts"]=check_west_north_blue_courts(exterior)
@@ -1080,6 +1083,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B025_roof_fields"]=check_b025_roof_fields(exterior,active_layers)
     readback["b064_east_lower_reveals"]=check_b064_east_lower_reveals(exterior,active_layers)
     readback["teach12_east_reveals"]=check_teach12_east_reveals(exterior,active_layers)
+    readback["B019_ne_hedge"]=check_b019_ne_hedge2027(exterior)
     readback["admin_east_apron2027"]=check_admin_east_apron2027(exterior)
     readback["teach14_east_apron2027"]=check_teach14_east_apron2027(exterior)
     readback["b105_east_south_lawn"]=check_b105_east_south_lawn(exterior,active_layers)
@@ -1448,6 +1452,7 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm14_se_corner_paving114(exterior)
     check_xinshengdai_west_spur(exterior)
     check_ne_west_roof_gable_2027(exterior,layers)
+    check_ne_n2_red_wall(exterior,layers)
     check_dorm10_northeast_apron114(exterior)
     check_b064_south_middle(exterior,layers)
     check_west_north_blue_courts(exterior)
@@ -1565,6 +1570,7 @@ with gzip.open(a.layers,"rt") as f:
     check_b025_roof_fields(exterior,layers)
     check_b064_east_lower_reveals(exterior,layers)
     check_teach12_east_reveals(exterior,layers)
+    check_b019_ne_hedge2027(exterior)
     check_admin_east_apron2027(exterior)
     check_teach14_east_apron2027(exterior)
     check_b105_east_south_lawn(exterior,layers)

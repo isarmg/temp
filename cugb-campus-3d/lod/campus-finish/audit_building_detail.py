@@ -15,7 +15,7 @@ DETAIL = {
     "B016": ('FACADES.md / LIBRARY-NORTH.md / LIBRARY-EAST-ENTRY.md / LIBRARY-EAST.md / LIBRARY-WEST.md / LIBRARY-TERRACE.md / B016-ROOF-FIELDS-2027.md / B016-SOUTH-SERVICE.md / B016-EAST-PAVING.md / B016-WEST-PAVING.md / B016-NW-GRASS-CORE-2027.md / B016-SW-FLOWERBED-2027.md', '主入口、弓窗、两翼和彩绘台阶，东凹入口/雨棚、西面及北墙西段五窗轴；南阶服务标识、东花床/浅石坪、西侧接地及西北实景草坪40.717㎡/4.70m短石缘、西南花带内核6.698㎡/8.41m石缘，五大屋面分区。北墙余部、屋面阵列用途及高差未测绘。'),
     "B017": ('YIFU.md / YIFU-EAST-WALL-2027.md / YIFU-EAST-CAP-2027.md / YIFU-CURRENT-CREST.md / YIFU-WEST-CAP-2027.md / B017-ROOF-FIELDS.md / YIFU-NORTH-RAMP.md / YIFU-NORTH-WALK-2027.md', '两处南门及五字门楣、玻璃雨篷，西北局部及西灰檐三排12窗；东中下54窄窗和7浅凹口、东上带窗区与北实墙、两处现行盾徽；屋面2实见凸体，遮挡墙和实际高差非测绘。'),
     "B018": ('ADMIN-B018.md / ADMIN-INNER-FOLD-REVEALS.md / ADMIN-WEST-COURT-LINK.md / ADMIN-EAST-APRON-2027.md / B018-ROOF-CORE-2027.md / B018-B105-UPPER-LINK-2027.md', '行政楼东门、南翼、内院、西侧玻璃转角；内折四轴24浅凹窗及首层可辨3窗双门、东/西院实际接面、东翼屋面矩形凸体及与教14楼间实景上部连接壳，原地面通道保留。北端其余遮挡和精确屋面高度未测绘。'),
-    "B019": ('TEACHING.md / TEACH12-SIGN.md / B019-NORTH-WINDOW-REVEALS.md / B019-EAST-LOWER-REVEALS.md / B019-WEST-ALLEY074.md / B019-ROOF-FIELDS.md / TEACH12-FRONTAGE.md', '北入口、折角窗和外墙分带、西北蓝白楼牌；北低四层27浅凹窗、近北东面5真实浅凹窗及西通道，屋面两处稳定凸体；其他牌、高层及遮挡首层不推断。'),
+    "B019": ('TEACHING.md / TEACH12-SIGN.md / B019-NORTH-WINDOW-REVEALS.md / B019-EAST-LOWER-REVEALS.md / B019-WEST-ALLEY074.md / B019-ROOF-FIELDS.md / TEACH12-FRONTAGE.md / B019-NE-HEDGE-2027.md', '北入口、折角窗和外墙分带、西北蓝白楼牌；北低四层27浅凹窗、近北东面5真实浅凹窗及西通道，屋面两处稳定凸体、东墙近北7.6m低绿篱（9.12㎡）；其他牌、高层及遮挡首层不推断。'),
     "B023": ('CONFERENCE.md / B023-SW-SLOT-RECESS.md / CONFERENCE-NORTH.md / CONFERENCE-WEST-HIGH-SIGN.md / B023-SE-EAST-SLOT-RECESS.md / B023-ATRIUM-GRID.md / B023-SOUTH-ROOF-COVER.md / B023-ROOF-FIELDS.md / B023-NORTH-EAST-GRASS-2027.md / B023-NORTH-EAST-APPROACH-2027.md', '会议中心西门架、南柱廊、北门厅、东/西南题字、西南双向及东南东面各20处高位真凹窄窗；中庭48格采光架、南楼屋面色区及北塔2凸体、北塔东侧53.4265㎡草坪木栅、北门近端13.3155㎡硬质通行面（原阶和道路保留），背面遮挡与名义高度非实测。'),
     "B036": ('DINING-B036.md / B036-NW-CORNER-LOUVERS.md / DINING-NORTH-ACCESS.md / DINING-NORTH-WEST-RIBS.md / DINING-SOUTH-HIGHFACE.md / B036-EAST-GLASS-CORE-2026.md / B036-SOUTHEAST-ARC-REGISTRATION.md / B036-ROOF-COVER.md / B036-NORTH-PORTAL-2027.md', '北门双站重配准窄门、四阶及东侧真实长向坡（名义长4.05m）、双横杆、东段四对低窗与三石肋；北门西肋，东中央2025–26蓝玻璃幕墙、东南弧廊及低红窗盒/低蓝翼校正，西北65条连续百叶、南高牌、东北双片屋面；其他背墙及门阶非测绘。'),
     "B105": ('TEACHING.md / B105-NORTH-STAIR-RECESS.md / TEACH14-WEST-SERVICE-DOOR.md / B105-NORTH-DISPLAY-SHELTERS.md / B105-ROOF-WEST-PROJECTIONS.md / B105-ROOF-NORTH-FIELDS-2027.md / TEACH14-EAST-APRON-2027.md / B105-EAST-SOUTH-LAWN.md / B018-B105-UPPER-LINK-2027.md', '地调楼东入口、玻璃雨篷坡道、南穿廊，北楼号和六层真凹梯窗、西南白门百叶与北两处橱窗；东院石坪/南窄绿带、西屋面4凸体及北部色区、与办公楼的上部连接外壳，地面保留净空；未知背墙与内部梯段不补。'),
@@ -53,7 +53,7 @@ ROUGH_PARTIAL = {
     "B098": ('B098-GABLE-2027.md', '保留原足迹、估顶；多时相可辨双坡屋形已纠正，未核实际高度、用途、门窗。'),
     "B099": ('B099-ROOF-TONE-2027.md', '保留原足迹及估高；跨时屋面整体青灰色相校正，不把色差当作坡面或实测材料；用途及外立面未核。'),
     "B100": ('B100-GABLE-2027.md', '保留原足迹、估顶；多时相实见长屋顶双坡已纠正，不推断实际高度、层数、用途或门窗。'),
-    "B103": ('NE-GATE-LOW-ROWS.md / NE-GATE-PARCEL-STRIP.md / NE-WEST-ROOF-GABLE-2027.md', '原约88×17m粗盒为错误占位，保留隐藏档案；实见两排5低屋与中通道、北侧快递带，北排西段双坡已核。末端三房准确位置及其余屋面、立面和用途未核。'),
+    "B103": ('NE-GATE-LOW-ROWS.md / NE-GATE-PARCEL-STRIP.md / NE-WEST-ROOF-GABLE-2027.md / NE-N2-RED-WALL-2027.md', '原约88×17m粗盒为错误占位，保留隐藏档案；实见两排5低屋与中通道、北侧快递带，北排西段双坡及东段50.1m范围红灰墙面（原32m墙片保留）已核。末端三房准确位置及其余屋面、立面和用途未核。'),
 }
 ACTIVE = {}
 LABEL = {"A": "重点外部已精修", "B": "仅部分立面或来源示意", "C": "粗体量或通用外观"}
