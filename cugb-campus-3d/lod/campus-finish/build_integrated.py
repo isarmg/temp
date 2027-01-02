@@ -458,6 +458,7 @@ from refine_teach10_east_upper_2027 import apply_teach10_east_upper_2027
 from refine_west_field_slots_2027 import apply as apply_west_field_slots_2027
 from refine_dorm14_west_undercroft104 import apply as apply_dorm14_west_undercroft104
 from teach14_north_display_shelters import apply as apply_teach14_north_display_shelters
+from refine_teach3_east_upper_2027 import apply_teach3_east_upper_2027
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1438,6 +1439,7 @@ def main(a):
     apply_west_field_slots_2027(scene,data)
     apply_dorm14_west_undercroft104(scene)
     apply_teach14_north_display_shelters(scene,data)
+    apply_teach3_east_upper_2027(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

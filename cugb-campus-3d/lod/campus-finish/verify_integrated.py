@@ -297,6 +297,7 @@ from refine_teach10_east_upper_2027 import check_teach10_east_upper_2027
 from refine_west_field_slots_2027 import check as check_west_field_slots_2027
 from refine_dorm14_west_undercroft104 import check as check_dorm14_west_undercroft104
 from teach14_north_display_shelters import check as check_teach14_north_display_shelters
+from refine_teach3_east_upper_2027 import check_teach3_east_upper_2027
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -995,6 +996,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["west_field_slots_2027"]=check_west_field_slots_2027(exterior,active_layers)
     readback["B014_west_undercroft104"]=check_dorm14_west_undercroft104(exterior)
     readback["teach14_north_display_shelters"]=check_teach14_north_display_shelters(exterior,active_layers)
+    readback["teach3_east_upper_2027"]=check_teach3_east_upper_2027(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1384,6 +1386,7 @@ with gzip.open(a.layers,"rt") as f:
     check_west_field_slots_2027(exterior,layers)
     check_dorm14_west_undercroft104(exterior)
     check_teach14_north_display_shelters(exterior,layers)
+    check_teach3_east_upper_2027(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
