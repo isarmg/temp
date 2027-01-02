@@ -89,6 +89,8 @@ def apply(scene,layers):
 
 def check(scene,layers):
     c=bpy.data.collections[COL];base=bpy.data.collections[ROWS]
+    reference=scene.objects.get(REFERENCE)
+    if reference is not None:assert native_reference(reference),('invalid native campus reference',reference.name)
     assert len(c.objects)==len(specs())
     n2=base.objects["东北门内 · 北排 2 · 低墙"];foot=base.objects["东北门内 · 北排 2 · 基部"]
     dg=bpy.context.evaluated_depsgraph_get();wt=tree(n2,dg);ft=tree(foot,dg)
@@ -150,8 +152,6 @@ def check(scene,layers):
     wanted={frozenset(("西续红墙","西端灰竖分隔1"))}
     wanted.update(frozenset(("连续上红带",f"西端灰竖分隔{i}"))for i in range(1,5))
     pairs=set();old_contacts=0;checked=0;reference_contacts=set()
-    reference=scene.objects.get(REFERENCE)
-    if reference is not None:assert native_reference(reference),('invalid native campus reference',reference.name)
     def bounds(o):
         bb=[o.matrix_world@Vector(p)for p in o.bound_box]
         return tuple((min(v[i]for v in bb),max(v[i]for v in bb))for i in range(3))
