@@ -1,0 +1,307 @@
+﻿2027-01-02T09:13:03.9977410Z Current runner version: '2.338.2'
+2027-01-02T09:13:04.0014466Z ##[group]Runner Image Provisioner
+2027-01-02T09:13:04.0016064Z Hosted Compute Agent
+2027-01-02T09:13:04.0017236Z Version: 20261111.635
+2027-01-02T09:13:04.0018331Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2027-01-02T09:13:04.0019760Z Build Date: 2026-11-11T01:49:01Z
+2027-01-02T09:13:04.0020977Z Worker ID: {b038f852-12a7-49a7-b7f7-00f40cffb862}
+2027-01-02T09:13:04.0022344Z Region: eastus
+2027-01-02T09:13:04.0023664Z Cloud: Azure
+2027-01-02T09:13:04.0024602Z ##[endgroup]
+2027-01-02T09:13:04.0027261Z ##[group]Operating System
+2027-01-02T09:13:04.0028367Z Ubuntu
+2027-01-02T09:13:04.0030036Z 24.04.5
+2027-01-02T09:13:04.0031073Z LTS
+2027-01-02T09:13:04.0032082Z ##[endgroup]
+2027-01-02T09:13:04.0033327Z ##[group]Runner Image
+2027-01-02T09:13:04.0034333Z Image: ubuntu-24.04
+2027-01-02T09:13:04.0035456Z Version: 20261129.29.1
+2027-01-02T09:13:04.0037734Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2027-01-02T09:13:04.0040513Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2027-01-02T09:13:04.0042313Z ##[endgroup]
+2027-01-02T09:13:04.0044548Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T09:13:04.0047683Z Contents: read
+2027-01-02T09:13:04.0048790Z Metadata: read
+2027-01-02T09:13:04.0049954Z ##[endgroup]
+2027-01-02T09:13:04.0053418Z Secret source: Actions
+2027-01-02T09:13:04.0055222Z Cache mode: write
+2027-01-02T09:13:04.0056758Z Prepare workflow directory
+2027-01-02T09:13:04.0641672Z Prepare all required actions
+2027-01-02T09:13:04.0749628Z Getting action download info
+2027-01-02T09:13:04.3453872Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2027-01-02T09:13:04.4978855Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T09:13:04.7144691Z Complete job name: inventory
+2027-01-02T09:13:04.8070453Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2027-01-02T09:13:04.8071523Z with:
+2027-01-02T09:13:04.8071963Z   persist-credentials: false
+2027-01-02T09:13:04.8072656Z   repository: isarmg/temp
+2027-01-02T09:13:04.8076369Z   token: ***
+2027-01-02T09:13:04.8076798Z   ssh-strict: true
+2027-01-02T09:13:04.8077244Z   ssh-user: git
+2027-01-02T09:13:04.8077656Z   clean: true
+2027-01-02T09:13:04.8078098Z   sparse-checkout-cone-mode: true
+2027-01-02T09:13:04.8078613Z   fetch-depth: 1
+2027-01-02T09:13:04.8079049Z   fetch-tags: false
+2027-01-02T09:13:04.8079487Z   show-progress: true
+2027-01-02T09:13:04.8079931Z   lfs: false
+2027-01-02T09:13:04.8080340Z   submodules: false
+2027-01-02T09:13:04.8080787Z   set-safe-directory: true
+2027-01-02T09:13:04.8081503Z env:
+2027-01-02T09:13:04.8081941Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:04.8082589Z ##[endgroup]
+2027-01-02T09:13:05.0749943Z Syncing repository: isarmg/temp
+2027-01-02T09:13:05.0752749Z ##[group]Getting Git version info
+2027-01-02T09:13:05.0753820Z Working directory is '/home/runner/work/temp/temp'
+2027-01-02T09:13:05.0755741Z [command]/usr/bin/git version
+2027-01-02T09:13:05.0891958Z git version 2.56.1
+2027-01-02T09:13:05.0917149Z ##[endgroup]
+2027-01-02T09:13:05.0947442Z Temporarily overriding HOME='/home/runner/work/_temp/c58aa88f-b7d4-405e-a60c-2cb3419357d0' before making global git config changes
+2027-01-02T09:13:05.0950309Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:13:05.0954933Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T09:13:05.1013456Z Deleting the contents of '/home/runner/work/temp/temp'
+2027-01-02T09:13:05.1017784Z ##[group]Initializing the repository
+2027-01-02T09:13:05.1024290Z [command]/usr/bin/git init /home/runner/work/temp/temp
+2027-01-02T09:13:05.1160316Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T09:13:05.1162049Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T09:13:05.1163291Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T09:13:05.1164146Z hint: call:
+2027-01-02T09:13:05.1164549Z hint:
+2027-01-02T09:13:05.1165061Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T09:13:05.1165666Z hint:
+2027-01-02T09:13:05.1166235Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T09:13:05.1167253Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T09:13:05.1168022Z hint:
+2027-01-02T09:13:05.1168771Z hint: 	git branch -m <name>
+2027-01-02T09:13:05.1169549Z hint:
+2027-01-02T09:13:05.1170185Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T09:13:05.1171134Z Initialized empty Git repository in /home/runner/work/temp/temp/.git/
+2027-01-02T09:13:05.1185105Z [command]/usr/bin/git remote add origin https://github.com/isarmg/temp
+2027-01-02T09:13:05.1239374Z ##[endgroup]
+2027-01-02T09:13:05.1240616Z ##[group]Disabling automatic garbage collection
+2027-01-02T09:13:05.1243804Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T09:13:05.1311485Z ##[endgroup]
+2027-01-02T09:13:05.1312855Z ##[group]Setting up auth
+2027-01-02T09:13:05.1319562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:13:05.1367691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:13:05.1770905Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:13:05.1818078Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:13:05.2083841Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T09:13:05.2121532Z ##[endgroup]
+2027-01-02T09:13:05.2122374Z ##[group]Fetching the repository
+2027-01-02T09:13:05.2134676Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +abdef54fc29622f9b15d1104643392bc73f6f940:refs/remotes/origin/campus-ne-n2-reference-qa
+2027-01-02T09:13:06.6625581Z From https://github.com/isarmg/temp
+2027-01-02T09:13:06.6627436Z  * [new ref]         abdef54fc29622f9b15d1104643392bc73f6f940 -> origin/campus-ne-n2-reference-qa
+2027-01-02T09:13:06.6631447Z ##[endgroup]
+2027-01-02T09:13:06.6633123Z ##[group]Determining the checkout info
+2027-01-02T09:13:06.6635449Z ##[endgroup]
+2027-01-02T09:13:06.6640758Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T09:13:06.6716190Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T09:13:06.6760328Z ##[group]Checking out the ref
+2027-01-02T09:13:06.6766735Z [command]/usr/bin/git checkout --progress --force -B campus-ne-n2-reference-qa refs/remotes/origin/campus-ne-n2-reference-qa
+2027-01-02T09:13:06.9973481Z Switched to a new branch 'campus-ne-n2-reference-qa'
+2027-01-02T09:13:06.9983899Z branch 'campus-ne-n2-reference-qa' set up to track 'origin/campus-ne-n2-reference-qa'.
+2027-01-02T09:13:07.0003103Z ##[endgroup]
+2027-01-02T09:13:07.0062242Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T09:13:07.0106637Z abdef54fc29622f9b15d1104643392bc73f6f940
+2027-01-02T09:13:07.0117171Z ##[group]Removing auth
+2027-01-02T09:13:07.0121604Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:13:07.0164696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:13:07.0408465Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:13:07.0443588Z http.https://github.com/.extraheader
+2027-01-02T09:13:07.0451469Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T09:13:07.0493651Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:13:07.0727251Z ##[endgroup]
+2027-01-02T09:13:07.0944805Z ##[group]Run set -euxo pipefail
+2027-01-02T09:13:07.0945440Z [36;1mset -euxo pipefail[0m
+2027-01-02T09:13:07.0945946Z [36;1mmkdir -p "$N2_QA_OUT"[0m
+2027-01-02T09:13:07.0946423Z [36;1mcd "$N2_QA_OUT"[0m
+2027-01-02T09:13:07.0947388Z [36;1mcurl -fLsS --retry 3 -o official15.blend https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend[0m
+2027-01-02T09:13:07.0948653Z [36;1mecho '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  official15.blend' | sha256sum -c -[0m
+2027-01-02T09:13:07.0949813Z [36;1mcurl -fLsS --retry 3 -o blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz[0m
+2027-01-02T09:13:07.0950974Z [36;1mecho '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz' | sha256sum -c -[0m
+2027-01-02T09:13:07.0951833Z [36;1mtar -xf blender.tar.xz[0m
+2027-01-02T09:13:07.0952667Z [36;1m"$N2_QA_OUT/blender-4.3.2-linux-x64/blender" --version | tee blender-version.log[0m
+2027-01-02T09:13:07.0953392Z [36;1mgrep -q 32f5fdce0a0a blender-version.log[0m
+2027-01-02T09:13:07.0999874Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:13:07.1000377Z env:
+2027-01-02T09:13:07.1000798Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:07.1001289Z ##[endgroup]
+2027-01-02T09:13:07.1088533Z + mkdir -p /tmp/ne-n2-reference-qa
+2027-01-02T09:13:07.1102673Z + cd /tmp/ne-n2-reference-qa
+2027-01-02T09:13:07.1103941Z + curl -fLsS --retry 3 -o official15.blend https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend
+2027-01-02T09:13:07.8706000Z + echo '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  official15.blend'
+2027-01-02T09:13:07.8707887Z + sha256sum -c -
+2027-01-02T09:13:08.0341063Z official15.blend: OK
+2027-01-02T09:13:08.0345406Z + curl -fLsS --retry 3 -o blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
+2027-01-02T09:13:09.1593425Z + echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz'
+2027-01-02T09:13:09.1594410Z + sha256sum -c -
+2027-01-02T09:13:09.4256398Z blender.tar.xz: OK
+2027-01-02T09:13:09.4260311Z + tar -xf blender.tar.xz
+2027-01-02T09:13:27.6044011Z + /tmp/ne-n2-reference-qa/blender-4.3.2-linux-x64/blender --version
+2027-01-02T09:13:27.6044988Z + tee blender-version.log
+2027-01-02T09:13:27.8154093Z Blender 4.3.2
+2027-01-02T09:13:27.8154637Z 	build date: 2024-12-17
+2027-01-02T09:13:27.8155017Z 	build time: 01:31:14
+2027-01-02T09:13:27.8155928Z 	build commit date: 2024-12-16
+2027-01-02T09:13:27.8156384Z 	build commit time: 21:10
+2027-01-02T09:13:27.8156835Z 	build hash: 32f5fdce0a0a
+2027-01-02T09:13:27.8157221Z 	build branch: blender-v4.3-release
+2027-01-02T09:13:27.8157525Z 	build platform: Linux
+2027-01-02T09:13:27.8157775Z 	build type: Release
+2027-01-02T09:13:27.8160672Z 	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T09:13:27.8166422Z 	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T09:13:27.8169114Z 	build link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'
+2027-01-02T09:13:27.8169659Z 	build system: CMake
+2027-01-02T09:13:27.8234870Z + grep -q 32f5fdce0a0a blender-version.log
+2027-01-02T09:13:27.8369574Z ##[group]Run set -euxo pipefail
+2027-01-02T09:13:27.8369931Z [36;1mset -euxo pipefail[0m
+2027-01-02T09:13:27.8370851Z [36;1m"$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b cugb-campus-3d/lod/conference-east/cugb-conference-east.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/source_check.py 2>&1 | tee "$N2_QA_OUT/source.log"[0m
+2027-01-02T09:13:27.8371951Z [36;1mgrep -q 'ACTUAL SOURCE CROP EXACT REFERENCE MATCH' "$N2_QA_OUT/source.log"[0m
+2027-01-02T09:13:27.8417177Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:13:27.8417465Z env:
+2027-01-02T09:13:27.8417714Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:27.8417994Z ##[endgroup]
+2027-01-02T09:13:27.8483542Z + /tmp/ne-n2-reference-qa/blender-4.3.2-linux-x64/blender -b cugb-campus-3d/lod/conference-east/cugb-conference-east.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/source_check.py
+2027-01-02T09:13:27.8485484Z + tee /tmp/ne-n2-reference-qa/source.log
+2027-01-02T09:13:28.2471342Z NATIVE SOURCE BEFORE CROP 校区参考边界 校区参考边界 76 19 ebe97bec3580c33d577766bb42b8c4754c160db0f6a5c6ddf3db5035f8f65235
+2027-01-02T09:13:28.2726878Z NATIVE SOURCE AFTER CROP 校区参考边界 校区参考边界 · 校界裁切 100 32 f448413be248d11a42374e1e64efaec9404ab992a42a7c67bf61455f95374e82
+2027-01-02T09:13:28.2733898Z ACTUAL SOURCE CROP EXACT REFERENCE MATCH
+2027-01-02T09:13:28.3138757Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:13:28.3139884Z Read blend: "/home/runner/work/temp/temp/cugb-campus-3d/lod/conference-east/cugb-conference-east.blend"
+2027-01-02T09:13:28.3191144Z 
+2027-01-02T09:13:28.3191825Z Blender quit
+2027-01-02T09:13:28.3292788Z + grep -q 'ACTUAL SOURCE CROP EXACT REFERENCE MATCH' /tmp/ne-n2-reference-qa/source.log
+2027-01-02T09:13:28.3344839Z ##[group]Run set -euxo pipefail
+2027-01-02T09:13:28.3345167Z [36;1mset -euxo pipefail[0m
+2027-01-02T09:13:28.3345959Z [36;1m"$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/official15.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/inventory.py 2>&1 | tee "$N2_QA_OUT/inventory.log"[0m
+2027-01-02T09:13:28.3346797Z [36;1msha256sum "$N2_QA_OUT/fixture.blend"[0m
+2027-01-02T09:13:28.3388702Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:13:28.3388968Z env:
+2027-01-02T09:13:28.3389174Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:28.3389443Z ##[endgroup]
+2027-01-02T09:13:28.3451292Z + /tmp/ne-n2-reference-qa/blender-4.3.2-linux-x64/blender -b /tmp/ne-n2-reference-qa/official15.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/inventory.py
+2027-01-02T09:13:28.3452938Z + tee /tmp/ne-n2-reference-qa/inventory.log
+2027-01-02T09:13:33.4013453Z REFERENCE {"collections": ["01 · 地台与校园边界"], "data_name": "校区参考边界 · 校界裁切", "dataprops": {}, "display": "TEXTURED", "face_size": [3, 4], "fingerprint": "f448413be248d11a42374e1e64efaec9404ab992a42a7c67bf61455f95374e82", "hide_get": false, "hide_render": false, "hide_viewport": false, "mat_colors": [[0.05448027700185776, 0.11953842639923096, 0.1441284716129303, 1.0]], "materials": ["北向标识"], "matrix": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "modifiers": [], "n_edges": 100, "name": "校区参考边界", "npolys": 32, "nverts": 100, "parent": null, "props": {}, "type": "MESH", "visible": true, "z": [0.11599999666213989]}
+2027-01-02T09:13:33.4018811Z SCENE 主场景 · 国际会议中心及以东 11385 groups [('40 · 东北门东侧 · 两排平房和中间通道', 17), ('41 · 地大快递驿站 · 北排外侧沿旧路', 84), ('东北门北排西段 · 实景双坡屋面', None)]
+2027-01-02T09:13:34.9237994Z FIXTURE 241 native reference unchanged
+2027-01-02T09:13:35.3428881Z Info: Saved "fixture.blend"
+2027-01-02T09:13:35.3714307Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:13:35.3714971Z Read blend: "/tmp/ne-n2-reference-qa/official15.blend"
+2027-01-02T09:13:35.3838256Z 
+2027-01-02T09:13:35.3838750Z Blender quit
+2027-01-02T09:13:35.4005104Z + sha256sum /tmp/ne-n2-reference-qa/fixture.blend
+2027-01-02T09:13:35.4196198Z 8178028d9aada44061a5e2e9c351e58696384b78ee14901189f6fb5032627836  /tmp/ne-n2-reference-qa/fixture.blend
+2027-01-02T09:13:35.4236161Z ##[group]Run set -euxo pipefail
+2027-01-02T09:13:35.4236509Z [36;1mset -euxo pipefail[0m
+2027-01-02T09:13:35.4237251Z [36;1m"$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/fixture.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/apply.py 2>&1 | tee "$N2_QA_OUT/apply.log"[0m
+2027-01-02T09:13:35.4238070Z [36;1msha256sum "$N2_QA_OUT/candidate.blend"[0m
+2027-01-02T09:13:35.4279526Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:13:35.4279778Z env:
+2027-01-02T09:13:35.4279976Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:35.4280241Z ##[endgroup]
+2027-01-02T09:13:35.4340124Z + /tmp/ne-n2-reference-qa/blender-4.3.2-linux-x64/blender -b /tmp/ne-n2-reference-qa/fixture.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/apply.py
+2027-01-02T09:13:35.4341641Z + tee /tmp/ne-n2-reference-qa/apply.log
+2027-01-02T09:13:36.1683699Z N1 APPLY {'new_editable_solids': 2, 'raw_previous_wall_roof_foot_kept': True, 'roof_peak_estimate_m': 3.88, 'eave_estimate_m': 3.23, 'actual_two_slope_probes': 36, 'original_footprint_m2': 204.71}
+2027-01-02T09:13:36.2887136Z N2 APPLIED {'new_closed_meshes': 10, 'nominal_visible_wall_extent_m': 50.1, 'new_red_continuation_area_m2': 68.629, 'new_visible_west_ribs': 4, 'actual_surface_and_old_wall_support_probes': 210, 'old_parcel_wall_probes': 14, 'outside_scope_probes': 120, 'whole_scene_new_wall_clearance_probes': 300, 'actual_old_mesh_overlap_tests': 25, 'named_bonded_old_contacts': 11, 'native_cartographic_reference_overlap_pairs': 1, 'named_bonded_new_pairs': 5}
+2027-01-02T09:13:36.4257823Z OLD ROWS {'open_lane_samples': 546, 'middle_lane_air_probes': 1638, 'preserved_low_rows': 5, 'joins': 81}
+2027-01-02T09:13:36.4930618Z OLD PARCEL {'station_group_objects': 84, 'floor_samples': 216, 'aisle_air_samples': 1080, 'roof_samples': 5, 'open_sky_samples': 4, 'separate_road_to_keep': True}
+2027-01-02T09:13:36.8041974Z Info: Saved "candidate.blend"
+2027-01-02T09:13:36.8292250Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:13:36.8293075Z Read blend: "/tmp/ne-n2-reference-qa/fixture.blend"
+2027-01-02T09:13:36.8333138Z 
+2027-01-02T09:13:36.8333358Z Blender quit
+2027-01-02T09:13:36.8450344Z + sha256sum /tmp/ne-n2-reference-qa/candidate.blend
+2027-01-02T09:13:36.8616857Z cafa332c59e3cded43ecb13611dbde327ca6172d05d0dd48834ef531701654aa  /tmp/ne-n2-reference-qa/candidate.blend
+2027-01-02T09:13:36.8651835Z ##[group]Run set -euxo pipefail
+2027-01-02T09:13:36.8652176Z [36;1mset -euxo pipefail[0m
+2027-01-02T09:13:36.8653155Z [36;1m"$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/candidate.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/cold.py 2>&1 | tee "$N2_QA_OUT/cold.log"[0m
+2027-01-02T09:13:36.8654018Z [36;1mgrep -q 'ALL INDEPENDENT N2 REFERENCE QA PASS' "$N2_QA_OUT/cold.log"[0m
+2027-01-02T09:13:36.8696950Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:13:36.8697193Z env:
+2027-01-02T09:13:36.8697392Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:36.8697651Z ##[endgroup]
+2027-01-02T09:13:36.8760090Z + /tmp/ne-n2-reference-qa/blender-4.3.2-linux-x64/blender -b /tmp/ne-n2-reference-qa/candidate.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/cold.py
+2027-01-02T09:13:36.8761965Z + tee /tmp/ne-n2-reference-qa/cold.log
+2027-01-02T09:13:37.4103537Z N2 COLD {'new_closed_meshes': 10, 'nominal_visible_wall_extent_m': 50.1, 'new_red_continuation_area_m2': 68.629, 'new_visible_west_ribs': 4, 'actual_surface_and_old_wall_support_probes': 210, 'old_parcel_wall_probes': 14, 'outside_scope_probes': 120, 'whole_scene_new_wall_clearance_probes': 300, 'actual_old_mesh_overlap_tests': 25, 'named_bonded_old_contacts': 11, 'native_cartographic_reference_overlap_pairs': 1, 'named_bonded_new_pairs': 5}
+2027-01-02T09:13:37.5480476Z OLD ROWS COLD {'open_lane_samples': 546, 'middle_lane_air_probes': 1638, 'preserved_low_rows': 5, 'joins': 81}
+2027-01-02T09:13:37.6167827Z OLD PARCEL COLD {'station_group_objects': 84, 'floor_samples': 216, 'aisle_air_samples': 1080, 'roof_samples': 5, 'open_sky_samples': 4, 'separate_road_to_keep': True}
+2027-01-02T09:13:37.6196378Z N1 COLD {'new_editable_solids': 2, 'raw_previous_wall_roof_foot_kept': True, 'roof_peak_estimate_m': 3.88, 'eave_estimate_m': 3.23, 'actual_two_slope_probes': 36, 'original_footprint_m2': 204.71}
+2027-01-02T09:13:37.6785271Z ORIGINAL FAILURE REPRODUCED ('东续灰脚', {'东北门内 · 北排 2 · 低墙', '校区参考边界', '东北门内 · 北排 2 · 基部'}, {'东北门内 · 北排 2 · 低墙', '东北门内 · 北排 2 · 基部'})
+2027-01-02T09:13:37.9138390Z EXPECTED FAIL deformed native reference ('invalid native campus reference', '校区参考边界')
+2027-01-02T09:13:38.1279416Z EXPECTED FAIL same-name physical solid (407.213375, 0.035, '校区参考边界', '北二实景 · 东续灰脚')
+2027-01-02T09:13:38.1280388Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:13:38.1280961Z Read blend: "/tmp/ne-n2-reference-qa/candidate.blend"
+2027-01-02T09:13:38.1281518Z Read blend: "/tmp/ne-n2-reference-qa/candidate.blend"
+2027-01-02T09:13:38.1282086Z Read blend: "/tmp/ne-n2-reference-qa/candidate.blend"
+2027-01-02T09:13:38.1282864Z Traceback (most recent call last):
+2027-01-02T09:13:38.1283621Z   File "/home/runner/work/temp/temp/tools/ne-n2-reference-qa/cold.py", line 8, in reject
+2027-01-02T09:13:38.1284437Z     try:n2.check(scene,layers)
+2027-01-02T09:13:38.1284906Z         ^^^^^^^^^^^^^^^^^^^^^^
+2027-01-02T09:13:38.1285796Z   File "/home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/refine_ne_n2_red_wall.py", line 116, in check
+2027-01-02T09:13:38.1286734Z     surface(x,z,o);probes+=1
+2027-01-02T09:13:38.1287004Z     ^^^^^^^^^^^^^^
+2027-01-02T09:13:38.1287547Z   File "/home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/refine_ne_n2_red_wall.py", line 97, in surface
+2027-01-02T09:13:38.1288187Z     assert hit==o,(x,z,hit.name,o.name)
+2027-01-02T09:13:38.1288496Z            ^^^^^^
+2027-01-02T09:13:38.1288942Z AssertionError: (407.213375, 0.035, '校区参考边界', '北二实景 · 东续灰脚')
+2027-01-02T09:13:38.1289241Z 
+2027-01-02T09:13:38.1289459Z During handling of the above exception, another exception occurred:
+2027-01-02T09:13:38.1289792Z 
+2027-01-02T09:13:38.1289912Z Traceback (most recent call last):
+2027-01-02T09:13:38.1290434Z   File "/home/runner/work/temp/temp/tools/ne-n2-reference-qa/cold.py", line 37, in <module>
+2027-01-02T09:13:38.1291085Z     reject(s,'same-name physical solid','invalid native campus reference')
+2027-01-02T09:13:38.1292010Z   File "/home/runner/work/temp/temp/tools/ne-n2-reference-qa/cold.py", line 11, in reject
+2027-01-02T09:13:38.1292760Z     assert expected in str(e),(label,e)
+2027-01-02T09:13:38.1293026Z            ^^^^^^^^^^^^^^^^^^
+2027-01-02T09:13:38.1293578Z AssertionError: ('same-name physical solid', AssertionError((407.213375, 0.035, '校区参考边界', '北二实景 · 东续灰脚')))
+2027-01-02T09:13:38.1293987Z 
+2027-01-02T09:13:38.1294183Z Error: script failed, file: 'tools/ne-n2-reference-qa/cold.py', exiting.
+2027-01-02T09:13:38.1734036Z 
+2027-01-02T09:13:38.1734503Z Blender quit
+2027-01-02T09:13:38.1854166Z ##[error]Process completed with exit code 17.
+2027-01-02T09:13:38.1959193Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2027-01-02T09:13:38.1959639Z with:
+2027-01-02T09:13:38.1959855Z   name: ne-n2-reference-final-qa
+2027-01-02T09:13:38.1960392Z   path: /tmp/ne-n2-reference-qa/*.log
+/tmp/ne-n2-reference-qa/fixture.blend
+/tmp/ne-n2-reference-qa/candidate.blend
+
+2027-01-02T09:13:38.1961117Z   retention-days: 7
+2027-01-02T09:13:38.1961329Z   if-no-files-found: warn
+2027-01-02T09:13:38.1961557Z   compression-level: 6
+2027-01-02T09:13:38.1961771Z   overwrite: false
+2027-01-02T09:13:38.1961977Z   include-hidden-files: false
+2027-01-02T09:13:38.1962207Z env:
+2027-01-02T09:13:38.1962550Z   N2_QA_OUT: /tmp/ne-n2-reference-qa
+2027-01-02T09:13:38.1962814Z ##[endgroup]
+2027-01-02T09:13:38.3642671Z (node:2634) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T09:13:38.3643407Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T09:13:38.3737317Z With the provided path, there will be 7 files uploaded
+2027-01-02T09:13:38.3738261Z Artifact name is valid!
+2027-01-02T09:13:38.3738688Z Root directory input is valid!
+2027-01-02T09:13:38.5868836Z Beginning upload of artifact content to blob storage
+2027-01-02T09:13:38.8957497Z (node:2634) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T09:13:39.1105555Z Uploaded bytes 8388608
+2027-01-02T09:13:39.4303819Z Uploaded bytes 16777216
+2027-01-02T09:13:39.6351676Z Uploaded bytes 25165824
+2027-01-02T09:13:39.8865876Z Uploaded bytes 33554432
+2027-01-02T09:13:40.2087630Z Uploaded bytes 41943040
+2027-01-02T09:13:40.3087452Z Uploaded bytes 44509339
+2027-01-02T09:13:40.3315801Z Finished uploading artifact content to blob storage!
+2027-01-02T09:13:40.3319245Z SHA256 digest of uploaded artifact zip is bc156ba481aed5e0ff82ff5875fdb1298badc44c8e3d5b9db18856899e23eaeb
+2027-01-02T09:13:40.3321257Z Finalizing artifact upload
+2027-01-02T09:13:40.6435817Z Artifact ne-n2-reference-final-qa.zip successfully finalized. Artifact ID 18457172994
+2027-01-02T09:13:40.6436971Z Artifact ne-n2-reference-final-qa has been successfully uploaded! Final size is 44509339 bytes. Artifact ID is 18457172994
+2027-01-02T09:13:40.6444802Z Artifact download URL: https://github.com/isarmg/temp/actions/runs/53276858123/artifacts/18457172994
+2027-01-02T09:13:40.6695822Z Post job cleanup.
+2027-01-02T09:13:40.7588756Z [command]/usr/bin/git version
+2027-01-02T09:13:40.7636232Z git version 2.56.1
+2027-01-02T09:13:40.7676487Z Temporarily overriding HOME='/home/runner/work/_temp/25b12da6-2f55-4934-a264-04da1f8058ef' before making global git config changes
+2027-01-02T09:13:40.7678112Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:13:40.7681636Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T09:13:40.7724523Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:13:40.7764724Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:13:40.8057014Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:13:40.8141251Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:13:40.8565223Z Cleaning up orphan processes
+2027-01-02T09:13:40.8991373Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
