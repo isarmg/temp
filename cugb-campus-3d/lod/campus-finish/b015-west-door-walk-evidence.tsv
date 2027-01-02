@@ -1,0 +1,5 @@
+station	face	url	sha256	bytes	interpretation
+107	f	https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820826/imgs/mobile_f.jpg	97b8496c77fa74eabb183bc769c096a6a87bacde60c72918a81f326b78072de8	440314	near north corner and west façade; entrance at frame edge, existing corner paved area and pale connected approach
+108	l	https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820827/imgs/mobile_l.jpg	8714b4d153db42f4fbf9ef633fbcafe82786bc14a4537faf8fb62a0eed89ae08	554023	independent south station, same three balcony façade and dark west entrance with hard ground partly blocked by cars; do not infer entire parking apron
+official 2020	text	https://hqjt.cugb.edu.cn/c/2020-09-15/667801.shtml	-	-	mail room west side, no physical dimensions
+official 2024	text	https://hqjt.cugb.edu.cn/c/2024-08-23/807923.shtml	-	-	west entrance identity only, not dimensions
