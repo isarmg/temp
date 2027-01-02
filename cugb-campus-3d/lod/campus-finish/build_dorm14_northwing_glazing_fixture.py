@@ -1,0 +1,15 @@
+"""Reproduce actual B014 local fixture from verified official15 save."""
+import bpy,sys,hashlib
+from pathlib import Path
+f,dest=map(Path,sys.argv[-2:]);h=hashlib.sha256()
+with f.open("rb") as st:
+ for data in iter(lambda:st.read(1<<20),b""):h.update(data)
+assert h.hexdigest()=="5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4"
+with bpy.data.libraries.load(str(f),link=False) as(src,dst):
+ keys=("B014","学14","庭院","翼端","庭内","庭面","凹庭","自然分枝树干","树干","原位乔木","地面","草皮","S2B","低矮","草坪","红褐压边","木座","青","院内")
+ keep=[n for n in src.objects if any(k in n for k in keys)];assert len(keep)==1067;dst.objects=keep
+s=bpy.context.scene
+for o in dst.objects:
+ if o and o.name not in s.objects:s.collection.objects.link(o)
+bpy.context.view_layer.update()
+bpy.ops.wm.save_as_mainfile(filepath=str(dest.resolve()),compress=True)
