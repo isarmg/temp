@@ -1,0 +1,44 @@
+name: Q127 B019 all-reference fallback
+on:
+  push:
+    branches: [campus-q127-b019-allref-fallback]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  all-ref-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact official assets
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p qa-b019-allref
+          curl -fL --retry 4 --max-time 300 https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend -o qa-b019-allref/official15.blend || gh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --output qa-b019-allref/official15.blend --clobber
+          echo "5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa-b019-allref/official15.blend" | sha256sum -c -
+          curl -fL --retry 4 --max-time 300 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa-b019-allref/blender.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa-b019-allref/blender.tar.xz" | sha256sum -c -
+          tar -xJf qa-b019-allref/blender.tar.xz -C qa-b019-allref
+      - name: Actual old reference retention and B019 independent cold test
+        shell: bash
+        run: |
+          set -euxo pipefail
+          B="$PWD/qa-b019-allref/blender-4.3.2-linux-x64/blender"
+          "$B" -b qa-b019-allref/official15.blend -t 1 --python-exit-code 1 --python "$PWD/q127_b019_allref_fixture.py" -- "$PWD/qa-b019-allref/fixture.blend" 2>&1 | tee qa-b019-allref/fixture.log
+          "$B" -b qa-b019-allref/fixture.blend -t 1 --python-exit-code 1 --python "$PWD/q127_b019_allref_test.py" -- "$PWD/qa-b019-allref/candidate.blend" 2>&1 | tee qa-b019-allref/apply.log
+          "$B" -b qa-b019-allref/candidate.blend -t 1 --python-exit-code 1 --python "$PWD/q127_b019_allref_test.py" -- cold 2>&1 | tee qa-b019-allref/cold.log
+          grep -q 'ALLREF APPLY PASS' qa-b019-allref/apply.log
+          grep -q 'ALLREF COLD PASS' qa-b019-allref/cold.log
+          sha256sum qa-b019-allref/{fixture,candidate}.blend qa-b019-allref/*.log "$PWD/q127_b019_allref_fixture.py" "$PWD/q127_b019_allref_test.py" | tee qa-b019-allref/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q127-b019-all-reference-fallback
+          path: |
+            qa-b019-allref/*.log
+            qa-b019-allref/SHA256SUMS
+          retention-days: 7
