@@ -277,6 +277,9 @@ from dorm17_nw_turn import check as check_dorm17_nw_turn
 from refine_leiyuan_flowerbed_2026 import check as check_leiyuan_flowerbed_2026
 from b065_b066_lane_shoulders import check as check_b065_b066_lane_shoulders
 from refine_grandstand_west_walk import check as check_grandstand_west_walk
+from refine_leiyuan_blue_pavilion_2023 import check as check_leiyuan_blue_pavilion_2023
+from lecture_north_garden import check as check_lecture_north_garden
+from refine_teach4_north_brick_walk_2027 import check_teach4_north_brick_walk_2027
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -955,6 +958,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["leiyuan_flowerbed_2026"]=check_leiyuan_flowerbed_2026(exterior)
     readback["B065_B066_lane_shoulders"]=check_b065_b066_lane_shoulders(exterior,active_layers)
     readback["B095_west_approach"]=check_grandstand_west_walk(exterior)
+    readback["leiyuan_blue_pavilion_2023"]=check_leiyuan_blue_pavilion_2023(exterior)
+    readback["lecture_north_garden"]=check_lecture_north_garden(exterior,active_layers)
+    readback["teach4_north_brick_walk_2027"]=check_teach4_north_brick_walk_2027(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1324,6 +1330,9 @@ with gzip.open(a.layers,"rt") as f:
     check_leiyuan_flowerbed_2026(exterior)
     check_b065_b066_lane_shoulders(exterior,layers)
     check_grandstand_west_walk(exterior)
+    check_leiyuan_blue_pavilion_2023(exterior)
+    check_lecture_north_garden(exterior,layers)
+    check_teach4_north_brick_walk_2027(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

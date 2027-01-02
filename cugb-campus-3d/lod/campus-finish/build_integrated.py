@@ -438,6 +438,9 @@ from dorm17_nw_turn import apply as apply_dorm17_nw_turn
 from refine_leiyuan_flowerbed_2026 import apply as apply_leiyuan_flowerbed_2026
 from b065_b066_lane_shoulders import apply as apply_b065_b066_lane_shoulders
 from refine_grandstand_west_walk import apply as apply_grandstand_west_walk
+from refine_leiyuan_blue_pavilion_2023 import apply as apply_leiyuan_blue_pavilion_2023
+from lecture_north_garden import apply as apply_lecture_north_garden
+from refine_teach4_north_brick_walk_2027 import apply_teach4_north_brick_walk_2027
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1398,6 +1401,9 @@ def main(a):
     apply_leiyuan_flowerbed_2026(scene)
     apply_b065_b066_lane_shoulders(scene,data)
     apply_grandstand_west_walk(scene)
+    apply_leiyuan_blue_pavilion_2023(scene)
+    apply_lecture_north_garden(scene,data)
+    apply_teach4_north_brick_walk_2027(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
