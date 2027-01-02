@@ -27,16 +27,32 @@ jobs:
           tar -xf blender.tar.xz
           "$N2_QA_OUT/blender-4.3.2-linux-x64/blender" --version | tee blender-version.log
           grep -q 32f5fdce0a0a blender-version.log
+      - name: Actual native source scope crop agrees with verified15
+        run: |
+          set -euxo pipefail
+          "$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b cugb-campus-3d/lod/conference-east/cugb-conference-east.blend -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/source_check.py 2>&1 | tee "$N2_QA_OUT/source.log"
+          grep -q 'ACTUAL SOURCE CROP EXACT REFERENCE MATCH' "$N2_QA_OUT/source.log"
       - name: Inventory exact native reference and save complete local fixture
         run: |
           set -euxo pipefail
           "$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/official15.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/inventory.py 2>&1 | tee "$N2_QA_OUT/inventory.log"
           sha256sum "$N2_QA_OUT/fixture.blend"
+      - name: Apply actual N1 and N2 and unchanged historical checks
+        run: |
+          set -euxo pipefail
+          "$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/fixture.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/apply.py 2>&1 | tee "$N2_QA_OUT/apply.log"
+          sha256sum "$N2_QA_OUT/candidate.blend"
+      - name: Independent candidate cold reopen and negative controls
+        run: |
+          set -euxo pipefail
+          "$N2_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$N2_QA_OUT/candidate.blend" -t 1 --python-exit-code 17 --python tools/ne-n2-reference-qa/cold.py 2>&1 | tee "$N2_QA_OUT/cold.log"
+          grep -q 'ALL INDEPENDENT N2 REFERENCE QA PASS' "$N2_QA_OUT/cold.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ne-n2-native-reference
+          name: ne-n2-reference-final-qa
           path: |
             ${{ env.N2_QA_OUT }}/*.log
             ${{ env.N2_QA_OUT }}/fixture.blend
+            ${{ env.N2_QA_OUT }}/candidate.blend
           retention-days: 7

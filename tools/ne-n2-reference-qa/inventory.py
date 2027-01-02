@@ -24,9 +24,10 @@ keep={o.name}
 for obj in s.objects:
  if obj.type=='MESH':
   q=[obj.matrix_world@Vector(v) for v in obj.bound_box]
-  if min(v.x for v in q)<=450 and max(v.x for v in q)>=350 and min(v.y for v in q)<=360 and max(v.y for v in q)>=315:keep.add(obj.name)
+  if min(v.x for v in q)<=450 and max(v.x for v in q) >=335 and min(v.y for v in q)<=370 and max(v.y for v in q)>=300:keep.add(obj.name)
 for name in (ROWS,PARCEL,GABLE):
  if name in bpy.data.collections:keep.update(o.name for o in bpy.data.collections[name].all_objects)
+keep.update(o.name for o in s.objects if o.get('档案编号')=='B103' or o.name.startswith('B103 · ') or o.name=='B103 · 屋顶编号')
 for n in tuple(keep):
  o1=s.objects[n]
  while o1.parent:o1=o1.parent;keep.add(o1.name)

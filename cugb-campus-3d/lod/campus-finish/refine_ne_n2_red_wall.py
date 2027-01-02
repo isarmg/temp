@@ -1,5 +1,5 @@
 """North row N2 visible red wall continuation and limited dark facade divisions."""
-import bpy,bmesh
+import bpy,bmesh,hashlib,struct
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from refine_ne_gate_low_rows import COL as ROWS,NORTH
@@ -12,6 +12,31 @@ X0,X1=368.4,418.5
 A,B=373.6,405.6
 RIBS=(370.55,373.90,377.30,380.60);RW=.27
 def low(x):return 341.2+.8*(x-368.3)/(435.45-368.3)
+# Native OSM campus boundary is a flat cartographic color mark, not a
+# physical wall/road. Source build_blender.flat_lines at z=.116, width1.6;
+# scope crop retained by official15 and same immutable source/base.
+REFERENCE="校区参考边界"
+REFERENCE_HASH="f448413be248d11a42374e1e64efaec9404ab992a42a7c67bf61455f95374e82"
+def reference_fingerprint(o):
+    h=hashlib.sha256()
+    for v in o.data.vertices:h.update(struct.pack('<3f',*v.co))
+    for p in o.data.polygons:
+        h.update(struct.pack('<II',len(p.vertices),p.material_index))
+        h.update(struct.pack('<'+'I'*len(p.vertices),*p.vertices))
+    return h.hexdigest()
+def native_reference(o):
+    return (o.name==REFERENCE and o.type=="MESH" and o.data.name=="校区参考边界 · 校界裁切"
+            and tuple(c.name for c in o.users_collection)==("01 · 地台与校园边界",)
+            and o.parent is None and not o.library and not o.data.library and not o.modifiers
+            and o.display_type=="TEXTURED" and not o.hide_render and not o.hide_viewport and not o.hide_get() and o.visible_get()
+            and tuple(tuple(r)for r in o.matrix_world)==((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+            and len(o.data.materials)==1 and o.data.materials[0].name=="北向标识"
+            and tuple(o.data.materials[0].diffuse_color)==(0.05448027700185776,0.11953842639923096,0.1441284716129303,1.0)
+            and not o.keys() and not o.data.keys()
+            and (len(o.data.vertices),len(o.data.edges),len(o.data.polygons))==(100,100,32)
+            and all(abs(v.co.z-.116)<1e-7 for v in o.data.vertices)
+            and reference_fingerprint(o)==REFERENCE_HASH)
+
 def specs():
     out=[]
     for label,a,b in (("西续",X0,A-.001),("东续",B+.001,X1)):
@@ -124,7 +149,9 @@ def check(scene,layers):
     }
     wanted={frozenset(("西续红墙","西端灰竖分隔1"))}
     wanted.update(frozenset(("连续上红带",f"西端灰竖分隔{i}"))for i in range(1,5))
-    pairs=set();old_contacts=0;checked=0
+    pairs=set();old_contacts=0;checked=0;reference_contacts=set()
+    reference=scene.objects.get(REFERENCE)
+    if reference is not None:assert native_reference(reference),('invalid native campus reference',reference.name)
     def bounds(o):
         bb=[o.matrix_world@Vector(p)for p in o.bound_box]
         return tuple((min(v[i]for v in bb),max(v[i]for v in bb))for i in range(3))
@@ -134,10 +161,12 @@ def check(scene,layers):
         for o,b in old_candidates:
             if any(hi<lo2 or hi2<lo for (lo,hi),(lo2,hi2)in zip(bb,b)):continue
             checked+=1
-            if t.overlap(tree(o,dg)):old_hits.add(o.name)
+            if t.overlap(tree(o,dg)):
+                if o==reference:reference_contacts.add(label)
+                else:old_hits.add(o.name)
         assert old_hits==expected_old[label],(label,old_hits,expected_old[label])
         old_contacts+=len(old_hits)
         for label2,t2 in ts.items():
             if label<label2 and t.overlap(t2):pairs.add(frozenset((label,label2)))
     assert pairs==wanted,(pairs,wanted)
-    return {"new_closed_meshes":len(specs()),"nominal_visible_wall_extent_m":round(X1-X0,3),"new_red_continuation_area_m2":round(((A-.001-X0)+(X1-B-.001))*(3.620-.711)+(X1-X0)*(3.94-3.621),3),"new_visible_west_ribs":4,"actual_surface_and_old_wall_support_probes":probes,"old_parcel_wall_probes":legacy,"outside_scope_probes":neg,"whole_scene_new_wall_clearance_probes":clear,"actual_old_mesh_overlap_tests":checked,"named_bonded_old_contacts":old_contacts,"named_bonded_new_pairs":len(pairs)}
+    return {"new_closed_meshes":len(specs()),"nominal_visible_wall_extent_m":round(X1-X0,3),"new_red_continuation_area_m2":round(((A-.001-X0)+(X1-B-.001))*(3.620-.711)+(X1-X0)*(3.94-3.621),3),"new_visible_west_ribs":4,"actual_surface_and_old_wall_support_probes":probes,"old_parcel_wall_probes":legacy,"outside_scope_probes":neg,"whole_scene_new_wall_clearance_probes":clear,"actual_old_mesh_overlap_tests":checked,"named_bonded_old_contacts":old_contacts,"native_cartographic_reference_overlap_pairs":len(reference_contacts),"named_bonded_new_pairs":len(pairs)}
