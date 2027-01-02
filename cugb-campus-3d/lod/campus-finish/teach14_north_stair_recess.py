@@ -115,6 +115,17 @@ def volume_eval(s,o):
     d=bpy.context.evaluated_depsgraph_get();q=o.evaluated_get(d);me=q.to_mesh()
     bm=bmesh.new();bm.from_mesh(me);assert all(e.is_manifold for e in bm.edges),o.name
     v=bm.calc_volume(signed=True);bm.free();q.to_mesh_clear();return v
+def volume_eval_own(s,o):
+    # A later independent wall recess may add a different boolean to the
+    # same original body. Measure only this north stair module's change.
+    toggled=[m for m in o.modifiers if m.type=="BOOLEAN" and m.name=="B105西南白门 · 可逆浅槽" and m.show_viewport]
+    try:
+        for m in toggled:m.show_viewport=False
+        bpy.context.view_layer.update()
+        return volume_eval(s,o)
+    finally:
+        for m in toggled:m.show_viewport=True
+        bpy.context.view_layer.update()
 def raw_volume(o):
     bm=bmesh.new();bm.from_mesh(o.data);v=bm.calc_volume(signed=True);bm.free();return v
 def check(s,data):
@@ -142,7 +153,7 @@ def check(s,data):
         for z in(2.0,2.8):probe(s,f,t,z,LOWGLASS,-.1145);count+=1
     for h in(.32,.79):probe(s,f,WIDE,h,FAN,.449);count+=1
     for t in(5.,-5.):probe(s,f,t,2.4,BASE,0.);count+=1
-    old=raw_volume(s.objects[UPPER]);new=volume_eval(s,s.objects[UPPER]);delta=old-new
+    old=raw_volume(s.objects[UPPER]);new=volume_eval_own(s,s.objects[UPPER]);delta=old-new
     assert 22<delta<30,(old,new,delta)
-    dbase=raw_volume(s.objects[BASE])-volume_eval(s,s.objects[BASE]);assert .25<dbase<.5,dbase
+    dbase=raw_volume(s.objects[BASE])-volume_eval_own(s,s.objects[BASE]);assert .25<dbase<.5,dbase
     return {"upper_open_pockets":6,"adjacent_narrow_recesses":6,"ground_window_recesses":1,"new_closed_meshes":len(c.objects),"legacy_windows_masked_raw_preserved":len(old_windows(s)),"physical_probes":count,"upper_removed_model_volume_m3":round(delta,4),"base_removed_model_volume_m3":round(dbase,4)}

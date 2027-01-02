@@ -123,22 +123,39 @@ def check(s):
  sep=n['059世界Y'];assert sep.inputs[0].links[0].from_node==n['059统一世界坐标']
  for obj in (m,o.data.materials[0]):
   nodes=obj.node_tree.nodes;b=nodes['059暖灰错缝砖'];assert b.inputs['Vector'].links[0].from_node.name=='059统一世界坐标' and abs(b.inputs['Brick Width'].default_value-.32)<1e-6
- d=bpy.context.evaluated_depsgraph_get();count=0
- for x,y in samples(s):
-  h,p=cast(s,d,x,y);assert h==o and abs(p.z-TOP)<.0001,(x,y,h and h.name,p);count+=1
- assert count==c['原实际地表探针']
- for y in [Y0+(Y1-Y0)*(i+.5)/38 for i in range(38)]:
-  a,b=road_edges(s,y)
-  h,p=cast(s,d,b-.04,y);assert h==r and abs(p.z-TOP)<.0001,(y,h and h.name,p)
-  h,p=cast(s,d,b+.04,y);assert h==o and abs(p.z-TOP)<.0001,(y,h and h.name,p)
-  assert cast(s,d,endpoint(y)+.05,y)[0]!=o
- for y in (Y0-.1,Y1+.1):
-  a,b=road_edges(s,y);assert cast(s,d,b+.2,y)[0]!=o and cast(s,d,(a+b)/2,y)[0]==r
- new=tree(o,d);lo=[min(a[i]for a in v)for i in range(3)];hi=[max(a[i]for a in v)for i in range(3)];near=0
- for old in s.objects:
-  if old in (g,r,o) or old.type!='MESH' or old.hide_render or not old.visible_get():continue
-  bb=[old.matrix_world@Vector(q)for q in old.bound_box]
-  if any(max(p[k]for p in bb)<lo[k] or min(p[k]for p in bb)>hi[k] for k in range(3)):continue
-  assert not new.overlap(tree(old,d)),old.name;near+=1
+ # A later authenticated door step seats directly on the known substrate.
+ # First confirm exact current shape/contact and coverage at all affected
+ # grid sites; only then hide this single object to replay historical rays.
+ step=s.objects.get("B105西南白门 · 四级浅石阶")
+ contact=None
+ if step:
+  from teach14_west_service_door import verify_lane_contact
+  contact=verify_lane_contact(s)
+  old_hidden=step.hide_get();old_render=step.hide_render
+  assert not old_hidden and not old_render
+  step.hide_set(True);step.hide_render=True;bpy.context.view_layer.update()
+ try:
+  d=bpy.context.evaluated_depsgraph_get();count=0
+  for x,y in samples(s):
+   h,p=cast(s,d,x,y);assert h==o and abs(p.z-TOP)<.0001,(x,y,h and h.name,p);count+=1
+  assert count==c['原实际地表探针']
+  for y in [Y0+(Y1-Y0)*(i+.5)/38 for i in range(38)]:
+   a,b=road_edges(s,y)
+   h,p=cast(s,d,b-.04,y);assert h==r and abs(p.z-TOP)<.0001,(y,h and h.name,p)
+   h,p=cast(s,d,b+.04,y);assert h==o and abs(p.z-TOP)<.0001,(y,h and h.name,p)
+   assert cast(s,d,endpoint(y)+.05,y)[0]!=o
+  for y in (Y0-.1,Y1+.1):
+   a,b=road_edges(s,y);assert cast(s,d,b+.2,y)[0]!=o and cast(s,d,(a+b)/2,y)[0]==r
+  new=tree(o,d);lo=[min(a[i]for a in v)for i in range(3)];hi=[max(a[i]for a in v)for i in range(3)];near=0
+  for old in s.objects:
+   if old in (g,r,o) or old.type!='MESH' or old.hide_render or not old.visible_get():continue
+   bb=[old.matrix_world@Vector(q)for q in old.bound_box]
+   if any(max(p[k]for p in bb)<lo[k] or min(p[k]for p in bb)>hi[k] for k in range(3)):continue
+   assert not new.overlap(tree(old,d)),old.name;near+=1
+ finally:
+  if step:
+   step.hide_set(old_hidden);step.hide_render=old_render;bpy.context.view_layer.update()
+ # Restored current visible geometry must still show the same exact contact.
+ if step:assert verify_lane_contact(s)==contact
  rr=list(rows(s));area=sum((yy-y)*((b-a)+(bb-aa))/2 for (y,a,b),(yy,aa,bb) in zip(rr,rr[1:]))
  return {'new_closed_meshes':1,'nominal_south_north_length_m':round(Y1-Y0,3),'nominal_added_east_paving_m2':round(area,3),'original_road_mask_m2':round((Y1-Y0)*3.8,3),'real_support_and_surface_probes':count,'old_road_seam_probes':76,'outside_controls':42,'physical_bvh_pairs':near}
