@@ -112,16 +112,20 @@ def check(scene):
  # No other physical objects may be intersected; explicitly allow native
  # terrain at -0.02 and exact nonphysical reference layer (and nothing else).
  collisions=refs=ground=0
+ # These native vertices and the evaluated depsgraph do not change during
+ # the loop. Compute the exact same Vector-based bounds once per new part.
+ def bounds(vs):return tuple((min(q[k]for q in vs),max(q[k]for q in vs))for k in range(3))
+ part_bounds=[bounds([Vector(q)for q in p.v])for p in parts]
  for o in scene.objects:
   if o.type!='MESH' or o.get(TAG) or o.hide_render or o.hide_viewport:continue
-  bb=[o.matrix_world@Vector(q)for q in o.bound_box]
-  for i,(name,p) in enumerate(zip(NAMES,parts)):
-   vs=[Vector(q)for q in p.v]
-   if any(max(q[k]for q in bb)<min(q[k]for q in vs)or min(q[k]for q in bb)>max(q[k]for q in vs)for k in range(3)):continue
+  bb=bounds([o.matrix_world@Vector(q)for q in o.bound_box]);ot=None
+  for i,(name,lim) in enumerate(zip(NAMES,part_bounds)):
+   if any(bb[k][1]<lim[k][0]or bb[k][0]>lim[k][1]for k in range(3)):continue
    if o.name==SAT:assert satellite_overlay(o);refs+=1;continue
-   x=trees[i].overlap(tree(o,dg))
+   if ot is None:ot=tree(o,dg)
+   x=trees[i].overlap(ot)
    if o.name==GROUND and i in(0,1,2):
-    assert x and abs(min(q.z for q in vs)-BASE)<.0001;ground+=1
+    assert x and abs(lim[2][0]-BASE)<.0001;ground+=1
    else:assert not x,(name,o.name,len(x));collisions+=1
  assert ground==3
  oc=old_east_check(scene)

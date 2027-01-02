@@ -356,6 +356,8 @@ from refine_library_west_paving import apply as apply_library_west_paving
 from refine_b016_nw_grass_core_2027 import apply as apply_b016_nw_grass_core_2027
 from refine_b023_north_east_grass_2027 import apply as apply_b023_north_east_grass_2027
 from refine_b018_b105_upper_link_2027 import apply as apply_b018_b105_upper_link_2027
+from refine_b016_sw_flowerbed_2027 import apply as apply_b016_sw_flowerbed_2027
+from refine_zhongbei_south_extension import apply as apply_zhongbei_south_extension
 from refine_conference_atrium_grid import apply as apply_conference_atrium_grid
 from refine_east_pair_hip_roofs import apply_east_pair_hip_roofs
 from refine_b099_roof_tone_2027 import apply_b099_roof_tone_2027
@@ -428,6 +430,7 @@ from refine_b105_roof_fields_2027 import apply as apply_b105_roof_fields_2027
 from refine_dorm14_rear_ac2025 import apply as apply_dorm14_rear_ac2025
 from refine_teach2_parking_north_2027 import apply_teach2_parking_north_2027
 from refine_b021_north_roof import apply_b021_north_roof
+from refine_b021_north_axes import apply_b021_north_axes
 from refine_dorm10_se_south_foot113 import apply as apply_dorm10_se_south_foot113
 from refine_teach3_south_lawn import apply as apply_teach3_south_lawn
 from refine_yifu_flagstone_branch_2027 import apply_yifu_flagstone_branch_2027
@@ -1528,6 +1531,9 @@ def main(a):
     apply_b016_nw_grass_core_2027(scene)
     apply_b023_north_east_grass_2027(scene)
     apply_b018_b105_upper_link_2027(scene)
+    apply_b021_north_axes(scene,parent,data)
+    apply_b016_sw_flowerbed_2027(scene)
+    apply_zhongbei_south_extension(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
