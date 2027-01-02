@@ -198,6 +198,9 @@ from refine_dorm16_east_hedges2023 import check as check_dorm16_east_hedges2023
 from refine_library_west_paving import check as check_library_west_paving
 from refine_b016_nw_grass_core_2027 import check as check_b016_nw_grass_core_2027
 from refine_b023_north_east_grass_2027 import check as check_b023_north_east_grass_2027
+from refine_b023_north_door_approach2027 import check as check_b023_north_door_approach2027
+from refine_summer_nw_outer_walk_2027 import check as check_summer_nw_outer_walk_2027
+from refine_b025_roof_fields import check as check_b025_roof_fields
 from refine_b018_b105_upper_link_2027 import check as check_b018_b105_upper_link_2027
 from refine_b016_sw_flowerbed_2027 import check as check_b016_sw_flowerbed_2027
 from refine_zhongbei_south_extension import check as check_zhongbei_south_extension
@@ -950,6 +953,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B016_west_paving"]=check_library_west_paving(exterior)
     readback["B016_nw_grass_core_2027"]=check_b016_nw_grass_core_2027(exterior)
     readback["B023_north_east_grass_2027"]=check_b023_north_east_grass_2027(exterior)
+    readback["B023_north_door_approach2027"]=check_b023_north_door_approach2027(exterior)
     readback["B018_B105_upper_link_2027"]=check_b018_b105_upper_link_2027(exterior)
     readback["B016_sw_flowerbed_2027"]=check_b016_sw_flowerbed_2027(exterior)
     readback["zhongbei_south_extension"]=check_zhongbei_south_extension(exterior)
@@ -1073,6 +1077,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B022_east_north_eave095"]=check_b022_east_north_eave095(exterior)
     readback["teach13_east_parking_apron2027"]=check_teach13_east_parking_apron2027(exterior)
     readback["testing_south_upper_2027"]=check_testing_south_upper_2027(exterior,active_layers)
+    readback["B025_roof_fields"]=check_b025_roof_fields(exterior,active_layers)
     readback["b064_east_lower_reveals"]=check_b064_east_lower_reveals(exterior,active_layers)
     readback["teach12_east_reveals"]=check_teach12_east_reveals(exterior,active_layers)
     readback["admin_east_apron2027"]=check_admin_east_apron2027(exterior)
@@ -1083,6 +1088,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teaching_lane_east_extension2027"]=check_teaching_lane_east_extension2027(exterior)
     readback["b036_nw_corner_louvers"]=check_b036_nw_corner_louvers(exterior,active_layers)
     readback["b036_north_portal2027"]=check_b036_north_portal2027(exterior)
+    readback["summer_nw_outer_walk_2027"]=check_summer_nw_outer_walk_2027(exterior)
     readback["b031_south_upper_reveals"]=check_b031_south_upper_reveals(exterior,full_layers)
     readback["gym_southeast_stair_maker"]=check_gym_southeast_stair_maker(exterior)
     readback["teach13_east_upper_2027"]=check_teach13_east_upper_2027(exterior,active_layers)
@@ -1432,6 +1438,7 @@ with gzip.open(a.layers,"rt") as f:
     check_library_west_paving(exterior)
     check_b016_nw_grass_core_2027(exterior)
     check_b023_north_east_grass_2027(exterior)
+    check_b023_north_door_approach2027(exterior)
     check_b018_b105_upper_link_2027(exterior)
     check_b016_sw_flowerbed_2027(exterior)
     check_zhongbei_south_extension(exterior)
@@ -1555,6 +1562,7 @@ with gzip.open(a.layers,"rt") as f:
     check_b022_east_north_eave095(exterior)
     check_teach13_east_parking_apron2027(exterior)
     check_testing_south_upper_2027(exterior,layers)
+    check_b025_roof_fields(exterior,layers)
     check_b064_east_lower_reveals(exterior,layers)
     check_teach12_east_reveals(exterior,layers)
     check_admin_east_apron2027(exterior)
@@ -1565,6 +1573,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teaching_lane_east_extension2027(exterior)
     check_b036_nw_corner_louvers(exterior,layers)
     check_b036_north_portal2027(exterior)
+    check_summer_nw_outer_walk_2027(exterior)
     check_gym_southeast_stair_maker(exterior)
     check_teach13_east_upper_2027(exterior,layers)
     check_teach5_east_soffit_2027(exterior,layers)

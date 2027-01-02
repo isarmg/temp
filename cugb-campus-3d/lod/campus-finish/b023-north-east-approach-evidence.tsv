@@ -1,0 +1,4 @@
+station	face	url	sha256	bytes	interpretation
+102	r	https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820821/imgs/mobile_r.jpg	274ae655dd9e3450dec58548a650639a89a6d01f73dbe5584fe9d8c0601b980d	518695	near oblique view actual stair and limited gray approach between lawn ends
+101	l	https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820820/imgs/mobile_l.jpg	eef0ce23a7d765950ec21c81475fb36c0681cd0775a34d369286996c886543bc	455711	independent station near tower east plinth lawn/road spatial register; near entrance at frame edge partly obscured
+102	b	https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820821/imgs/mobile_b.jpg	57d44510b45551da4948c2f035dc1bb44fcb7e9e65cfbab087694a1e2ef4313a	506953	same station context only, not independent
