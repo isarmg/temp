@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      CAMPUS_WEST_QA_OUT: ${{ runner.temp }}/campus-west-repair-qa
+      CAMPUS_WEST_QA_OUT: /tmp/campus-west-repair-qa
     steps:
       - uses: actions/checkout@v4
         with:
