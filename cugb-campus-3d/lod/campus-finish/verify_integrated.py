@@ -316,6 +316,7 @@ from refine_dorm15_east_lamps083 import check as check_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import check as check_b014_roof_fields2027
 from refine_b030_west_mid_2027 import check_b030_west_mid_2027
 from refine_b027_north_groundcover_2027 import check as check_b027_north_groundcover_2027
+from refine_b012_south_wing_apron import check as check_b012_south_wing_apron
 from b065_north_cladding import check as check_b065_north_cladding
 from refine_teach4_south_tip_2027 import check_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import check as check_teach1_south_lawn_2027
@@ -333,6 +334,8 @@ from refine_staff_library_platform095 import check as check_staff_library_platfo
 from refine_yifu_east_cap_2027 import check_yifu_east_cap_2027
 from refine_teaching_lane_east_extension2027 import check as check_teaching_lane_east_extension2027
 from b036_nw_corner_louvers import check as check_b036_nw_corner_louvers
+from refine_b036_north_portal2027 import check as check_b036_north_portal2027, legacy_check as b036_legacy
+from check_b036_camera_history import legacy_views as b036_legacy_views, current_views as b036_current_views
 from b031_south_upper_reveals import check as check_b031_south_upper_reveals
 from refine_gym_southeast_stair_maker import check as check_gym_southeast_stair_maker
 from refine_teach13_east_upper_2027 import check_teach13_east_upper_2027
@@ -657,7 +660,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B066_steel_truss"]=check_b066_steel_truss(exterior)
     readback["qiuzhen_west_mouth"]=verify_qiuzhen_west_mouth(exterior)
     readback["qiuzhen_b066_frontage"]=verify_qiuzhen_b066_frontage(exterior)
-    readback["dining_north_access"]=verify_dining_north_access(exterior)
+    readback["dining_north_access"]=b036_legacy(verify_dining_north_access,exterior)
     readback["dining_west_bollards"]=check_dining_west_bollards(exterior)
     readback["B030_low_hall"]=check_b030_low_hall(exterior)
     readback["B030_identity_2027"]=check_b030_identity_2027(exterior,active_layers)
@@ -760,12 +763,12 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["miaoyuan_stepping070"]=check_miaoyuan_stepping070(exterior,active_layers)
     readback["dorm9_15_display_cases"]=check_dorm9_15_display_cases(exterior)
     readback["east_gate_south_hut_windows"]=check_east_gate_south_hut_windows(exterior)
-    readback["b036_glass_core2026"]=check_b036_glass_core2026(exterior)
+    readback["b036_glass_core2026"]=b036_legacy(check_b036_glass_core2026,exterior)
     readback["b016_roof_fields"]=check_b016_roof_fields(exterior)
     readback["dorm9_ne_lower084"]=check_dorm9_ne_lower084(exterior)
     readback["b038_west_corner"]=b038_history["west"]
     readback["teach5_north_return_2027"]=check_teach5_north_return_2027(exterior,active_layers)
-    readback["b036_southeast_arc"]=check_b036_southeast_arc(exterior)
+    readback["b036_southeast_arc"]=b036_legacy(check_b036_southeast_arc,exterior)
     readback["teach13_roof_fields"]=check_teach13_roof_fields(exterior)
     readback["dorm10_north_roof_block2025"]=check_dorm10_north_roof_block2025(exterior)
     readback["b038_northwest_belt_historical"]=readback["B038_north_rebuild"]["historical_rollback_checks"]["historical_west_belt"]
@@ -1065,6 +1068,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yifu_east_cap_2027"]=check_yifu_east_cap_2027(exterior,active_layers)
     readback["teaching_lane_east_extension2027"]=check_teaching_lane_east_extension2027(exterior)
     readback["b036_nw_corner_louvers"]=check_b036_nw_corner_louvers(exterior,active_layers)
+    readback["b036_north_portal2027"]=check_b036_north_portal2027(exterior)
     readback["b031_south_upper_reveals"]=check_b031_south_upper_reveals(exterior,full_layers)
     readback["gym_southeast_stair_maker"]=check_gym_southeast_stair_maker(exterior)
     readback["teach13_east_upper_2027"]=check_teach13_east_upper_2027(exterior,active_layers)
@@ -1075,6 +1079,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_roof_fields2027"]=check_b014_roof_fields2027(exterior)
     readback["B030_west_mid_2027"]=check_b030_west_mid_2027(exterior)
     readback["B027_north_groundcover_2027"]=check_b027_north_groundcover_2027(exterior)
+    readback["B012_south_wing_apron"]=check_b012_south_wing_apron(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1147,9 +1152,23 @@ for name,eye,aim,_ in TEACHING_5_VIEWS.values():
     forward=camera.matrix_world.to_quaternion()@Vector((0,0,-1))
     assert forward.dot((Vector(aim)-Vector(eye)).normalized())>.99999,name
 assert not exterior.render.use_stamp_filename
-dining=check_dining(exterior)
-assert dining["new_meshes"]==70 and dining["hidden_legacy_meshes"]==10
-dining.update(check_dining_views(exterior))
+dining=b036_legacy(check_dining,exterior)
+# The re-registered southeast arc is an independent 30-mesh group; the
+# original dining collection now retains 48 native meshes and six glyphs.
+# Independently cold-read exactly 78/10 in official15's real native model,
+# and retain the original count gate for the earlier non-relocated version.
+from refine_b036_southeast_arc import COL as DINING_SE_COL
+if dining.get("arc_southeast_re_registered"):
+    dining_group,=[c for c in exterior.collection.children_recursive if c.name.startswith("11 · B036 餐饮中心")]
+    arc_group=bpy.data.collections[DINING_SE_COL]
+    assert sum(o.type=="MESH" for o in dining_group.all_objects)==48
+    assert sum(o.type=="FONT" for o in dining_group.all_objects)==6
+    assert len(arc_group.objects)==30 and all(o.type=="MESH" for o in arc_group.objects)
+    assert dining["new_meshes"]==78 and dining["hidden_legacy_meshes"]==10
+else:
+    assert dining["new_meshes"]==70 and dining["hidden_legacy_meshes"]==10
+dining.update(b036_legacy_views(check_dining_views,exterior))
+dining["current_camera_views"]=b036_current_views(exterior)
 n={o.get("档案编号"):o for o in exterior.objects if o.get("校方平面图建筑名")}
 if exterior.get("东门外场版本"):
     assert n["B019"]["校方平面图建筑名"]=="探工楼（教12楼）"
@@ -1269,7 +1288,7 @@ with gzip.open(a.layers,"rt") as f:
     print("B066_TRUSS_QA",json.dumps(check_b066_steel_truss(exterior),ensure_ascii=False))
     print("QIU ZHEN WEST QA",json.dumps(verify_qiuzhen_west_mouth(exterior),ensure_ascii=False))
     print("QIU ZHEN B066 FRONTAGE QA",json.dumps(verify_qiuzhen_b066_frontage(exterior),ensure_ascii=False))
-    print("DINING NORTH ACCESS QA",json.dumps(verify_dining_north_access(exterior),ensure_ascii=False))
+    print("DINING NORTH ACCESS QA",json.dumps(b036_legacy(verify_dining_north_access,exterior),ensure_ascii=False))
     print("GYM NORTHEAST STAIR QA",json.dumps(check_gym_northeast_stair(exterior),ensure_ascii=False))
     dorm19_arcades=check_dorm19_arcades(exterior,layers)
     dorm19_lintels=check_dorm19_lintels(exterior,layers)
@@ -1327,11 +1346,11 @@ with gzip.open(a.layers,"rt") as f:
     check_miaoyuan_stepping070(exterior,layers)
     check_dorm9_15_display_cases(exterior)
     check_east_gate_south_hut_windows(exterior)
-    check_b036_glass_core2026(exterior)
+    b036_legacy(check_b036_glass_core2026,exterior)
     check_b016_roof_fields(exterior)
     check_dorm9_ne_lower084(exterior)
     check_teach5_north_return_2027(exterior,layers)
-    check_b036_southeast_arc(exterior)
+    b036_legacy(check_b036_southeast_arc,exterior)
     check_teach13_roof_fields(exterior)
     check_dorm10_north_roof_block2025(exterior)
     check_testing_north_end_2027(exterior,layers)
@@ -1522,6 +1541,7 @@ with gzip.open(a.layers,"rt") as f:
     check_yifu_east_cap_2027(exterior,layers)
     check_teaching_lane_east_extension2027(exterior)
     check_b036_nw_corner_louvers(exterior,layers)
+    check_b036_north_portal2027(exterior)
     check_gym_southeast_stair_maker(exterior)
     check_teach13_east_upper_2027(exterior,layers)
     check_teach5_east_soffit_2027(exterior,layers)
@@ -1531,6 +1551,7 @@ with gzip.open(a.layers,"rt") as f:
     check_b014_roof_fields2027(exterior)
     check_b030_west_mid_2027(exterior)
     check_b027_north_groundcover_2027(exterior)
+    check_b012_south_wing_apron(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

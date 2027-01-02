@@ -478,6 +478,7 @@ from refine_dorm15_east_lamps083 import apply as apply_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import apply as apply_b014_roof_fields2027
 from refine_b030_west_mid_2027 import apply_b030_west_mid_2027
 from refine_b027_north_groundcover_2027 import apply as apply_b027_north_groundcover_2027
+from refine_b012_south_wing_apron import apply as apply_b012_south_wing_apron
 from b065_north_cladding import apply as apply_b065_north_cladding
 from refine_teach4_south_tip_2027 import apply_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import apply as apply_teach1_south_lawn_2027
@@ -495,6 +496,7 @@ from refine_staff_library_platform095 import apply as apply_staff_library_platfo
 from refine_yifu_east_cap_2027 import apply_yifu_east_cap_2027
 from refine_teaching_lane_east_extension2027 import apply as apply_teaching_lane_east_extension2027
 from b036_nw_corner_louvers import apply as apply_b036_nw_corner_louvers
+from refine_b036_north_portal2027 import apply as apply_b036_north_portal2027
 from b031_south_upper_reveals import apply as apply_b031_south_upper_reveals
 from refine_gym_southeast_stair_maker import apply as apply_gym_southeast_stair_maker
 from refine_teach13_east_upper_2027 import apply_teach13_east_upper_2027
@@ -1517,7 +1519,9 @@ def main(a):
     apply_b014_roof_fields2027(scene)
     apply_b030_west_mid_2027(scene)
     apply_b027_north_groundcover_2027(scene)
+    apply_b012_south_wing_apron(scene)
     apply_grandstand_south_front_cages(scene,data)
+    apply_b036_north_portal2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
