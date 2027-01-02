@@ -1,0 +1,39 @@
+2027-01-02T09:05:37.0480440Z qa/official15.blend: OK
+2027-01-02T09:05:38.8292057Z qa/blender.tar.xz: OK
+2027-01-02T09:05:39.1417609Z qa/blender.tar.xz: OK
+2027-01-02T09:05:53.2969528Z Blender 4.3.2
+2027-01-02T09:05:53.2982460Z 	build hash: 32f5fdce0a0a
+2027-01-02T09:05:55.6406468Z FIX 743
+2027-01-02T09:05:55.7980135Z Info: Saved "fixture.blend"
+2027-01-02T09:05:55.8275421Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:06:42.8241608Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:07:04.4331441Z PRIOR {'west': {'editable_meshes': 4, 'observed_stone': 1, 'visible_rill_m_approx': 7.43, 'water_and_coping_probes': 18, 'existing_trunks_checked': 4}, 'sign': {'editable_meshes': 5, 'visible_glyphs': 2, 'stroke_surface_probes': 71, 'uplights': 2, 'old_trunks_checked': 4}, 'pergola': {'meshes': 8, 'white_paving_probes': 224, 'steel_ground_contacts': 8, 'wooden_battens': 27, 'nearby_vegetation_bvh_checks': 1, 'visible_roof_height': 3.307}, 'p67': {'editable_meshes': 3, 'approx_area_m2': 104.7, 'platform_probes': 36, 'outside': 12, 'seat_spans': 2}, 'p68': {'editable_meshes': 5, 'stone_patios': 1, 'seat_spans': 1, 'partial_rill': 1, 'area_m2_approx': 87.0, 'support_probes': 45, 'existing_trunks_checked': 4}, 'rock': {'editable_meshes': 6, 'radius_m_estimate': 5.24, 'circumference_probes': 24, 'path_probes': 16, 'existing_trunks_checked': 4}, 'r67': {'editable_meshes': 3, 'partial_rill_m_approx': 21.02, 'cross_section_probes': 192, 'ground_vertices': 260, 'old_nearby_meshes_checked': 6, 'width_m_approx': (0.48, 1.02)}, 'step': {'editable_meshes': 5, 'visible_slabs': 7, 'slab_surface_probes': 35, 'gaps': 6, 'old_walk_probes': 18, 'lamp_faces': 2, 'nearby_old_meshes': 4, 'branch_length_m_approx': 3.42}, 'rill': {'editable_meshes': 3, 'estimated_rill_length_m': 15.959, 'new_mesh_probes': 240, 'actual_scene_rays': 48, 'nearby_unchanged_meshes_checked': 13, 'low_original_vertices_checked': 235, 'supported_vertices': 324, 'nominal_width_range_m': [0.78, 1.02]}, 'north': ('淼园北缘 · 连续石板步道', '淼园北缘 · 园侧平石边带', '淼园北缘 · 楼侧平石边带'), 'parking': {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}, 'lawn': {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}}
+2027-01-02T09:07:09.6430330Z Info: Saved "joint_fixture.blend"
+2027-01-02T09:07:09.6430919Z ACTUAL ORIGINAL PARK SUPPORT (1200, 0.023999980439742406)
+2027-01-02T09:07:09.7135992Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:07:15.3023170Z ACTUAL ORIGINAL PARK SUPPORT (1200, 0.023999980439742406)
+2027-01-02T09:07:26.3950481Z APPLY {'editable_closed_meshes': 1, 'nominal_run_m': 8.0, 'nominal_core_width_m': 1.5, 'nominal_area_m2': 12.0, 'old_park_support': 1200, 'new_surface': 1200, 'independent_new_mesh': 1200, 'old_outside_controls': 116, 'old_sensitive_meshes': 6, 'actual_neighbor_bvh_checks': 4, 'existing_park_unchanged': True, 'parking_seam_unresolved': True}
+2027-01-02T09:07:32.5364718Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:07:53.9223514Z Info: Saved "candidate.blend"
+2027-01-02T09:07:53.9639430Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:08:00.5580122Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:08:27.3699505Z COLD {'editable_closed_meshes': 1, 'nominal_run_m': 8.0, 'nominal_core_width_m': 1.5, 'nominal_area_m2': 12.0, 'old_park_support': 1200, 'new_surface': 1200, 'independent_new_mesh': 1200, 'old_outside_controls': 116, 'old_sensitive_meshes': 6, 'actual_neighbor_bvh_checks': 4, 'existing_park_unchanged': True, 'parking_seam_unresolved': True}
+2027-01-02T09:08:27.3722279Z OLD SIGNATURES 749
+2027-01-02T09:08:27.4331174Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:08:27.9224189Z NEGATIVE PASS moved actual path surface AssertionError((365.55, 243.55, ('淼园西口 · 独立灰砖步道内核', 0.08199997246265411), Vector((365.54998779296875, 243.5500030517578, 0.08199997246265411)), Vector((365.54998779296875, 243.5500030517578, 0.02399998903274536))))
+2027-01-02T09:08:33.9592832Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:09:00.6931526Z NEGATIVE PASS moved footprint sideways AssertionError((365.55, 243.55, ('花园 · 原边界草皮', 0.023999959230422974), None, Vector((365.54998779296875, 243.5500030517578, 0.02399998903274536))))
+2027-01-02T09:09:06.7042236Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:09:33.4094587Z NEGATIVE PASS moved old title stone AssertionError()
+2027-01-02T09:09:39.4158608Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:10:06.1243185Z ALL MUTATIONS REVERTED
+2027-01-02T09:10:06.2010061Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:10:06.2167975Z 69c0b00204a962fe9bd6a295f9597935de844b9accab0ba22aa77dc2650a5ad3  qa/fixture.blend
+2027-01-02T09:10:06.2187327Z b43ebe7da0bc8ee206eda0b1dd44425fc09497fd3f516462ffecc7d96bcc0273  qa/joint_fixture.blend
+2027-01-02T09:10:06.2206630Z 0decdc4b15c2c7c8f7382112ac15d5601f0645565228d887d9933675bd7e3e88  qa/candidate.blend
+qa/fixture.blend
+qa/joint_fixture.blend
+qa/candidate.blend
+2027-01-02T09:10:07.0696794Z SHA256 digest of uploaded artifact zip is c4ae3e2b994995b1b3e57ce612292f8d34d99c1dabe4bffb6c30406f9295eb51
+2027-01-02T09:10:07.3755835Z Artifact miaoyuan-entry-actual-qa.zip successfully finalized. Artifact ID 18457146302
+2027-01-02T09:10:07.3756747Z Artifact miaoyuan-entry-actual-qa has been successfully uploaded! Final size is 6889936 bytes. Artifact ID is 18457146302

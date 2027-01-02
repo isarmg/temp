@@ -1,0 +1,274 @@
+﻿2027-01-02T09:05:31.2793917Z Current runner version: '2.338.2'
+2027-01-02T09:05:31.2830269Z ##[group]Runner Image Provisioner
+2027-01-02T09:05:31.2831867Z Hosted Compute Agent
+2027-01-02T09:05:31.2832740Z Version: 20261216.650
+2027-01-02T09:05:31.2833643Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T09:05:31.2834629Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T09:05:31.2835523Z Worker ID: {69ed586c-5802-4fba-962d-ab2573debb11}
+2027-01-02T09:05:31.2836389Z Region: eastus2
+2027-01-02T09:05:31.2837158Z Cloud: Azure
+2027-01-02T09:05:31.2837891Z ##[endgroup]
+2027-01-02T09:05:31.2840316Z ##[group]Operating System
+2027-01-02T09:05:31.2841178Z Ubuntu
+2027-01-02T09:05:31.2841873Z 26.04.1
+2027-01-02T09:05:31.2842674Z LTS
+2027-01-02T09:05:31.2843440Z ##[endgroup]
+2027-01-02T09:05:31.2844297Z ##[group]Runner Image
+2027-01-02T09:05:31.2845173Z Image: ubuntu-26.04
+2027-01-02T09:05:31.2846549Z Version: 20261220.41.1
+2027-01-02T09:05:31.2848366Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T09:05:31.2850740Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T09:05:31.2852152Z ##[endgroup]
+2027-01-02T09:05:31.2853681Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T09:05:31.2856921Z Contents: read
+2027-01-02T09:05:31.2857784Z Metadata: read
+2027-01-02T09:05:31.2858601Z ##[endgroup]
+2027-01-02T09:05:31.2861874Z Secret source: Actions
+2027-01-02T09:05:31.2863330Z Cache mode: write
+2027-01-02T09:05:31.2864633Z Prepare workflow directory
+2027-01-02T09:05:31.3331437Z Prepare all required actions
+2027-01-02T09:05:31.3435677Z Getting action download info
+2027-01-02T09:05:31.6465625Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T09:05:31.7391525Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T09:05:31.9553840Z Complete job name: actual
+2027-01-02T09:05:32.0357397Z ##[group]Run actions/checkout@v4
+2027-01-02T09:05:32.0358276Z with:
+2027-01-02T09:05:32.0358816Z   repository: isarmg/temp
+2027-01-02T09:05:32.0363007Z   token: ***
+2027-01-02T09:05:32.0363538Z   ssh-strict: true
+2027-01-02T09:05:32.0364096Z   ssh-user: git
+2027-01-02T09:05:32.0364654Z   persist-credentials: true
+2027-01-02T09:05:32.0365235Z   clean: true
+2027-01-02T09:05:32.0365795Z   sparse-checkout-cone-mode: true
+2027-01-02T09:05:32.0366401Z   fetch-depth: 1
+2027-01-02T09:05:32.0366932Z   fetch-tags: false
+2027-01-02T09:05:32.0367458Z   show-progress: true
+2027-01-02T09:05:32.0367969Z   lfs: false
+2027-01-02T09:05:32.0368521Z   submodules: false
+2027-01-02T09:05:32.0369298Z   set-safe-directory: true
+2027-01-02T09:05:32.0370012Z   allow-unsafe-pr-checkout: false
+2027-01-02T09:05:32.0370985Z ##[endgroup]
+2027-01-02T09:05:32.1426924Z Syncing repository: isarmg/temp
+2027-01-02T09:05:32.1428808Z ##[group]Getting Git version info
+2027-01-02T09:05:32.1430150Z Working directory is '/home/runner/work/temp/temp'
+2027-01-02T09:05:32.1431335Z [command]/usr/bin/git version
+2027-01-02T09:05:32.1431944Z git version 2.56.1
+2027-01-02T09:05:32.1433769Z ##[endgroup]
+2027-01-02T09:05:32.1443699Z Temporarily overriding HOME='/home/runner/work/_temp/c659f20c-1df9-4a8c-b177-19fcf230ff6c' before making global git config changes
+2027-01-02T09:05:32.1445802Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:05:32.1449735Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T09:05:32.1513645Z Deleting the contents of '/home/runner/work/temp/temp'
+2027-01-02T09:05:32.1517241Z ##[group]Initializing the repository
+2027-01-02T09:05:32.1522627Z [command]/usr/bin/git init /home/runner/work/temp/temp
+2027-01-02T09:05:32.1622521Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T09:05:32.1623675Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T09:05:32.1624884Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T09:05:32.1625975Z hint: call:
+2027-01-02T09:05:32.1626807Z hint:
+2027-01-02T09:05:32.1627422Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T09:05:32.1628093Z hint:
+2027-01-02T09:05:32.1628777Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T09:05:32.1630051Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T09:05:32.1630991Z hint:
+2027-01-02T09:05:32.1631487Z hint: 	git branch -m <name>
+2027-01-02T09:05:32.1632020Z hint:
+2027-01-02T09:05:32.1632746Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T09:05:32.1644995Z Initialized empty Git repository in /home/runner/work/temp/temp/.git/
+2027-01-02T09:05:32.1656114Z [command]/usr/bin/git remote add origin https://github.com/isarmg/temp
+2027-01-02T09:05:32.1734397Z ##[endgroup]
+2027-01-02T09:05:32.1735600Z ##[group]Disabling automatic garbage collection
+2027-01-02T09:05:32.1736435Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T09:05:32.1774418Z ##[endgroup]
+2027-01-02T09:05:32.1775414Z ##[group]Setting up auth
+2027-01-02T09:05:32.1791250Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:05:32.1825094Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:05:32.2282574Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:05:32.2322499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:05:32.2564526Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:05:32.2595360Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:05:32.2837979Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T09:05:32.2885005Z ##[endgroup]
+2027-01-02T09:05:32.2886163Z ##[group]Fetching the repository
+2027-01-02T09:05:32.2897129Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d7e8d72ec8a9a0d46e275d444f1813ddc3f96fa2:refs/remotes/origin/campus-miaoyuan-west-entry-qa
+2027-01-02T09:05:34.5316614Z From https://github.com/isarmg/temp
+2027-01-02T09:05:34.5319788Z  * [new ref]         d7e8d72ec8a9a0d46e275d444f1813ddc3f96fa2 -> origin/campus-miaoyuan-west-entry-qa
+2027-01-02T09:05:34.5325196Z ##[endgroup]
+2027-01-02T09:05:34.5327297Z ##[group]Determining the checkout info
+2027-01-02T09:05:34.5329871Z ##[endgroup]
+2027-01-02T09:05:34.5331316Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T09:05:34.5642337Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T09:05:34.5701206Z ##[group]Checking out the ref
+2027-01-02T09:05:34.5705595Z [command]/usr/bin/git checkout --progress --force -B campus-miaoyuan-west-entry-qa refs/remotes/origin/campus-miaoyuan-west-entry-qa
+2027-01-02T09:05:34.9195693Z Switched to a new branch 'campus-miaoyuan-west-entry-qa'
+2027-01-02T09:05:34.9237057Z branch 'campus-miaoyuan-west-entry-qa' set up to track 'origin/campus-miaoyuan-west-entry-qa'.
+2027-01-02T09:05:34.9249651Z ##[endgroup]
+2027-01-02T09:05:34.9295362Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T09:05:34.9318222Z d7e8d72ec8a9a0d46e275d444f1813ddc3f96fa2
+2027-01-02T09:05:34.9697840Z ##[group]Run mkdir -p qa
+2027-01-02T09:05:34.9698707Z [36;1mmkdir -p qa[0m
+2027-01-02T09:05:34.9699642Z [36;1mgh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --dir qa[0m
+2027-01-02T09:05:34.9700451Z [36;1mmv qa/cugb-campus-integrated.blend qa/official15.blend[0m
+2027-01-02T09:05:34.9701397Z [36;1mecho '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa/official15.blend' | sha256sum -c -[0m
+2027-01-02T09:05:34.9702613Z [36;1mfor base in https://mirror.blender.org https://mirrors.ocf.berkeley.edu/blender https://mirror.clarkson.edu/blender https://download.blender.org; do[0m
+2027-01-02T09:05:34.9704170Z [36;1m  if curl --fail --location --retry 2 --retry-all-errors "$base/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o qa/blender.tar.xz && echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa/blender.tar.xz' | sha256sum -c -; then break; fi[0m
+2027-01-02T09:05:34.9705375Z [36;1m  rm -f qa/blender.tar.xz[0m
+2027-01-02T09:05:34.9705816Z [36;1mdone[0m
+2027-01-02T09:05:34.9706429Z [36;1mecho '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa/blender.tar.xz' | sha256sum -c -[0m
+2027-01-02T09:05:34.9707097Z [36;1mtar -xf qa/blender.tar.xz -C qa[0m
+2027-01-02T09:05:34.9707611Z [36;1mqa/blender-4.3.2-linux-x64/blender --version[0m
+2027-01-02T09:05:34.9766381Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:05:34.9766967Z env:
+2027-01-02T09:05:34.9770624Z   GH_TOKEN: ***
+2027-01-02T09:05:34.9771063Z ##[endgroup]
+2027-01-02T09:05:37.0480440Z qa/official15.blend: OK
+2027-01-02T09:05:37.0539835Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2027-01-02T09:05:37.0540895Z                                  Dload  Upload  Total   Spent   Left   Speed
+2027-01-02T09:05:37.0541270Z 
+2027-01-02T09:05:37.4363842Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T09:05:37.4364993Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T09:05:37.4370258Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T09:05:38.4357454Z 
+2027-01-02T09:05:38.4358123Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T09:05:38.5161804Z  89 351.7M  89 315.1M   0      0 228.0M      0   00:01   00:01         315.1M
+2027-01-02T09:05:38.5162738Z 100 351.7M 100 351.7M   0      0 240.5M      0   00:01   00:01         315.1M
+2027-01-02T09:05:38.5163451Z 100 351.7M 100 351.7M   0      0 240.5M      0   00:01   00:01         315.1M
+2027-01-02T09:05:38.5168019Z 100 351.7M 100 351.7M   0      0 240.5M      0   00:01   00:01         315.1M
+2027-01-02T09:05:38.8292057Z qa/blender.tar.xz: OK
+2027-01-02T09:05:39.1417609Z qa/blender.tar.xz: OK
+2027-01-02T09:05:53.2969528Z Blender 4.3.2
+2027-01-02T09:05:53.2970277Z 	build date: 2024-12-17
+2027-01-02T09:05:53.2970929Z 	build time: 01:31:14
+2027-01-02T09:05:53.2980810Z 	build commit date: 2024-12-16
+2027-01-02T09:05:53.2981663Z 	build commit time: 21:10
+2027-01-02T09:05:53.2982460Z 	build hash: 32f5fdce0a0a
+2027-01-02T09:05:53.2983121Z 	build branch: blender-v4.3-release
+2027-01-02T09:05:53.2983806Z 	build platform: Linux
+2027-01-02T09:05:53.2984498Z 	build type: Release
+2027-01-02T09:05:53.2988288Z 	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T09:05:53.2995474Z 	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T09:05:53.2999785Z 	build link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'
+2027-01-02T09:05:53.3000943Z 	build system: CMake
+2027-01-02T09:05:53.3078391Z ##[group]Run set -o pipefail
+2027-01-02T09:05:53.3078852Z [36;1mset -o pipefail[0m
+2027-01-02T09:05:53.3079492Z [36;1mB=qa/blender-4.3.2-linux-x64/blender[0m
+2027-01-02T09:05:53.3079983Z [36;1mD=cugb-campus-3d/lod/campus-finish[0m
+2027-01-02T09:05:53.3080680Z [36;1m$B -b --factory-startup -t 1 --python-exit-code 11 --python $D/qa_miaoyuan_entry_fixture.py 2>&1 | tee qa/fixture.log[0m
+2027-01-02T09:05:53.3081572Z [36;1m$B -b qa/fixture.blend -t 1 --python-exit-code 11 --python $D/qa_miaoyuan_entry_test.py -- prior 2>&1 | tee qa/prior.log[0m
+2027-01-02T09:05:53.3111725Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:05:53.3112323Z ##[endgroup]
+2027-01-02T09:05:54.4867754Z LOAD 394 25 ['淼园北缘 · 教1南侧石板步道', '淼园 · 西口红字题石', '淼园 · 西口065景石与实见水渠', '淼园 · 070园侧踏板和方柱灯', '淼园 · 069曲缘花坛景石', '淼园 · 068异形石坪与石座', '淼园 · 067圆形石板休憩平台', '淼园 · 067北侧实见曲渠', '教1西侧 · 通向东北门的内侧道路接驳', '教13楼北门 · 蓝白楼牌', '教13东侧入口 · 雨棚分板与嵌灯', 'B011 · 综合教学楼（教13楼） · w244249221 · 编辑', 'B011 · 综合教学楼 | 西南角圆口与小窗', 'B011 · 综合教学楼 | 西上廊可见段', 'B011 · 校方全景073西立面', 'B011 · 教13楼实见屋面凸体', 'B011 · 南墙西段可见窗组', 'B011 · 东面八层外挑廊', 'B007 · 教1楼东短面', 'B007 · 教1楼 · 西凸翼独立北墙', 'B007 · 教1楼 · 北侧实见中段退进与西内返墙', 'B007 · 教1楼 · 北中段最高窗带', 'B007 · 教1楼 · 东凸翼独立北墙', 'B007 · 教1楼 · 三处可见浅色屋面突出体', '07 · 淼园中西段 · 黑钢木格廊架']
+2027-01-02T09:05:55.6406468Z FIX 743
+2027-01-02T09:05:55.7980135Z Info: Saved "fixture.blend"
+2027-01-02T09:05:55.8275421Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:05:55.8322926Z 
+2027-01-02T09:05:55.8324215Z Blender quit
+2027-01-02T09:06:15.4134689Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:06:36.7040972Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:06:42.8241608Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:06:54.3194427Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:07:04.4319526Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:07:04.4331441Z PRIOR {'west': {'editable_meshes': 4, 'observed_stone': 1, 'visible_rill_m_approx': 7.43, 'water_and_coping_probes': 18, 'existing_trunks_checked': 4}, 'sign': {'editable_meshes': 5, 'visible_glyphs': 2, 'stroke_surface_probes': 71, 'uplights': 2, 'old_trunks_checked': 4}, 'pergola': {'meshes': 8, 'white_paving_probes': 224, 'steel_ground_contacts': 8, 'wooden_battens': 27, 'nearby_vegetation_bvh_checks': 1, 'visible_roof_height': 3.307}, 'p67': {'editable_meshes': 3, 'approx_area_m2': 104.7, 'platform_probes': 36, 'outside': 12, 'seat_spans': 2}, 'p68': {'editable_meshes': 5, 'stone_patios': 1, 'seat_spans': 1, 'partial_rill': 1, 'area_m2_approx': 87.0, 'support_probes': 45, 'existing_trunks_checked': 4}, 'rock': {'editable_meshes': 6, 'radius_m_estimate': 5.24, 'circumference_probes': 24, 'path_probes': 16, 'existing_trunks_checked': 4}, 'r67': {'editable_meshes': 3, 'partial_rill_m_approx': 21.02, 'cross_section_probes': 192, 'ground_vertices': 260, 'old_nearby_meshes_checked': 6, 'width_m_approx': (0.48, 1.02)}, 'step': {'editable_meshes': 5, 'visible_slabs': 7, 'slab_surface_probes': 35, 'gaps': 6, 'old_walk_probes': 18, 'lamp_faces': 2, 'nearby_old_meshes': 4, 'branch_length_m_approx': 3.42}, 'rill': {'editable_meshes': 3, 'estimated_rill_length_m': 15.959, 'new_mesh_probes': 240, 'actual_scene_rays': 48, 'nearby_unchanged_meshes_checked': 13, 'low_original_vertices_checked': 235, 'supported_vertices': 324, 'nominal_width_range_m': [0.78, 1.02]}, 'north': ('淼园北缘 · 连续石板步道', '淼园北缘 · 园侧平石边带', '淼园北缘 · 楼侧平石边带'), 'parking': {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}, 'lawn': {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}}
+2027-01-02T09:07:09.6430330Z Info: Saved "joint_fixture.blend"
+2027-01-02T09:07:09.6430919Z ACTUAL ORIGINAL PARK SUPPORT (1200, 0.023999980439742406)
+2027-01-02T09:07:09.7135992Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:07:09.7136766Z Read blend: "/home/runner/work/temp/temp/qa/fixture.blend"
+2027-01-02T09:07:09.7183227Z 
+2027-01-02T09:07:09.7183955Z Blender quit
+2027-01-02T09:07:09.7295619Z ##[group]Run set -o pipefail
+2027-01-02T09:07:09.7296013Z [36;1mset -o pipefail[0m
+2027-01-02T09:07:09.7296919Z [36;1mqa/blender-4.3.2-linux-x64/blender -b qa/joint_fixture.blend -t 1 --python-exit-code 11 --python cugb-campus-3d/lod/campus-finish/qa_miaoyuan_entry_test.py -- apply 2>&1 | tee qa/apply.log[0m
+2027-01-02T09:07:09.7325515Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:07:09.7325904Z ##[endgroup]
+2027-01-02T09:07:15.3023170Z ACTUAL ORIGINAL PARK SUPPORT (1200, 0.023999980439742406)
+2027-01-02T09:07:26.3950481Z APPLY {'editable_closed_meshes': 1, 'nominal_run_m': 8.0, 'nominal_core_width_m': 1.5, 'nominal_area_m2': 12.0, 'old_park_support': 1200, 'new_surface': 1200, 'independent_new_mesh': 1200, 'old_outside_controls': 116, 'old_sensitive_meshes': 6, 'actual_neighbor_bvh_checks': 4, 'existing_park_unchanged': True, 'parking_seam_unresolved': True}
+2027-01-02T09:07:32.5364718Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:07:43.8892391Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:07:53.8563803Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:07:53.9223514Z Info: Saved "candidate.blend"
+2027-01-02T09:07:53.9639430Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:07:53.9640184Z Read blend: "/home/runner/work/temp/temp/qa/joint_fixture.blend"
+2027-01-02T09:07:53.9685431Z 
+2027-01-02T09:07:53.9686684Z Blender quit
+2027-01-02T09:07:53.9803849Z ##[group]Run set -o pipefail
+2027-01-02T09:07:53.9804275Z [36;1mset -o pipefail[0m
+2027-01-02T09:07:53.9804646Z [36;1mB=qa/blender-4.3.2-linux-x64/blender[0m
+2027-01-02T09:07:53.9805097Z [36;1mD=cugb-campus-3d/lod/campus-finish[0m
+2027-01-02T09:07:53.9805726Z [36;1m$B -b qa/candidate.blend -t 1 --python-exit-code 11 --python $D/qa_miaoyuan_entry_test.py -- cold 2>&1 | tee qa/cold.log[0m
+2027-01-02T09:07:53.9806617Z [36;1m$B -b qa/candidate.blend -t 1 --python-exit-code 11 --python $D/qa_miaoyuan_entry_test.py -- negative 2>&1 | tee qa/negative.log[0m
+2027-01-02T09:07:53.9807404Z [36;1msha256sum qa/fixture.blend qa/joint_fixture.blend qa/candidate.blend | tee qa/sha256.txt[0m
+2027-01-02T09:07:53.9835507Z shell: /usr/bin/bash -e {0}
+2027-01-02T09:07:53.9835892Z ##[endgroup]
+2027-01-02T09:08:00.5580122Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:08:11.8793951Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:08:21.8178741Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:08:27.3699505Z COLD {'editable_closed_meshes': 1, 'nominal_run_m': 8.0, 'nominal_core_width_m': 1.5, 'nominal_area_m2': 12.0, 'old_park_support': 1200, 'new_surface': 1200, 'independent_new_mesh': 1200, 'old_outside_controls': 116, 'old_sensitive_meshes': 6, 'actual_neighbor_bvh_checks': 4, 'existing_park_unchanged': True, 'parking_seam_unresolved': True}
+2027-01-02T09:08:27.3722279Z OLD SIGNATURES 749
+2027-01-02T09:08:27.4331174Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:08:27.4333335Z Read blend: "/home/runner/work/temp/temp/qa/candidate.blend"
+2027-01-02T09:08:27.4376829Z 
+2027-01-02T09:08:27.4377339Z Blender quit
+2027-01-02T09:08:27.9224189Z NEGATIVE PASS moved actual path surface AssertionError((365.55, 243.55, ('淼园西口 · 独立灰砖步道内核', 0.08199997246265411), Vector((365.54998779296875, 243.5500030517578, 0.08199997246265411)), Vector((365.54998779296875, 243.5500030517578, 0.02399998903274536))))
+2027-01-02T09:08:33.9592832Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:08:45.2150069Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:08:55.1578495Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:09:00.6931526Z NEGATIVE PASS moved footprint sideways AssertionError((365.55, 243.55, ('花园 · 原边界草皮', 0.023999959230422974), None, Vector((365.54998779296875, 243.5500030517578, 0.02399998903274536))))
+2027-01-02T09:09:06.7042236Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:09:17.9466029Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:09:27.8325348Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:09:33.4094587Z NEGATIVE PASS moved old title stone AssertionError()
+2027-01-02T09:09:39.4158608Z MIAOYUAN NORTH REOPEN {'surfaces': 1944, 'seam': 123, 'open_lane': 648, 'edge_checks': 128, 'bounds': 432, 'hedge_clearance': 710, 'offsite': 12, 'length': 59.16}
+2027-01-02T09:09:50.6236211Z {'area_m2': {'教13东侧 · 临淼园连续沥青铺面': 196.10372282378904, '教13东侧 · 东门前坪至原车道短接': 13.601050921205697}, 'old_support': 2352, 'new_surface': 2352, 'seam_rays': 320, 'old_signatures': 263, 'nearby_bvh_or_instance': 8}
+2027-01-02T09:10:00.5039872Z {'grass_area_m2': 129.51734750526882, 'length_m': 31.0, 'old_ground': 1860, 'new_surface': 1860, 'edge_rays': 248, 'old_mesh_signatures': 42, 'old_bvh_or_instance': 2}
+2027-01-02T09:10:06.1243185Z ALL MUTATIONS REVERTED
+2027-01-02T09:10:06.2010061Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:10:06.2012165Z Read blend: "/home/runner/work/temp/temp/qa/candidate.blend"
+2027-01-02T09:10:06.2055284Z 
+2027-01-02T09:10:06.2055732Z Blender quit
+2027-01-02T09:10:06.2167975Z 69c0b00204a962fe9bd6a295f9597935de844b9accab0ba22aa77dc2650a5ad3  qa/fixture.blend
+2027-01-02T09:10:06.2187327Z b43ebe7da0bc8ee206eda0b1dd44425fc09497fd3f516462ffecc7d96bcc0273  qa/joint_fixture.blend
+2027-01-02T09:10:06.2206630Z 0decdc4b15c2c7c8f7382112ac15d5601f0645565228d887d9933675bd7e3e88  qa/candidate.blend
+2027-01-02T09:10:06.2282170Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T09:10:06.2282614Z with:
+2027-01-02T09:10:06.2282982Z   name: miaoyuan-entry-actual-qa
+2027-01-02T09:10:06.2283500Z   path: qa/*.log
+qa/sha256.txt
+qa/fixture.blend
+qa/joint_fixture.blend
+qa/candidate.blend
+
+2027-01-02T09:10:06.2284018Z   retention-days: 14
+2027-01-02T09:10:06.2284418Z   if-no-files-found: warn
+2027-01-02T09:10:06.2284771Z   compression-level: 6
+2027-01-02T09:10:06.2285106Z   overwrite: false
+2027-01-02T09:10:06.2285441Z   include-hidden-files: false
+2027-01-02T09:10:06.2285788Z ##[endgroup]
+2027-01-02T09:10:06.3957953Z (node:2664) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T09:10:06.3958806Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T09:10:06.4046419Z With the provided path, there will be 9 files uploaded
+2027-01-02T09:10:06.4051333Z Artifact name is valid!
+2027-01-02T09:10:06.4052386Z Root directory input is valid!
+2027-01-02T09:10:06.6101875Z Beginning upload of artifact content to blob storage
+2027-01-02T09:10:06.8749075Z (node:2664) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T09:10:07.0521564Z Uploaded bytes 6889936
+2027-01-02T09:10:07.0695659Z Finished uploading artifact content to blob storage!
+2027-01-02T09:10:07.0696794Z SHA256 digest of uploaded artifact zip is c4ae3e2b994995b1b3e57ce612292f8d34d99c1dabe4bffb6c30406f9295eb51
+2027-01-02T09:10:07.0698572Z Finalizing artifact upload
+2027-01-02T09:10:07.3755835Z Artifact miaoyuan-entry-actual-qa.zip successfully finalized. Artifact ID 18457146302
+2027-01-02T09:10:07.3756747Z Artifact miaoyuan-entry-actual-qa has been successfully uploaded! Final size is 6889936 bytes. Artifact ID is 18457146302
+2027-01-02T09:10:07.3765464Z Artifact download URL: https://github.com/isarmg/temp/actions/runs/53276058831/artifacts/18457146302
+2027-01-02T09:10:07.4062429Z Post job cleanup.
+2027-01-02T09:10:07.4940153Z [command]/usr/bin/git version
+2027-01-02T09:10:07.4990192Z git version 2.56.1
+2027-01-02T09:10:07.5016989Z Temporarily overriding HOME='/home/runner/work/_temp/bb0100e5-4df2-4076-9326-c47164df8085' before making global git config changes
+2027-01-02T09:10:07.5018419Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:10:07.5020414Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T09:10:07.5062546Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:10:07.5098322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:10:07.5376098Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:10:07.5403033Z http.https://github.com/.extraheader
+2027-01-02T09:10:07.5414529Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T09:10:07.5458595Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:10:07.5727651Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:10:07.5765497Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:10:07.6197583Z Cleaning up orphan processes
+2027-01-02T09:10:07.6548584Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

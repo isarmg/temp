@@ -340,6 +340,7 @@ from refine_teach4_south_tip_2027 import check_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import check as check_teach1_south_lawn_2027
 from refine_b022_east_north_eave095 import check as check_b022_east_north_eave095
 from refine_teach13_east_parking_apron2027 import check as check_teach13_east_parking_apron2027
+from refine_miaoyuan_west_entry_core_2027 import check as check_miaoyuan_west_entry_core_2027
 from refine_testing_south_upper_2027 import check_testing_south_upper_2027
 from b064_east_lower_reveals import check as check_b064_east_lower_reveals
 from teach12_east_reveals import check as check_teach12_east_reveals
@@ -1100,6 +1101,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach1_south_lawn_2027"]=check_teach1_south_lawn_2027(exterior)
     readback["B022_east_north_eave095"]=check_b022_east_north_eave095(exterior)
     readback["teach13_east_parking_apron2027"]=check_teach13_east_parking_apron2027(exterior)
+    readback["miaoyuan_west_entry_core_2027"]=check_miaoyuan_west_entry_core_2027(exterior,active_layers)
     readback["testing_south_upper_2027"]=check_testing_south_upper_2027(exterior,active_layers)
     readback["B025_roof_fields"]=check_b025_roof_fields(exterior,active_layers)
     readback["b064_east_lower_reveals"]=check_b064_east_lower_reveals(exterior,active_layers)
@@ -1594,6 +1596,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teach1_south_lawn_2027(exterior)
     check_b022_east_north_eave095(exterior)
     check_teach13_east_parking_apron2027(exterior)
+    check_miaoyuan_west_entry_core_2027(exterior,layers)
     check_testing_south_upper_2027(exterior,layers)
     check_b025_roof_fields(exterior,layers)
     check_b064_east_lower_reveals(exterior,layers)

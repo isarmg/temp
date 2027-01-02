@@ -502,6 +502,7 @@ from refine_teach4_south_tip_2027 import apply_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import apply as apply_teach1_south_lawn_2027
 from refine_b022_east_north_eave095 import apply as apply_b022_east_north_eave095
 from refine_teach13_east_parking_apron2027 import apply as apply_teach13_east_parking_apron2027
+from refine_miaoyuan_west_entry_core_2027 import apply as apply_miaoyuan_west_entry_core_2027
 from refine_testing_south_upper_2027 import apply_testing_south_upper_2027
 from b064_east_lower_reveals import apply as apply_b064_east_lower_reveals
 from teach12_east_reveals import apply as apply_teach12_east_reveals
@@ -1562,6 +1563,7 @@ def main(a):
     apply_b015_west_door_walk2027(scene)
     apply_east_basket_far_north_fence_2027(scene,data)
     apply_b105_east_road_south_stone2027(scene,data)
+    apply_miaoyuan_west_entry_core_2027(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
