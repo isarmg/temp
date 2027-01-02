@@ -31,6 +31,38 @@ def protected(s):
   if max(u)>=U0-2 and min(u)<=U1+2 and max(v)>=V0-2 and min(v)<=V1+2 and any(k in o.name for k in ('花床','围网','树干','自然分叉','树冠','栏','草','路','场')):p[o.name]=sig(o)
  return p
 
+def assert_protected(s,current,recorded):
+ # Preserve every original key AND its exact original mesh signature. The
+ # old selection spans lexical prefixes and therefore includes a handful of
+ # independently evidenced later modules. Only those exact complete groups
+ # are permitted additions; their own geometric checks remain mandatory in
+ # verify_integrated. No arbitrary name/prefix or spatial exclusion.
+ missing=set(recorded)-set(current)
+ modified={name for name in set(recorded)&set(current) if recorded[name]!=current[name]}
+ assert not missing and not modified,('original protected meshes missing/changed',sorted(missing),sorted(modified))
+ extra=set(current)-set(recorded)
+ if not extra:return
+ from refine_grandstand_west_walk import COL as WC,NAME as WN,SOURCE as WS
+ from refine_west_field_outer_apron import GROUP as AC,NAME as AN,SOURCE as AS
+ allowed=set()
+ def exact(group,names,source_key,source,parent=None,marker=None,obj_source=None):
+  if not extra.intersection(names):return
+  c=bpy.data.collections.get(group);assert c is not None and set(o.name for o in c.objects)==names and c.get(source_key)==source,('unrecognized later group',group)
+  for name in names:
+   o=s.objects.get(name);assert o is not None and c.objects.get(name)==o and o.type=='MESH' and o.parent==parent and not o.hide_render and not o.hide_viewport and o.visible_get(),('later mesh identity',name)
+   if marker:assert o.get(marker)==True,name
+   if obj_source:assert o.get(obj_source)==source,name
+  allowed.update(names)
+ exact(WC,{WN},'实景依据',WS,obj_source='依据')
+ exact(AC,{AN},'实景',AS)
+ if bpy.data.collections.get('B095 · 东正面南翼十五护栏窗'):
+  from refine_grandstand_south_front_cages import GROUP as SC,NAMES as SN,SOURCE as SS,MARK as SM
+  root=s.objects.get('B095 · 未标名建筑 · w1046049776')
+  if extra.intersection(SN):
+   assert root and root.get('档案编号')=='B095' and root.get('地图ID')=='w1046049776'
+  exact(SC,SN,'证据',SS,parent=root,marker=SM)
+ assert extra<=allowed,('unexpected new meshes in original protected selection',sorted(extra-allowed))
+
 def ray(s,u,v,z=4.2):return s.ray_cast(bpy.context.view_layer.depsgraph,world(u,v,z),Vector((0,0,-1)),distance=z+.12)
 def nm(h):return h[4].name if h[0] else None
 
@@ -120,7 +152,7 @@ def apply(scene=None):
  bpy.context.view_layer.update();return check(s)
 
 def check(scene=None):
- s=scene or bpy.context.scene;c=bpy.data.collections[COL];assert protected(s)==json.loads(c['原实体签名']);assert len(c.objects)==25
+ s=scene or bpy.context.scene;c=bpy.data.collections[COL];current=protected(s);recorded=json.loads(c['原实体签名']);assert_protected(s,current,recorded);assert len(c.objects)==25
  for o in c.objects:
   bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges),(o.name,'open');bm.free()
  cnt=0
@@ -134,4 +166,4 @@ def check(scene=None):
    b=i*PITCH+sgn*15.1;idx=2*i+j+1;start=world(b,-.4,1.2);direction=(world(b,.4,1.2)-start).normalized();h=s.ray_cast(bpy.context.view_layer.depsgraph,start,direction,distance=.8);assert nm(h)==PREFIX+f'蓝色弯架 {idx}' and abs((h[1]-start).length-.308)<.015,(b,nm(h));cnt+=1
    board=i*PITCH+sgn*12.72;p=world(board-sgn*2,0,3.55);d=(world(board,0,3.55)-p).normalized();h=s.ray_cast(bpy.context.view_layer.depsgraph,p,d,distance=3.)
    assert nm(h) in (PREFIX+f'篮板 {idx}',PREFIX+f'白边框 {idx}'),(idx,nm(h));cnt+=1
- print('West north blue basketball courts:',cnt,'new court and hoop probes,',c['旧地支撑'],'prior ground supports,',len(protected(s)),'protected prior meshes; area',round(c['面积㎡'],2));return cnt
+ print('West north blue basketball courts:',cnt,'new court and hoop probes,',c['旧地支撑'],'prior ground supports,',len(recorded),'protected prior meshes; area',round(c['面积㎡'],2));return cnt
