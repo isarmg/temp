@@ -478,6 +478,9 @@ from refine_testing_south_upper_2027 import apply_testing_south_upper_2027
 from b064_east_lower_reveals import apply as apply_b064_east_lower_reveals
 from teach12_east_reveals import apply as apply_teach12_east_reveals
 from refine_admin_east_apron2027 import apply as apply_admin_east_apron2027
+from refine_teach14_east_apron2027 import apply as apply_teach14_east_apron2027
+from refine_teach5_east_soffit_2027 import apply_teach5_east_soffit_2027
+from refine_gym_south_approach_maker import apply as apply_gym_south_approach_maker
 from refine_staff_library_platform095 import apply as apply_staff_library_platform095
 from refine_yifu_east_cap_2027 import apply_yifu_east_cap_2027
 from refine_teaching_lane_east_extension2027 import apply as apply_teaching_lane_east_extension2027
@@ -1484,6 +1487,7 @@ def main(a):
     apply_testing_south_upper_2027(scene,data)
     apply_b064_east_lower_reveals(scene,data)
     apply_teach12_east_reveals(scene,data)
+    apply_teach14_east_apron2027(scene)
     apply_admin_east_apron2027(scene)
     apply_staff_library_platform095(scene,data)
     apply_yifu_east_cap_2027(scene,data)
@@ -1492,6 +1496,8 @@ def main(a):
     apply_b031_south_upper_reveals(scene,full)
     apply_gym_southeast_stair_maker(scene)
     apply_teach13_east_upper_2027(scene,data)
+    apply_teach5_east_soffit_2027(scene,data)
+    apply_gym_south_approach_maker(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
