@@ -194,6 +194,9 @@ from refine_b021_north_roof import check_b021_north_roof
 from refine_b100_gable_2027 import check_b100_gable_2027
 from refine_dorm16_east_hedges2023 import check as check_dorm16_east_hedges2023
 from refine_library_west_paving import check as check_library_west_paving
+from refine_b016_nw_grass_core_2027 import check as check_b016_nw_grass_core_2027
+from refine_b023_north_east_grass_2027 import check as check_b023_north_east_grass_2027
+from refine_b018_b105_upper_link_2027 import check as check_b018_b105_upper_link_2027
 from refine_conference_atrium_grid import check as check_conference_atrium_grid
 from refine_east_pair_hip_roofs import check_east_pair_hip_roofs
 from refine_b099_roof_tone_2027 import check_b099_roof_tone_2027
@@ -939,6 +942,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B100_gable"]=check_b100_gable_2027(exterior,active_layers)
     readback["B028_east_hedges2023"]=check_dorm16_east_hedges2023(exterior)
     readback["B016_west_paving"]=check_library_west_paving(exterior)
+    readback["B016_nw_grass_core_2027"]=check_b016_nw_grass_core_2027(exterior)
+    readback["B023_north_east_grass_2027"]=check_b023_north_east_grass_2027(exterior)
+    readback["B018_B105_upper_link_2027"]=check_b018_b105_upper_link_2027(exterior)
     readback["B023_atrium_grid"]=check_conference_atrium_grid(exterior)
     readback["east_pair_hip_roofs"]=check_east_pair_hip_roofs(exterior,active_layers)
     readback["B099_roof_tone"]=check_b099_roof_tone_2027(exterior,active_layers)
@@ -1412,6 +1418,9 @@ with gzip.open(a.layers,"rt") as f:
     check_b100_gable_2027(exterior,layers)
     check_dorm16_east_hedges2023(exterior)
     check_library_west_paving(exterior)
+    check_b016_nw_grass_core_2027(exterior)
+    check_b023_north_east_grass_2027(exterior)
+    check_b018_b105_upper_link_2027(exterior)
     check_conference_atrium_grid(exterior)
     check_east_pair_hip_roofs(exterior,layers)
     check_b099_roof_tone_2027(exterior,layers)

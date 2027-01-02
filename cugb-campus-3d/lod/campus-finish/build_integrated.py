@@ -353,6 +353,9 @@ from refine_b021_south_roof_fields import apply_b021_south_roof_fields
 from refine_b100_gable_2027 import apply_b100_gable_2027
 from refine_dorm16_east_hedges2023 import apply as apply_dorm16_east_hedges2023
 from refine_library_west_paving import apply as apply_library_west_paving
+from refine_b016_nw_grass_core_2027 import apply as apply_b016_nw_grass_core_2027
+from refine_b023_north_east_grass_2027 import apply as apply_b023_north_east_grass_2027
+from refine_b018_b105_upper_link_2027 import apply as apply_b018_b105_upper_link_2027
 from refine_conference_atrium_grid import apply as apply_conference_atrium_grid
 from refine_east_pair_hip_roofs import apply_east_pair_hip_roofs
 from refine_b099_roof_tone_2027 import apply_b099_roof_tone_2027
@@ -1522,6 +1525,9 @@ def main(a):
     apply_b012_south_wing_apron(scene)
     apply_grandstand_south_front_cages(scene,data)
     apply_b036_north_portal2027(scene)
+    apply_b016_nw_grass_core_2027(scene)
+    apply_b023_north_east_grass_2027(scene)
+    apply_b018_b105_upper_link_2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
