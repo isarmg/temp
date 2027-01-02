@@ -1,0 +1,25 @@
+name: NE parcel far-end research
+on:
+  push:
+    branches: [campus-ne-parcel-end-research]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect public sources, no model downloads
+        shell: bash
+        run: |
+          set -euxo pipefail
+          python -c 'import PIL' || python -m pip install --quiet pillow
+          python ne_parcel_end_research.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ne-parcel-far-end-source-research
+          path: ne-research
+          retention-days: 7
