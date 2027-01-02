@@ -273,6 +273,8 @@ from refine_jingyuan_north_entry_2027 import check_jingyuan_north_entry_2027
 from refine_jingyuan_name_sign_2027 import check_jingyuan_name_sign_2027
 from refine_dorm15_ne_lane082 import check as check_dorm15_ne_lane082
 from b022_dorm17_connector import check as check_b022_dorm17_connector
+from dorm17_nw_turn import check as check_dorm17_nw_turn
+from refine_leiyuan_flowerbed_2026 import check as check_leiyuan_flowerbed_2026
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -947,6 +949,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["jingyuan_name_sign_2027"]=check_jingyuan_name_sign_2027(exterior)
     readback["B026_ne_lane082"]=check_dorm15_ne_lane082(exterior)
     readback["B022_dorm17_connector"]=check_b022_dorm17_connector(exterior,active_layers)
+    readback["B021_nw_turn"]=check_dorm17_nw_turn(exterior,active_layers)
+    readback["leiyuan_flowerbed_2026"]=check_leiyuan_flowerbed_2026(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1312,6 +1316,8 @@ with gzip.open(a.layers,"rt") as f:
     check_jingyuan_name_sign_2027(exterior)
     check_dorm15_ne_lane082(exterior)
     check_b022_dorm17_connector(exterior,layers)
+    check_dorm17_nw_turn(exterior,layers)
+    check_leiyuan_flowerbed_2026(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
