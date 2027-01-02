@@ -345,6 +345,7 @@ from refine_dorm15_east_entry_walk083 import apply as apply_dorm15_east_entry_wa
 from refine_grandstand_center_entry import apply as apply_grandstand_center_entry
 from refine_conference_roof_fields import apply as apply_conference_roof_fields
 from refine_b007_ne_wing import apply_b007_ne_wing
+from refine_b007_second_north_band import apply as apply_b007_second_north_band
 from refine_teach10_roof_edge_2027 import apply_teach10_roof_edge_2027
 from refine_xinshengdai_geologist import apply as apply_xinshengdai_geologist
 from refine_dorm10_northwest_apron107 import apply as apply_dorm10_northwest_apron107
@@ -483,6 +484,7 @@ from refine_dorm16_north_canopy087 import apply as apply_dorm16_north_canopy087
 from refine_dorm15_east_lamps083 import apply as apply_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import apply as apply_b014_roof_fields2027
 from refine_b030_west_mid_2027 import apply_b030_west_mid_2027
+from refine_b030_east_mid_2027 import apply as apply_b030_east_mid_2027
 from refine_b027_north_groundcover_2027 import apply as apply_b027_north_groundcover_2027
 from refine_b012_south_wing_apron import apply as apply_b012_south_wing_apron
 from b065_north_cladding import apply as apply_b065_north_cladding
@@ -1373,6 +1375,7 @@ def main(a):
     apply_grandstand_center_entry(scene,parent,data)
     apply_conference_roof_fields(scene)
     apply_b007_ne_wing(scene,parent,data)
+    apply_b007_second_north_band(scene,parent,data)
     apply_teach10_roof_edge_2027(scene,data)
     apply_xinshengdai_geologist(scene)
     apply_dorm10_northwest_apron107(scene)
@@ -1524,6 +1527,7 @@ def main(a):
     apply_dorm15_east_lamps083(scene)
     apply_b014_roof_fields2027(scene)
     apply_b030_west_mid_2027(scene)
+    apply_b030_east_mid_2027(scene)
     apply_b027_north_groundcover_2027(scene)
     apply_b012_south_wing_apron(scene)
     apply_grandstand_south_front_cages(scene,data)

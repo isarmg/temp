@@ -38,7 +38,7 @@ PARTIAL = {
     "B027": ('CANTEENS.md / B027-WIDE-ROOF.md / B027-NORTH-GROUNDCOVER-2027.md', '清真餐厅东面山墙、灰百叶、偏门小篷及低砖短附翼；两期航片纠正整宽红瓦主屋与短附翼，北侧校方实证苔草内带。南/西/北背墙及实际屋高未核，不复用B030餐厅误认。'),
     "B014": ('DORM-EAST.md / DORM14-NORTH-EVIDENCE.md / DORM14-SOUTH-UPPER114.md / B014-NORTH-NE-MIDDLE096.md / B014-NORTH-NE-LOUVERS096-097.md / B014-NORTHWING-INNER-GLAZING104.md / B014-WEST-UNDERCROFT104.md / B014-INNER-SOUTH-WING-MARCH2026.md / B014-COURT-REAR-DUAL-AC2025.md / B014-ROOF-FIELDS-2027.md / B014-NE-CORNER-APRON096.md / B014-SE-CORNER-PAVING114.md', '夏日广场东侧凹庭、北面首层与东北中层窗/百叶、内庭北翼五排封窗及西返、南翼空调及檐帽局部；东南暖砖、东北接坪与西底部局部；三屋面色区及浅屋缘视觉估配，未核其余墙和完整主入口。'),
     "B015": ('DORM-EAST.md / B015-NE-NORTH-FOUR-LEVELS114.md / B015-CENTRAL-NORTH-STONE-BELT-2025-26.md / B015-NORTH-EAST-BLANK114.md / B015-NORTH-PIPES-2025-26.md / DORM10-EAST113.md / DORM10-SOUTH-VISIBLE.md / DORM10-WEST-ENTRY-EVIDENCE.md / B015-EAST-STAIR-PLANTERS113-114.md / B015-HIP-ROOFS.md / B015-ROOF-NE-PROTRUSION-2025-EVIDENCE.md', '北门红砖与基脚、东北翼四层实证及旧中段五排保留估配，北长墙两条灰饰面及局部明管；西短面挑阳台、西门及东阶双花池、南凹庭局部；红瓦坡顶及东北凸体。尾端低位与真正主入口身份未核。'),
-    "B007": ('TEACHING-1.md / TEACHING-CORNERS.md / TEACH1-WEST.md / B007-NORTH-TOP.md / B007-NW-WING.md / B007-NE-WING.md / B007-NORTH-RECESS.md / B007-ROOF-2026.md / TEACH1-SOUTH-LAWN-2027.md', '南墙与东、西短面局部；北侧最高窗带18窗、北中退进、西翼北端9窗和东凸翼北面6窗，屋面三处凸体；南墙草土边带；北其余遮挡及东短墙精确分轴未核。'),
+    "B007": ('TEACHING-1.md / TEACHING-CORNERS.md / TEACH1-WEST.md / B007-NORTH-TOP.md / B007-NORTH-MIDDLE-WEST-NEXT-2027.md / B007-NW-WING.md / B007-NE-WING.md / B007-NORTH-RECESS.md / B007-ROOF-2026.md / TEACH1-SOUTH-LAWN-2027.md', '南墙与东、西短面局部；北侧最高窗带18窗、北中退进西三组次排6窗（2019实景，名义18.6m）、西翼北端9窗和东凸翼北面6窗，屋面三处凸体；南墙草土边带；北其余遮挡及东短墙精确分轴未核。'),
     "B008": ('TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md / TEACH3-WEST.md / TEACH3-MATH-CANOPY.md / TEACH3-WEST-WING-NORTH-RETURN.md / TEACH3-EAST-UPPER-2027.md / B008-ROOF-END-BARS.md / TEACH3-SIDE-ENTRY-LOCATION-2027.md / TEACH3-WEST-WALK.md / TEACH3-NORTH-LAWN.md', '南立面及字牌、西门玻璃雨罩、西墙及西翼短折；内东侧门实景位置已纠正、2023东面上两排10窗、两翼北端屋面凸体；遮挡低层及其他开口不推断。'),
     "B009": ('TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md / TEACH2-SOUTH-EAST-LAWN.md / TEACH2-NW-UPPER-2027.md / TEACH2-WEST.md / TEACH2-SOUTH-WEST-STAIR.md / B009-ROOF-FIELDS.md / TEACH2-PARKING-EDGE-2027.md / TEACH2-PARKING-NORTH-2027.md / TEACH2-SOUTH-FORECOURT-2027.md', '南院宽檐、学院牌、东草带与东侧窗，西短翼南钢梯；北面短翼低窗及中上5窗、屋面稳定深色区与局部凸形；东停车保守北/东南带与近南坪已核，不增东侧未知入口。'),
     "B010": ('RESEARCH.md / RESEARCH-GARDEN.md / RESEARCH-EAST-UPPER.md / RESEARCH-NORTH-STREET.md / RESEARCH-WEST-STREET.md / B010-EAST-NORTHERN.md / B010-ROOF-FORMS.md / RESEARCH-EAST-SIGN.md', '南面入口、东牌、近东低窗和两侧种植；北街、西墙及东返北段局部四石肋与八排窄窗，三原屋面退台和三处同位凸体视觉估配；其余遮挡墙、未知末端未核。'),
@@ -90,8 +90,8 @@ def difference(layer_path, names_path):
             rows.append((code,name,row["key"],"C","B102-ROOF-EVIDENCE.md","多版本浅灰屋面和足迹已核；高度、立面和模板窗未核，原几何保留",""))
             continue
         if code=="B030":
-            rows.append((code,"校医院公共卫生部",row["key"],"B",'B030-IDENTITY-2027.md / B030-WEST-MID-2027.md / HEALTH-CENTER.md / B030-LOW-HALL.md / B030-SOUTHWEST-LAWN.md',
-                         '2016–17校方双锚与2025–26现用确认校医院公共卫生部；原OSM同名、B030与B031门诊分离；四坡红瓦低屋、南入口/坡阶及西中三窗、四石柱与百叶，西南草缘。北/西其余背墙和高度未测绘。',""))
+            rows.append((code,"校医院公共卫生部",row["key"],"B",'B030-IDENTITY-2027.md / B030-WEST-MID-2027.md / B030-EAST-MID-2027.md / HEALTH-CENTER.md / B030-LOW-HALL.md / B030-SOUTHWEST-LAWN.md',
+                         '2016–17校方双锚与2025–26现用确认校医院公共卫生部；原OSM同名、B030与B031门诊分离；四坡红瓦低屋、南入口/坡阶及西中三窗、四石柱与百叶，东中两窗及三浅柱，西南草缘。其余遮挡墙段、东门罩尺寸和高度未测绘。',""))
             continue
         if code=="B032":
             rows.append((code,"海业楼（海业商务发展中心）",row["key"],"B",'B032-RECHECK.md / B032-EAST-UPPER-2027.md / B032-SOUTH-UPPER-2027.md / B032-STREET-TWO-STOREYS.md / B032-ROOF-PROJECTION.md',

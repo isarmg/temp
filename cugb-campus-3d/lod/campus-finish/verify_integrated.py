@@ -187,6 +187,7 @@ from refine_dorm15_east_entry_walk083 import check as check_dorm15_east_entry_wa
 from refine_grandstand_center_entry import check as check_grandstand_center_entry
 from refine_conference_roof_fields import check as check_conference_roof_fields
 from refine_b007_ne_wing import check_b007_ne_wing
+from refine_b007_second_north_band import check as check_b007_second_north_band
 from refine_teach10_roof_edge_2027 import check_teach10_roof_edge_2027
 from refine_xinshengdai_geologist import check as check_xinshengdai_geologist
 from refine_dorm10_northwest_apron107 import check as check_dorm10_northwest_apron107
@@ -321,6 +322,7 @@ from refine_dorm16_north_canopy087 import check as check_dorm16_north_canopy087
 from refine_dorm15_east_lamps083 import check as check_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import check as check_b014_roof_fields2027
 from refine_b030_west_mid_2027 import check_b030_west_mid_2027
+from refine_b030_east_mid_2027 import check as check_b030_east_mid_2027
 from refine_b027_north_groundcover_2027 import check as check_b027_north_groundcover_2027
 from refine_b012_south_wing_apron import check as check_b012_south_wing_apron
 from b065_north_cladding import check as check_b065_north_cladding
@@ -1090,9 +1092,11 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B026_east_lamps083"]=check_dorm15_east_lamps083(exterior)
     readback["B014_roof_fields2027"]=check_b014_roof_fields2027(exterior)
     readback["B030_west_mid_2027"]=check_b030_west_mid_2027(exterior)
+    readback["B030_east_mid_2027"]=check_b030_east_mid_2027(exterior)
     readback["B027_north_groundcover_2027"]=check_b027_north_groundcover_2027(exterior)
     readback["B012_south_wing_apron"]=check_b012_south_wing_apron(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
+    readback["B007_second_north_band"]=check_b007_second_north_band(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
     readback["B015_northwest_apron107"]=check_dorm10_northwest_apron107(exterior)
@@ -1418,6 +1422,7 @@ with gzip.open(a.layers,"rt") as f:
     check_grandstand_south_front_cages(exterior,layers)
     check_conference_roof_fields(exterior)
     check_b007_ne_wing(exterior,layers)
+    check_b007_second_north_band(exterior,layers)
     check_teach10_roof_edge_2027(exterior,layers)
     check_xinshengdai_geologist(exterior)
     check_dorm10_northwest_apron107(exterior)
@@ -1568,6 +1573,7 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm15_east_lamps083(exterior)
     check_b014_roof_fields2027(exterior)
     check_b030_west_mid_2027(exterior)
+    check_b030_east_mid_2027(exterior)
     check_b027_north_groundcover_2027(exterior)
     check_b012_south_wing_apron(exterior)
     west_track=check_west_track(exterior,layers)
