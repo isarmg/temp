@@ -311,6 +311,10 @@ from refine_dorm16_ne_glazed_return085 import check as check_dorm16_ne_glazed_re
 from b065_north_cladding import check as check_b065_north_cladding
 from refine_teach4_south_tip_2027 import check_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import check as check_teach1_south_lawn_2027
+from refine_b022_east_north_eave095 import check as check_b022_east_north_eave095
+from refine_teach13_east_parking_apron2027 import check as check_teach13_east_parking_apron2027
+from refine_testing_south_upper_2027 import check_testing_south_upper_2027
+from b064_east_lower_reveals import check as check_b064_east_lower_reveals
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -1023,6 +1027,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["b065_north_cladding"]=check_b065_north_cladding(exterior,active_layers)
     readback["teach4_south_tip_2027"]=check_teach4_south_tip_2027(exterior,active_layers)
     readback["teach1_south_lawn_2027"]=check_teach1_south_lawn_2027(exterior)
+    readback["B022_east_north_eave095"]=check_b022_east_north_eave095(exterior)
+    readback["teach13_east_parking_apron2027"]=check_teach13_east_parking_apron2027(exterior)
+    readback["testing_south_upper_2027"]=check_testing_south_upper_2027(exterior,active_layers)
+    readback["b064_east_lower_reveals"]=check_b064_east_lower_reveals(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1426,6 +1434,10 @@ with gzip.open(a.layers,"rt") as f:
     check_b065_north_cladding(exterior,layers)
     check_teach4_south_tip_2027(exterior,layers)
     check_teach1_south_lawn_2027(exterior)
+    check_b022_east_north_eave095(exterior)
+    check_teach13_east_parking_apron2027(exterior)
+    check_testing_south_upper_2027(exterior,layers)
+    check_b064_east_lower_reveals(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
