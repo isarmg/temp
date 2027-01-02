@@ -8,22 +8,28 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: cugb-campus-release
   cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    # Preserve full geometry, cold verification and download checks for the expanded campus.
-    timeout-minutes: 240
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Confirm the exact triggering source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
 
       - name: Cache pinned Blender archive
         uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
@@ -79,6 +85,105 @@ jobs:
           blender -b -t 4 --python-exit-code 1 --python build_integrated.py -- --out "$out"
           test -s "$out/cugb-campus-integrated.blend"
 
+      - name: Seal the unverified working artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-release"
+          cd "$out"
+          printf '%s\n' "$GITHUB_SHA" > SOURCE_COMMIT
+          printf '%s\n' "$GITHUB_RUN_ID" > SOURCE_RUN_ID
+          sha256sum cugb-campus-integrated.blend > SHA256SUMS
+          sha256sum -c SHA256SUMS
+
+      # Upload only an immutable working checkpoint in this run. This is
+      # NOT a verified deliverable and is never used directly for release.
+      - name: Preserve the unverified build for independent verification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cugb-unverified-model-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/cugb-release/cugb-campus-integrated.blend
+            ${{ runner.temp }}/cugb-release/SHA256SUMS
+            ${{ runner.temp }}/cugb-release/SOURCE_COMMIT
+            ${{ runner.temp }}/cugb-release/SOURCE_RUN_ID
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true
+
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Confirm the exact triggering source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+
+      - name: Cache pinned Blender archive
+        uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+        with:
+          path: ${{ runner.temp }}/blender-4.3.2-linux-x64.tar.xz
+          key: blender-4.3.2-linux-x64-4da1c956673c0485
+
+      - name: Install Blender 4.3.2
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=blender-4.3.2-linux-x64.tar.xz
+          archive="$RUNNER_TEMP/$name"
+          digest=4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6
+          check() { printf '%s  %s\n' "$digest" "$1" | sha256sum -c -; }
+
+          if [[ ! -s "$archive" ]] || ! check "$archive"; then
+            partial="$archive.part"
+            trap 'rm -f "$partial"' EXIT
+            valid=false
+            for mirror in \
+              https://mirror.blender.org/release \
+              https://ftp.halifax.rwth-aachen.de/blender/release \
+              https://ftp.nluug.nl/graphics/blender/release \
+              https://download.blender.org/release; do
+              echo "Using Blender source: $mirror"
+              if curl -fLsS --connect-timeout 10 --max-time 90 \
+                   "$mirror/Blender4.3/$name" -o "$partial" && check "$partial"; then
+                mv "$partial" "$archive"
+                valid=true
+                break
+              fi
+            done
+            [[ "$valid" == true ]] || { echo "::error::No Blender mirror returned the pinned archive"; exit 1; }
+          fi
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+
+      - name: Download the exact unverified artifact from this workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cugb-unverified-model-${{ github.sha }}
+          path: ${{ runner.temp }}/cugb-release
+
+      - name: Authenticate model checksum and source provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-release"
+          cd "$out"
+          test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
+          test "$(cat SOURCE_RUN_ID)" = "$GITHUB_RUN_ID"
+          test -s cugb-campus-integrated.blend
+          test "$(wc -l < SHA256SUMS)" -eq 1
+          grep -Eq '^[a-f0-9]{64}  cugb-campus-integrated\.blend$' SHA256SUMS
+          sha256sum -c SHA256SUMS
+
       - name: Independently reopen and verify complete Blender scene
         working-directory: cugb-campus-3d/lod/campus-finish
         shell: bash
@@ -113,7 +218,11 @@ jobs:
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_yaolan_gym_corridor.py -- --skip-prior
           blender -b "$out/cugb-campus-integrated.blend" -t 4 --python-exit-code 1 --python check_jinshiping_sport_edge.py
           cd "$out"
-          sha256sum cugb-campus-integrated.blend > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
+          test "$(cat SOURCE_RUN_ID)" = "$GITHUB_RUN_ID"
+          printf '%s\n' "$GITHUB_SHA" > VERIFIED_COMMIT
+          printf '%s\n' "$GITHUB_RUN_ID" > VERIFIED_RUN_ID
 
       - name: Preserve the verified model if release publishing is unavailable
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -122,9 +231,43 @@ jobs:
           path: |
             ${{ runner.temp }}/cugb-release/cugb-campus-integrated.blend
             ${{ runner.temp }}/cugb-release/SHA256SUMS
+            ${{ runner.temp }}/cugb-release/SOURCE_COMMIT
+            ${{ runner.temp }}/cugb-release/SOURCE_RUN_ID
+            ${{ runner.temp }}/cugb-release/VERIFIED_COMMIT
+            ${{ runner.temp }}/cugb-release/VERIFIED_RUN_ID
           if-no-files-found: error
           compression-level: 0
           retention-days: 2
+          overwrite: true
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && success()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Download the exact verified artifact from this workflow run
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: cugb-verified-model-${{ github.sha }}
+          path: ${{ runner.temp }}/cugb-release
+
+      - name: Authenticate model checksum and source provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cugb-release"
+          cd "$out"
+          test "$(cat SOURCE_COMMIT)" = "$GITHUB_SHA"
+          test "$(cat SOURCE_RUN_ID)" = "$GITHUB_RUN_ID"
+          test -s cugb-campus-integrated.blend
+          test "$(wc -l < SHA256SUMS)" -eq 1
+          grep -Eq '^[a-f0-9]{64}  cugb-campus-integrated\.blend$' SHA256SUMS
+          sha256sum -c SHA256SUMS
+          test "$(cat VERIFIED_COMMIT)" = "$GITHUB_SHA"
+          test "$(cat VERIFIED_RUN_ID)" = "$GITHUB_RUN_ID"
 
       - name: Publish complete model as a GitHub Release
         env:
