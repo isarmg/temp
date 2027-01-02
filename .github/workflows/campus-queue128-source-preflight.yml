@@ -1,0 +1,69 @@
+name: Campus queue128 pinned source preflight
+on:
+  push:
+    branches: [campus-queue128-source-preflight-v2]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin Blender 4.3.2 and verify upstream archive
+        run: |
+          mkdir -p qa
+          for base in https://mirror.blender.org https://mirrors.ocf.berkeley.edu/blender https://mirror.clarkson.edu/blender https://download.blender.org; do
+            if curl --fail --location --retry 2 --retry-all-errors "$base/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz" -o qa/blender.tar.xz && echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa/blender.tar.xz' | sha256sum -c -; then break; fi
+            rm -f qa/blender.tar.xz
+          done
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa/blender.tar.xz' | sha256sum -c -
+          tar -xf qa/blender.tar.xz -C qa
+          qa/blender-4.3.2-linux-x64/blender --version
+      - name: Actual pinned canonical imports and source call signatures
+        run: |
+          set -o pipefail
+          qa/blender-4.3.2-linux-x64/blender -b --factory-startup -t 1 --python-exit-code 1 --python cugb-campus-3d/lod/campus-finish/check_source_compatibility.py | tee qa/source-check.txt
+      - name: Validate actual Blender historical import and both verification call paths
+        run: |
+          set -euo pipefail
+          test "$(git hash-object cugb-campus-3d/lod/campus-finish/refine_teach14_east_apron2027.py)" = a9be2c8f9b9b3f129ea0a3bcf00a1fccce0db97f
+          cat > qa/check_historical_alias.py <<'PY'
+          import ast,sys,inspect
+          from pathlib import Path
+          p=Path('cugb-campus-3d/lod/campus-finish').resolve()
+          sys.path[:0]=[str(p),str(p.parent),str(p.parents[1])]
+          import refine_teach14_east_apron2027 as original
+          import refine_b105_east_road_south_stone2027 as candidate
+          tree=ast.parse((p/'verify_integrated.py').read_bytes())
+          names=('check_teach14_east_apron2027','check_b105_east_road_south_stone2027')
+          ns={}
+          for node in tree.body:
+              if isinstance(node,ast.ImportFrom) and any(a.asname in names for a in node.names):
+                  exec(compile(ast.Module(body=[node],type_ignores=[]),'<actual verifier import>','exec'),ns)
+          assert ns[names[0]] is candidate.historical and ns[names[1]] is candidate.check
+          assert candidate.historical.__globals__['legacy'].check is original.check
+          history=ast.parse(inspect.getsource(candidate.historical))
+          tries=[n for n in ast.walk(history) if isinstance(n,ast.Try)]
+          assert len(tries)==1 and tries[0].finalbody and any(isinstance(n,ast.Call) and ast.unparse(n.func)=='legacy.check' for st in tries[0].body for n in ast.walk(st))
+          assert any(isinstance(n,ast.Call) and ast.unparse(n.func)=='t.links.new' for st in tries[0].finalbody for n in ast.walk(st))
+          calls={name:sorted(n.lineno for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id==name) for name in names}
+          assert [len(v) for v in calls.values()]==[2,2] and all(a<b for a,b in zip(calls[names[0]],calls[names[1]]))
+          print('ACTUAL BLENDER alias identity and two unchanged historical call sites + two additive current call sites PASS',calls,flush=True)
+          PY
+          qa/blender-4.3.2-linux-x64/blender -b --factory-startup -t 1 --python-exit-code 1 --python qa/check_historical_alias.py | tee qa/historical-alias.txt
+      - name: Reproduce 46-root evidence ledger
+        run: |
+          D=cugb-campus-3d/lod/campus-finish
+          python "$D/audit_building_detail.py" > qa/ledger.tsv
+          cmp qa/ledger.tsv "$D/building-detail.tsv"
+          test "$(wc -l < qa/ledger.tsv)" -eq 47
+          echo '46 data rows + header, reproduced byte-identically'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: campus-queue128-pinned-source-check
+          path: |
+            qa/source-check.txt
+            qa/historical-alias.txt
+            qa/ledger.tsv
+          retention-days: 14
