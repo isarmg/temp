@@ -315,6 +315,9 @@ from refine_b022_east_north_eave095 import check as check_b022_east_north_eave09
 from refine_teach13_east_parking_apron2027 import check as check_teach13_east_parking_apron2027
 from refine_testing_south_upper_2027 import check_testing_south_upper_2027
 from b064_east_lower_reveals import check as check_b064_east_lower_reveals
+from teach12_east_reveals import check as check_teach12_east_reveals
+from refine_admin_east_apron2027 import check as check_admin_east_apron2027
+from refine_staff_library_platform095 import check as check_staff_library_platform095
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -1031,6 +1034,9 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach13_east_parking_apron2027"]=check_teach13_east_parking_apron2027(exterior)
     readback["testing_south_upper_2027"]=check_testing_south_upper_2027(exterior,active_layers)
     readback["b064_east_lower_reveals"]=check_b064_east_lower_reveals(exterior,active_layers)
+    readback["teach12_east_reveals"]=check_teach12_east_reveals(exterior,active_layers)
+    readback["admin_east_apron2027"]=check_admin_east_apron2027(exterior)
+    readback["staff_library_platform095"]=check_staff_library_platform095(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1438,6 +1444,9 @@ with gzip.open(a.layers,"rt") as f:
     check_teach13_east_parking_apron2027(exterior)
     check_testing_south_upper_2027(exterior,layers)
     check_b064_east_lower_reveals(exterior,layers)
+    check_teach12_east_reveals(exterior,layers)
+    check_admin_east_apron2027(exterior)
+    check_staff_library_platform095(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

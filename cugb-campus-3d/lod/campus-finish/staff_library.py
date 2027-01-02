@@ -88,6 +88,13 @@ def check(scene,data):
     names={o.name for o in col.objects}
     root,=[o for o in scene.objects if o.get("档案编号")=="B022"]
     assert len(names)==20,len(names)
+    # An independently evidence-backed rigid lift may be present after
+    # the original library build. Verify the exact common correction,
+    # then retain all original local bounds relative to the lifted base.
+    mark="自助图书馆平台垂直修正 m"
+    group=scene.collection.children.get("B022自助图书馆 · 实景共用台基")
+    dz=.10 if group and not group.hide_viewport else 0.
+    assert all(abs(o.get(mark,0.)-dz)<1e-7 for o in col.objects)
     for o in col.objects:
         assert o.parent==root and not o.hide_render and not o.hide_viewport
         if o.type=="MESH":
@@ -95,8 +102,8 @@ def check(scene,data):
             assert all(e.is_manifold for e in b.edges) and b.calc_volume(signed=True)>0,o.name
             b.free()
             c,u,v=frame(data)
-            coords=[o.matrix_world@p.co-c for p in o.data.vertices]
-            assert min(q.z for q in coords)>=0 and max(q.z for q in coords)<=3.11,o.name
+            coords=[o.matrix_world@p.co-c-Vector((0,0,dz)) for p in o.data.vertices]
+            assert min(q.z for q in coords)>=(-1e-6 if dz else 0) and max(q.z for q in coords)<=3.11,o.name
             assert min(q.dot(u) for q in coords)>=-1.49 and max(q.dot(u) for q in coords)<=1.49,o.name
             assert min(q.dot(v) for q in coords)>=-3.41 and max(q.dot(v) for q in coords)<=-.98,o.name
     f,=[o for o in col.objects if o.type=="FONT"]
@@ -106,7 +113,7 @@ def check(scene,data):
     probes=[((.255,-3.0,1.5),(0,1,0),"可见书窗暗面"),((-.55,-3.0,1.43),(0,1,0),"操作显示屏暗面"),((1.04,-1.79,1.41),(-1,0,0),"北端设备窗暗面")]
     c,u,v=frame(data);n=0
     for (x,y,z),(i,j,k),label in probes:
-        p=local(data,x,y,z);d=u*i+v*j+Vector((0,0,k))
+        p=local(data,x,y,z+dz);d=u*i+v*j+Vector((0,0,k))
         ok,hit,normal,idx,obj,_=scene.ray_cast(dg,p,d,distance=1.0)
         assert ok and obj.name==PREFIX+label,(label,obj.name if ok else None)
         n+=1
