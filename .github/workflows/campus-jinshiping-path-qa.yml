@@ -1,0 +1,58 @@
+name: Jinshiping path isolated actual QA
+on:
+  push:
+    branches: [campus-jinshiping-path-qa]
+    paths:
+      - '.github/workflows/campus-jinshiping-path-qa.yml'
+      - 'cugb-campus-3d/lod/campus-finish/refine_jinshiping_far_east_walk_2027.py'
+      - 'cugb-campus-3d/lod/campus-finish/qa_jinshiping_east_*.py'
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned Blender and original published model
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p qa
+          gh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --dir qa
+          mv qa/cugb-campus-integrated.blend qa/official15.blend
+          echo '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa/official15.blend' | sha256sum -c -
+          curl --fail --location --retry 3 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa/blender.tar.xz
+          echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa/blender.tar.xz' | sha256sum -c -
+          tar -xf qa/blender.tar.xz -C qa
+          qa/blender-4.3.2-linux-x64/blender --version
+      - name: Actual official15 local fixture and queue121 prior modules
+        run: |
+          set -o pipefail
+          B=qa/blender-4.3.2-linux-x64/blender
+          D=cugb-campus-3d/lod/campus-finish
+          $B -b --factory-startup -t 1 --python-exit-code 11 --python $D/qa_jinshiping_east_fixture.py 2>&1 | tee qa/fixture.log
+          $B -b qa/fixture.blend -t 1 --python-exit-code 11 --python $D/qa_jinshiping_east_test.py -- prior 2>&1 | tee qa/prior.log
+      - name: Actual apply and save
+        run: |
+          set -o pipefail
+          qa/blender-4.3.2-linux-x64/blender -b qa/joint_fixture.blend -t 1 --python-exit-code 11 --python cugb-campus-3d/lod/campus-finish/qa_jinshiping_east_test.py -- apply 2>&1 | tee qa/apply.log
+      - name: Independent actual cold read and mutation negatives
+        run: |
+          set -o pipefail
+          B=qa/blender-4.3.2-linux-x64/blender
+          D=cugb-campus-3d/lod/campus-finish
+          $B -b qa/candidate.blend -t 1 --python-exit-code 11 --python $D/qa_jinshiping_east_test.py -- cold 2>&1 | tee qa/cold.log
+          $B -b qa/candidate.blend -t 1 --python-exit-code 11 --python $D/qa_jinshiping_east_test.py -- negative 2>&1 | tee qa/negative.log
+          sha256sum qa/fixture.blend qa/joint_fixture.blend qa/candidate.blend | tee qa/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jinshiping-path-actual-qa
+          path: |
+            qa/*.log
+            qa/sha256.txt
+            qa/fixture.blend
+            qa/joint_fixture.blend
+            qa/candidate.blend
+          retention-days: 14
