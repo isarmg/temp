@@ -1,0 +1,76 @@
+name: Q127 B013 integration preflight
+on:
+  push:
+    branches: [campus-q127-b013-preflight]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actual-q127:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+      - name: Exact source blobs and ledger replay
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p qa-q127
+          git merge-base --is-ancestor 87de53dc1bf633b111061eb963a5fc0741e79f1a HEAD
+          python - <<'PY' | tee qa-q127/ledger.log
+          import subprocess, pathlib, json
+          base="b24f96ed7e5b76f51a626c964827d5f549d91696"
+          exp={"cugb-campus-3d/lod/campus-finish/build_integrated.py":"aab9b4eb80fab5540126c0139600276bd116e7ae","cugb-campus-3d/lod/campus-finish/verify_integrated.py":"4149106be37c978435f6f589130d3a5a8587e7bc","cugb-campus-3d/lod/campus-finish/building-detail.tsv":"1c9200d1acc5dec1e2b2c7d041ed02ea36d3d6f5","cugb-campus-3d/lod/campus-finish/README.md":"28779669e3cb4c2b5f0f678fe3901305ebd14c3f","cugb-campus-3d/lod/campus-finish/CAMPUS-COVERAGE-CURRENT.md":"f91f4c1f3a54ad91df775e4f8f4bad6600599702","cugb-campus-3d/lod/campus-finish/refine_b013_north_facade2027.py":"b2cd8fd07222910723bc3afa13e98dcf1c4a1d2f","cugb-campus-3d/lod/campus-finish/fixture_b013_north_qa.py":"24f4177cc0979bc75a0d67a839fa595563083502","cugb-campus-3d/lod/campus-finish/test_b013_north_qa.py":"604edd32981a90c1f71e0b0b8bcb7ba0687f5e8c","cugb-campus-3d/lod/campus-finish/B013-NORTH-FACADE-2027.md":"cbf4bfb1adeb090f942c2266a65553c1fe9c34f8","cugb-campus-3d/lod/campus-finish/b013-north-facade-evidence.tsv":"b6e8e5a25352151dec34d5be2881bb837a8f23dc","cugb-campus-3d/lod/campus-finish/b013-north-facade-probe-actual.txt":"b36c95333efc60e2a3a5339e67170e3f392ddb84","cugb-campus-3d/lod/campus-finish/b013-north-facade-first-failure.txt":"500bc2947de9eb51055ecb5e2707b48a641f7456","cugb-campus-3d/lod/campus-finish/b013-north-facade-actual.txt":"8965e33415f14a806af8dda8b1bc068c043acc74","cugb-campus-3d/lod/campus-finish/b013-north-facade-fit-evidence.py":"931958770f5ec8f8fba717decd3f2a955251c59e","cugb-campus-3d/lod/campus-finish/b013-north-facade-qa-workflow.yml":"a2c3b2333e275948911eb46a27842901c82869be","cugb-campus-3d/lod/campus-finish/probe_b013_north_facade2027.py":"ddbd535099f6742b73f973ae7b038f94efb1b1fe"}
+          for p,want in exp.items():
+              actual=subprocess.check_output(["git","rev-parse","HEAD:"+p],text=True).strip()
+              assert actual==want,(p,actual,want)
+              print("EXACT",p,actual)
+          file="cugb-campus-3d/lod/campus-finish/building-detail.tsv"
+          a=subprocess.check_output(["git","show",base+":"+file]).decode().splitlines()
+          b=pathlib.Path(file).read_text().splitlines()
+          assert len(a)==len(b) and sum(x.startswith("B") for x in a)==46
+          delta=[(x,y) for x,y in zip(a,b) if x!=y]
+          assert len(delta)==1
+          x,y=[r.split("\t") for r in delta[0]]
+          assert len(x)==len(y)==7 and x[0]==y[0]=="B013"
+          assert x[:4]==y[:4] and x[6]==y[6]
+          assert y[4]==x[4]+" / B013-NORTH-FACADE-2027.md"
+          assert "66片" in y[5] and "22窗" in y[5]
+          print("LEDGER REPLAY 46 rows, B013 only, original other 45 rows and non-coverage fields byte-identical")
+          PY
+      - name: Download exact original assets
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 4 --max-time 300 https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend -o qa-q127/official15.blend || gh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --output qa-q127/official15.blend --clobber
+          echo "5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa-q127/official15.blend" | sha256sum -c -
+          curl -fL --retry 4 --max-time 300 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa-q127/blender.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa-q127/blender.tar.xz" | sha256sum -c -
+          tar -xJf qa-q127/blender.tar.xz -C qa-q127
+          qa-q127/blender-4.3.2-linux-x64/blender --version
+      - name: Execute exact integrated sources and original proof independently
+        shell: bash
+        run: |
+          set -euxo pipefail
+          B="$PWD/qa-q127/blender-4.3.2-linux-x64/blender"
+          P="$PWD/cugb-campus-3d/lod/campus-finish"
+          "$B" -b qa-q127/official15.blend -t 1 --python-exit-code 1 --python "$P/fixture_b013_north_qa.py" -- "$PWD/qa-q127/fixture.blend" 2>&1 | tee qa-q127/fixture.log
+          "$B" -b qa-q127/fixture.blend -t 1 --python-exit-code 1 --python "$P/test_b013_north_qa.py" -- "$PWD/qa-q127/candidate.blend" 2>&1 | tee qa-q127/apply.log
+          "$B" -b qa-q127/candidate.blend -t 1 --python-exit-code 1 --python "$P/test_b013_north_qa.py" -- cold 2>&1 | tee qa-q127/cold.log
+          "$B" -b qa-q127/candidate.blend -t 1 --python-exit-code 1 --python "$PWD/q127_b013_preflight.py" 2>&1 | tee qa-q127/compatibility.log
+          grep -q 'APPLY PASS' qa-q127/apply.log
+          grep -q 'COLD PASS' qa-q127/cold.log
+          grep -q 'Q127 EXACT SOURCE COMPATIBILITY' qa-q127/compatibility.log
+          sha256sum qa-q127/{fixture,candidate}.blend qa-q127/*.log "$P/build_integrated.py" "$P/verify_integrated.py" "$P/building-detail.tsv" | tee qa-q127/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: q127-b013-scope-integration
+          path: |
+            qa-q127/*.log
+            qa-q127/SHA256SUMS
+          retention-days: 7
