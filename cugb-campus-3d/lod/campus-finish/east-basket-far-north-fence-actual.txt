@@ -1,0 +1,35 @@
+2027-01-02T08:48:20.1193680Z qa/official15.blend: OK
+2027-01-02T08:48:53.6185901Z qa/blender.tar.xz: OK
+2027-01-02T08:48:53.8790093Z qa/blender.tar.xz: OK
+2027-01-02T08:49:03.8692031Z Blender 4.3.2
+2027-01-02T08:49:03.8773276Z 	build hash: 32f5fdce0a0a
+2027-01-02T08:49:05.7597655Z Info: Saved "fixture.blend"
+2027-01-02T08:49:05.7849827Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:49:21.8878718Z JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+2027-01-02T08:49:32.5643717Z PRIOR {'courts': {'marked_green_pads': 10, 'red_keys_and_circles': 10, 'white_line_meshes': 10, 'static_hoops': 20, 'pad_area_m2': 3986.7, 'ground_samples': 50}, 'east_seats': {'new_closed_meshes': 1, 'observed_central_segment_length_m': 18, 'width_m': 1.12, 'highest_world_z_m': 0.72, 'actual_step_surface_probes': 216, 'court_and_outside_controls': 27, 'original_court_unchanged': True, 'fence_added': False}, 'north_seats': {'new_closed_meshes': 1, 'observed_continuation_m': 19.0, 'total_with_original_m': 37.0, 'width_m': 1.12, 'actual_step_surface_probes': 228, 'seam_height_controls': 6, 'court_and_outside_controls': 27, 'volume_m3': 10.911, 'original_court_and_south_seat_unchanged': True, 'fence_added': False}, 'jinshi': {'exhibits': 5, 'ground_probes': 20, 'no_expansion_probes': 15, 'objects': 30}, 'road': {'surface': 924, 'clearance': 3696, 'slope_checks': 150, 'retained_west_curbs': 46, 'extent': [144.17999267578125, 512.780029296875]}, 'north_planter': {'editable_closed_meshes': 4, 'old_protected_meshes': 62, 'original_ground_probes': 384, 'surface_probes': 384, 'component_top_probes': 384, 'old_outside_and_entry_controls': 79, 'old_local_bvh_checks': 1, 'nominal_run_m': 16.0, 'nominal_soil_area_m2': 13.92, 'no_mesh_fence': True}, 'midline': {'paint_meshes': 5, 'marked_length_m': 16.006, 'run_extent_m': 32.8, 'preexisting_road_support': 90, 'actual_paint_probes': 40, 'clear_road_side_probes': 80, 'dashed_gaps': 10, 'original_edges_unchanged': True}, 'far_east_path': {'editable_closed_meshes': 1, 'old_protected_meshes': 86, 'original_ground_probes': 720, 'actual_surface_probes': 720, 'own_bvh_surface_probes': 720, 'old_outside_controls': 291, 'actual_neighbor_bvh_checks': 0, 'nominal_model_length_m': 13.0, 'nominal_model_core_width_m': 1.8, 'nominal_plan_area_m2': 23.400000000000002, 'volume_m3': 2.0358, 'no_tree_holes_guessed': True}}
+2027-01-02T08:49:33.0110769Z Info: Saved "joint_fixture.blend"
+2027-01-02T08:49:33.0111143Z ACTUAL GROUND POSTS 27
+2027-01-02T08:49:33.0790975Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:49:33.8434421Z ACTUAL GROUND POSTS 27
+2027-01-02T08:49:35.4830962Z APPLY {'closed_meshes': 3, 'nominal_complete_bays': 2, 'nominal_run_m': 7.399999999999977, 'nominal_top_m': 3.35, 'original_post_ground': 27, 'actual_posts': 12, 'actual_frames': 16, 'actual_wire_probes': 45, 'actual_clear_mesh_holes': 72, 'old_outside_controls': 87, 'old_sensitive_meshes': 90, 'old_neighbor_bvh_checks': 1, 'no_gate_blocked': True}
+2027-01-02T08:49:37.5189286Z JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+2027-01-02T08:49:48.3782525Z Info: Saved "candidate.blend"
+2027-01-02T08:49:48.4073340Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:49:50.9199747Z JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+2027-01-02T08:50:02.8376219Z COLD {'closed_meshes': 3, 'nominal_complete_bays': 2, 'nominal_run_m': 7.399999999999977, 'nominal_top_m': 3.35, 'original_post_ground': 27, 'actual_posts': 12, 'actual_frames': 16, 'actual_wire_probes': 45, 'actual_clear_mesh_holes': 72, 'old_outside_controls': 87, 'old_sensitive_meshes': 90, 'old_neighbor_bvh_checks': 1, 'no_gate_blocked': True}
+2027-01-02T08:50:02.8400325Z OLD SIGNATURES 819
+2027-01-02T08:50:02.8957465Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:50:03.6545928Z NEGATIVE PASS moved actual pole geometry AssertionError((336.6, 0.45, None))
+2027-01-02T08:50:05.4701955Z NEGATIVE PASS moved actual wire grid AssertionError(((336.70501708984375, 110.82090759277344, 0.2800000011920929), None))
+2027-01-02T08:50:06.6602719Z NEGATIVE PASS changed previously verified pedestrian surface AssertionError('金石坪东段 · 连续灰砖步行内带')
+2027-01-02T08:50:08.0457955Z ALL MUTATIONS REVERTED
+2027-01-02T08:50:08.0990570Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:50:08.1231431Z fae24d76a73d3e71d5ca94e9eab21a51d8762fa2438ae0dc07eeed692f68ebab  qa/fixture.blend
+2027-01-02T08:50:08.1308772Z 2cdc9c3e7c8b23ff16f64bdfc7c85ac4d8575e20c2a576bf2c7eb67d4a493474  qa/joint_fixture.blend
+2027-01-02T08:50:08.1386067Z c5372805637fe67cc5f467ee92e0b20ec8070c7200b88e0409c2bb8d4fe5a32e  qa/candidate.blend
+qa/fixture.blend
+qa/joint_fixture.blend
+qa/candidate.blend
+2027-01-02T08:50:10.7767166Z SHA256 digest of uploaded artifact zip is 7c0c1ba5c104844ca6a2eecb2cebb6276a40a7b5ce691fecb374eb3505978778
+2027-01-02T08:50:11.1463124Z Artifact east-fence-actual-qa.zip successfully finalized. Artifact ID 18456447001
+2027-01-02T08:50:11.1463792Z Artifact east-fence-actual-qa has been successfully uploaded! Final size is 35778683 bytes. Artifact ID is 18456447001
