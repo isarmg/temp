@@ -25,7 +25,7 @@ PARTIAL = {
     "B038": ("B038-SOUTH-REGISTERED-2027.md", "成府路南、清真餐厅以北家属区29号楼（高三楼）；南面按三站配准重建不等宽上窗、旧六网格可逆归档；北面及部分东西墙实证，名义估顶34.0m（非测绘）"),
     "B095": ("GRANDSTAND-B095.md / GRANDSTAND-NORTH-STAIR.md / GRANDSTAND-NORTH-WALL.md / WEST-TRACK.md", "已核波浪棚、分色座席、北端外梯与外梯内侧明见的斜顶实墙；西侧门窗位置、南端及准确尺寸未核"),
     "B025": ("TESTING-EAST-B025.md / TEACH11-SOUTHEAST.md", "教11楼东侧低部窗、入口和蓝底牌；南端朝东的南门门组，非整南墙；其余立面未核"),
-    "B033": ("TEACH10-WEST.md / TEACH10-SOUTHWEST-EVIDENCE.md / TEACH10-WEST-PLANTER.md", "教10楼亦称南翼楼；西门、门旁低花池与南墙西端短段据实景；不外推余段或入口属性"),
+    "B033": ("TEACH10-WEST.md / TEACH10-SOUTHWEST-EVIDENCE.md / TEACH10-WEST-PLANTER.md / TEACH10-EAST-UPPER-2027.md", "南翼楼西门、花池、南墙西端据实景；东短墙上部两排14窗有2023三站证据；不推地铁遮挡的下部及入口属性"),
     "B020": ("LECTURE-HALL-B020.md / LECTURE-HALL-NORTH.md", "西面方砖和角门、南面玻璃窗带；北面据两向实景补六组可见窗及灰绿方砖；东面与遮挡处未核"),
     "B059": ("B059-NORTH-2026.md", "2026校方改造后照片的北长墙三排白窗、两处灰石门套，及原南墙窗排和东翼折角"),
     "B064": ("B064-SOUTHEAST-2026.md", "北墙与新通道保留；东南近端四轴、楼牌与南墙近端灰石门套据校方2026照片"),
