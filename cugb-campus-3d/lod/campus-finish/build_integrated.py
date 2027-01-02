@@ -443,6 +443,7 @@ from refine_xinshengdai_east_stepping_2027 import apply as apply_xinshengdai_eas
 from refine_b031_south_canopy import apply as apply_b031_south_canopy
 from refine_dorm16_ne_walk087 import apply as apply_dorm16_ne_walk087
 from refine_east_basket_north_seats_2027 import apply_east_basket_north_seats_2027
+from refine_east_basket_north_planter_2027 import apply as apply_east_basket_north_planter_2027
 from refine_jingyuan_north_entry_2027 import apply_jingyuan_north_entry_2027
 from refine_jingyuan_name_sign_2027 import apply_jingyuan_name_sign_2027
 from refine_dorm15_ne_lane082 import apply as apply_dorm15_ne_lane082
@@ -1548,6 +1549,7 @@ def main(a):
     apply_b023_north_door_approach2027(scene)
     apply_summer_nw_outer_walk_2027(scene)
     apply_b025_roof_fields(scene,data)
+    apply_east_basket_north_planter_2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

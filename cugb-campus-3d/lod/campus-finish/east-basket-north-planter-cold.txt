@@ -1,0 +1,7 @@
+JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+COLD {'editable_closed_meshes': 4, 'old_protected_meshes': 62, 'original_ground_probes': 384, 'surface_probes': 384, 'component_top_probes': 384, 'old_outside_and_entry_controls': 79, 'old_local_bvh_checks': 1, 'nominal_run_m': 16.0, 'nominal_soil_area_m2': 13.92, 'no_mesh_fence': True}
+ALL OLD SIGNATURES 809
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/scratch/43774610e530/east-strip-0102/candidate.blend"
+
+Blender quit

@@ -281,6 +281,7 @@ from refine_xinshengdai_east_stepping_2027 import check as check_xinshengdai_eas
 from refine_b031_south_canopy import check as check_b031_south_canopy
 from refine_dorm16_ne_walk087 import check as check_dorm16_ne_walk087
 from refine_east_basket_north_seats_2027 import check_east_basket_north_seats_2027
+from refine_east_basket_north_planter_2027 import check as check_east_basket_north_planter_2027
 from refine_jingyuan_north_entry_2027 import check_jingyuan_north_entry_2027
 from refine_jingyuan_name_sign_2027 import check_jingyuan_name_sign_2027
 from refine_dorm15_ne_lane082 import check as check_dorm15_ne_lane082
@@ -1033,6 +1034,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B031_south_canopy"]=check_b031_south_canopy(exterior)
     readback["B028_ne_walk087"]=check_dorm16_ne_walk087(exterior)
     readback["east_basket_north_seats_2027"]=check_east_basket_north_seats_2027(exterior,active_layers)
+    readback["east_basket_north_planter_2027"]=check_east_basket_north_planter_2027(exterior)
     readback["jingyuan_north_entry_2027"]=check_jingyuan_north_entry_2027(exterior,active_layers)
     readback["jingyuan_name_sign_2027"]=check_jingyuan_name_sign_2027(exterior)
     readback["B026_ne_lane082"]=check_dorm15_ne_lane082(exterior)
@@ -1520,6 +1522,7 @@ with gzip.open(a.layers,"rt") as f:
     check_b031_south_canopy(exterior)
     check_dorm16_ne_walk087(exterior)
     check_east_basket_north_seats_2027(exterior,layers)
+    check_east_basket_north_planter_2027(exterior)
     check_jingyuan_north_entry_2027(exterior,layers)
     check_jingyuan_name_sign_2027(exterior)
     check_dorm15_ne_lane082(exterior)

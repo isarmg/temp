@@ -1,0 +1,9 @@
+JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+PRIOR {'courts': {'marked_green_pads': 10, 'red_keys_and_circles': 10, 'white_line_meshes': 10, 'static_hoops': 20, 'pad_area_m2': 3986.7, 'ground_samples': 50}, 'east_seats': {'new_closed_meshes': 1, 'observed_central_segment_length_m': 18, 'width_m': 1.12, 'highest_world_z_m': 0.72, 'actual_step_surface_probes': 216, 'court_and_outside_controls': 27, 'original_court_unchanged': True, 'fence_added': False}, 'north_seats': {'new_closed_meshes': 1, 'observed_continuation_m': 19.0, 'total_with_original_m': 37.0, 'width_m': 1.12, 'actual_step_surface_probes': 228, 'seam_height_controls': 6, 'court_and_outside_controls': 27, 'volume_m3': 10.911, 'original_court_and_south_seat_unchanged': True, 'fence_added': False}, 'jinshi': {'exhibits': 5, 'ground_probes': 20, 'no_expansion_probes': 15, 'objects': 30}, 'road': {'surface': 924, 'clearance': 3696, 'slope_checks': 150, 'retained_west_curbs': 46, 'extent': [144.17999267578125, 512.780029296875]}}
+NEW {'editable_closed_meshes': 4, 'old_protected_meshes': 62, 'original_ground_probes': 384, 'surface_probes': 384, 'component_top_probes': 384, 'old_outside_and_entry_controls': 79, 'old_local_bvh_checks': 1, 'nominal_run_m': 16.0, 'nominal_soil_area_m2': 13.92, 'no_mesh_fence': True}
+JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+Info: Saved "candidate.blend"
+Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+Read blend: "/workspace/scratch/43774610e530/east-strip-0102/fixture.blend"
+
+Blender quit
