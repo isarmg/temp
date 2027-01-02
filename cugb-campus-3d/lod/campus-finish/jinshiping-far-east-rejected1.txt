@@ -1,0 +1,25 @@
+2027-01-02T08:14:13.5203658Z qa/official15.blend: OK
+2027-01-02T08:14:13.5261605Z                                  Dload  Upload  Total   Spent   Left   Speed
+2027-01-02T08:14:14.6466550Z qa/blender.tar.xz: OK
+2027-01-02T08:14:23.8446280Z Blender 4.3.2
+2027-01-02T08:14:23.8447627Z 	build hash: 32f5fdce0a0a
+2027-01-02T08:14:24.7432200Z LOAD 64 34 ['金石坪 · 操场侧绿色透空围网', '金石坪 · 常绿枝叶母版（供实例）', '金石坪 · 图书馆南侧标本序列', '金石坪 · 东段五座标本', '金石坪 · 051至055展位后的常绿树与围网', '摇篮路西段 · 冬日广场北缘接续', '摇篮路口西南 · 学16北角电子屏与低草缘', '摇篮路口东南 · 西运动场北入口绿带花床', '摇篮路口 · 摇篮石', '摇篮路口 · 宣传栏', '摇篮路口 · 四向斑马线', '摇篮路 · 高杨、路缘和长椅', '摇篮路 · 斜路口北侧导览牌', '摇篮路 · 导览牌两处树池细化', '摇篮路 · 可编辑杨树叶枝母版', '摇篮路 · 体育馆北至学9西口', '摇篮路 · 中北路口东西接驳', '东操场北侧 · 十块绿红篮球铺面', '东操场主场 · 横向草带与足球实景划线', '东操场东缘 · 教5西侧六处可辨冠团', '东操场东缘 · 实景足球计分练习白墙', '东操场东缘 · 六灯头高杆三组', '东场北 · 第10块', '东场北 · 第09块', '东场北 · 第08块', '东场北 · 第07块', '东场北 · 第06块', '东场北 · 第05块', '东场北 · 第04块', '东场北 · 第03块', '东场北 · 第02块', '东场北 · 第01块', '47 · 金石坪 · 操场北侧已核植栽与矿石', '44 · 摇篮路东段 · 原轴铺面路缘与支路留口']
+2027-01-02T08:14:25.4391740Z FIX 807
+2027-01-02T08:14:25.6203041Z Info: Saved "fixture.blend"
+2027-01-02T08:14:25.6505459Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:14:31.2232897Z JINSHIPING EXHIBITS REOPEN PASS: 8 new / 1 kept, 78 editable meshes, 8 labels, 1801 physical probes, road controls 1202
+2027-01-02T08:14:35.5811758Z PRIOR {'courts': {'marked_green_pads': 10, 'red_keys_and_circles': 10, 'white_line_meshes': 10, 'static_hoops': 20, 'pad_area_m2': 3986.7, 'ground_samples': 50}, 'east_seats': {'new_closed_meshes': 1, 'observed_central_segment_length_m': 18, 'width_m': 1.12, 'highest_world_z_m': 0.72, 'actual_step_surface_probes': 216, 'court_and_outside_controls': 27, 'original_court_unchanged': True, 'fence_added': False}, 'north_seats': {'new_closed_meshes': 1, 'observed_continuation_m': 19.0, 'total_with_original_m': 37.0, 'width_m': 1.12, 'actual_step_surface_probes': 228, 'seam_height_controls': 6, 'court_and_outside_controls': 27, 'volume_m3': 10.911, 'original_court_and_south_seat_unchanged': True, 'fence_added': False}, 'jinshi': {'exhibits': 5, 'ground_probes': 20, 'no_expansion_probes': 15, 'objects': 30}, 'road': {'surface': 924, 'clearance': 3696, 'slope_checks': 150, 'retained_west_curbs': 46, 'extent': [144.17999267578125, 512.780029296875]}, 'north_planter': {'editable_closed_meshes': 4, 'old_protected_meshes': 62, 'original_ground_probes': 384, 'surface_probes': 384, 'component_top_probes': 384, 'old_outside_and_entry_controls': 79, 'old_local_bvh_checks': 1, 'nominal_run_m': 16.0, 'nominal_soil_area_m2': 13.92, 'no_mesh_fence': True}, 'midline': {'paint_meshes': 5, 'marked_length_m': 16.006, 'run_extent_m': 32.8, 'preexisting_road_support': 90, 'actual_paint_probes': 40, 'clear_road_side_probes': 80, 'dashed_gaps': 10, 'original_edges_unchanged': True}}
+2027-01-02T08:14:37.6488735Z Info: Saved "joint_fixture.blend"
+2027-01-02T08:14:37.6489650Z ACTUAL BARE GROUND 720 BAD 3 [[339.125, 121.2951, '摇篮路高杨 · 树皮', 0.058709], [354.875, 121.7125, '摇篮路高杨 · 树皮', 0.060933], [355.125, 121.7192, '摇篮路高杨 · 树皮', 0.058675]]
+2027-01-02T08:14:37.6490080Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T08:14:37.6490966Z Traceback (most recent call last):
+2027-01-02T08:14:37.6491484Z   File "/home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/qa_jinshiping_east_test.py", line 35, in <module>
+2027-01-02T08:14:37.6491871Z     ground()
+2027-01-02T08:14:37.6492638Z   File "/home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/qa_jinshiping_east_test.py", line 31, in ground
+2027-01-02T08:14:37.6493213Z     assert not bad,'actual first hit conflicts with original geometry; keep original and narrow only if observed'
+2027-01-02T08:14:37.6493579Z            ^^^^^^^
+2027-01-02T08:14:37.6493950Z AssertionError: actual first hit conflicts with original geometry; keep original and narrow only if observed
+2027-01-02T08:14:37.6494562Z Error: script failed, file: 'cugb-campus-3d/lod/campus-finish/qa_jinshiping_east_test.py', exiting.
+2027-01-02T08:14:39.1740179Z SHA256 digest of uploaded artifact zip is 1bdc85f3e9c0a1371eab3fb7d518cbb3e6a8e2dd9af56a6e5fb24f9d357e8000
+2027-01-02T08:14:39.5241809Z Artifact jinshiping-path-actual-qa.zip successfully finalized. Artifact ID 18454188420
+2027-01-02T08:14:39.5242585Z Artifact jinshiping-path-actual-qa has been successfully uploaded! Final size is 23730145 bytes. Artifact ID is 18454188420

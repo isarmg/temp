@@ -444,6 +444,7 @@ from refine_b031_south_canopy import apply as apply_b031_south_canopy
 from refine_dorm16_ne_walk087 import apply as apply_dorm16_ne_walk087
 from refine_east_basket_north_seats_2027 import apply_east_basket_north_seats_2027
 from refine_east_basket_north_planter_2027 import apply as apply_east_basket_north_planter_2027
+from refine_jinshiping_far_east_walk_2027 import apply as apply_jinshiping_far_east_walk_2027
 from refine_jingyuan_north_entry_2027 import apply_jingyuan_north_entry_2027
 from refine_jingyuan_name_sign_2027 import apply_jingyuan_name_sign_2027
 from refine_dorm15_ne_lane082 import apply as apply_dorm15_ne_lane082
@@ -488,6 +489,7 @@ from refine_dorm16_ne_glazed_return085 import apply as apply_dorm16_ne_glazed_re
 from refine_dorm16_north_canopy087 import apply as apply_dorm16_north_canopy087
 from refine_dorm15_east_lamps083 import apply as apply_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import apply as apply_b014_roof_fields2027
+from refine_b014_south_west_2027 import apply as apply_b014_south_west_2027
 from refine_b030_west_mid_2027 import apply_b030_west_mid_2027
 from refine_b030_east_mid_2027 import apply as apply_b030_east_mid_2027
 from refine_b027_north_groundcover_2027 import apply as apply_b027_north_groundcover_2027
@@ -1550,6 +1552,8 @@ def main(a):
     apply_summer_nw_outer_walk_2027(scene)
     apply_b025_roof_fields(scene,data)
     apply_east_basket_north_planter_2027(scene)
+    apply_jinshiping_far_east_walk_2027(scene,data)
+    apply_b014_south_west_2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

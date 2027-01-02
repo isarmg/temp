@@ -282,6 +282,7 @@ from refine_b031_south_canopy import check as check_b031_south_canopy
 from refine_dorm16_ne_walk087 import check as check_dorm16_ne_walk087
 from refine_east_basket_north_seats_2027 import check_east_basket_north_seats_2027
 from refine_east_basket_north_planter_2027 import check as check_east_basket_north_planter_2027
+from refine_jinshiping_far_east_walk_2027 import check as check_jinshiping_far_east_walk_2027
 from refine_jingyuan_north_entry_2027 import check_jingyuan_north_entry_2027
 from refine_jingyuan_name_sign_2027 import check_jingyuan_name_sign_2027
 from refine_dorm15_ne_lane082 import check as check_dorm15_ne_lane082
@@ -326,6 +327,7 @@ from refine_dorm16_ne_glazed_return085 import check as check_dorm16_ne_glazed_re
 from refine_dorm16_north_canopy087 import check as check_dorm16_north_canopy087
 from refine_dorm15_east_lamps083 import check as check_dorm15_east_lamps083
 from refine_b014_roof_fields2027 import check as check_b014_roof_fields2027
+from refine_b014_south_west_2027 import check as check_b014_south_west_2027
 from refine_b030_west_mid_2027 import check_b030_west_mid_2027
 from refine_b030_east_mid_2027 import check as check_b030_east_mid_2027
 from refine_b027_north_groundcover_2027 import check as check_b027_north_groundcover_2027
@@ -1035,6 +1037,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B028_ne_walk087"]=check_dorm16_ne_walk087(exterior)
     readback["east_basket_north_seats_2027"]=check_east_basket_north_seats_2027(exterior,active_layers)
     readback["east_basket_north_planter_2027"]=check_east_basket_north_planter_2027(exterior)
+    readback["jinshiping_far_east_walk_2027"]=check_jinshiping_far_east_walk_2027(exterior,active_layers)
     readback["jingyuan_north_entry_2027"]=check_jingyuan_north_entry_2027(exterior,active_layers)
     readback["jingyuan_name_sign_2027"]=check_jingyuan_name_sign_2027(exterior)
     readback["B026_ne_lane082"]=check_dorm15_ne_lane082(exterior)
@@ -1103,6 +1106,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B028_north_canopy087"]=check_dorm16_north_canopy087(exterior)
     readback["B026_east_lamps083"]=check_dorm15_east_lamps083(exterior)
     readback["B014_roof_fields2027"]=check_b014_roof_fields2027(exterior)
+    readback["B014_south_west_2027"]=check_b014_south_west_2027(exterior)
     readback["B030_west_mid_2027"]=check_b030_west_mid_2027(exterior)
     readback["B030_east_mid_2027"]=check_b030_east_mid_2027(exterior)
     readback["B027_north_groundcover_2027"]=check_b027_north_groundcover_2027(exterior)
@@ -1523,6 +1527,7 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm16_ne_walk087(exterior)
     check_east_basket_north_seats_2027(exterior,layers)
     check_east_basket_north_planter_2027(exterior)
+    check_jinshiping_far_east_walk_2027(exterior,layers)
     check_jingyuan_north_entry_2027(exterior,layers)
     check_jingyuan_name_sign_2027(exterior)
     check_dorm15_ne_lane082(exterior)
@@ -1590,6 +1595,7 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm16_north_canopy087(exterior)
     check_dorm15_east_lamps083(exterior)
     check_b014_roof_fields2027(exterior)
+    check_b014_south_west_2027(exterior)
     check_b030_west_mid_2027(exterior)
     check_b030_east_mid_2027(exterior)
     check_b027_north_groundcover_2027(exterior)
