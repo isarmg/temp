@@ -7,8 +7,8 @@ from refine_yaolan_east_road import edge,ROAD
 COL='金石坪 · 044至042实景东段人行道内核2027'
 NAME='金石坪东段 · 连续灰砖步行内带'
 GROUND='OSM 校园地表'
-A,B=339.,361.5
-D0,D1=1.25,3.25
+A,B=340.,361.5
+D0,D1=1.85,3.25
 BOT,TOP=-.020,.067
 SRC='独立042/043/044官方全景、34007/41468/49999航片定位；证据blob d9266f3c6a6aed2df039803a26521e0c7899a03e；不猜外缘、树穴或球场门洞。'
 def poly(l):return next(o['polygon'][0] for o in l['road_surfaces'] if o['key']==ROAD and o['name']=='摇篮路')
