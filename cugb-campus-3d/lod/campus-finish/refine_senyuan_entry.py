@@ -7,6 +7,7 @@ from refine_senyuan_dili import check as old_dili
 from refine_senyuan_sign_bench import check as old_sign_bench
 from refine_teach4_north_road_surface import ROAD,road_borders,check as old_road
 from leiyuan_north_walk import mat
+from refine_dorm9_se_lower2025 import satellite_overlay
 COL='森园 · 东南石坪和缓坡园路入口'
 GROUND='小花园 · 原边界草皮';HEDGE='分段绿篱（非逐株定位）'
 MASK=(96,97,98,99,100);ATTR='cugb_keep_senyuan_entry';OLD_NODES='森园入口 · 原绿篱节点组'
@@ -178,8 +179,13 @@ def physical_clearance(scene,c):
      bot=tree.ray_cast(p,-Z,2)[0];top=tree.ray_cast(p,Z,2)[0]
      assert bot is None or top is None,(label,tuple(p))
   return True
+ # Exclude only the exact published nonphysical Sentinel plane, and only
+ # after the shared validator has confirmed its original metadata, dimensions,
+ # altitude and transparent material. Other physical obstructions remain tested.
+ sat=scene.objects.get('S2B_50TMK_20260923_0_L2A')
+ if sat is not None:assert satellite_overlay(sat)
  for o in scene.objects:
-  if o.type!='MESH' or o.hide_render or o.hide_get() or o.name in (GROUND,'小花园','OSM 校园地表',ROAD,HEDGE,OLD_CURB) or o in c.objects[:] or '卫星' in o.name or o.get('非实物参考'):continue
+  if o==sat or o.type!='MESH' or o.hide_render or o.hide_get() or o.name in (GROUND,'小花园','OSM 校园地表',ROAD,HEDGE,OLD_CURB) or o in c.objects[:] or '卫星' in o.name or o.get('非实物参考'):continue
   corners=[o.matrix_world@Vector(p) for p in o.bound_box]
   if not any(overlaps(box,bb(corners)) for box,_ in volumes):continue
   ev=o.evaluated_get(dg);m=ev.to_mesh()

@@ -6,6 +6,7 @@ from mathutils import Vector,Matrix
 from mathutils.bvhtree import BVHTree
 from refine_senyuan_dili import mesh,bv,signature
 from leiyuan_north_walk import mat
+from refine_dorm9_se_lower2025 import satellite_overlay
 COL='森园 · 蓝色园名牌与西南弧形石坐凳'
 GROUND='小花园 · 原边界草皮';HEDGE='分段绿篱（非逐株定位）'
 P=Vector((313.85,173.18,0));U=Vector((41.565,.516,0)).normalized();N=Vector((U.y,-U.x,0));Z=Vector((0,0,1))
@@ -88,8 +89,13 @@ def nearby_collision(scene,c,solids):
   for n,_,b in possible:assert not b.overlap(tree),(n,label)
   return 1
  n=inst=0
+ # The exact published Sentinel optical overlay has no physical volume.
+ # Validate all its metadata, geometry and transparent shader before exclusion;
+ # a changed/misidentified object must fail rather than silently pass QA.
+ sat=scene.objects.get('S2B_50TMK_20260923_0_L2A')
+ if sat is not None:assert satellite_overlay(sat)
  for o in scene.objects:
-  if o.type!='MESH' or o.name in (GROUND,'OSM 校园地表','小花园',HEDGE) or o.hide_render or o.hide_get() or o in c.objects[:] or o.get('非实物参考') or '卫星' in o.name:continue
+  if o==sat or o.type!='MESH' or o.name in (GROUND,'OSM 校园地表','小花园',HEDGE) or o.hide_render or o.hide_get() or o in c.objects[:] or o.get('非实物参考') or '卫星' in o.name:continue
   corners=[o.matrix_world@Vector(p) for p in o.bound_box]
   if not any(overlaps(t[1],box(corners)) for t in targets):continue
   n+=examine(o.name,*geom(o))
