@@ -47,7 +47,7 @@ if a.COL not in bpy.data.collections:
  for m,attr in ((e,"COL"),(paving,"COL"),(ends,"COL"),(louvers,"GROUP"),(inner,"GROUP"),(west,"GROUP"),(roof,"COL")):
   if getattr(m,attr) not in bpy.data.collections:
    print("INSTALL OLDER",m.__name__,flush=True)
-   if m==roof:m.apply(s,data)
+   if m==roof:m.apply(s,layers=data)
    else:m.apply(s)
  before=old();ss=sig();print("OLD",json.dumps(before,ensure_ascii=False),flush=True)
  res=a.apply(s);assert old()==before and sig()==ss
