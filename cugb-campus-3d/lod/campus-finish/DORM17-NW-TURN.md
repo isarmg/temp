@@ -8,4 +8,4 @@
 ## 实际Blender4.3.2验收
 实际选择导入正式15对象128个，其中125网格，包含原B021、学17各路面/草坪、B027原父对象；未替换原对象。新增前24处实际场景射线均命中原w544569993沥青；新增后39处全夹具射线覆盖新铺面、两端西路/北院旧链接、小楔形与原草坪，7处新面范围外负例。旧路原24处网格BVH仍命中旧面。125个原网格坐标、拓扑、世界矩阵、材质及显隐指纹不变 283a26a3bbbee9a778cf6ac9ad2afe6664645900c9d9120d85a27e1a1700971f。旧北院441内+138外+13接缝、旧东北前庭28内+7外、旧北草带10探针、旧西草与灯11探针、旧西路15探针全部前后与冷重开一致。真实新增文件SHA256 d5e5e256ed0a5412e4d5c15f46a2b91b596694b208b978a961d8f7172bc32982。局部验收并非整校发布。
 
-模块入口 from dorm17_nw_turn import apply as apply_dorm17_nw_turn，置于 apply_dorm17_west_path(scene,data) 之后（原北院已构建）；回读 from dorm17_nw_turn import check as check_dorm17_nw_turn，readback["dorm17_nw_turn"]=check_dorm17_nw_turn(exterior,active_layers)。与教餐到学17南接头Y271.6–280完全不重叠；不涉及B027新立面。
+模块入口 from dorm17_nw_turn import apply as apply_dorm17_nw_turn，置于 apply_dorm17_west_path(scene,data) 之后（原北院已构建）；回读 from dorm17_nw_turn import check as check_dorm17_nw_turn，readback["B021_nw_turn"]=check_dorm17_nw_turn(exterior,active_layers)。与教餐到学17南接头Y271.6–280完全不重叠；不涉及B027新立面。

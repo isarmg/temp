@@ -7,7 +7,7 @@
 仅新增一个连续封闭实体，使用B022原灰石正常错缝材质，承接旧沥青、原B022侧翼接道和旧学17西路微小标高变化。起点仅高旧沥青0.2mm，终点与旧学17路一致。旧侧翼接道最高0.066m，新面低于其顶面；草缘、灯及草坪保持原状。原施工材质连续，不增加虚假分缝实体。
 
 集成：在 `apply_dorm17_west_path(scene,data)` 后调用 `from b022_dorm17_connector import apply as apply_b022_dorm17_connector` 的 `apply_b022_dorm17_connector(scene,data)`。
-回读：`from b022_dorm17_connector import check as check_b022_dorm17_connector`，`readback["b022_dorm17_connector"]=check_b022_dorm17_connector(exterior,active_layers)`。
+回读：`from b022_dorm17_connector import check as check_b022_dorm17_connector`，`readback["B022_dorm17_connector"]=check_b022_dorm17_connector(exterior,active_layers)`。
 
 实际 Blender 4.3.2 选择导入正式15真实对象（并导入B022、B027父对象以保留真实世界矩阵；只重建夹具标识集合，不重建几何）。新增面 61.8143 平方米、一闭合网格；加入之前12处原道路射线命中原w544569993；加入后42处真实整夹具射线探针覆盖新面、南北两端旧铺面和原学17草坪。249个已有网格顶点、面、材质、世界矩阵、隐藏状态的综合指纹为 74ea118fa9a2bc62d8f69c4ef4f68a9d62e1a233394f65ea3d28f99810bff2d7，加入前后完全一致。旧B022原模块1003探针、连续面2190物理探针+4333石板中心+2616边缘+196孔与294孔边探针、学17原西路15探针和草坪11探针均通过，无改动原检查。
 
