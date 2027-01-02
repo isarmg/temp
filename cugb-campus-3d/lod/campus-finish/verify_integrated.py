@@ -177,6 +177,7 @@ from refine_research_east_northern import check_research_east_northern
 from refine_east_small_field_registration import check_east_small_field_registration
 from refine_library_east_paving import check as check_library_east_paving
 from refine_grandstand_north_front_cages import check as check_grandstand_north_front_cages
+from refine_grandstand_south_front_cages import check as check_grandstand_south_front_cages
 from refine_dorm10_north_blank114 import check as check_dorm10_north_blank114
 from refine_b032_street_two_storeys import check_b032_street_two_storeys
 from refine_yifu_west_cap_2027 import check_yifu_west_cap_2027
@@ -365,6 +366,7 @@ from check_qiuzhen_b066_frontage import verify_qiuzhen_b066_frontage
 from check_dining_north_access import verify_dining_north_access
 from refine_dining_west_bollards import check as check_dining_west_bollards
 from refine_b030_low_hall import check as check_b030_low_hall
+from refine_b030_identity_2027 import check as check_b030_identity_2027
 from refine_dining_north_forecourt import check as check_dining_north_forecourt
 from refine_dining_southeast_lamps import check as check_dining_southeast_lamps
 from refine_dining_south_highface import check as check_dining_south_highface
@@ -658,6 +660,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["dining_north_access"]=verify_dining_north_access(exterior)
     readback["dining_west_bollards"]=check_dining_west_bollards(exterior)
     readback["B030_low_hall"]=check_b030_low_hall(exterior)
+    readback["B030_identity_2027"]=check_b030_identity_2027(exterior,active_layers)
     readback["dining_north_forecourt"]=check_dining_north_forecourt(exterior)
     readback["B036_north_west_ribs"]=check_north_west_ribs(exterior,active_layers)
     readback["gym_northeast_stair"]=check_gym_northeast_stair(exterior)
@@ -927,6 +930,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B095_grandstand"]=check_grandstand(exterior,active_layers,scoped=True)
     readback["B095_north_front_cages"]=check_grandstand_north_front_cages(exterior,active_layers)
     readback["B095_center_entry"]=check_grandstand_center_entry(exterior,active_layers)
+    readback["B095_south_front_cages"]=check_grandstand_south_front_cages(exterior,active_layers)
     readback["B023_roof_fields"]=check_conference_roof_fields(exterior)
     readback["B023_south_roof_cover"]=check_conference_south_roof_cover(exterior)
     readback["B100_gable"]=check_b100_gable_2027(exterior,active_layers)
@@ -1379,6 +1383,7 @@ with gzip.open(a.layers,"rt") as f:
     check_lecture_east_return(exterior)
     check_dorm15_east_entry_walk083(exterior)
     check_grandstand_center_entry(exterior,layers)
+    check_grandstand_south_front_cages(exterior,layers)
     check_conference_roof_fields(exterior)
     check_b007_ne_wing(exterior,layers)
     check_teach10_roof_edge_2027(exterior,layers)
@@ -1565,8 +1570,7 @@ with gzip.open(a.layers,"rt") as f:
         priority_dorms=check_priority_dorms(exterior,layers,full_data)
         health=check_health_center(exterior,layers,full_data)
         check_b031_south_upper_reveals(exterior,full_data)
-    hospital_alias,=[o for o in exterior.objects if o.get("档案编号")=="B030" and o.get("地图ID")=="w436059504"]
-    assert hospital_alias["地图名称"]=="未确认楼名" and hospital_alias["原底图标签"]=="中国地质大学校医院"
+    check_b030_identity_2027(exterior,layers)
     for title,eye,*_ in TEACHING13_WEST_VIEWS.values():
         camera=exterior.objects[title]
         assert camera.type=="CAMERA" and (camera.location-Vector(eye)).length<.001

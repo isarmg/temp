@@ -101,6 +101,7 @@ from refine_qiuzhen_b066_frontage import apply_qiuzhen_b066_frontage
 from refine_dining_north_access import apply_dining_north_access
 from refine_dining_west_bollards import apply as apply_dining_west_bollards
 from refine_b030_low_hall import apply as apply_b030_low_hall
+from refine_b030_identity_2027 import apply as apply_b030_identity_2027
 from refine_dining_north_forecourt import apply as apply_dining_north_forecourt
 from refine_dining_southeast_lamps import apply as apply_dining_southeast_lamps
 from refine_dorm16_dual_globe118 import apply as apply_dorm16_dual_globe118
@@ -335,6 +336,7 @@ from refine_research_east_northern import apply_research_east_northern
 from refine_east_small_field_registration import apply_east_small_field_registration
 from refine_library_east_paving import apply as apply_library_east_paving
 from refine_grandstand_north_front_cages import apply as apply_grandstand_north_front_cages
+from refine_grandstand_south_front_cages import apply as apply_grandstand_south_front_cages
 from refine_dorm10_north_blank114 import apply as apply_dorm10_north_blank114
 from refine_b032_street_two_storeys import apply_b032_street_two_storeys
 from refine_yifu_west_cap_2027 import apply_yifu_west_cap_2027
@@ -1012,6 +1014,7 @@ def main(a):
     # Keep the original source label in the archaeology above; reflect the
     # verification result in the reader-facing scene index only.
     next(q for q in data["buildings"] if q["archive_code"]=="B030")["name"]="未确认楼名（底图原标校医院）"
+    apply_b030_identity_2027(scene,data)
     apply_dorm19(scene,parent,data)
     apply_dorm19_arcades(scene,parent,data)
     apply_dorm19_lintels(scene,parent,data)
@@ -1514,6 +1517,7 @@ def main(a):
     apply_b014_roof_fields2027(scene)
     apply_b030_west_mid_2027(scene)
     apply_b027_north_groundcover_2027(scene)
+    apply_grandstand_south_front_cages(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

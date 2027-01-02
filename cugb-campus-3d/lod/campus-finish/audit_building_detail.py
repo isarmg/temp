@@ -77,12 +77,12 @@ def difference(layer_path, names_path):
             rows.append((code,name,row["key"],"C","B102-ROOF-EVIDENCE.md","多版本浅灰屋面和足迹已核；高度、立面和模板窗未核，原几何保留",""))
             continue
         if code=="B030":
-            rows.append((code,"未确认楼名（底图原标校医院）",row["key"],"C","HEALTH-CENTER.md",
-                         "保留原粗体量；公开全景所示社区卫生服务中心已确认是 B031，不把本站另认成第二院舍",""))
+            rows.append((code,"校医院公共卫生部",row["key"],"B","B030-IDENTITY-2027.md / B030-WEST-MID-2027.md / HEALTH-CENTER.md",
+                         "2016–17校方双锚与2025–26现用信息确认北侧平房公卫部；原OSM同名、B030档案与B031门诊身份分离；低红瓦屋及西墙中段已验",""))
             continue
         if code=="B032":
-            rows.append((code,"海业楼（海业商务发展中心）",row["key"],"B","B032-RECHECK.md / B032-EAST-UPPER-2027.md",
-                         "校方图和公开登记核实身份；东短墙上层三窗有2020及2023多站证据，历史门店未恢复，原体量保留",""))
+            rows.append((code,"海业楼（海业商务发展中心）",row["key"],"B","B032-RECHECK.md / B032-EAST-UPPER-2027.md / B032-SOUTH-UPPER-2027.md",
+                         "校方图和公开登记核实身份；东短墙三窗及南墙东段五组高窗有2020及2023多站证据；历史门店及遮挡首层西段未恢复",""))
             continue
         if code in DETAIL:
             tier, (ref, note) = "A", DETAIL[code]
