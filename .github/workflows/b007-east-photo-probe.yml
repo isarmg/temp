@@ -1,0 +1,83 @@
+name: B007 independent public photo probe
+on:
+  push:
+    branches: ["evidence/b007-east-photo-20270102"]
+    paths: [".github/workflows/b007-east-photo-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch small public photos only
+        shell: bash
+        run: |
+          set -e
+          mkdir -p evidence
+          python - <<'PY'
+          import urllib.request,urllib.parse,hashlib,base64,time,sys,re,html,io
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          try:
+              from PIL import Image
+          except ImportError:
+              Image=None
+          O=Path('evidence'); results=[]
+          base='https://mapsv0.bdimg.com/'
+          ids=['0900220012200311101744224HG','0900220012230106100556574AP','0900220012230106100557621AP']
+          jobs=[]
+          for i,pano in enumerate(ids):
+              for heading,fovy in ((270,30),(285,30),(270,65)):
+                  q=dict(qt='pr3d',fovy=fovy,quality=90,panoid=pano,heading=heading,pitch=6,width=1024,height=768)
+                  jobs.append((f'pano{i+1}-{heading}-{fovy}',base+'?'+urllib.parse.urlencode(q)))
+          def fetch(name,url,limit=5000000):
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36','Referer':'https://map.baidu.com/' if 'bdimg' in url else 'https://en.cugb.edu.cn/'})
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      b=r.read(limit+1); typ=r.headers.get_content_type(); status=r.status
+                  if len(b)>limit: raise RuntimeError('large')
+                  return name,url,b,typ,status,None
+              except Exception as e:
+                  return name,url,b'',None,None,repr(e)
+          def record(o):
+              n,u,b,t,s,e=o
+              sha=hashlib.sha256(b).hexdigest() if b else '-'
+              line=f'{n}\t{u}\t{s}\t{t}\t{len(b)}\t{sha}\t{e}'
+              results.append(line); print('SRC',line,flush=True)
+              if not b or not t or not t.startswith('image/'):return
+              out=O/(n+('.png' if t=='image/png' else '.jpg'));out.write_bytes(b)
+              try:
+                  if Image is None:
+                      if len(b)>180000:raise RuntimeError('no PIL and photo too large for log preview')
+                      small=b
+                  else:
+                      im=Image.open(io.BytesIO(b)).convert('RGB');im.thumbnail((1024,768))
+                      buf=io.BytesIO();im.save(buf,'JPEG',quality=75,optimize=True);small=buf.getvalue()
+                  data=base64.b64encode(small).decode()
+                  for j in range(0,len(data),6000):
+                      print(f'PREVIEW {n} {j//6000:03d} {data[j:j+6000]}',flush=True)
+                  print(f'END {n} {sha}',flush=True)
+              except Exception as x: print('decode-error',n,repr(x),flush=True)
+          with ThreadPoolExecutor(max_workers=3) as ex:
+              for x in ex.map(lambda a: fetch(*a),jobs): record(x)
+          u='https://en.cugb.edu.cn/CampusLandscape.jhtml'
+          n,s,b,t,status,e=fetch('english-gallery',u)
+          print('GALLERY_FETCH',s,status,t,len(b),hashlib.sha256(b).hexdigest() if b else '-',e,flush=True)
+          if b and t and 'html' in t:
+              h=b.decode('utf-8',errors='replace')
+              (O/'english-gallery.html').write_bytes(b)
+              # The actual surrounding source is logged; never guess an asset URL.
+              for m in re.finditer(r'No\s*\.\s*1\s+Teaching\s+Building',h,re.I):
+                  fragment=h[max(0,m.start()-1400):min(len(h),m.end()+1000)]
+                  print('GALLERY_ANCHOR',repr(fragment),flush=True)
+                  links=re.findall(r'<img[^>]+(?:src|data-src)\s*=\s*["\']([^"\']+)["\']',fragment,re.I)
+                  print('GALLERY_NEARBY_IMG_SRC',links,flush=True)
+          (O/'sources.tsv').write_text('\n'.join(results)+'\n',encoding='utf-8')
+          PY
+      - name: Keep temporary exact fetched evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: b007-east-source-probe
+          path: evidence/
+          retention-days: 1
