@@ -1,0 +1,54 @@
+name: B007 photo decode and visual review
+on:
+  push:
+    branches: ["evidence/b007-east-photo-20270102"]
+    paths: [".github/workflows/b007-east-photo-decode.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decode:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read exact earlier artifact and one newly discovered official image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -e
+          mkdir -p evidence
+          curl -fsSL --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" https://api.github.com/repos/isarmg/temp/actions/artifacts/18459532466/zip -o /tmp/evidence.zip
+          unzip -q /tmp/evidence.zip -d evidence
+          sha256sum evidence/*.jpg
+          python -m pip install --quiet --target /tmp/pillow 'Pillow==11.3.0'
+          PYTHONPATH=/tmp/pillow python - <<'PY'
+          from PIL import Image
+          import base64,hashlib,io,urllib.request
+          from pathlib import Path
+          D=Path('evidence')
+          url='https://static.cugb.edu.cn/u/cms/en/202104/061713390m9r.jpg'
+          try:
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':'https://en.cugb.edu.cn/CampusLandscape.jhtml'})
+              with urllib.request.urlopen(req,timeout=15) as resp:
+                  b=resp.read(4000001); t=resp.headers.get_content_type();status=resp.status
+              assert len(b)<=4000000 and t.startswith('image/')
+              (D/'official-english.jpg').write_bytes(b)
+              print('OFFICIAL_PHOTO',url,status,t,len(b),hashlib.sha256(b).hexdigest(),flush=True)
+          except Exception as e: print('OFFICIAL_ERROR',url,repr(e),flush=True)
+          for path in sorted(D.glob('*.jpg')):
+              raw=path.read_bytes(); im=Image.open(io.BytesIO(raw)).convert('RGB')
+              print('IMAGE_READ',path.stem,im.size,hashlib.sha256(raw).hexdigest(),flush=True)
+              im.thumbnail((1024,900))
+              buf=io.BytesIO(); im.save(buf,'JPEG',quality=52,optimize=True)
+              small=buf.getvalue()
+              b64=base64.b64encode(small).decode()
+              for j in range(0,len(b64),5000): print(f'VIEW {path.stem} {j//5000:03d} {b64[j:j+5000]}',flush=True)
+              print(f'VIEW_END {path.stem} {len(small)} {hashlib.sha256(small).hexdigest()}',flush=True)
+          PY
+      - name: Temporary originals and source reference
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: b007-east-photo-decoded
+          path: evidence/
+          retention-days: 1
