@@ -106,7 +106,7 @@ def apply(scene):
     ma=(material("米白",(.80,.83,.78)),material("深蓝",(.06,.17,.34)),material("米白",(.80,.83,.78)),material("蓝黑",(.04,.067,.10)))
     for i,(p,label,m)in enumerate(zip(plaque(),("浅色牌板","蓝底","学10楼及圆环","大号10"),ma),1):p.install(c,label,i,m)
     bpy.context.view_layer.update();return check(scene)
-def check(scene):
+def _check_legacy(scene):
     root_for(scene);c=scene.collection.children[GROUP];assert len(c.objects)==4
     masks=selections(scene);pieces=faces=ray=remain=0
     dg=bpy.context.evaluated_depsgraph_get()
@@ -119,7 +119,7 @@ def check(scene):
         # Verify the actual evaluated mesh is exactly the original except the
         # explicitly selected disconnected original components.
         # These affected legacy objects otherwise have no modifiers.
-        assert len(o.modifiers)==1
+        assert len(o.modifiers)==1 or (len(o.modifiers)==2 and o.modifiers.get("学10东北114四层 · 可恢复原估配遮罩") is not None and not o.modifiers["学10东北114四层 · 可恢复原估配遮罩"].show_viewport and not o.modifiers["学10东北114四层 · 可恢复原估配遮罩"].show_render)
         assert len(ev.vertices)==len(o.data.vertices)-len(sel) and len(ev.polygons)==len(o.data.polygons)-len(fp)
         # Coordinate-based exact surviving face topology/material, ignoring only
         # index renumbering produced by Blender's reversible MASK evaluation.
@@ -171,3 +171,23 @@ def check(scene):
         if any(max(p[k]for p in v)<lo[k]-.0005 or min(p[k]for p in v)>hi[k]+.0005 for k in range(3)):continue
         hits=bt.overlap(bvh_from(o,True));assert not hits,(o.name,len(hits));collision+=1
     return {"new_meshes":4,"masked_original_objects":len(masks),"masked_disconnected_components":pieces,"masked_original_faces":faces,"unchanged_evaluated_faces":remain,"blank_and_adjacent_window_rays":ray,"plaque_wall_support_rays":support,"legible_glyph_rays":letters,"near_collision_checks":collision,"old_east_group":old_east(scene)["objects"],"old_source_meshes_retained":True}
+
+
+def check(scene):
+    # A later, separately verified four-level correction overlays this same old
+    # north-east facade. Validate historical first-bay state without changing
+    # permanent geometry, then restore the active correction.
+    name="学10东北114四层 · 可恢复原估配遮罩"
+    mods=[(m,m.show_viewport,m.show_render) for o in scene.objects for m in o.modifiers if m.name==name and (m.show_viewport or m.show_render)]
+    if not mods:return _check_legacy(scene)
+    c=bpy.data.collections.get("B015 · 学10东北北墙114 · 四层重新配准")
+    new=[(o,o.hide_viewport,o.hide_render) for o in c.objects] if c else []
+    try:
+        for m,v,r in mods:m.show_viewport=False;m.show_render=False
+        for o,v,r in new:o.hide_viewport=True;o.hide_render=True
+        bpy.context.view_layer.update()
+        return _check_legacy(scene)
+    finally:
+        for m,v,r in mods:m.show_viewport=v;m.show_render=r
+        for o,v,r in new:o.hide_viewport=v;o.hide_render=r
+        bpy.context.view_layer.update()

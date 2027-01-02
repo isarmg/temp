@@ -450,6 +450,10 @@ from teach12_north_reveals import apply as apply_teach12_north_reveals
 from refine_drilling_east_courtyard_2027 import apply_drilling_east_courtyard_2027
 from refine_dorm16_east_parking2023 import apply as apply_dorm16_east_parking2023
 from b065_south_ribbon import apply as apply_b065_south_ribbon
+from refine_yifu_east_wall_2027 import apply_yifu_east_wall_2027
+from refine_b066_east_lane_brick059 import apply as apply_b066_east_lane_brick059
+from b023_sw_slot_recess import apply as apply_b023_sw_slot_recess
+from refine_dorm10_ne_four_levels114 import apply as apply_dorm10_ne_four_levels114
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1422,6 +1426,10 @@ def main(a):
     apply_drilling_east_courtyard_2027(scene,data)
     apply_dorm16_east_parking2023(scene)
     apply_b065_south_ribbon(scene,data)
+    apply_yifu_east_wall_2027(scene,data)
+    apply_b066_east_lane_brick059(scene)
+    apply_b023_sw_slot_recess(scene,data)
+    apply_dorm10_ne_four_levels114(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
