@@ -75,7 +75,7 @@ def apply(scene=None):
  fs.extend(((0,1,3,2),tuple(4*(len(q)-1)+k for k in(0,2,3,1))))
  o=blue.solid(c,NAME,vs,fs,s.objects[blue.TRACK].data.materials[0]);bpy.context.view_layer.update();return check(s)
 def check(scene=None):
- s=scene or bpy.context.scene;c=bpy.data.collections[COL];assert protect(s)==json.loads(c['原实体签名']);assert len(c.objects)==1
+ s=scene or bpy.context.scene;c=bpy.data.collections[COL];current=protect(s);recorded=json.loads(c['原实体签名']);blue.assert_protected(s,current,recorded);assert len(c.objects)==1
  q=fit(s);assert q==[tuple(p)for p in json.loads(c['实际边界'])]
  o=s.objects[NAME];bm=bmesh.new();bm.from_mesh(o.data);assert all(e.is_manifold for e in bm.edges);bm.free()
  assert o.data.materials[0]==s.objects[blue.TRACK].data.materials[0]
@@ -93,4 +93,4 @@ def check(scene=None):
   else:assert nm==blue.FLOOR,(u,v,nm)
   n+=1
  blue.check(s)
- print('West north red rubber apron:',round(c['面积㎡'],2),'m2;',len(q),'exact track boundary stations;',c['旧地支撑'],'prior soil supports;',n,'new/old surface probes;',len(protect(s)),'protected prior meshes');return n
+ print('West north red rubber apron:',round(c['面积㎡'],2),'m2;',len(q),'exact track boundary stations;',c['旧地支撑'],'prior soil supports;',n,'new/old surface probes;',len(recorded),'protected prior meshes');return n
