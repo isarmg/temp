@@ -43,8 +43,8 @@ PARTIAL = {
     "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md / TEACH2-SOUTH-EAST-LAWN.md / TEACH2-NW-UPPER-2027.md", "南院宽檐、学院牌与东草带、东侧窗；北面西短翼低窗及中上5窗实景，未知遮挡部分不推断；不补东侧入口"),
     "B010": ("RESEARCH.md / RESEARCH-GARDEN.md / RESEARCH-EAST-UPPER.md", "南面、近东三组低窗及东返局部上墙、两侧种植；屋面三段航影近似退台（非实测）；北墙、东墙其余未核"),
     "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
-    "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md / TEACH4-WING-ENTRY.md / TEACH4-SOUTH-NARROW.md", "南临路小门上双格窗及同轴三扇浅龛窄窗，东南近角窗和勒脚，北凹坡道及落水管，西短面六窗轴，西翼朝东侧门有双玻璃扇、雨棚及顺墙石阶；各面未逐跨验收"),
-    "B065": ("HISTORY-MUSEUM.md / HISTORY-MUSEUM-EAST.md / HISTORY-MUSEUM-NORTH.md / B065-SOUTH-RIBBON.md", "西面门牌与坡道；东面五组窗及玻璃雨篷，北短面局部横窗；南墙13.90m双排横窗及石裙实证，屋面沿既有验证"),
+    "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md / TEACH4-WING-ENTRY.md / TEACH4-SOUTH-NARROW.md / TEACH4-SOUTH-TIP-2027.md", "南临路小门、东南近角、北凹坡道及落水管、西短面和西翼侧门实证；东翼朝南短面两排六窗，原雨管勒脚与步道保留"),
+    "B065": ("HISTORY-MUSEUM.md / HISTORY-MUSEUM-EAST.md / HISTORY-MUSEUM-NORTH.md / B065-SOUTH-RIBBON.md / B065-NORTH-CLADDING.md", "西面门牌与坡道；东面五组窗及玻璃雨篷，北短面横窗、竖暗槽及分层带；南墙13.90m双排横窗及石裙实证"),
 }
 ACTIVE = {}
 LABEL = {"A": "重点外部已精修", "B": "仅部分立面或来源示意", "C": "粗体量或通用外观"}

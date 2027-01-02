@@ -469,6 +469,9 @@ from refine_teach2_nw_upper_2027 import apply_teach2_nw_upper_2027
 from teach14_west_service_door import apply as apply_teach14_west_service_door
 from refine_gym_north_grass_walk_2027 import apply as apply_gym_north_grass_walk_2027
 from refine_dorm16_ne_glazed_return085 import apply as apply_dorm16_ne_glazed_return085
+from b065_north_cladding import apply as apply_b065_north_cladding
+from refine_teach4_south_tip_2027 import apply_teach4_south_tip_2027
+from refine_teach1_south_lawn_2027 import apply as apply_teach1_south_lawn_2027
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1460,6 +1463,9 @@ def main(a):
     apply_teach14_west_service_door(scene,data)
     apply_gym_north_grass_walk_2027(scene)
     apply_dorm16_ne_glazed_return085(scene)
+    apply_b065_north_cladding(scene,data)
+    apply_teach4_south_tip_2027(scene,data)
+    apply_teach1_south_lawn_2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
