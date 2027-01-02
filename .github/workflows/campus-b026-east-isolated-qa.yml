@@ -1,0 +1,43 @@
+name: B026 east isolated isolated Blender QA
+on:
+  push:
+    branches: [campus-b026-east-isolated-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get exact original assets
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p qa-b026
+          curl -fL --retry 4 --max-time 300 https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend -o qa-b026/official15.blend || gh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --output qa-b026/official15.blend --clobber
+          echo "5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa-b026/official15.blend" | sha256sum -c -
+          curl -fL --retry 4 --max-time 300 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa-b026/blender.tar.xz
+          echo "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa-b026/blender.tar.xz" | sha256sum -c -
+          tar -xJf qa-b026/blender.tar.xz -C qa-b026
+          qa-b026/blender-4.3.2-linux-x64/blender --version
+      - name: Real model read-only B026 axis probes
+        shell: bash
+        run: |
+          set -euxo pipefail
+          B="$PWD/qa-b026/blender-4.3.2-linux-x64/blender"
+          P="$PWD/cugb-campus-3d/lod/campus-finish"
+          "$B" -b qa-b026/official15.blend -t 1 --python-exit-code 1 --python "$P/probe_b026_east_isolated2027.py" 2>&1 | tee qa-b026/probe.log
+          grep -q 'READ ONLY PROBE COMPLETE' qa-b026/probe.log
+          sha256sum qa-b026/probe.log "$P/probe_b026_east_isolated2027.py" | tee qa-b026/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: b026-east-isolated-qa
+          path: |
+            qa-b026/*.log
+            qa-b026/SHA256SUMS
+          retention-days: 7
