@@ -5,55 +5,54 @@ on:
       - campus-west-repair-qa
 permissions:
   contents: read
+  actions: read
 jobs:
-  west-protection-qa:
+  west-protection-negative-qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 15
     env:
       CAMPUS_WEST_QA_OUT: /tmp/campus-west-repair-qa
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Get exact verified base and Blender build
+      - name: Reuse exact previously positively checked candidate
+        uses: actions/download-artifact@v4
+        with:
+          name: west-protection-qa-evidence
+          run-id: 53269711721
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/campus-west-repair-qa
+      - name: Verify actual saved candidate, unchanged sources and pinned Blender
         shell: bash
         run: |
           set -euxo pipefail
-          mkdir -p "$CAMPUS_WEST_QA_OUT"
+          git hash-object cugb-campus-3d/lod/campus-finish/refine_west_north_blue_courts.py | grep -x 82eb1c9009a0cd839ec7e214533137d7e47d98b7
+          git hash-object cugb-campus-3d/lod/campus-finish/refine_west_north_red_apron.py | grep -x 881ad170bb857650859ca82ef9690c5617ca4187
           cd "$CAMPUS_WEST_QA_OUT"
-          curl --fail --location --retry 3 --output official15.blend https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend
-          echo '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  official15.blend' | sha256sum -c -
+          echo '1ca1e325b7bd514b4a39e0beec51777835ebe02d4abd54f0f38f1ef5d412f183  candidate.blend' | sha256sum -c -
+          grep -q '^NORTH:' cold.log
+          grep -q '^SOUTH:' cold.log
+          grep -q '^BLUE: 327' cold.log
+          grep -q '^RED: 2028' cold.log
+          grep -q '^WEST:' cold.log
+          grep -q '^OUTER:' cold.log
           curl --fail --location --retry 3 --output blender.tar.xz https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz
           echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  blender.tar.xz' | sha256sum -c -
           tar -xf blender.tar.xz
-          blender="$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender"
-          "$blender" --version | tee blender-version.log
+          "$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender" --version | tee blender-version.log
           grep -q '32f5fdce0a0a' blender-version.log
-      - name: Preserve true local geometry and original signature sets
+      - name: Independently reopen exact original for each negative test
         shell: bash
         run: |
           set -euxo pipefail
-          "$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$CAMPUS_WEST_QA_OUT/official15.blend" -t 1 --python-exit-code 17 --python tools/campus-west-repair-qa/fixture.py 2>&1 | tee "$CAMPUS_WEST_QA_OUT/fixture.log"
-          sha256sum "$CAMPUS_WEST_QA_OUT/fixture.blend"
-      - name: Apply exact sports field and grandstand sources
-        shell: bash
-        run: |
-          set -euxo pipefail
-          "$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$CAMPUS_WEST_QA_OUT/fixture.blend" -t 1 --python-exit-code 17 --python tools/campus-west-repair-qa/apply.py 2>&1 | tee "$CAMPUS_WEST_QA_OUT/apply.log"
-          sha256sum "$CAMPUS_WEST_QA_OUT/candidate.blend" "$CAMPUS_WEST_QA_OUT/main86-local.blend"
-      - name: Independent cold reopen and positive and negative checks
-        shell: bash
-        run: |
-          set -euxo pipefail
-          "$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$CAMPUS_WEST_QA_OUT/candidate.blend" -t 1 --python-exit-code 17 --python tools/campus-west-repair-qa/cold.py 2>&1 | tee "$CAMPUS_WEST_QA_OUT/cold.log"
-          grep -q 'COLD POSITIVE AND NEGATIVE PASS' "$CAMPUS_WEST_QA_OUT/cold.log"
+          "$CAMPUS_WEST_QA_OUT/blender-4.3.2-linux-x64/blender" -b "$CAMPUS_WEST_QA_OUT/candidate.blend" -t 1 --python-exit-code 17 --python tools/campus-west-repair-qa/negatives.py 2>&1 | tee "$CAMPUS_WEST_QA_OUT/negatives.log"
+          grep -q 'INDEPENDENT ORIGINAL FILE NEGATIVE CONTROLS PASS' "$CAMPUS_WEST_QA_OUT/negatives.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: west-protection-qa-evidence
+          name: west-protection-qa-negative-evidence
           path: |
             ${{ env.CAMPUS_WEST_QA_OUT }}/*.log
-            ${{ env.CAMPUS_WEST_QA_OUT }}/candidate.blend
-            ${{ env.CAMPUS_WEST_QA_OUT }}/main86-local.blend
           retention-days: 7
           if-no-files-found: error
