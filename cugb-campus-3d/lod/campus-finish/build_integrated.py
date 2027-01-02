@@ -449,6 +449,7 @@ from refine_teach12_west_alley074 import apply as apply_teach12_west_alley074
 from teach12_north_reveals import apply as apply_teach12_north_reveals
 from refine_drilling_east_courtyard_2027 import apply_drilling_east_courtyard_2027
 from refine_dorm16_east_parking2023 import apply as apply_dorm16_east_parking2023
+from b065_south_ribbon import apply as apply_b065_south_ribbon
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1420,6 +1421,7 @@ def main(a):
     apply_teach12_north_reveals(scene,data)
     apply_drilling_east_courtyard_2027(scene,data)
     apply_dorm16_east_parking2023(scene)
+    apply_b065_south_ribbon(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

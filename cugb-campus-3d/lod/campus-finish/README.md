@@ -455,3 +455,4 @@ blender -b "$F/cugb-campus-integrated.blend" --python-exit-code 7 \
 - [教12北墙低四层27扇浅凹窗](B019-NORTH-WINDOW-REVEALS.md)：真实凹口、窗框，原窗可逆保留，其余立面及屋顶不动。
 - [现代钻探实践中心东院灰硬地](DRILLING-EAST-COURTYARD-2027.md)：53.424㎡，2026年1月校方图与同期航片定位，未增未知设备或范围外建筑。
 - [学16东南中北路西侧停车带](B028-EAST-PARKING-2023.md)：127.92㎡、26m，十道代表性白线，非实测车位数；不放车辆与车牌，原主路、绿带不变。
+- [校史馆南墙连续横窗及石裙](B065-SOUTH-RIBBON.md)：13.90m保守窗带、34名义分格、真实浅窗洞，原北夹巷和其余墙屋顶不变。

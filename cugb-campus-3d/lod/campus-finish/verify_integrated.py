@@ -288,6 +288,7 @@ from refine_teach12_west_alley074 import check as check_teach12_west_alley074
 from teach12_north_reveals import check as check_teach12_north_reveals
 from refine_drilling_east_courtyard_2027 import check_drilling_east_courtyard_2027
 from refine_dorm16_east_parking2023 import check as check_dorm16_east_parking2023
+from b065_south_ribbon import check as check_b065_south_ribbon
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -977,6 +978,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach12_north_reveals"]=check_teach12_north_reveals(exterior,active_layers)
     readback["drilling_east_courtyard_2027"]=check_drilling_east_courtyard_2027(exterior,active_layers)
     readback["B028_east_parking2023"]=check_dorm16_east_parking2023(exterior)
+    readback["b065_south_ribbon"]=check_b065_south_ribbon(exterior,active_layers)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1357,6 +1359,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teach12_north_reveals(exterior,layers)
     check_drilling_east_courtyard_2027(exterior,layers)
     check_dorm16_east_parking2023(exterior)
+    check_b065_south_ribbon(exterior,layers)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
