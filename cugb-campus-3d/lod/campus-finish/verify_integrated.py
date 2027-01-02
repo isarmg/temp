@@ -345,7 +345,8 @@ from b064_east_lower_reveals import check as check_b064_east_lower_reveals
 from teach12_east_reveals import check as check_teach12_east_reveals
 from refine_b019_ne_hedge2027 import check as check_b019_ne_hedge2027
 from refine_admin_east_apron2027 import check as check_admin_east_apron2027
-from refine_teach14_east_apron2027 import check as check_teach14_east_apron2027
+from refine_b105_east_road_south_stone2027 import historical as check_teach14_east_apron2027
+from refine_b105_east_road_south_stone2027 import check as check_b105_east_road_south_stone2027
 from b105_east_south_lawn import check as check_b105_east_south_lawn
 from refine_teach5_east_soffit_2027 import check_teach5_east_soffit_2027
 from refine_gym_south_approach_maker import check as check_gym_south_approach_maker
@@ -1107,6 +1108,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["admin_east_apron2027"]=check_admin_east_apron2027(exterior)
     readback["teach14_east_apron2027"]=check_teach14_east_apron2027(exterior)
     readback["b105_east_south_lawn"]=check_b105_east_south_lawn(exterior,active_layers)
+    readback["B105_east_road_south_stone2027"]=check_b105_east_road_south_stone2027(exterior,active_layers)
     readback["staff_library_platform095"]=check_staff_library_platform095(exterior,active_layers)
     readback["yifu_east_cap_2027"]=check_yifu_east_cap_2027(exterior,active_layers)
     readback["teaching_lane_east_extension2027"]=check_teaching_lane_east_extension2027(exterior)
@@ -1600,6 +1602,7 @@ with gzip.open(a.layers,"rt") as f:
     check_admin_east_apron2027(exterior)
     check_teach14_east_apron2027(exterior)
     check_b105_east_south_lawn(exterior,layers)
+    check_b105_east_road_south_stone2027(exterior,layers)
     check_staff_library_platform095(exterior,layers)
     check_yifu_east_cap_2027(exterior,layers)
     check_teaching_lane_east_extension2027(exterior)

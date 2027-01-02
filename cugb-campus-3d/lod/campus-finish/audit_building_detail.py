@@ -18,7 +18,7 @@ DETAIL = {
     "B019": ('TEACHING.md / TEACH12-SIGN.md / B019-NORTH-WINDOW-REVEALS.md / B019-EAST-LOWER-REVEALS.md / B019-WEST-ALLEY074.md / B019-ROOF-FIELDS.md / TEACH12-FRONTAGE.md / B019-NE-HEDGE-2027.md', '北入口、折角窗和外墙分带、西北蓝白楼牌；北低四层27浅凹窗、近北东面5真实浅凹窗及西通道，屋面两处稳定凸体、东墙近北7.6m低绿篱（9.12㎡）；其他牌、高层及遮挡首层不推断。'),
     "B023": ('CONFERENCE.md / B023-SW-SLOT-RECESS.md / CONFERENCE-NORTH.md / CONFERENCE-WEST-HIGH-SIGN.md / B023-SE-EAST-SLOT-RECESS.md / B023-ATRIUM-GRID.md / B023-SOUTH-ROOF-COVER.md / B023-ROOF-FIELDS.md / B023-NORTH-EAST-GRASS-2027.md / B023-NORTH-EAST-APPROACH-2027.md', '会议中心西门架、南柱廊、北门厅、东/西南题字、西南双向及东南东面各20处高位真凹窄窗；中庭48格采光架、南楼屋面色区及北塔2凸体、北塔东侧53.4265㎡草坪木栅、北门近端13.3155㎡硬质通行面（原阶和道路保留），背面遮挡与名义高度非实测。'),
     "B036": ('DINING-B036.md / B036-NW-CORNER-LOUVERS.md / DINING-NORTH-ACCESS.md / DINING-NORTH-WEST-RIBS.md / DINING-SOUTH-HIGHFACE.md / B036-EAST-GLASS-CORE-2026.md / B036-SOUTHEAST-ARC-REGISTRATION.md / B036-ROOF-COVER.md / B036-NORTH-PORTAL-2027.md', '北门双站重配准窄门、四阶及东侧真实长向坡（名义长4.05m）、双横杆、东段四对低窗与三石肋；北门西肋，东中央2025–26蓝玻璃幕墙、东南弧廊及低红窗盒/低蓝翼校正，西北65条连续百叶、南高牌、东北双片屋面；其他背墙及门阶非测绘。'),
-    "B105": ('TEACHING.md / B105-NORTH-STAIR-RECESS.md / TEACH14-WEST-SERVICE-DOOR.md / B105-NORTH-DISPLAY-SHELTERS.md / B105-ROOF-WEST-PROJECTIONS.md / B105-ROOF-NORTH-FIELDS-2027.md / TEACH14-EAST-APRON-2027.md / B105-EAST-SOUTH-LAWN.md / B018-B105-UPPER-LINK-2027.md', '地调楼东入口、玻璃雨篷坡道、南穿廊，北楼号和六层真凹梯窗、西南白门百叶与北两处橱窗；东院石坪/南窄绿带、西屋面4凸体及北部色区、与办公楼的上部连接外壳，地面保留净空；未知背墙与内部梯段不补。'),
+    "B105": ('TEACHING.md / B105-NORTH-STAIR-RECESS.md / TEACH14-WEST-SERVICE-DOOR.md / B105-NORTH-DISPLAY-SHELTERS.md / B105-ROOF-WEST-PROJECTIONS.md / B105-ROOF-NORTH-FIELDS-2027.md / TEACH14-EAST-APRON-2027.md / B105-EAST-SOUTH-LAWN.md / B018-B105-UPPER-LINK-2027.md / B105-EAST-SOUTH-STONE-2027.md', '地调楼东入口、玻璃雨篷坡道、南穿廊，北楼号和六层真凹梯窗、西南白门百叶与北两处橱窗；东院石坪/南窄绿带及南段26.7m、133.5344㎡原路灰石材质续段（原几何保持）、西屋面4凸体及北部色区、与办公楼的上部连接外壳，地面保留净空；未知背墙与内部梯段不补。'),
 }
 PARTIAL = {
     "B066": ('B066-WEST.md / B066-SOUTH-RETURN.md / B066-NORTH-DOOR.md / B066-SOUTH-FACADE.md / B066-ROOF-FORMS.md / B066-EAST-LANE-BRICK059.md / B065-B066-LANE-SHOULDERS.md', '锅炉房西面分段窗、玻璃门和木格栅、西南折返及南面可辨段，北西端单门；屋面可辨形体、东夹巷砖面与南北院接地。东立面及南北其余无遮挡细节仍待核。'),
@@ -112,7 +112,7 @@ def difference(layer_path, names_path):
         full=json.load(stream)
     b,=[b for b in full["buildings"] if b["key"]=="w244249223" and b["name"]=="学18楼"]
     assert "B013" not in {row[0] for row in rows}
-    rows.append(("B013",b["name"],b["key"],"B",'DORM-17-19.md / DORM18-EAVE.md / DORM18-SOUTH.md / DORM18-UPPER.md / DORM18-EAST-CROWN.md / DORM18-EAST-RETURNS.md / DORM18-SOUTH-CROWN.md / DORM18-NORTH-COURT-SUPPORT.md / DORM18-CANOPY-ROW.md / B013-WEST-ROOF-BLOCKS.md','南、东两向阳台、冠部与返墙局部、南门及北庭承托；按档案檐高55.70m校正，西翼3实见屋面体；西墙、北墙其余细节未核，仅保留指定西界外单栋，不扩大西区地面。',""))
+    rows.append(("B013",b["name"],b["key"],"B",'DORM-17-19.md / DORM18-EAVE.md / DORM18-SOUTH.md / DORM18-UPPER.md / DORM18-EAST-CROWN.md / DORM18-EAST-RETURNS.md / DORM18-SOUTH-CROWN.md / DORM18-NORTH-COURT-SUPPORT.md / DORM18-CANOPY-ROW.md / B013-WEST-ROOF-BLOCKS.md / B013-NORTH-FACADE-2027.md','南、东两向阳台、冠部与返墙局部、南门及北庭承托；按档案檐高55.70m校正，西翼3实见屋面体；北退墙11.20m宽的66片中高玻璃、两北翼端22窗及白层带实景已核；北侧低层、内折余段及外西墙未核，仅保留指定西界外单栋，不扩大西区地面。',""))
     health,=[b for b in full["buildings"] if b["key"]=="w436059505" and b["name"]=="中国地质大学校医院"]
     assert "B031" not in {row[0] for row in rows}
     rows.append(("B031","中国地质大学社区卫生服务中心",health["key"],"B",'HEALTH-CENTER.md / HEALTH-NORTH.md / B031-HIP-ROOF.md / B031-SOUTH-CANOPY.md / B031-SOUTH-UPPER-REVEALS.md',
