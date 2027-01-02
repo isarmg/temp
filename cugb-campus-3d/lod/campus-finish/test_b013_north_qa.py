@@ -9,7 +9,7 @@ from check_dorm18_east_crown import check_dorm18_east_crown
 from check_dorm18_south_crown import check_dorm18_south_crown
 from check_dorm18_east_returns import check_dorm18_east_returns
 from check_dorm18_canopy_row import check_dorm18_canopy_row
-from refine_b013_west_roof_blocks import check as check_roof
+from refine_b013_west_roof_blocks import check as check_roof,apply as apply_roof,COL as ROOF_COL
 from refine_b023_north_east_grass_2027 import signature
 s=next(s for s in bpy.data.scenes if any(o.get("档案编号")=="B013" for o in s.objects));bpy.context.window.scene=s;bpy.context.view_layer.update()
 with gzip.open(HERE.parent.parent/"model"/"campus-layers.json.gz","rt") as f:full=json.load(f)
@@ -44,6 +44,7 @@ def collisions():
    counts+=1
  return counts
 if n.COL not in bpy.data.collections:
+ if ROOF_COL not in bpy.data.collections:apply_roof(s)
  before=old();ss=sig();print("OLD",json.dumps(before,ensure_ascii=False),flush=True)
  n.apply(s);result=n.check(s);assert old()==before and sig()==ss
  result["actual_existing_collision_pairs"]=collisions()
