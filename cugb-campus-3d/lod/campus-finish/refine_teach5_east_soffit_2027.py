@@ -1,6 +1,7 @@
 """B006 east entrance soffit, as seen clearly in 2025-12 and 2026-09 school photos."""
 import math,bpy,bmesh
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 from build_east_gate import Batches,noise_mat
 from refine_teaching_5 import frame,VIEWS,STAIRS,DECK,DROP,LEVEL
 COL='B006 · 东门廊抛光板底与实体分缝'
@@ -104,9 +105,27 @@ def check_teach5_east_soffit_2027(scene,layers):
             ray=q-eye;return scene.ray_cast(dg,eye,ray.normalized(),distance=ray.length+.055)[4]
         assert any(sight(o.matrix_world@p.co.xyz)==o for line in o.data.splines for p in line.points),o.name;seen+=1
     assert seen==11
-    stair=0
+    # Old template attachments can be viewport-visible while hidden in render.
+    # Use the actual native tread mesh as the original check_teaching_5 does;
+    # separately prove every new lining mesh is far clear of tread volume.
+    for ob in obs:
+        lo,hi=bounds(axes,ob);assert hi[1]<DECK-.10 and lo[2]>4.69
+    tread=scene.objects[P+'浅石踏步']
+    tree=BVHTree.FromPolygons([tread.matrix_world@q.co for q in tread.data.vertices],[tuple(f.vertices)for f in tread.data.polygons])
+    stair=0;hidden_view_hits=0
+    known_hidden={r.name+' · trim',r.name+' · brick'}
     for x in(-5.,0.,5.):
         for j in range(STAIRS):
-            d=DECK+(j+.5)*.373;yes,p,n,k,o,_=scene.ray_cast(dg,world(axes,x,d,2.),-up,distance=2.1)
-            assert yes and o.name.startswith(P+'浅石踏步') and abs(p.z-(LEVEL-j*DROP))<.0002;stair+=1
-    return {'closed_editable_meshes':len(obs),'closed_panel_segments':solid,'area_m2':round(area,2),'panel_probes':tiles,'seam_probes':seams,'old_lights':old,'central_box_probes':central,'old_visible_letters':seen,'old_step_rays':stair}
+            d=DECK+(j+.5)*.373;p,n,k,dist=tree.ray_cast(world(axes,x,d,2.),-up,2.1)
+            assert p is not None and n.z>.99 and abs(p.z-(LEVEL-j*DROP))<.0002;stair+=1
+            # Scene must also reach the native tread after skipping only the
+            # exact two old archive attachments hidden in rendering.
+            start=world(axes,x,d,2.)
+            for _ in range(12):
+                yes,q,nn,k,o,_m=scene.ray_cast(dg,start,-up,distance=max(.001,start.z+.10));assert yes
+                if o==tread:
+                    assert abs(q.z-p.z)<.0002;break
+                assert j==STAIRS-1 and o.name in known_hidden and o.parent==r and o.hide_render and not o.get(MARK),(x,j,o.name)
+                hidden_view_hits+=1;start=q-up*.00035
+            else:raise AssertionError('tread occluded')
+    return {'closed_editable_meshes':len(obs),'closed_panel_segments':solid,'area_m2':round(area,2),'panel_probes':tiles,'seam_probes':seams,'old_lights':old,'central_box_probes':central,'old_visible_letters':seen,'old_step_rays':stair,'old_render_hidden_view_hits':hidden_view_hits}

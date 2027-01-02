@@ -292,6 +292,7 @@ from b065_south_ribbon import check as check_b065_south_ribbon
 from refine_yifu_east_wall_2027 import check_yifu_east_wall_2027
 from refine_b066_east_lane_brick059 import check as check_b066_east_lane_brick059
 from b023_sw_slot_recess import check as check_b023_sw_slot_recess
+from b023_se_east_slot_recess import check as check_b023_se_east_slot_recess
 from refine_dorm10_ne_four_levels114 import check as check_dorm10_ne_four_levels114
 from refine_teach10_east_upper_2027 import check_teach10_east_upper_2027
 from refine_west_field_slots_2027 import check as check_west_field_slots_2027
@@ -308,6 +309,8 @@ from refine_teach2_nw_upper_2027 import check_teach2_nw_upper_2027
 from teach14_west_service_door import check as check_teach14_west_service_door
 from refine_gym_north_grass_walk_2027 import check as check_gym_north_grass_walk_2027
 from refine_dorm16_ne_glazed_return085 import check as check_dorm16_ne_glazed_return085
+from refine_dorm16_north_canopy087 import check as check_dorm16_north_canopy087
+from refine_dorm15_east_lamps083 import check as check_dorm15_east_lamps083
 from b065_north_cladding import check as check_b065_north_cladding
 from refine_teach4_south_tip_2027 import check_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import check as check_teach1_south_lawn_2027
@@ -318,6 +321,7 @@ from b064_east_lower_reveals import check as check_b064_east_lower_reveals
 from teach12_east_reveals import check as check_teach12_east_reveals
 from refine_admin_east_apron2027 import check as check_admin_east_apron2027
 from refine_teach14_east_apron2027 import check as check_teach14_east_apron2027
+from b105_east_south_lawn import check as check_b105_east_south_lawn
 from refine_teach5_east_soffit_2027 import check_teach5_east_soffit_2027
 from refine_gym_south_approach_maker import check as check_gym_south_approach_maker
 from refine_staff_library_platform095 import check as check_staff_library_platform095
@@ -1020,6 +1024,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["yifu_east_wall_2027"]=check_yifu_east_wall_2027(exterior,active_layers)
     readback["B066_east_lane_brick059"]=check_b066_east_lane_brick059(exterior)
     readback["b023_sw_slot_recess"]=check_b023_sw_slot_recess(exterior,active_layers)
+    readback["b023_se_east_slot_recess"]=check_b023_se_east_slot_recess(exterior,active_layers)
     readback["B015_ne_four_levels114"]=check_dorm10_ne_four_levels114(exterior)
     readback["teach10_east_upper_2027"]=check_teach10_east_upper_2027(exterior)
     readback["west_field_slots_2027"]=check_west_field_slots_2027(exterior,active_layers)
@@ -1046,6 +1051,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach12_east_reveals"]=check_teach12_east_reveals(exterior,active_layers)
     readback["admin_east_apron2027"]=check_admin_east_apron2027(exterior)
     readback["teach14_east_apron2027"]=check_teach14_east_apron2027(exterior)
+    readback["b105_east_south_lawn"]=check_b105_east_south_lawn(exterior,active_layers)
     readback["staff_library_platform095"]=check_staff_library_platform095(exterior,active_layers)
     readback["yifu_east_cap_2027"]=check_yifu_east_cap_2027(exterior,active_layers)
     readback["teaching_lane_east_extension2027"]=check_teaching_lane_east_extension2027(exterior)
@@ -1055,6 +1061,8 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["teach13_east_upper_2027"]=check_teach13_east_upper_2027(exterior,active_layers)
     readback["teach5_east_soffit_2027"]=check_teach5_east_soffit_2027(exterior,active_layers)
     readback["gym_south_approach_maker"]=check_gym_south_approach_maker(exterior)
+    readback["B028_north_canopy087"]=check_dorm16_north_canopy087(exterior)
+    readback["B026_east_lamps083"]=check_dorm15_east_lamps083(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1468,6 +1476,7 @@ with gzip.open(a.layers,"rt") as f:
     check_yifu_east_wall_2027(exterior,layers)
     check_b066_east_lane_brick059(exterior)
     check_b023_sw_slot_recess(exterior,layers)
+    check_b023_se_east_slot_recess(exterior,layers)
     check_dorm10_ne_four_levels114(exterior)
     check_teach10_east_upper_2027(exterior)
     check_west_field_slots_2027(exterior,layers)
@@ -1494,6 +1503,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teach12_east_reveals(exterior,layers)
     check_admin_east_apron2027(exterior)
     check_teach14_east_apron2027(exterior)
+    check_b105_east_south_lawn(exterior,layers)
     check_staff_library_platform095(exterior,layers)
     check_yifu_east_cap_2027(exterior,layers)
     check_teaching_lane_east_extension2027(exterior)
@@ -1502,6 +1512,8 @@ with gzip.open(a.layers,"rt") as f:
     check_teach13_east_upper_2027(exterior,layers)
     check_teach5_east_soffit_2027(exterior,layers)
     check_gym_south_approach_maker(exterior)
+    check_dorm16_north_canopy087(exterior)
+    check_dorm15_east_lamps083(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)

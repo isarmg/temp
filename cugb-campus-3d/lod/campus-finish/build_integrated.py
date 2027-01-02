@@ -453,6 +453,7 @@ from b065_south_ribbon import apply as apply_b065_south_ribbon
 from refine_yifu_east_wall_2027 import apply_yifu_east_wall_2027
 from refine_b066_east_lane_brick059 import apply as apply_b066_east_lane_brick059
 from b023_sw_slot_recess import apply as apply_b023_sw_slot_recess
+from b023_se_east_slot_recess import apply as apply_b023_se_east_slot_recess
 from refine_dorm10_ne_four_levels114 import apply as apply_dorm10_ne_four_levels114
 from refine_teach10_east_upper_2027 import apply_teach10_east_upper_2027
 from refine_west_field_slots_2027 import apply as apply_west_field_slots_2027
@@ -469,6 +470,8 @@ from refine_teach2_nw_upper_2027 import apply_teach2_nw_upper_2027
 from teach14_west_service_door import apply as apply_teach14_west_service_door
 from refine_gym_north_grass_walk_2027 import apply as apply_gym_north_grass_walk_2027
 from refine_dorm16_ne_glazed_return085 import apply as apply_dorm16_ne_glazed_return085
+from refine_dorm16_north_canopy087 import apply as apply_dorm16_north_canopy087
+from refine_dorm15_east_lamps083 import apply as apply_dorm15_east_lamps083
 from b065_north_cladding import apply as apply_b065_north_cladding
 from refine_teach4_south_tip_2027 import apply_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import apply as apply_teach1_south_lawn_2027
@@ -479,6 +482,7 @@ from b064_east_lower_reveals import apply as apply_b064_east_lower_reveals
 from teach12_east_reveals import apply as apply_teach12_east_reveals
 from refine_admin_east_apron2027 import apply as apply_admin_east_apron2027
 from refine_teach14_east_apron2027 import apply as apply_teach14_east_apron2027
+from b105_east_south_lawn import apply as apply_b105_east_south_lawn
 from refine_teach5_east_soffit_2027 import apply_teach5_east_soffit_2027
 from refine_gym_south_approach_maker import apply as apply_gym_south_approach_maker
 from refine_staff_library_platform095 import apply as apply_staff_library_platform095
@@ -1463,6 +1467,7 @@ def main(a):
     apply_yifu_east_wall_2027(scene,data)
     apply_b066_east_lane_brick059(scene)
     apply_b023_sw_slot_recess(scene,data)
+    apply_b023_se_east_slot_recess(scene,data)
     apply_dorm10_ne_four_levels114(scene)
     apply_teach10_east_upper_2027(scene)
     apply_west_field_slots_2027(scene,data)
@@ -1488,6 +1493,7 @@ def main(a):
     apply_b064_east_lower_reveals(scene,data)
     apply_teach12_east_reveals(scene,data)
     apply_teach14_east_apron2027(scene)
+    apply_b105_east_south_lawn(scene,data)
     apply_admin_east_apron2027(scene)
     apply_staff_library_platform095(scene,data)
     apply_yifu_east_cap_2027(scene,data)
@@ -1498,6 +1504,8 @@ def main(a):
     apply_teach13_east_upper_2027(scene,data)
     apply_teach5_east_soffit_2027(scene,data)
     apply_gym_south_approach_maker(scene)
+    apply_dorm16_north_canopy087(scene)
+    apply_dorm15_east_lamps083(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:

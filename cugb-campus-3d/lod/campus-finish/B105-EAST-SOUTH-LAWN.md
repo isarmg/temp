@@ -1,0 +1,8 @@
+# 地调楼（教14 B105）东长墙南段实见草带及浅石缘
+
+校方独立场景 [003/b](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820722/imgs/mobile_b.jpg) SHA256 `be17732e5b9f25ddc66ca98b3f51ca61295f85de8175d2f9888afae4f86e36b7` 与 [003/l](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820722/imgs/mobile_l.jpg) SHA256 `11004161ca8b02b455959798a14f476adde31f338f7b521cff6a5d7412a3f99c`，同站旋看可辨贯通廊北边的草带近端圆收、沿灰下墙的石缘及草层。独立 [002/f](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820721/imgs/mobile_f.jpg) SHA256 `9a03c27ff01b97d691415e2e8392908f3b2c0aad7a8871afba99b1384a243d95` 与 [001/r](https://www.cugb.edu.cn/pano/qjxy/b/assets/resource/prod/97f3ad3fe8x/60ajkOumea7/63820720/imgs/mobile_r.jpg) SHA256 `1250549c045065a48db2769de4e758eb267fb6c660351e9e2d8fae9b7ae5c76f`，分别从更北处复核同一灰色低墙、主入口和连贯窄草带。不借照片估作施工尺寸，不据推断其他草带、绿地设施或内通道。未将原照片贴图或入仓。
+
+实际正式15原B105东壁足迹从(204.474,203.725)向(202.051,264.236)；在y209.45–236.85m原墙至真实道路w437731463西界逐行求交。空隙宽约0.39–0.87m，实射均为校园裸土地z=-.020，而原路z=.0517。照片透视下草带似更宽，但无可靠尺度；本次**不覆盖旧路，也不以此校准整路真实宽度**。只在旧裸土空隙内补y209.55–236.85连续27.30m窄草带及灰缘，近南廊端以.55m圆弧式收边名义估配，实际宽.151–.837m。北端是本次有界修复截点，不是现场草带终点；不延伸到另一代理y237.3–254.8新东院石坪，不改其原路材质分区，不挪原B105墙、门阶、穿廊、遮罩、北楼牌或屋顶。新土实体底为原地面-.020m，草顶.102m、灰缘顶.138m。道路西缘净隙名义6mm，实际保留原路全部网格，草面与石缘为两个封闭可编辑实体，程序色材非照片贴图。
+
+## 实存与验证
+Blender4.3.2 选择性读取正式15原真实B105及周边地面/树木/旧路等，实际新增650原支承及旧路预检，131个实际断面，18.4299㎡，520新表面、130原路边及4个外范围控制；912旧mesh原几何、材质、变换、显隐与modifier元数据指纹完全保留。原穿廊双向及相邻实墙3探针、原北楼牌3、原西屋顶100+100+22不变。实际保存 `b105east-lawn-candidate.blend` SHA256 `7602a96bf93b2b356db0cf7da35c99508542bdead8ccdf636d4c0a5c01d9a8be`。独立冷读测试见同名日志。整校调用 `apply(scene,data)` 与 `check(scene,data)`；可与修复代理A区东院铺面并存，按原路实际原几何后置安装，位置不重叠。

@@ -12,16 +12,18 @@ def sig(o):
  return h.hexdigest()
 def old():
  import importlib
- names=('teach5_west_south','teach5_west_north','teach5_west_centre','teach5_north_return_2027','teach5_south_lower_2027','teach5_roof','teach5_roof_mast')
+ names=('teach5_west_north','teach5_west_centre','teach5_north_return_2027','teach5_south_lower_2027','teach5_roof','teach5_roof_mast')
  out={}
  for n in names:
   m=importlib.import_module('refine_'+n);f=getattr(m,'check_'+n,None)
-  if f:
-   try:out[n]=f(s,data)
-   except AssertionError as er:out[n]={'fixture_baseline_failure':str(er)}
+  if f:out[n]=f(s,data)
+ from check_teach5_west_south import check_teach5_west_south
+ out['teach5_west_south']=check_teach5_west_south(s,data,expected_scenes=1)
  return out
 bpy.context.view_layer.update()
 if mode=='apply':
+ if os.environ.get('CUGB_META'):
+  for k,v in json.load(open(os.environ['CUGB_META'])).items():s[k]=v
  before={o.name:sig(o)for o in s.objects};baseline=old();print('BASE',len(before),baseline,flush=True);s['B006_EAST_SOFFIT_BASE']=json.dumps(before);s['B006_EAST_SOFFIT_OLD_CHECKS']=json.dumps(baseline,sort_keys=True)
  print('APPLY',apply(s,data),flush=True);after=old();print('OLD AFTER',after,flush=True);assert json.dumps(after,sort_keys=True)==s['B006_EAST_SOFFIT_OLD_CHECKS'];assert all(sig(s.objects[n])==v for n,v in before.items());bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=os.environ['CUGB_CANDIDATE'],compress=True)
 elif mode=='check':
