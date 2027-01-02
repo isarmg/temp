@@ -1,18 +1,38 @@
 """Validate unchanged footprint and contact, editable south slabs, and visible paint/glass."""
-import bpy
+import bpy,json
+from pathlib import Path
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from refine_b038_south import CODE,KEY,SCOPE,MARK,ROOF,ESTIMATED_TOP,axes
 
 
+def check_b038_identity(root,row):
+    # The raw OSM row is unnamed; the integrated builder enriches only the
+    # in-memory layer name from the checked official plan. Preserve both
+    # independent facts, not a fallback for arbitrary names or changed keys.
+    confirmed=json.loads(Path(__file__).with_name("verified-building-names.json").read_text(encoding="utf8"))
+    verified,=[r for r in confirmed["corrections"] if r["id"]==CODE]
+    assert verified["id"]==CODE=="B038" and verified["osm"]==KEY=="w658096480"
+    assert verified["prior"]=="" and verified["name"]=="家属区29号楼"
+    assert verified["alias"]=="高三楼" and verified["plan_label"]=="眷29楼"
+    assert verified["alias_source"]=="https://hqjt.cugb.edu.cn/c/2021-08-13/701006.shtml"
+    assert confirmed["official_tour"]=="https://www.cugb.edu.cn/pano/qjxy/b/"
+    assert verified["crosscheck_plan"]=="https://cgtp.cugb.edu.cn/site.html"
+    assert root["档案编号"]==row["archive_code"]==CODE and root["地图ID"]==row["key"]==KEY
+    assert root["地图名称"]==verified["prior"]==""
+    assert row["name"] in (verified["prior"],verified["name"]),(row["key"],row["name"])
+    assert root["原底图标签"]==verified["prior"] and root["来源 · 原校方平面"]==confirmed["official_tour"]
+    assert root["校方平面图建筑名"]==verified["name"] and root["楼栋别称"]==verified["alias"]
+    assert root["平面图标识"]==verified["plan_label"] and root["别称出处"]==verified["alias_source"]
+    assert root["楼名交叉校核"]==verified["crosscheck_plan"]
+    assert root.name==f"{CODE} · {verified['name']} · {KEY}"
+    return "raw-osm" if row["name"]==verified["prior"] else "verified-official-plan"
+
+
 def check_b038_south(scene,layers):
     root,=[o for o in scene.objects if o.get("档案编号")==CODE]
     row,=[r for r in layers["buildings"] if r["archive_code"]==CODE]
-    assert root["地图ID"]==KEY==row["key"] and root["地图名称"]==row["name"]==""
-    assert root["校方平面图建筑名"]=="家属区29号楼" and root["楼栋别称"]=="高三楼"
-    assert root["平面图标识"]=="眷29楼"
-    assert root["别称出处"]=="https://hqjt.cugb.edu.cn/c/2021-08-13/701006.shtml"
-    assert root.name==f"{CODE} · 家属区29号楼 · {KEY}"
+    identity=check_b038_identity(root,row)
     world=[root.matrix_world@v.co for v in root.data.vertices]
     floor=min(p.z for p in world);top=max(p.z for p in world)
     assert abs(floor+.027)<.0001
@@ -53,7 +73,7 @@ def check_b038_south(scene,layers):
                 ok,q,norm,idx,ob,_=scene.ray_cast(dg,k+.80*n,-n,distance=.83)
                 assert ok and ob.get(MARK)==group,(i,j,group,ob.name if ob else None)
                 tests+=1
-    return {"archived_ground_rays":len(points),"south_panel_and_glass_rays":tests,
+    return {"identity_layer_name_state":identity,"archived_ground_rays":len(points),"south_panel_and_glass_rays":tests,
             "south_editable_meshes":len(details),"unchanged_outline_vertices":len(xy),
             "legacy_transverse_north_window_quads":len(legacy.data.polygons),
             "estimated_roof_world_m":round(top,3)}

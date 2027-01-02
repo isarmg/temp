@@ -9,7 +9,7 @@ from refine_teaching_lane import SCOPE,PAVERS,EDGES
 
 def verts(o):return [o.matrix_world@v.co for v in o.data.vertices]
 
-def check_teaching_lane(scene,layers=None):
+def _check_teaching_lane(scene,layers=None):
     c=bpy.data.collections[SCOPE];o=scene.objects[PAVERS];e=scene.objects[EDGES]
     assert {item.name for item in c.all_objects}=={PAVERS,EDGES} and not list(c.children)
     for q in (o,e):
@@ -70,6 +70,28 @@ def check_teaching_lane(scene,layers=None):
         blocker=[r for r in layers['road_surfaces']+layers['buildings'] if any(contains(x,y,p) for p in r['polygon'] for x,y in scan)]
         assert not blocker,[r['key'] for r in blocker]
     return {'editable_meshes':2,'paving_surface_rays':105,'rim_rays':30,'unmodified_side_rays':30,'end_transition_rays':50,'end_design_lip_mm':1.0,'old_teach2_walk_top_m':.149}
+
+
+def check_teaching_lane(scene,layers=None):
+    # The 2026 photo-proven east continuation replaces only five original
+    # east-end naked-ground witnesses. Authenticate the specific mesh and its
+    # live hits first; restore exact historical geometry for every old test.
+    if bpy.data.collections.get('教2教3夹道 · 东端实景灰石续面') is None:
+        return _check_teaching_lane(scene,layers)
+    from refine_teaching_lane_east_extension2027 import verify_historical_join
+    ob,n=verify_historical_join(scene)
+    assert n==5 and not ob.hide_viewport and not ob.hide_render
+    try:
+        ob.hide_viewport=True
+        bpy.context.view_layer.update()
+        result=_check_teaching_lane(scene,layers)
+    finally:
+        ob.hide_viewport=False
+        bpy.context.view_layer.update()
+    again,n2=verify_historical_join(scene)
+    assert again==ob and n2==n
+    result['photo_proven_east_join_live_rays']=n+n2
+    return result
 
 
 def core_signature(v):
