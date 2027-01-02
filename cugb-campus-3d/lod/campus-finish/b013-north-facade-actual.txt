@@ -1,0 +1,279 @@
+﻿2027-01-02T08:58:28.4304148Z Current runner version: '2.338.2'
+2027-01-02T08:58:28.4325759Z ##[group]Runner Image Provisioner
+2027-01-02T08:58:28.4326498Z Hosted Compute Agent
+2027-01-02T08:58:28.4327015Z Version: 20261216.650
+2027-01-02T08:58:28.4327591Z Commit: 986ba954cf47196e0e30b8eb79190c7831863610
+2027-01-02T08:58:28.4328263Z Build Date: 2026-12-16T19:58:31Z
+2027-01-02T08:58:28.4329016Z Worker ID: {f526e62e-1c9c-49db-b873-f579dda7f74b}
+2027-01-02T08:58:28.4329690Z Region: eastus2
+2027-01-02T08:58:28.4330145Z Cloud: Azure
+2027-01-02T08:58:28.4330654Z ##[endgroup]
+2027-01-02T08:58:28.4332064Z ##[group]Operating System
+2027-01-02T08:58:28.4332589Z Ubuntu
+2027-01-02T08:58:28.4333093Z 26.04.1
+2027-01-02T08:58:28.4333542Z LTS
+2027-01-02T08:58:28.4333991Z ##[endgroup]
+2027-01-02T08:58:28.4334498Z ##[group]Runner Image
+2027-01-02T08:58:28.4334983Z Image: ubuntu-26.04
+2027-01-02T08:58:28.4335502Z Version: 20261220.41.1
+2027-01-02T08:58:28.4336569Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261220.41/images/ubuntu/Ubuntu2604-Readme.md
+2027-01-02T08:58:28.4338042Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261220.41
+2027-01-02T08:58:28.4339059Z ##[endgroup]
+2027-01-02T08:58:28.4340347Z ##[group]GITHUB_TOKEN Permissions
+2027-01-02T08:58:28.4342058Z Contents: read
+2027-01-02T08:58:28.4342623Z Metadata: read
+2027-01-02T08:58:28.4343061Z ##[endgroup]
+2027-01-02T08:58:28.4344682Z Secret source: Actions
+2027-01-02T08:58:28.4345541Z Cache mode: write
+2027-01-02T08:58:28.4346355Z Prepare workflow directory
+2027-01-02T08:58:28.4761688Z Prepare all required actions
+2027-01-02T08:58:28.4825461Z Getting action download info
+2027-01-02T08:58:28.7509758Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2027-01-02T08:58:28.8146362Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2027-01-02T08:58:28.9903867Z Complete job name: local-qa
+2027-01-02T08:58:29.0362267Z ##[group]Run actions/checkout@v4
+2027-01-02T08:58:29.0362684Z with:
+2027-01-02T08:58:29.0362920Z   repository: isarmg/temp
+2027-01-02T08:58:29.0364810Z   token: ***
+2027-01-02T08:58:29.0365044Z   ssh-strict: true
+2027-01-02T08:58:29.0365283Z   ssh-user: git
+2027-01-02T08:58:29.0365525Z   persist-credentials: true
+2027-01-02T08:58:29.0365787Z   clean: true
+2027-01-02T08:58:29.0366030Z   sparse-checkout-cone-mode: true
+2027-01-02T08:58:29.0366313Z   fetch-depth: 1
+2027-01-02T08:58:29.0366547Z   fetch-tags: false
+2027-01-02T08:58:29.0366785Z   show-progress: true
+2027-01-02T08:58:29.0367031Z   lfs: false
+2027-01-02T08:58:29.0367253Z   submodules: false
+2027-01-02T08:58:29.0367494Z   set-safe-directory: true
+2027-01-02T08:58:29.0367765Z   allow-unsafe-pr-checkout: false
+2027-01-02T08:58:29.0368091Z env:
+2027-01-02T08:58:29.0370143Z   GH_TOKEN: ***
+2027-01-02T08:58:29.0370376Z ##[endgroup]
+2027-01-02T08:58:29.1012492Z Syncing repository: isarmg/temp
+2027-01-02T08:58:29.1013993Z ##[group]Getting Git version info
+2027-01-02T08:58:29.1014507Z Working directory is '/home/runner/work/temp/temp'
+2027-01-02T08:58:29.1015279Z [command]/usr/bin/git version
+2027-01-02T08:58:29.1017985Z git version 2.56.1
+2027-01-02T08:58:29.1031841Z ##[endgroup]
+2027-01-02T08:58:29.1043476Z Temporarily overriding HOME='/home/runner/work/_temp/0bf5acf5-2888-40c0-b5e1-388ed99dca44' before making global git config changes
+2027-01-02T08:58:29.1044689Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T08:58:29.1048267Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T08:58:29.1099747Z Deleting the contents of '/home/runner/work/temp/temp'
+2027-01-02T08:58:29.1103115Z ##[group]Initializing the repository
+2027-01-02T08:58:29.1106441Z [command]/usr/bin/git init /home/runner/work/temp/temp
+2027-01-02T08:58:29.1179995Z hint: Using 'master' as the name for the initial branch. This default branch name
+2027-01-02T08:58:29.1180844Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2027-01-02T08:58:29.1181584Z hint: to use in all of your new repositories, which will suppress this warning,
+2027-01-02T08:58:29.1181968Z hint: call:
+2027-01-02T08:58:29.1182187Z hint:
+2027-01-02T08:58:29.1182471Z hint: 	git config --global init.defaultBranch <name>
+2027-01-02T08:58:29.1182799Z hint:
+2027-01-02T08:58:29.1183106Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2027-01-02T08:58:29.1183582Z hint: 'development'. The just-created branch can be renamed via this command:
+2027-01-02T08:58:29.1183964Z hint:
+2027-01-02T08:58:29.1184188Z hint: 	git branch -m <name>
+2027-01-02T08:58:29.1184439Z hint:
+2027-01-02T08:58:29.1184774Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2027-01-02T08:58:29.1187710Z Initialized empty Git repository in /home/runner/work/temp/temp/.git/
+2027-01-02T08:58:29.1195392Z [command]/usr/bin/git remote add origin https://github.com/isarmg/temp
+2027-01-02T08:58:29.1239073Z ##[endgroup]
+2027-01-02T08:58:29.1239823Z ##[group]Disabling automatic garbage collection
+2027-01-02T08:58:29.1241753Z [command]/usr/bin/git config --local gc.auto 0
+2027-01-02T08:58:29.1273275Z ##[endgroup]
+2027-01-02T08:58:29.1273675Z ##[group]Setting up auth
+2027-01-02T08:58:29.1279270Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T08:58:29.1304789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T08:58:29.1638051Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T08:58:29.1664772Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T08:58:29.1867636Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T08:58:29.1891623Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T08:58:29.2089246Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2027-01-02T08:58:29.2119566Z ##[endgroup]
+2027-01-02T08:58:29.2119979Z ##[group]Fetching the repository
+2027-01-02T08:58:29.2124627Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +99308c401d56830b21666e2b926f4880d5c5f84b:refs/remotes/origin/campus-b013-north-apply-qa
+2027-01-02T08:58:30.7202509Z From https://github.com/isarmg/temp
+2027-01-02T08:58:30.7204225Z  * [new ref]         99308c401d56830b21666e2b926f4880d5c5f84b -> origin/campus-b013-north-apply-qa
+2027-01-02T08:58:30.7207552Z ##[endgroup]
+2027-01-02T08:58:30.7208893Z ##[group]Determining the checkout info
+2027-01-02T08:58:30.7210402Z ##[endgroup]
+2027-01-02T08:58:30.7213493Z [command]/usr/bin/git sparse-checkout disable
+2027-01-02T08:58:30.7254811Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2027-01-02T08:58:30.7278362Z ##[group]Checking out the ref
+2027-01-02T08:58:30.7281145Z [command]/usr/bin/git checkout --progress --force -B campus-b013-north-apply-qa refs/remotes/origin/campus-b013-north-apply-qa
+2027-01-02T08:58:31.0448157Z Switched to a new branch 'campus-b013-north-apply-qa'
+2027-01-02T08:58:31.0466025Z branch 'campus-b013-north-apply-qa' set up to track 'origin/campus-b013-north-apply-qa'.
+2027-01-02T08:58:31.0468993Z ##[endgroup]
+2027-01-02T08:58:31.0507232Z [command]/usr/bin/git log -1 --format=%H
+2027-01-02T08:58:31.0526827Z 99308c401d56830b21666e2b926f4880d5c5f84b
+2027-01-02T08:58:31.0948712Z ##[group]Run set -euxo pipefail
+2027-01-02T08:58:31.0949003Z [36;1mset -euxo pipefail[0m
+2027-01-02T08:58:31.0949180Z [36;1mmkdir -p qa-b013[0m
+2027-01-02T08:58:31.0949974Z [36;1mcurl -fL --retry 4 --max-time 300 https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend -o qa-b013/official15.blend || gh release download cugb-campus-5403110f65ac --repo isarmg/temp --pattern cugb-campus-integrated.blend --output qa-b013/official15.blend --clobber[0m
+2027-01-02T08:58:31.0950976Z [36;1mecho "5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa-b013/official15.blend" | sha256sum -c -[0m
+2027-01-02T08:58:31.0951481Z [36;1mcurl -fL --retry 4 --max-time 300 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa-b013/blender.tar.xz[0m
+2027-01-02T08:58:31.0951982Z [36;1mecho "4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa-b013/blender.tar.xz" | sha256sum -c -[0m
+2027-01-02T08:58:31.0952352Z [36;1mtar -xJf qa-b013/blender.tar.xz -C qa-b013[0m
+2027-01-02T08:58:31.0952576Z [36;1mqa-b013/blender-4.3.2-linux-x64/blender --version[0m
+2027-01-02T08:58:31.1267368Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:58:31.1267599Z env:
+2027-01-02T08:58:31.1269352Z   GH_TOKEN: ***
+2027-01-02T08:58:31.1269509Z ##[endgroup]
+2027-01-02T08:58:31.1473985Z + mkdir -p qa-b013
+2027-01-02T08:58:31.1498429Z + curl -fL --retry 4 --max-time 300 https://github.com/isarmg/temp/releases/download/cugb-campus-5403110f65ac/cugb-campus-integrated.blend -o qa-b013/official15.blend
+2027-01-02T08:58:31.1539345Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2027-01-02T08:58:31.1539796Z                                  Dload  Upload  Total   Spent   Left   Speed
+2027-01-02T08:58:31.1540021Z 
+2027-01-02T08:58:31.3070578Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T08:58:31.3071086Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T08:58:31.3071350Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T08:58:31.3071558Z 
+2027-01-02T08:58:31.8394163Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T08:58:31.8395449Z 100 214.2M 100 214.2M   0      0 312.5M      0                              0
+2027-01-02T08:58:31.8396332Z 100 214.2M 100 214.2M   0      0 312.5M      0                              0
+2027-01-02T08:58:31.8396698Z 100 214.2M 100 214.2M   0      0 312.5M      0                              0
+2027-01-02T08:58:31.8425970Z + echo '5b4c9e581eef955a3cc7a785e6095d2de062c0085105476564049c3a55d8f5d4  qa-b013/official15.blend'
+2027-01-02T08:58:31.8428389Z + sha256sum -c -
+2027-01-02T08:58:31.9710937Z qa-b013/official15.blend: OK
+2027-01-02T08:58:31.9716207Z + curl -fL --retry 4 --max-time 300 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o qa-b013/blender.tar.xz
+2027-01-02T08:58:31.9761166Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2027-01-02T08:58:31.9761510Z                                  Dload  Upload  Total   Spent   Left   Speed
+2027-01-02T08:58:31.9761822Z 
+2027-01-02T08:58:32.9754328Z   0      0   0      0   0      0      0      0                              0
+2027-01-02T08:58:33.0606147Z  98 351.7M  98 346.2M   0      0 346.4M      0   00:01           00:01 346.2M
+2027-01-02T08:58:33.0606787Z 100 351.7M 100 351.7M   0      0 324.3M      0   00:01   00:01         346.2M
+2027-01-02T08:58:33.0607121Z 100 351.7M 100 351.7M   0      0 324.3M      0   00:01   00:01         346.2M
+2027-01-02T08:58:33.0607525Z 100 351.7M 100 351.7M   0      0 324.3M      0   00:01   00:01         346.2M
+2027-01-02T08:58:33.0633628Z + echo '4da1c956673c0485e63054e563ee69198cc8f80d8157dd7592dffc8a6a5592e6  qa-b013/blender.tar.xz'
+2027-01-02T08:58:33.0636238Z + sha256sum -c -
+2027-01-02T08:58:33.2730784Z qa-b013/blender.tar.xz: OK
+2027-01-02T08:58:33.2736385Z + tar -xJf qa-b013/blender.tar.xz -C qa-b013
+2027-01-02T08:58:41.3046380Z + qa-b013/blender-4.3.2-linux-x64/blender --version
+2027-01-02T08:58:41.3857626Z Blender 4.3.2
+2027-01-02T08:58:41.3857877Z 	build date: 2024-12-17
+2027-01-02T08:58:41.3858077Z 	build time: 01:31:14
+2027-01-02T08:58:41.3858794Z 	build commit date: 2024-12-16
+2027-01-02T08:58:41.3858938Z 	build commit time: 21:10
+2027-01-02T08:58:41.3859070Z 	build hash: 32f5fdce0a0a
+2027-01-02T08:58:41.3859251Z 	build branch: blender-v4.3-release
+2027-01-02T08:58:41.3859488Z 	build platform: Linux
+2027-01-02T08:58:41.3859737Z 	build type: Release
+2027-01-02T08:58:41.3861688Z 	build c flags:  -Wall -Werror=implicit-function-declaration -Wstrict-prototypes -Werror=return-type -Werror=vla -Wmissing-prototypes -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wlogical-op -Wundef -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Wformat-signedness -Wrestrict -Wno-stringop-overread -Wno-stringop-overflow -Wnonnull -Wabsolute-value -Wuninitialized -Wredundant-decls -Wshadow -Wimplicit-fallthrough=5 -Wno-error=unused-but-set-variable  -march=x86-64-v2 -std=gnu11 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T08:58:41.3865013Z 	build c++ flags:  -Wuninitialized -Wredundant-decls -Wall -Wno-invalid-offsetof -Wno-sign-compare -Wlogical-op -Winit-self -Wmissing-include-dirs -Wno-div-by-zero -Wtype-limits -Werror=return-type -Wno-char-subscripts -Wno-unknown-pragmas -Wpointer-arith -Wunused-parameter -Wwrite-strings -Wundef -Wcomma-subscript -Wformat-signedness -Wrestrict -Wno-suggest-override -Wuninitialized -Wno-stringop-overread -Wno-stringop-overflow -Wimplicit-fallthrough=5 -Wundef -Wmissing-declarations  -march=x86-64-v2 -pipe -fPIC -funsigned-char -fno-strict-aliasing -ffp-contract=off  
+2027-01-02T08:58:41.3866908Z 	build link flags:  -Wl,--version-script='/home/blender/git/blender-v430/blender.git/source/creator/symbols_unix.map'
+2027-01-02T08:58:41.3867205Z 	build system: CMake
+2027-01-02T08:58:41.4122561Z ##[group]Run set -euxo pipefail
+2027-01-02T08:58:41.4122755Z [36;1mset -euxo pipefail[0m
+2027-01-02T08:58:41.4122921Z [36;1mB="$PWD/qa-b013/blender-4.3.2-linux-x64/blender"[0m
+2027-01-02T08:58:41.4123119Z [36;1mP="$PWD/cugb-campus-3d/lod/campus-finish"[0m
+2027-01-02T08:58:41.4123487Z [36;1m"$B" -b qa-b013/official15.blend -t 1 --python-exit-code 1 --python "$P/fixture_b013_north_qa.py" -- "$PWD/qa-b013/fixture.blend" 2>&1 | tee qa-b013/fixture.log[0m
+2027-01-02T08:58:41.4123985Z [36;1m"$B" -b qa-b013/fixture.blend -t 1 --python-exit-code 1 --python "$P/test_b013_north_qa.py" -- "$PWD/qa-b013/candidate.blend" 2>&1 | tee qa-b013/apply.log[0m
+2027-01-02T08:58:41.4124552Z [36;1m"$B" -b qa-b013/candidate.blend -t 1 --python-exit-code 1 --python "$P/test_b013_north_qa.py" -- cold 2>&1 | tee qa-b013/cold.log[0m
+2027-01-02T08:58:41.4124881Z [36;1mgrep -q 'APPLY PASS' qa-b013/apply.log[0m
+2027-01-02T08:58:41.4125050Z [36;1mgrep -q 'COLD PASS' qa-b013/cold.log[0m
+2027-01-02T08:58:41.4125446Z [36;1msha256sum qa-b013/{fixture,candidate}.blend qa-b013/*.log "$P/refine_b013_north_facade2027.py" "$P/fixture_b013_north_qa.py" "$P/test_b013_north_qa.py" | tee qa-b013/SHA256SUMS[0m
+2027-01-02T08:58:41.4160937Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2027-01-02T08:58:41.4161121Z env:
+2027-01-02T08:58:41.4162496Z   GH_TOKEN: ***
+2027-01-02T08:58:41.4162614Z ##[endgroup]
+2027-01-02T08:58:41.4739300Z + B=/home/runner/work/temp/temp/qa-b013/blender-4.3.2-linux-x64/blender
+2027-01-02T08:58:41.4739843Z + P=/home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish
+2027-01-02T08:58:41.4741743Z + /home/runner/work/temp/temp/qa-b013/blender-4.3.2-linux-x64/blender -b qa-b013/official15.blend -t 1 --python-exit-code 1 --python /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/fixture_b013_north_qa.py -- /home/runner/work/temp/temp/qa-b013/fixture.blend
+2027-01-02T08:58:41.4742802Z + tee qa-b013/fixture.log
+2027-01-02T09:00:23.0570151Z FIXTURE 11385 175 root B013 · 学18楼 · w244249223 children 153
+2027-01-02T09:00:23.0601095Z RETAINED 22 · 学18楼 B013 · 西界外单栋例外 27
+2027-01-02T09:00:23.0602342Z RETAINED B013 · 南墙阳台 13
+2027-01-02T09:00:23.0602932Z RETAINED B013 · 东墙阳台 13
+2027-01-02T09:00:23.0603224Z RETAINED 22b · 学18楼 · 南门宽阶与双层基座 49
+2027-01-02T09:00:23.0603764Z RETAINED 22c · 学18楼 · 南墙中央偏东高竖栅 6
+2027-01-02T09:00:23.0604046Z RETAINED 22d · 学18楼 · 档案檐高及标称层带 2
+2027-01-02T09:00:23.0604317Z RETAINED 22e · 学18楼 · 东墙檐口两层阳台 27
+2027-01-02T09:00:23.0604565Z RETAINED B013 · 东墙檐口 · 第15层 13
+2027-01-02T09:00:23.0604811Z RETAINED B013 · 东墙檐口 · 第16层 14
+2027-01-02T09:00:23.0605087Z RETAINED 22f · 学18楼 · 南墙顶两层与东南透空屋框 37
+2027-01-02T09:00:23.0605345Z RETAINED B013 · 南墙檐口 · 第15层 13
+2027-01-02T09:00:23.0605582Z RETAINED B013 · 南墙檐口 · 第16层 14
+2027-01-02T09:00:23.0605840Z RETAINED B013 · 屋面轮廓 · 东南可见透空梁架 10
+2027-01-02T09:00:23.0606114Z RETAINED 22g · 学18楼 · 东墙金色竖带旁阳台侧栏 3
+2027-01-02T09:00:23.0606386Z RETAINED 22h · 学18楼 · 南门挑檐上首排普通阳台透栅 1
+2027-01-02T09:00:23.0606658Z RETAINED B013 · 北院与西墙脚局部承托 2
+2027-01-02T09:00:23.3367477Z Info: Saved "fixture.blend"
+2027-01-02T09:00:23.3639244Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:00:23.3639590Z Read blend: "/home/runner/work/temp/temp/qa-b013/official15.blend"
+2027-01-02T09:00:23.3675508Z 
+2027-01-02T09:00:23.3675675Z Blender quit
+2027-01-02T09:00:23.3833690Z + /home/runner/work/temp/temp/qa-b013/blender-4.3.2-linux-x64/blender -b qa-b013/fixture.blend -t 1 --python-exit-code 1 --python /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/test_b013_north_qa.py -- /home/runner/work/temp/temp/qa-b013/candidate.blend
+2027-01-02T09:00:23.3834412Z + tee qa-b013/apply.log
+2027-01-02T09:00:25.2111498Z OLD {"eave": {"modelling_grade_z_m": -0.02, "eave_world_z_m": 55.68, "eave_above_local_grade_m": 55.7, "above_ground_bands": 16, "closed_upper_wall_rays": 672, "roof_plan_comparison": {"shell_top": 209, "excluded_outside_or_courtyard": 139}, "same_lower_rays": 1170, "existing_grade_checks": 6, "unverified_upper_band_checks": 12, "old_upper_off": 24, "lower_entrance": {"editable_meshes": 47, "south_width_m": 43.958, "low_axis_bays": 7, "raw_footprint_points": 8, "old_low_only_boxes": 655, "six_risers": 6, "stair_surface_rays": 18, "handrail_feet": 10, "guarded_near_ground_windows": 14, "real_soffit_wells": 4, "soffit_rays": 15, "shallow_open_door_clear_rays": 9, "glass_depth_rays": 6, "base_ground_samples": 0, "local_pad_contacts": 9}, "old_units_new_anchors": {"base_boxes": 1030, "translated_boxes": 6180, "supported_rail_boxes": 4428, "slab_deck_crossings": 96, "actual_seated_posts": 48, "actual_backed_glasses": 48}, "verified_grilles_modelled": {"verified_original_grille_members": 744, "actual_high": 216, "actual_low": 72, "actual_slab_contacts": 24, "open_between_stems": 72}}, "east_crown": {"editable_meshes": 27, "balcony_cells": 10, "slab_rays": 30, "recess_air_rays": 10, "eave_z": 55.68}, "south_crown": {"editable_meshes": 37, "south_balcony_cells": 18, "slab_rays": 54, "open_frame_rays": 16, "frame_contact_rays": 16, "roof_height_visual_estimate_m": 1.44}, "east_returns": {"side_guard_floors": 6, "editable_guard_objects": 2, "open_side_probes": 90, "side_bar_probes": 30, "slab_contacts": 30, "pier_anchors": 12}, "canopy": {"cells": 3, "height_states": 2, "seated_rods": 30, "clear_apertures": 30, "pier_joints": 12}, "roof": {"editable_meshes": 8, "west_roof_forms": 3, "actual_BVH_rays": 259, "actual_scene_rays": 20, "existing_eave_m": 55.68, "archive_toggle_works": true}}
+2027-01-02T09:00:26.3790083Z APPLY PASS {"editable_meshes": 10, "middle_glass_panes": 66, "wing_windows": 22, "glass_width_m": 11.2, "visible_z_m": [13.706, 52.182], "actual_scene_rays": 367, "actual_local_BVH_rays": 734, "old_bare_control_rays": 32, "archive_toggle_works": true, "actual_existing_collision_pairs": 12} all old meshes 183
+2027-01-02T09:00:26.5822291Z Info: Saved "candidate.blend"
+2027-01-02T09:00:26.6144194Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:00:26.6144632Z Read blend: "/home/runner/work/temp/temp/qa-b013/fixture.blend"
+2027-01-02T09:00:26.6184400Z 
+2027-01-02T09:00:26.6184801Z Blender quit
+2027-01-02T09:00:26.6313423Z + /home/runner/work/temp/temp/qa-b013/blender-4.3.2-linux-x64/blender -b qa-b013/candidate.blend -t 1 --python-exit-code 1 --python /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/test_b013_north_qa.py -- cold
+2027-01-02T09:00:26.6314830Z + tee qa-b013/cold.log
+2027-01-02T09:00:28.4368004Z COLD PASS {"editable_meshes": 10, "middle_glass_panes": 66, "wing_windows": 22, "glass_width_m": 11.2, "visible_z_m": [13.706, 52.182], "actual_scene_rays": 367, "actual_local_BVH_rays": 734, "old_bare_control_rays": 32, "archive_toggle_works": true, "actual_existing_collision_pairs": 12} all old meshes 183
+2027-01-02T09:00:28.4845831Z Blender 4.3.2 (hash 32f5fdce0a0a built 2024-12-17 01:31:14)
+2027-01-02T09:00:28.4846080Z Read blend: "/home/runner/work/temp/temp/qa-b013/candidate.blend"
+2027-01-02T09:00:28.4894424Z 
+2027-01-02T09:00:28.4894617Z Blender quit
+2027-01-02T09:00:28.4999656Z + grep -q 'APPLY PASS' qa-b013/apply.log
+2027-01-02T09:00:28.5014168Z + grep -q 'COLD PASS' qa-b013/cold.log
+2027-01-02T09:00:28.5029442Z + sha256sum qa-b013/fixture.blend qa-b013/candidate.blend qa-b013/apply.log qa-b013/cold.log qa-b013/fixture.log /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/refine_b013_north_facade2027.py /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/fixture_b013_north_qa.py /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/test_b013_north_qa.py
+2027-01-02T09:00:28.5030604Z + tee qa-b013/SHA256SUMS
+2027-01-02T09:00:28.5176097Z b37df6a1642028fd0233e59ed1df9d0d0db2220deedf631dca3b6be6c27de096  qa-b013/fixture.blend
+2027-01-02T09:00:28.5287199Z 4ea569620716e64fc59f30f687867538258a457ce0e84ba8901b35ea8235e3d1  qa-b013/candidate.blend
+2027-01-02T09:00:28.5287684Z c2d29f2874db0e2286d3c5b0d1e7c8bfeaccd87ce4232638fa55d49af4b28d0d  qa-b013/apply.log
+2027-01-02T09:00:28.5288153Z 1b8b3fc4bd392ed64e89fb252e2d7d703f575a9d99553fc4e4c1d52ced2e9749  qa-b013/cold.log
+2027-01-02T09:00:28.5289420Z b461a5eb29bad2f9ace9711029b29b5694f1f0fa29daf6028efcf90362ddae4f  qa-b013/fixture.log
+2027-01-02T09:00:28.5289963Z 5b95bfe9f49bba5ba383610fe7ff7ac7cfe08283d5ef6babad5db9546d69a6ca  /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/refine_b013_north_facade2027.py
+2027-01-02T09:00:28.5290526Z 91c291b7bf6c69b0efa95f329258106efa22be69f18d62ea1a19481c79db339e  /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/fixture_b013_north_qa.py
+2027-01-02T09:00:28.5291103Z 04c0821262e7541594c4520b4291ae5413224ae524ee3bf065af47e1366bf4d3  /home/runner/work/temp/temp/cugb-campus-3d/lod/campus-finish/test_b013_north_qa.py
+2027-01-02T09:00:28.5339935Z ##[group]Run actions/upload-artifact@v4
+2027-01-02T09:00:28.5340102Z with:
+2027-01-02T09:00:28.5340220Z   name: b013-north-facade-qa
+2027-01-02T09:00:28.5340401Z   path: qa-b013/*.log
+qa-b013/SHA256SUMS
+qa-b013/candidate.blend
+
+2027-01-02T09:00:28.5340586Z   retention-days: 7
+2027-01-02T09:00:28.5340706Z   if-no-files-found: warn
+2027-01-02T09:00:28.5340836Z   compression-level: 6
+2027-01-02T09:00:28.5340954Z   overwrite: false
+2027-01-02T09:00:28.5341085Z   include-hidden-files: false
+2027-01-02T09:00:28.5341212Z env:
+2027-01-02T09:00:28.5342564Z   GH_TOKEN: ***
+2027-01-02T09:00:28.5342678Z ##[endgroup]
+2027-01-02T09:00:28.6489497Z (node:2379) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2027-01-02T09:00:28.6490016Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2027-01-02T09:00:28.6558980Z With the provided path, there will be 5 files uploaded
+2027-01-02T09:00:28.6560065Z Artifact name is valid!
+2027-01-02T09:00:28.6560448Z Root directory input is valid!
+2027-01-02T09:00:28.8531999Z Beginning upload of artifact content to blob storage
+2027-01-02T09:00:29.0366159Z (node:2379) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2027-01-02T09:00:29.2722770Z Uploaded bytes 8388608
+2027-01-02T09:00:29.4478882Z Uploaded bytes 16777216
+2027-01-02T09:00:29.5209989Z Uploaded bytes 21466775
+2027-01-02T09:00:29.5346711Z Finished uploading artifact content to blob storage!
+2027-01-02T09:00:29.5347714Z SHA256 digest of uploaded artifact zip is f83e5115bd83d5ed01c990a0f16568c27de3084a6eecac074e7c0da9d9be770e
+2027-01-02T09:00:29.5348584Z Finalizing artifact upload
+2027-01-02T09:00:29.9011702Z Artifact b013-north-facade-qa.zip successfully finalized. Artifact ID 18456298825
+2027-01-02T09:00:29.9012705Z Artifact b013-north-facade-qa has been successfully uploaded! Final size is 21466775 bytes. Artifact ID is 18456298825
+2027-01-02T09:00:29.9017251Z Artifact download URL: https://github.com/isarmg/temp/actions/runs/53275308539/artifacts/18456298825
+2027-01-02T09:00:29.9209529Z Post job cleanup.
+2027-01-02T09:00:29.9757734Z [command]/usr/bin/git version
+2027-01-02T09:00:29.9781738Z git version 2.56.1
+2027-01-02T09:00:29.9807232Z Temporarily overriding HOME='/home/runner/work/_temp/bce8c3dd-50c2-4a33-80a4-fa3edbbd660b' before making global git config changes
+2027-01-02T09:00:29.9808106Z Adding repository directory to the temporary git global config as a safe directory
+2027-01-02T09:00:29.9809383Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/temp/temp
+2027-01-02T09:00:29.9845073Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2027-01-02T09:00:29.9874264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2027-01-02T09:00:30.0120167Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2027-01-02T09:00:30.0156316Z http.https://github.com/.extraheader
+2027-01-02T09:00:30.0162695Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2027-01-02T09:00:30.0197330Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2027-01-02T09:00:30.0438987Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2027-01-02T09:00:30.0466228Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2027-01-02T09:00:30.0805109Z Cleaning up orphan processes
+2027-01-02T09:00:30.1047927Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

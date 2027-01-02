@@ -386,6 +386,7 @@ from refine_dorm14_inner_march2026 import apply as apply_dorm14_inner_march2026
 from refine_b031_hip_roof import apply as apply_b031_hip_roof
 from refine_b030_southwest_lawn import apply as apply_b030_southwest_lawn
 from refine_b013_west_roof_blocks import apply as apply_b013_west_roof_blocks
+from refine_b013_north_facade2027 import apply as apply_b013_north_facade
 from refine_dorm10_north_stonebelt2025 import apply as apply_dorm10_north_stonebelt2025
 from refine_teach3_side_entry_relocate_2027 import apply_teach3_side_entry_relocate_2027
 from refine_teach4_north_road_surface import apply as apply_teach4_north_road_surface
@@ -1423,6 +1424,7 @@ def main(a):
     apply_teach3_side_entry_relocate_2027(scene,data)
     apply_dorm10_north_stonebelt2025(scene)
     apply_b013_west_roof_blocks(scene)
+    apply_b013_north_facade(scene)
     apply_teach4_north_road_surface(scene)
     apply_b010_roof_forms(scene)
     apply_dorm14_north_mid096(scene)

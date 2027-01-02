@@ -228,6 +228,7 @@ from refine_dorm14_inner_march2026 import check as check_dorm14_inner_march2026
 from refine_b031_hip_roof import check as check_b031_hip_roof
 from refine_b030_southwest_lawn import check as check_b030_southwest_lawn
 from refine_b013_west_roof_blocks import check as check_b013_west_roof_blocks, COL as B013_WEST_ROOF_SCOPE
+from refine_b013_north_facade2027 import check as check_b013_north_facade, COL as B013_NORTH_FACADE_SCOPE
 from refine_dorm10_north_stonebelt2025 import check as check_dorm10_north_stonebelt2025
 from refine_teach3_side_entry_relocate_2027 import check_teach3_side_entry_relocate_2027
 from refine_teach4_north_road_surface import check as check_teach4_north_road_surface
@@ -575,6 +576,15 @@ def check_static_eave_controls(scene):
     enabled_meshes.update(bpy.data.collections[B013_SOUTH_CROWN_SCOPE].all_objects)
     enabled_meshes.update(bpy.data.collections[B013_EAST_RETURNS_SCOPE].all_objects)
     enabled_meshes.update(bpy.data.collections[B013_WEST_ROOF_SCOPE].all_objects)
+    north_names = {"B013北立面 · 中庭蓝玻璃面板", "B013北立面 · 中庭浅色幕墙梃"} | {
+        "B013北立面 · " + wing + part
+        for wing in ("北东翼端", "北西翼端")
+        for part in ("红砖墙带", "窄窗玻璃", "窄窗浅框", "白水平层带")}
+    north_meshes = set(bpy.data.collections[B013_NORTH_FACADE_SCOPE].all_objects)
+    assert {o.name for o in north_meshes} == north_names and len(north_meshes) == 10
+    assert all(o.type == "MESH" and o.parent == root for o in north_meshes)
+    assert all(o.animation_data and {f.data_path for f in o.animation_data.drivers} == modifier_paths for o in north_meshes)
+    enabled_meshes.update(north_meshes)
 
     def expected(driver, expression):
         assert driver.is_simple_expression and driver.expression == expression
@@ -993,6 +1003,7 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B008_entry_relocation"]=check_teach3_side_entry_relocate_2027(exterior,active_layers)
     readback["B015_north_stonebelt2025"]=check_dorm10_north_stonebelt2025(exterior)
     readback["B013_west_roof_blocks"]=check_b013_west_roof_blocks(exterior)
+    readback["B013_north_facade"]=check_b013_north_facade(exterior)
     readback["teach4_north_road_surface"]=check_teach4_north_road_surface(exterior)
     readback["B010_roof_forms"]=check_b010_roof_forms(exterior)
     readback["B014_north_mid096"]=check_dorm14_north_mid096(exterior)
@@ -1485,6 +1496,7 @@ with gzip.open(a.layers,"rt") as f:
     check_teach3_side_entry_relocate_2027(exterior,layers)
     check_dorm10_north_stonebelt2025(exterior)
     check_b013_west_roof_blocks(exterior)
+    check_b013_north_facade(exterior)
     check_teach4_north_road_surface(exterior)
     check_b010_roof_forms(exterior)
     check_dorm14_north_mid096(exterior)
