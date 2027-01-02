@@ -298,6 +298,10 @@ from refine_west_field_slots_2027 import check as check_west_field_slots_2027
 from refine_dorm14_west_undercroft104 import check as check_dorm14_west_undercroft104
 from teach14_north_display_shelters import check as check_teach14_north_display_shelters
 from refine_teach3_east_upper_2027 import check_teach3_east_upper_2027
+from refine_west_field_outer_apron import check as check_west_field_outer_apron
+from admin_inner_fold_reveals import check as check_admin_inner_fold_reveals
+from refine_teach10_south_tip_2027 import check_teach10_south_tip_2027
+from refine_dorm9_east_south_beam2023 import check as check_dorm9_east_south_beam2023
 from refine_teach5_south_lower_2027 import check_teach5_south_lower_2027
 from refine_senyuan_entry import check as check_senyuan_entry
 from refine_dorm15_north_outer081 import check as check_dorm15_north_outer081
@@ -997,6 +1001,10 @@ if exterior.get(SCOPE_CUT_MARK):
     readback["B014_west_undercroft104"]=check_dorm14_west_undercroft104(exterior)
     readback["teach14_north_display_shelters"]=check_teach14_north_display_shelters(exterior,active_layers)
     readback["teach3_east_upper_2027"]=check_teach3_east_upper_2027(exterior,active_layers)
+    readback["west_field_outer_apron"]=check_west_field_outer_apron(exterior,active_layers)
+    readback["admin_inner_fold_reveals"]=check_admin_inner_fold_reveals(exterior,active_layers)
+    readback["teach10_south_tip_2027"]=check_teach10_south_tip_2027(exterior)
+    readback["B024_east_south_beam2023"]=check_dorm9_east_south_beam2023(exterior)
     readback["B007_ne_wing"]=check_b007_ne_wing(exterior,active_layers)
     readback["B033_roof_edge_2027"]=check_teach10_roof_edge_2027(exterior,active_layers)
     readback["xinshengdai_geologist"]=check_xinshengdai_geologist(exterior)
@@ -1387,6 +1395,10 @@ with gzip.open(a.layers,"rt") as f:
     check_dorm14_west_undercroft104(exterior)
     check_teach14_north_display_shelters(exterior,layers)
     check_teach3_east_upper_2027(exterior,layers)
+    check_west_field_outer_apron(exterior,layers)
+    check_admin_inner_fold_reveals(exterior,layers)
+    check_teach10_south_tip_2027(exterior)
+    check_dorm9_east_south_beam2023(exterior)
     west_track=check_west_track(exterior,layers)
     west_track["field_details"]=check_west_field_details(exterior,layers)
     check_dorm1516_rooftop_covers(exterior)
