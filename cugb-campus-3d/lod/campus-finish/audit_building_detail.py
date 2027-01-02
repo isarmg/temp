@@ -40,7 +40,7 @@ PARTIAL = {
     "B015": ("DORM-EAST.md / B015-NE-NORTH-FOUR-LEVELS114.md", "北面红砖灰框窗、深蓝灰基脚、可见北门；西短面三处浅色挑阳台；东北翼实景四层，中段旧五排仍为估配"),
     "B007": ("TEACHING-1.md / TEACHING-CORNERS.md / TEACH1-WEST.md", "南墙和东、西短面；西短面 i2 的主要窗列、浅窗裙与棚沿经双视角核对；北墙及被遮挡入口未核"),
     "B008": ("TEACHING-EAST.md / EAST-SIGNAGE.md / TEACHING-CORNERS.md / TEACH3-WEST.md / TEACH3-MATH-CANOPY.md / TEACH3-WEST-WING-NORTH-RETURN.md / TEACH3-EAST-UPPER-2027.md", "南立面及字牌、西门雨罩、西墙及短墙；2023实景纠正东面上两排10窗，遮挡下部不猜测"),
-    "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md / TEACH2-SOUTH-EAST-LAWN.md", "南院宽檐、学院牌与东草带四株幼樱、东侧窗列；转角外开窗和步道、北面西短翼三组低窗；不补东侧入口"),
+    "B009": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH2-CORNER.md / TEACH2-NORTH.md / TEACH2-SOUTH-EAST-LAWN.md / TEACH2-NW-UPPER-2027.md", "南院宽檐、学院牌与东草带、东侧窗；北面西短翼低窗及中上5窗实景，未知遮挡部分不推断；不补东侧入口"),
     "B010": ("RESEARCH.md / RESEARCH-GARDEN.md / RESEARCH-EAST-UPPER.md", "南面、近东三组低窗及东返局部上墙、两侧种植；屋面三段航影近似退台（非实测）；北墙、东墙其余未核"),
     "B011": ("TEACHING-EAST.md / TEACHING-13-WEST.md", "既有北、东入口；新增西门雨篷、石阶、沿墙坡道和三道悬挑走廊；12根栏杆立柱接地校验通过；更高处和南面仍低细节"),
     "B029": ("TEACHING-24.md / TEACHING-24-ENDS.md / TEACH4-NORTH.md / TEACH4-NORTH-DRAIN.md / TEACH4-WEST.md / TEACH4-WING-ENTRY.md / TEACH4-SOUTH-NARROW.md", "南临路小门上双格窗及同轴三扇浅龛窄窗，东南近角窗和勒脚，北凹坡道及落水管，西短面六窗轴，西翼朝东侧门有双玻璃扇、雨棚及顺墙石阶；各面未逐跨验收"),
