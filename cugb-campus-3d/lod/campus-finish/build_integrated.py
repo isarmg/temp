@@ -465,6 +465,7 @@ from admin_inner_fold_reveals import apply as apply_admin_inner_fold_reveals
 from refine_teach10_south_tip_2027 import apply_teach10_south_tip_2027
 from refine_dorm9_east_south_beam2023 import apply as apply_dorm9_east_south_beam2023
 from refine_b032_east_upper_2027 import apply_b032_east_upper_2027
+from refine_b032_south_upper_2027 import apply as apply_b032_south_upper_2027
 from refine_leiyuan_west_curved_walk117 import apply as apply_leiyuan_west_curved_walk117
 from refine_teach2_nw_upper_2027 import apply_teach2_nw_upper_2027
 from teach14_west_service_door import apply as apply_teach14_west_service_door
@@ -472,6 +473,9 @@ from refine_gym_north_grass_walk_2027 import apply as apply_gym_north_grass_walk
 from refine_dorm16_ne_glazed_return085 import apply as apply_dorm16_ne_glazed_return085
 from refine_dorm16_north_canopy087 import apply as apply_dorm16_north_canopy087
 from refine_dorm15_east_lamps083 import apply as apply_dorm15_east_lamps083
+from refine_b014_roof_fields2027 import apply as apply_b014_roof_fields2027
+from refine_b030_west_mid_2027 import apply_b030_west_mid_2027
+from refine_b027_north_groundcover_2027 import apply as apply_b027_north_groundcover_2027
 from b065_north_cladding import apply as apply_b065_north_cladding
 from refine_teach4_south_tip_2027 import apply_teach4_south_tip_2027
 from refine_teach1_south_lawn_2027 import apply as apply_teach1_south_lawn_2027
@@ -1479,6 +1483,7 @@ def main(a):
     apply_teach10_south_tip_2027(scene)
     apply_dorm9_east_south_beam2023(scene)
     apply_b032_east_upper_2027(scene)
+    apply_b032_south_upper_2027(scene)
     apply_leiyuan_west_curved_walk117(scene)
     apply_teach2_nw_upper_2027(scene,data)
     apply_teach14_west_service_door(scene,data)
@@ -1506,6 +1511,9 @@ def main(a):
     apply_gym_south_approach_maker(scene)
     apply_dorm16_north_canopy087(scene)
     apply_dorm15_east_lamps083(scene)
+    apply_b014_roof_fields2027(scene)
+    apply_b030_west_mid_2027(scene)
+    apply_b027_north_groundcover_2027(scene)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
