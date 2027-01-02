@@ -394,6 +394,7 @@ from refine_yaolan_north_branch_widen_2027 import apply_yaolan_north_branch_wide
 from refine_teach14_roof_projections import apply as apply_teach14_roof_projections
 from refine_b038_north_rebuild import apply_b038_north_rebuild
 from refine_b038_height import apply as apply_b038_height
+from refine_b038_south_registered import apply as apply_b038_south_registered
 from refine_yaoyuan_name_sign_2027 import apply_yaoyuan_name_sign_2027
 from refine_dorm16_ne_planters087 import apply as apply_dorm16_ne_planters087
 from refine_senyuan_sign_bench import apply as apply_senyuan_sign_bench
@@ -428,6 +429,11 @@ from refine_yifu_flagstone_branch_2027 import apply_yifu_flagstone_branch_2027
 from refine_xinshengdai_east_stepping_2027 import apply as apply_xinshengdai_east_stepping_2027
 from refine_b031_south_canopy import apply as apply_b031_south_canopy
 from refine_dorm16_ne_walk087 import apply as apply_dorm16_ne_walk087
+from refine_east_basket_north_seats_2027 import apply_east_basket_north_seats_2027
+from refine_jingyuan_north_entry_2027 import apply_jingyuan_north_entry_2027
+from refine_jingyuan_name_sign_2027 import apply_jingyuan_name_sign_2027
+from refine_dorm15_ne_lane082 import apply as apply_dorm15_ne_lane082
+from b022_dorm17_connector import apply as apply_b022_dorm17_connector
 from refine_teach5_south_lower_2027 import apply_teach5_south_lower_2027
 from refine_senyuan_south_curb import apply as apply_senyuan_south_curb
 from refine_dorm15_north_outer081 import apply as apply_dorm15_north_outer081
@@ -1343,6 +1349,7 @@ def main(a):
     apply_dorm16_north_stair087(scene)
     apply_museum_east_forecourt(scene)
     apply_b038_height(scene)
+    apply_b038_south_registered(scene,data)
     apply_yaoyuan_name_sign_2027(scene)
     apply_dorm16_ne_planters087(scene)
     apply_senyuan_sign_bench(scene)
@@ -1378,6 +1385,11 @@ def main(a):
     apply_xinshengdai_east_stepping_2027(scene)
     apply_b031_south_canopy(scene)
     apply_dorm16_ne_walk087(scene)
+    apply_east_basket_north_seats_2027(scene,data)
+    apply_jingyuan_north_entry_2027(scene,data)
+    apply_jingyuan_name_sign_2027(scene)
+    apply_dorm15_ne_lane082(scene)
+    apply_b022_dorm17_connector(scene,data)
     bpy.ops.wm.save_as_mainfile(filepath=str((a.out/"cugb-campus-integrated.blend").resolve()),
                                compress=True,relative_remap=False)
     for k in a.views:
